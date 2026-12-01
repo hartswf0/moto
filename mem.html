@@ -202,6 +202,9 @@
     <div class="strip-sec">
       <button class="mode-toggle" id="btn-mode-cycle">SOURCE: SYNTH</button>
       <select class="crate-select" id="crate-select">
+        <option value="streamsa">CHECK THE STREAMS (A Side)</option>
+        <option value="streamsb">CHECK THE STREAMS (B Side)</option>
+
         <option value="loom">BREATH-THIEFS LOOM</option>
         <option value="elephant">STOCHASTIC ELEPHANT</option>
         <option value="moto">MOTO</option>
@@ -285,6 +288,83 @@ const haptics = {
 };
 
 const ALBUM_CRATE_DEFS = {
+  streamsa: {
+    key: "streamsa",
+    label: "CHECK THE STREAMS (A Side)",
+    basePath: "CHECK THE STREAMS/",
+    files: [
+      "Check the Streams - Check the Streams - Treblo.ogg",
+      "Check the Streams - The Language Machine - Treblo.ogg",
+      "Check the Streams - A Sign - Treblo.ogg",
+      "Check the Streams - Discourse - Treblo.ogg",
+      "Check the Streams - Distributed Linguistic Convention - Treblo.ogg",
+      "Check the Streams - The Signifier and the Signified - Treblo.ogg",
+      "Check the Streams - Signifier_Signified - Treblo.ogg",
+      "Check the Streams - Semantic Resegmentation - Treblo.ogg",
+      "Check the Streams - Sin Tax _ Syntax - Treblo.ogg",
+      "Check the Streams - Stop Sign_Sine_Assign_Resign - Treblo.ogg",
+      "Check the Streams - This a Line - Treblo.ogg",
+      "Check the Streams - Pattern Recognition - Treblo.ogg",
+      "Check the Streams - The Mathematical Refinement - Treblo.ogg",
+      "Check the Streams - Generalize - Treblo.ogg",
+      "Check the Streams - LATENT - Treblo.ogg",
+      "Check the Streams - Stochastic Parrot - Treblo.ogg",
+      "Check the Streams - Stochastic Parrots - Treblo.ogg",
+      "Check the Streams - Dedicated Imitators - Treblo.ogg",
+      "Check the Streams - Cultural Search - Treblo.ogg",
+      "Check the Streams - Training Terrain - Treblo.ogg",
+      "Check the Streams - Inherited Material - Treblo.ogg",
+      "Check the Streams - Attention Is Not Understanding - Treblo.ogg",
+      "Check the Streams - Gary Marcus — BENCHMARK - Treblo.ogg",
+      "Check the Streams - The Machine vs. The Veteran - Treblo.ogg",
+      "Check the Streams - Taste - Treblo.ogg",
+      "Check the Streams - Taste. - Treblo.ogg",
+      "Check the Streams - The Story is Right - Treblo.ogg",
+      "Check the Streams - The Poetic Function - Treblo.ogg",
+      "Check the Streams - Pastiche and Possibility - Treblo.ogg",
+      "Check the Streams - Ten Divided by Three - Treblo.ogg",
+      "Check the Streams - The Map Ain't The Mountain - Treblo.ogg",
+      "Check the Streams - Against Human and Computational Exceptionalism - Treblo.ogg"
+    ]
+  },
+  streamsb: {
+    key: "streamsb",
+    label: "CHECK THE STREAMS (B Side)",
+    basePath: "CHECK THE STREAMS/",
+    files: [
+      "Check the Streams - The AI Hype Machine - Treblo.ogg",
+      "Check the Streams - Predicting the Future_ The Doomsday Prophet and the Eternal Bull - Treblo.ogg",
+      "Check the Streams - Prophet vs. Profit - Treblo.ogg",
+      "Check the Streams - Queries and Keynotes - Treblo.ogg",
+      "Check the Streams - A Stake - Treblo.ogg",
+      "Check the Streams - Stake - Treblo.ogg",
+      "Check the Streams - Stakeholder - Treblo.ogg",
+      "Check the Streams - Label Maker to the Mine - Treblo.ogg",
+      "Check the Streams - Labor Uninvited - Treblo.ogg",
+      "Check the Streams - Copy Right - Treblo.ogg",
+      "Check the Streams - The Library Get A Landlord - Treblo.ogg",
+      "Check the Streams - The Metered Zone - Treblo.ogg",
+      "Check the Streams - The Monthly Recurring - Treblo.ogg",
+      "Check the Streams - The Tollbooth of Tomorrow - Treblo.ogg",
+      "Check the Streams - Software Update - Treblo.ogg",
+      "Check the Streams - Control And Purpose - Treblo.ogg",
+      "Check the Streams - The Loop of Cybernetics - Treblo.ogg",
+      "Check the Streams - Behavior Assigned - Treblo.ogg",
+      "Check the Streams - BIAS - Treblo.ogg",
+      "Check the Streams - AI Alignment - Treblo.ogg",
+      "Check the Streams - Synthetic Unanimity - Treblo.ogg",
+      "Check the Streams - theological primitives - Treblo.ogg",
+      "Check the Streams - Means of Changing the Subject - Treblo.ogg",
+      "Check the Streams - Dead Horse Methods - Treblo.ogg",
+      "Check the Streams - Fredric Jameson_ History’s Exhaustion - Treblo.ogg",
+      "Check the Streams - Leftovers - Treblo.ogg",
+      "Check the Streams - Return Consignment - Treblo.ogg",
+      "Check the Streams - spamsong - Treblo.ogg",
+      "Check the Streams - Under-Appreciated - Treblo.ogg",
+      "Check the Streams - Exception Handling - Treblo.ogg",
+      "Check the Streams - The Remainder Humanism - Treblo.ogg"
+    ]
+  },
   volholla: { label: 'VOLHOLLA', basePath: 'VOLHOLLA/', files: ["coolradio - Volholla Arrival - Sonauto.mp3", "coolradio - The Long Way Back - Sonauto.mp3", "coolradio - Firelight Horizon - Sonauto.mp3"] },
   elephant: { label: 'STOCHASTIC ELEPHANT', basePath: 'THE STOCHASTIC ELEPHANT/', files: ["01_coolradio - Synthetic Glow Aftershow - Sonauto.mp3", "02_coolradio - Prompt Cognition Loop - Sonauto.mp3", "03_coolradio - Laundering Pain - Sonauto.mp3"] },
   loom: { label: 'BREATH-THIEFS LOOM', basePath: 'THE BREATH-THIEFS LOOM/', files: ["coolradio - Ancestral Code - Sonauto.mp3", "coolradio - Currency of Breath - Sonauto.mp3", "coolradio - Mutated Grid Ancestry - Sonauto.mp3"] },

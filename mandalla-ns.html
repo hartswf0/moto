@@ -249,6 +249,8 @@
   <script>
     (function () {
       const ALBUMS = [
+        { key: "streamsa", label: "STREAM A" },
+        { key: "streamsb", label: "STREAM B" },
         { key: 'elephant', label: 'ELE' },
         { key: 'loom', label: 'LOOM' },
         { key: 'mitte', label: 'MITTE' },
@@ -323,6 +325,8 @@
 
       function normalizeAlbum(key) {
         const raw = (key || '').toLowerCase();
+        if (["streamsa", "check-the-streams-a-side", "check-the-streams-a", "check the streams a", "streams-a", "ctsa"].includes(raw)) return "streamsa";
+        if (["streamsb", "check-the-streams-b-side", "check-the-streams-b", "check the streams b", "streams-b", "ctsb"].includes(raw)) return "streamsb";
         const alias = raw === 'geometric-ghosts-of-mitte' || raw === 'geometric_ghosts_of_mitte' || raw === 'ghosts'
           ? 'mitte'
           : raw === 'river-bank-waiting' || raw === 'river_bank_waiting' || raw === 'rbw'

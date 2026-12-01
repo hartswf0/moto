@@ -515,6 +515,8 @@
   const dockLogEl = document.getElementById('dockLog');
 
   const DECK_LIBRARY = [
+    { key: "streamsa", label: "CHECK THE STREAMS (A Side)" },
+    { key: "streamsb", label: "CHECK THE STREAMS (B Side)" },
     { key:'elephant', label:'Elephant' },
     { key:'loom', label:'Loom' },
     { key:'mitte', label:'Mitte' },
@@ -575,6 +577,7 @@
   ];
 
   const PAIR_PRESETS = [
+    { id: "streams-ab", label: "Check the Streams · A + B", a: "streamsa", b: "streamsb" },
     { id:'ele-lo', label:'Elephant × Loom', a:'elephant', b:'loom' },
     { id:'mi-el', label:'Mitte × Elephant', a:'mitte', b:'elephant' },
     { id:'mi-lo', label:'Mitte × Loom', a:'mitte', b:'loom' },
@@ -639,6 +642,8 @@
 
   function normalizeDeckInputKey(raw){
     const v = String(raw || '').toLowerCase();
+    if (["streamsa", "check-the-streams-a-side", "check-the-streams-a", "check the streams a", "streams-a", "ctsa"].includes(v)) return "streamsa";
+    if (["streamsb", "check-the-streams-b-side", "check-the-streams-b", "check the streams b", "streams-b", "ctsb"].includes(v)) return "streamsb";
     if (v === 'geometric-ghosts-of-mitte' || v === 'geometric_ghosts_of_mitte' || v === 'ghosts') return 'mitte';
     if (v === 'river-bank-waiting' || v === 'river_bank_waiting' || v === 'rbw') return 'river';
     if (v === 'crossroads-and-crown' || v === 'crossroads_and_crown' || v === 'cac') return 'crossroads';

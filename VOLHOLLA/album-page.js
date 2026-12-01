@@ -38,6 +38,204 @@
   let mediaManifestPromise = null;
 
   const ALBUMS = {
+    streamsa: {
+      key: "streamsa",
+      pageSlug: "check-the-streams-a-side",
+      basePath: "../CHECK THE STREAMS/",
+      label: "CHECK THE STREAMS (A Side)",
+      subtitle: "32 tracks / language, signs, and the limits of imitation",
+      accentA: "#d73c2c",
+      accentB: "#f5c86a",
+      coverImage: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+      defaultTrackArt: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+      trackArtByIndex: {
+        0: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+        1: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+        2: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (2).jpeg",
+        3: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (2).jpeg",
+        4: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (2).jpeg",
+        5: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (2).jpeg",
+        6: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (2).jpeg",
+        7: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (2).jpeg",
+        8: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (2).jpeg",
+        9: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (2).jpeg",
+        10: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+        11: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+        12: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+        13: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+        14: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+        15: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+        16: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+        17: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+        18: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+        19: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+        20: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+        21: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+        22: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+        23: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+        24: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (2).jpeg",
+        25: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (2).jpeg",
+        26: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (2).jpeg",
+        27: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (2).jpeg",
+        28: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (2).jpeg",
+        29: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40.jpeg",
+        30: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40.jpeg",
+        31: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40.jpeg"
+      },
+      hallKey: "streamsa",
+      op2Key: "streamsa",
+      op2Pair: "streamsb",
+      files: [
+        "Check the Streams - Check the Streams - Treblo.ogg",
+        "Check the Streams - The Language Machine - Treblo.ogg",
+        "Check the Streams - A Sign - Treblo.ogg",
+        "Check the Streams - Discourse - Treblo.ogg",
+        "Check the Streams - Distributed Linguistic Convention - Treblo.ogg",
+        "Check the Streams - The Signifier and the Signified - Treblo.ogg",
+        "Check the Streams - Signifier_Signified - Treblo.ogg",
+        "Check the Streams - Semantic Resegmentation - Treblo.ogg",
+        "Check the Streams - Sin Tax _ Syntax - Treblo.ogg",
+        "Check the Streams - Stop Sign_Sine_Assign_Resign - Treblo.ogg",
+        "Check the Streams - This a Line - Treblo.ogg",
+        "Check the Streams - Pattern Recognition - Treblo.ogg",
+        "Check the Streams - The Mathematical Refinement - Treblo.ogg",
+        "Check the Streams - Generalize - Treblo.ogg",
+        "Check the Streams - LATENT - Treblo.ogg",
+        "Check the Streams - Stochastic Parrot - Treblo.ogg",
+        "Check the Streams - Stochastic Parrots - Treblo.ogg",
+        "Check the Streams - Dedicated Imitators - Treblo.ogg",
+        "Check the Streams - Cultural Search - Treblo.ogg",
+        "Check the Streams - Training Terrain - Treblo.ogg",
+        "Check the Streams - Inherited Material - Treblo.ogg",
+        "Check the Streams - Attention Is Not Understanding - Treblo.ogg",
+        "Check the Streams - Gary Marcus — BENCHMARK - Treblo.ogg",
+        "Check the Streams - The Machine vs. The Veteran - Treblo.ogg",
+        "Check the Streams - Taste - Treblo.ogg",
+        "Check the Streams - Taste. - Treblo.ogg",
+        "Check the Streams - The Story is Right - Treblo.ogg",
+        "Check the Streams - The Poetic Function - Treblo.ogg",
+        "Check the Streams - Pastiche and Possibility - Treblo.ogg",
+        "Check the Streams - Ten Divided by Three - Treblo.ogg",
+        "Check the Streams - The Map Ain't The Mountain - Treblo.ogg",
+        "Check the Streams - Against Human and Computational Exceptionalism - Treblo.ogg"
+      ],
+      notes: [
+        [
+          "A Side",
+          "Language, signs, and the limits of imitation. The title track and short Language Machine open the side; signs and conventions lead into models, imitation, taste, and poetic possibility."
+        ],
+        [
+          "Sequence",
+          "32 tracks, 74 minutes. The short Sign, Refinement, Cultural Search, and Taste pieces punctuate the longer arguments. The paired signifier, parrot, and Taste recordings remain distinct tracks."
+        ],
+        [
+          "Closing",
+          "Ten Divided by Three and The Map Ain’t The Mountain lead into Against Human and Computational Exceptionalism."
+        ],
+        [
+          "B Side",
+          "The companion album follows ownership, labor, AI hype, and control. Launch both sides together in OP2."
+        ]
+      ]
+    },
+    streamsb: {
+      key: "streamsb",
+      pageSlug: "check-the-streams-b-side",
+      basePath: "../CHECK THE STREAMS/",
+      label: "CHECK THE STREAMS (B Side)",
+      subtitle: "31 tracks / ownership, labor, and the systems behind the stream",
+      accentA: "#a6db38",
+      accentB: "#e24a38",
+      coverImage: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (3).jpeg",
+      defaultTrackArt: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (3).jpeg",
+      trackArtByIndex: {
+        0: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (3).jpeg",
+        1: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (3).jpeg",
+        2: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (3).jpeg",
+        3: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (3).jpeg",
+        4: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (3).jpeg",
+        5: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (3).jpeg",
+        6: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (3).jpeg",
+        7: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.41.jpeg",
+        8: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.41.jpeg",
+        9: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.41.jpeg",
+        10: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.41.jpeg",
+        11: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.41.jpeg",
+        12: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.41.jpeg",
+        13: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.41.jpeg",
+        14: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.41.jpeg",
+        15: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42.jpeg",
+        16: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42.jpeg",
+        17: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42.jpeg",
+        18: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42.jpeg",
+        19: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42.jpeg",
+        20: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42.jpeg",
+        21: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42.jpeg",
+        22: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (1).jpeg",
+        23: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (2).jpeg",
+        24: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (1).jpeg",
+        25: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (1).jpeg",
+        26: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (1).jpeg",
+        27: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (1).jpeg",
+        28: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (1).jpeg",
+        29: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (1).jpeg",
+        30: "../CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (1).jpeg"
+      },
+      hallKey: "streamsb",
+      op2Key: "streamsb",
+      op2Pair: "streamsa",
+      files: [
+        "Check the Streams - The AI Hype Machine - Treblo.ogg",
+        "Check the Streams - Predicting the Future_ The Doomsday Prophet and the Eternal Bull - Treblo.ogg",
+        "Check the Streams - Prophet vs. Profit - Treblo.ogg",
+        "Check the Streams - Queries and Keynotes - Treblo.ogg",
+        "Check the Streams - A Stake - Treblo.ogg",
+        "Check the Streams - Stake - Treblo.ogg",
+        "Check the Streams - Stakeholder - Treblo.ogg",
+        "Check the Streams - Label Maker to the Mine - Treblo.ogg",
+        "Check the Streams - Labor Uninvited - Treblo.ogg",
+        "Check the Streams - Copy Right - Treblo.ogg",
+        "Check the Streams - The Library Get A Landlord - Treblo.ogg",
+        "Check the Streams - The Metered Zone - Treblo.ogg",
+        "Check the Streams - The Monthly Recurring - Treblo.ogg",
+        "Check the Streams - The Tollbooth of Tomorrow - Treblo.ogg",
+        "Check the Streams - Software Update - Treblo.ogg",
+        "Check the Streams - Control And Purpose - Treblo.ogg",
+        "Check the Streams - The Loop of Cybernetics - Treblo.ogg",
+        "Check the Streams - Behavior Assigned - Treblo.ogg",
+        "Check the Streams - BIAS - Treblo.ogg",
+        "Check the Streams - AI Alignment - Treblo.ogg",
+        "Check the Streams - Synthetic Unanimity - Treblo.ogg",
+        "Check the Streams - theological primitives - Treblo.ogg",
+        "Check the Streams - Means of Changing the Subject - Treblo.ogg",
+        "Check the Streams - Dead Horse Methods - Treblo.ogg",
+        "Check the Streams - Fredric Jameson_ History’s Exhaustion - Treblo.ogg",
+        "Check the Streams - Leftovers - Treblo.ogg",
+        "Check the Streams - Return Consignment - Treblo.ogg",
+        "Check the Streams - spamsong - Treblo.ogg",
+        "Check the Streams - Under-Appreciated - Treblo.ogg",
+        "Check the Streams - Exception Handling - Treblo.ogg",
+        "Check the Streams - The Remainder Humanism - Treblo.ogg"
+      ],
+      notes: [
+        [
+          "B Side",
+          "Ownership, labor, and the systems behind the stream. The AI Hype Machine opens into prophets, profit, stakes, extraction, and the pricing of access."
+        ],
+        [
+          "Sequence",
+          "31 tracks, 73 minutes. Label Maker, Metered Zone, Monthly Recurring, Software Update, and AI Alignment serve as short transitions between longer tracks."
+        ],
+        [
+          "Closing",
+          "The final movement runs through history, leftovers, and return consignments, then closes with Exception Handling and The Remainder Humanism."
+        ],
+        [
+          "A Side",
+          "The companion album follows language, signs, imitation, and understanding. Launch both sides together in OP2."
+        ]
+      ]
+    },
     deepsea: {
       key: "deepsea",
       pageSlug: "deep-sea-voyage",
@@ -4828,6 +5026,11 @@
       .replace(/\.(?:mp3|ogg)$/i, "")
       .replace(/^\d+_/, "")
       .replace(/^coolradio\s*-\s*/i, "")
+      .replace(/^check the streams\s*-\s*/i, "")
+      .replace(/^(Fredric Jameson|Predicting the Future)_\s*/i, "$1: ")
+      .replace(/^(Signifier)_Signified/i, "$1 / Signified")
+      .replace(/^Sin Tax _ Syntax/i, "Sin Tax / Syntax")
+      .replace(/^Stop Sign_Sine_Assign_Resign/i, "Stop Sign / Sine / Assign / Resign")
       .replace(/^deep sea voyage\s*-\s*/i, "")
       .replace(/^(Yellow Submarine|Exodus Song|Star(?:á|a\u0301)lfur)_\s*/i, "$1: ")
       .replace(/^zone system monolith\s*-\s*/i, "")
@@ -5088,6 +5291,8 @@
     if (raw === "daefivestar" || raw === "dae-five-star" || raw === "dae-five-star-cut" || raw === "dae-still-open-five-star-cut" || raw === "dae 5 star" || raw === "dae 5★") return "daefivestar";
     if (raw === "daehoned" || raw === "dae-honed" || raw === "dae-honed-for-film" || raw === "dae film" || raw === "dae soundtrack") return "daehoned";
     if (raw === "rentedroom" || raw === "rented-room" || raw === "rented room" || raw === "desert motel") return "rentedroom";
+    if (["streamsa", "check-the-streams-a-side", "check-the-streams-a", "check the streams a", "streams-a", "ctsa"].includes(raw)) return "streamsa";
+    if (["streamsb", "check-the-streams-b-side", "check-the-streams-b", "check the streams b", "streams-b", "ctsb"].includes(raw)) return "streamsb";
     if (["deepsea", "deep-sea-voyage", "deep_sea_voyage", "deep sea voyage", "dsv"].includes(raw)) return "deepsea";
     if (["zonemonolith", "zone-system-monolith", "zone system monolith", "zsm"].includes(raw)) return "zonemonolith";
     if (raw === "brutesenate" || raw === "brute-senate" || raw === "shadow coup" || raw === "dagger in the senate") return "brutesenate";

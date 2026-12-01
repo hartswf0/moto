@@ -1,8 +1,995 @@
 window.ALL_TIME_EMBEDDED_MANIFEST = {
-  "generatedAt": "2026-11-19T06:26:29.482Z",
+  "generatedAt": "2026-12-01T03:57:50.075Z",
   "imagesManifest": "MEDIA_DERIVATIVES/images/manifest.json",
   "audioManifest": "MEDIA_DERIVATIVES/audio/manifest.json",
   "albums": {
+    "streamsa": {
+      "key": "streamsa",
+      "label": "CHECK THE STREAMS (A Side)",
+      "subtitle": "32 tracks / language, signs, and the limits of imitation",
+      "pageSlug": "check-the-streams-a-side",
+      "hallKey": "streamsa",
+      "op2Key": "streamsa",
+      "op2Pair": "streamsb",
+      "accentA": "#d73c2c",
+      "accentB": "#f5c86a",
+      "cover": {
+        "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+        "derivatives": {}
+      },
+      "defaultTrackArt": {
+        "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+        "derivatives": {}
+      },
+      "tracks": [
+        {
+          "index": 1,
+          "title": "Check the Streams",
+          "file": "Check the Streams - Check the Streams - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Check the Streams - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-01.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Check the Streams - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 2,
+          "title": "The Language Machine",
+          "file": "Check the Streams - The Language Machine - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - The Language Machine - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-02.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - The Language Machine - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 3,
+          "title": "A Sign",
+          "file": "Check the Streams - A Sign - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - A Sign - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-03.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - A Sign - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (2).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 4,
+          "title": "Discourse",
+          "file": "Check the Streams - Discourse - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Discourse - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-04.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Discourse - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (2).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 5,
+          "title": "Distributed Linguistic Convention",
+          "file": "Check the Streams - Distributed Linguistic Convention - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Distributed Linguistic Convention - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-05.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Distributed Linguistic Convention - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (2).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 6,
+          "title": "The Signifier and the Signified",
+          "file": "Check the Streams - The Signifier and the Signified - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - The Signifier and the Signified - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-06.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - The Signifier and the Signified - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (2).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 7,
+          "title": "Signifier / Signified",
+          "file": "Check the Streams - Signifier_Signified - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Signifier_Signified - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-07.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Signifier_Signified - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (2).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 8,
+          "title": "Semantic Resegmentation",
+          "file": "Check the Streams - Semantic Resegmentation - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Semantic Resegmentation - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-08.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Semantic Resegmentation - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (2).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 9,
+          "title": "Sin Tax / Syntax",
+          "file": "Check the Streams - Sin Tax _ Syntax - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Sin Tax _ Syntax - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-09.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Sin Tax _ Syntax - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (2).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 10,
+          "title": "Stop Sign / Sine / Assign / Resign",
+          "file": "Check the Streams - Stop Sign_Sine_Assign_Resign - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Stop Sign_Sine_Assign_Resign - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-10.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Stop Sign_Sine_Assign_Resign - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (2).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 11,
+          "title": "This a Line",
+          "file": "Check the Streams - This a Line - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - This a Line - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-11.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - This a Line - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 12,
+          "title": "Pattern Recognition",
+          "file": "Check the Streams - Pattern Recognition - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Pattern Recognition - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-12.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Pattern Recognition - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 13,
+          "title": "The Mathematical Refinement",
+          "file": "Check the Streams - The Mathematical Refinement - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - The Mathematical Refinement - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-13.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - The Mathematical Refinement - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 14,
+          "title": "Generalize",
+          "file": "Check the Streams - Generalize - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Generalize - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-14.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Generalize - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 15,
+          "title": "LATENT",
+          "file": "Check the Streams - LATENT - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - LATENT - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-15.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - LATENT - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 16,
+          "title": "Stochastic Parrot",
+          "file": "Check the Streams - Stochastic Parrot - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Stochastic Parrot - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-16.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Stochastic Parrot - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 17,
+          "title": "Stochastic Parrots",
+          "file": "Check the Streams - Stochastic Parrots - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Stochastic Parrots - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-17.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Stochastic Parrots - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 18,
+          "title": "Dedicated Imitators",
+          "file": "Check the Streams - Dedicated Imitators - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Dedicated Imitators - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-18.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Dedicated Imitators - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 19,
+          "title": "Cultural Search",
+          "file": "Check the Streams - Cultural Search - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Cultural Search - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-19.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Cultural Search - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 20,
+          "title": "Training Terrain",
+          "file": "Check the Streams - Training Terrain - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Training Terrain - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-20.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Training Terrain - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 21,
+          "title": "Inherited Material",
+          "file": "Check the Streams - Inherited Material - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Inherited Material - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-21.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Inherited Material - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 22,
+          "title": "Attention Is Not Understanding",
+          "file": "Check the Streams - Attention Is Not Understanding - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Attention Is Not Understanding - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-22.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Attention Is Not Understanding - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 23,
+          "title": "Gary Marcus — BENCHMARK",
+          "file": "Check the Streams - Gary Marcus — BENCHMARK - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Gary Marcus — BENCHMARK - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-23.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Gary Marcus — BENCHMARK - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 24,
+          "title": "The Machine vs. The Veteran",
+          "file": "Check the Streams - The Machine vs. The Veteran - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - The Machine vs. The Veteran - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-24.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - The Machine vs. The Veteran - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 25,
+          "title": "Taste",
+          "file": "Check the Streams - Taste - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Taste - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-25.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Taste - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (2).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 26,
+          "title": "Taste.",
+          "file": "Check the Streams - Taste. - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Taste. - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-26.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Taste. - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (2).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 27,
+          "title": "The Story is Right",
+          "file": "Check the Streams - The Story is Right - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - The Story is Right - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-27.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - The Story is Right - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (2).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 28,
+          "title": "The Poetic Function",
+          "file": "Check the Streams - The Poetic Function - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - The Poetic Function - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-28.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - The Poetic Function - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (2).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 29,
+          "title": "Pastiche and Possibility",
+          "file": "Check the Streams - Pastiche and Possibility - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Pastiche and Possibility - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-29.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Pastiche and Possibility - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (2).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 30,
+          "title": "Ten Divided by Three",
+          "file": "Check the Streams - Ten Divided by Three - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Ten Divided by Three - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-30.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Ten Divided by Three - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40.jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 31,
+          "title": "The Map Ain't The Mountain",
+          "file": "Check the Streams - The Map Ain't The Mountain - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - The Map Ain't The Mountain - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-31.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - The Map Ain't The Mountain - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40.jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 32,
+          "title": "Against Human and Computational Exceptionalism",
+          "file": "Check the Streams - Against Human and Computational Exceptionalism - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Against Human and Computational Exceptionalism - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsa-32.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Against Human and Computational Exceptionalism - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40.jpeg",
+            "derivatives": {}
+          }
+        }
+      ]
+    },
+    "streamsb": {
+      "key": "streamsb",
+      "label": "CHECK THE STREAMS (B Side)",
+      "subtitle": "31 tracks / ownership, labor, and the systems behind the stream",
+      "pageSlug": "check-the-streams-b-side",
+      "hallKey": "streamsb",
+      "op2Key": "streamsb",
+      "op2Pair": "streamsa",
+      "accentA": "#a6db38",
+      "accentB": "#e24a38",
+      "cover": {
+        "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (3).jpeg",
+        "derivatives": {}
+      },
+      "defaultTrackArt": {
+        "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (3).jpeg",
+        "derivatives": {}
+      },
+      "tracks": [
+        {
+          "index": 1,
+          "title": "The AI Hype Machine",
+          "file": "Check the Streams - The AI Hype Machine - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - The AI Hype Machine - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-01.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - The AI Hype Machine - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (3).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 2,
+          "title": "Predicting the Future: The Doomsday Prophet and the Eternal Bull",
+          "file": "Check the Streams - Predicting the Future_ The Doomsday Prophet and the Eternal Bull - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Predicting the Future_ The Doomsday Prophet and the Eternal Bull - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-02.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Predicting the Future_ The Doomsday Prophet and the Eternal Bull - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (3).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 3,
+          "title": "Prophet vs. Profit",
+          "file": "Check the Streams - Prophet vs. Profit - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Prophet vs. Profit - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-03.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Prophet vs. Profit - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (3).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 4,
+          "title": "Queries and Keynotes",
+          "file": "Check the Streams - Queries and Keynotes - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Queries and Keynotes - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-04.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Queries and Keynotes - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (3).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 5,
+          "title": "A Stake",
+          "file": "Check the Streams - A Stake - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - A Stake - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-05.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - A Stake - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (3).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 6,
+          "title": "Stake",
+          "file": "Check the Streams - Stake - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Stake - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-06.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Stake - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (3).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 7,
+          "title": "Stakeholder",
+          "file": "Check the Streams - Stakeholder - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Stakeholder - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-07.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Stakeholder - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (3).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 8,
+          "title": "Label Maker to the Mine",
+          "file": "Check the Streams - Label Maker to the Mine - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Label Maker to the Mine - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-08.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Label Maker to the Mine - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.41.jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 9,
+          "title": "Labor Uninvited",
+          "file": "Check the Streams - Labor Uninvited - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Labor Uninvited - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-09.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Labor Uninvited - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.41.jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 10,
+          "title": "Copy Right",
+          "file": "Check the Streams - Copy Right - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Copy Right - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-10.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Copy Right - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.41.jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 11,
+          "title": "The Library Get A Landlord",
+          "file": "Check the Streams - The Library Get A Landlord - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - The Library Get A Landlord - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-11.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - The Library Get A Landlord - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.41.jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 12,
+          "title": "The Metered Zone",
+          "file": "Check the Streams - The Metered Zone - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - The Metered Zone - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-12.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - The Metered Zone - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.41.jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 13,
+          "title": "The Monthly Recurring",
+          "file": "Check the Streams - The Monthly Recurring - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - The Monthly Recurring - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-13.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - The Monthly Recurring - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.41.jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 14,
+          "title": "The Tollbooth of Tomorrow",
+          "file": "Check the Streams - The Tollbooth of Tomorrow - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - The Tollbooth of Tomorrow - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-14.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - The Tollbooth of Tomorrow - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.41.jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 15,
+          "title": "Software Update",
+          "file": "Check the Streams - Software Update - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Software Update - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-15.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Software Update - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.41.jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 16,
+          "title": "Control And Purpose",
+          "file": "Check the Streams - Control And Purpose - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Control And Purpose - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-16.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Control And Purpose - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42.jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 17,
+          "title": "The Loop of Cybernetics",
+          "file": "Check the Streams - The Loop of Cybernetics - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - The Loop of Cybernetics - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-17.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - The Loop of Cybernetics - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42.jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 18,
+          "title": "Behavior Assigned",
+          "file": "Check the Streams - Behavior Assigned - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Behavior Assigned - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-18.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Behavior Assigned - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42.jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 19,
+          "title": "BIAS",
+          "file": "Check the Streams - BIAS - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - BIAS - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-19.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - BIAS - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42.jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 20,
+          "title": "AI Alignment",
+          "file": "Check the Streams - AI Alignment - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - AI Alignment - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-20.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - AI Alignment - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42.jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 21,
+          "title": "Synthetic Unanimity",
+          "file": "Check the Streams - Synthetic Unanimity - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Synthetic Unanimity - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-21.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Synthetic Unanimity - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42.jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 22,
+          "title": "theological primitives",
+          "file": "Check the Streams - theological primitives - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - theological primitives - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-22.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - theological primitives - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42.jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 23,
+          "title": "Means of Changing the Subject",
+          "file": "Check the Streams - Means of Changing the Subject - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Means of Changing the Subject - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-23.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Means of Changing the Subject - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 24,
+          "title": "Dead Horse Methods",
+          "file": "Check the Streams - Dead Horse Methods - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Dead Horse Methods - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-24.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Dead Horse Methods - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.46.42 (2).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 25,
+          "title": "Fredric Jameson: History’s Exhaustion",
+          "file": "Check the Streams - Fredric Jameson_ History’s Exhaustion - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Fredric Jameson_ History’s Exhaustion - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-25.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Fredric Jameson_ History’s Exhaustion - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 26,
+          "title": "Leftovers",
+          "file": "Check the Streams - Leftovers - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Leftovers - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-26.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Leftovers - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 27,
+          "title": "Return Consignment",
+          "file": "Check the Streams - Return Consignment - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Return Consignment - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-27.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Return Consignment - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 28,
+          "title": "spamsong",
+          "file": "Check the Streams - spamsong - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - spamsong - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-28.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - spamsong - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 29,
+          "title": "Under-Appreciated",
+          "file": "Check the Streams - Under-Appreciated - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Under-Appreciated - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-29.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Under-Appreciated - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 30,
+          "title": "Exception Handling",
+          "file": "Check the Streams - Exception Handling - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - Exception Handling - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-30.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - Exception Handling - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (1).jpeg",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 31,
+          "title": "The Remainder Humanism",
+          "file": "Check the Streams - The Remainder Humanism - Treblo.ogg",
+          "source": "CHECK THE STREAMS/Check the Streams - The Remainder Humanism - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-streamsb-31.html",
+          "audio": {
+            "source": "CHECK THE STREAMS/Check the Streams - The Remainder Humanism - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "CHECK THE STREAMS/WhatsApp Image 2026-11-30 at 22.48.40 (1).jpeg",
+            "derivatives": {}
+          }
+        }
+      ]
+    },
     "deepsea": {
       "key": "deepsea",
       "label": "DEEP SEA VOYAGE",

@@ -599,6 +599,87 @@
         const DEFAULT_ALBUM_PAIR = { a: 'moto', b: 'loom' };
 
         const OP2_ALBUM_LIBRARY = {
+            streamsa: {
+              key: "streamsa",
+              label: "CHECK THE STREAMS (A Side)",
+              short: "STREAM A",
+              logic: "Language, signs, and the limits of imitation",
+              basePath: "CHECK THE STREAMS/",
+              files: [
+                "Check the Streams - Check the Streams - Treblo.ogg",
+                "Check the Streams - The Language Machine - Treblo.ogg",
+                "Check the Streams - A Sign - Treblo.ogg",
+                "Check the Streams - Discourse - Treblo.ogg",
+                "Check the Streams - Distributed Linguistic Convention - Treblo.ogg",
+                "Check the Streams - The Signifier and the Signified - Treblo.ogg",
+                "Check the Streams - Signifier_Signified - Treblo.ogg",
+                "Check the Streams - Semantic Resegmentation - Treblo.ogg",
+                "Check the Streams - Sin Tax _ Syntax - Treblo.ogg",
+                "Check the Streams - Stop Sign_Sine_Assign_Resign - Treblo.ogg",
+                "Check the Streams - This a Line - Treblo.ogg",
+                "Check the Streams - Pattern Recognition - Treblo.ogg",
+                "Check the Streams - The Mathematical Refinement - Treblo.ogg",
+                "Check the Streams - Generalize - Treblo.ogg",
+                "Check the Streams - LATENT - Treblo.ogg",
+                "Check the Streams - Stochastic Parrot - Treblo.ogg",
+                "Check the Streams - Stochastic Parrots - Treblo.ogg",
+                "Check the Streams - Dedicated Imitators - Treblo.ogg",
+                "Check the Streams - Cultural Search - Treblo.ogg",
+                "Check the Streams - Training Terrain - Treblo.ogg",
+                "Check the Streams - Inherited Material - Treblo.ogg",
+                "Check the Streams - Attention Is Not Understanding - Treblo.ogg",
+                "Check the Streams - Gary Marcus — BENCHMARK - Treblo.ogg",
+                "Check the Streams - The Machine vs. The Veteran - Treblo.ogg",
+                "Check the Streams - Taste - Treblo.ogg",
+                "Check the Streams - Taste. - Treblo.ogg",
+                "Check the Streams - The Story is Right - Treblo.ogg",
+                "Check the Streams - The Poetic Function - Treblo.ogg",
+                "Check the Streams - Pastiche and Possibility - Treblo.ogg",
+                "Check the Streams - Ten Divided by Three - Treblo.ogg",
+                "Check the Streams - The Map Ain't The Mountain - Treblo.ogg",
+                "Check the Streams - Against Human and Computational Exceptionalism - Treblo.ogg"
+              ]
+            },
+            streamsb: {
+              key: "streamsb",
+              label: "CHECK THE STREAMS (B Side)",
+              short: "STREAM B",
+              logic: "Ownership, labor, and the systems behind the stream",
+              basePath: "CHECK THE STREAMS/",
+              files: [
+                "Check the Streams - The AI Hype Machine - Treblo.ogg",
+                "Check the Streams - Predicting the Future_ The Doomsday Prophet and the Eternal Bull - Treblo.ogg",
+                "Check the Streams - Prophet vs. Profit - Treblo.ogg",
+                "Check the Streams - Queries and Keynotes - Treblo.ogg",
+                "Check the Streams - A Stake - Treblo.ogg",
+                "Check the Streams - Stake - Treblo.ogg",
+                "Check the Streams - Stakeholder - Treblo.ogg",
+                "Check the Streams - Label Maker to the Mine - Treblo.ogg",
+                "Check the Streams - Labor Uninvited - Treblo.ogg",
+                "Check the Streams - Copy Right - Treblo.ogg",
+                "Check the Streams - The Library Get A Landlord - Treblo.ogg",
+                "Check the Streams - The Metered Zone - Treblo.ogg",
+                "Check the Streams - The Monthly Recurring - Treblo.ogg",
+                "Check the Streams - The Tollbooth of Tomorrow - Treblo.ogg",
+                "Check the Streams - Software Update - Treblo.ogg",
+                "Check the Streams - Control And Purpose - Treblo.ogg",
+                "Check the Streams - The Loop of Cybernetics - Treblo.ogg",
+                "Check the Streams - Behavior Assigned - Treblo.ogg",
+                "Check the Streams - BIAS - Treblo.ogg",
+                "Check the Streams - AI Alignment - Treblo.ogg",
+                "Check the Streams - Synthetic Unanimity - Treblo.ogg",
+                "Check the Streams - theological primitives - Treblo.ogg",
+                "Check the Streams - Means of Changing the Subject - Treblo.ogg",
+                "Check the Streams - Dead Horse Methods - Treblo.ogg",
+                "Check the Streams - Fredric Jameson_ History’s Exhaustion - Treblo.ogg",
+                "Check the Streams - Leftovers - Treblo.ogg",
+                "Check the Streams - Return Consignment - Treblo.ogg",
+                "Check the Streams - spamsong - Treblo.ogg",
+                "Check the Streams - Under-Appreciated - Treblo.ogg",
+                "Check the Streams - Exception Handling - Treblo.ogg",
+                "Check the Streams - The Remainder Humanism - Treblo.ogg"
+              ]
+            },
             deepsea: {
               key: "deepsea",
               label: "DEEP SEA VOYAGE",
@@ -3172,6 +3253,11 @@
                 .replace(/\.(?:mp3|ogg)$/i, '')
                 .replace(/^\d+_/, '')
                 .replace(/^coolradio\s*-\s*/i, '')
+                .replace(/^check the streams\s*-\s*/i, '')
+                .replace(/^(Fredric Jameson|Predicting the Future)_\s*/i, '$1: ')
+                .replace(/^(Signifier)_Signified/i, '$1 / Signified')
+                .replace(/^Sin Tax _ Syntax/i, 'Sin Tax / Syntax')
+                .replace(/^Stop Sign_Sine_Assign_Resign/i, 'Stop Sign / Sine / Assign / Resign')
                 .replace(/^deep sea voyage\s*-\s*/i, '')
                 .replace(/^(Yellow Submarine|Exodus Song|Star(?:á|a\u0301)lfur)_\s*/i, '$1: ')
                 .replace(/^zone system monolith\s*-\s*/i, '')
@@ -3318,6 +3404,8 @@
             if (v === 'daefivestar' || v === 'dae-five-star' || v === 'dae-five-star-cut' || v === 'dae-still-open-five-star-cut' || v === 'dae 5 star' || v === 'dae 5★') return 'daefivestar';
             if (v === 'daehoned' || v === 'dae-honed' || v === 'dae-honed-for-film' || v === 'dae film' || v === 'dae soundtrack') return 'daehoned';
             if (v === 'rentedroom' || v === 'rented-room' || v === 'rented room' || v === 'desert motel') return 'rentedroom';
+            if (["streamsa", "check-the-streams-a-side", "check-the-streams-a", "check the streams a", "streams-a", "ctsa"].includes(v)) return "streamsa";
+            if (["streamsb", "check-the-streams-b-side", "check-the-streams-b", "check the streams b", "streams-b", "ctsb"].includes(v)) return "streamsb";
             if (['deepsea', 'deep-sea-voyage', 'deep_sea_voyage', 'deep sea voyage', 'dsv'].includes(v)) return 'deepsea';
             if (['zonemonolith', 'zone-system-monolith', 'zone system monolith', 'zsm'].includes(v)) return 'zonemonolith';
             if (v === 'brutesenate' || v === 'brute-senate' || v === 'shadow coup' || v === 'dagger in the senate') return 'brutesenate';
