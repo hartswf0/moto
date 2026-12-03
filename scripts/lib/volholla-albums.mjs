@@ -8,6 +8,8 @@ export function titleFromFilename(file) {
     .replace(/\.(?:mp3|ogg|wav|m4a|aac)$/i, "")
     .replace(/^\d+_/, "")
     .replace(/^coolradio\s*-\s*/i, "")
+    .replace(/^(?:in other worlds|the accountability sink)\s*-\s*/i, "")
+    .replace(/^In Other Words_Worlds/i, "In Other Words / Worlds")
     .replace(/^check the streams\s*-\s*/i, "")
     .replace(/^(Fredric Jameson|Predicting the Future)_\s*/i, "$1: ")
     .replace(/^(Signifier)_Signified/i, "$1 / Signified")

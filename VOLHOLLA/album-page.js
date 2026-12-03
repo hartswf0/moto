@@ -38,6 +38,146 @@
   let mediaManifestPromise = null;
 
   const ALBUMS = {
+    otherworlds: {
+      key: "otherworlds",
+      pageSlug: "in-other-worlds",
+      basePath: "../In Other Worlds/",
+      label: "IN OTHER WORLDS",
+      subtitle: "17 tracks / language, work, and worlds that write back",
+      accentA: "#78e824",
+      accentB: "#e8dec5",
+      coverImage: "../In Other Worlds/In Other Worlds_ Neon Frog Timeline.png",
+      defaultTrackArt: "../In Other Worlds/In Other Worlds_ Neon Frog Timeline.png",
+      trackArtByIndex: {
+        0: "../In Other Worlds/In Other Worlds_ Neon Frog Timeline.png",
+        1: "../In Other Worlds/In Other Worlds_ Neon Frog Timeline.png",
+        2: "../In Other Worlds/ChatGPT Image Dec 3, 2026, 01_21_20 AM.png",
+        3: "../In Other Worlds/ChatGPT Image Dec 3, 2026, 01_21_20 AM.png",
+        4: "../In Other Worlds/ChatGPT Image Dec 3, 2026, 01_21_20 AM.png",
+        5: "../In Other Worlds/ChatGPT Image Dec 3, 2026, 01_21_10 AM.png",
+        6: "../In Other Worlds/ChatGPT Image Dec 3, 2026, 01_21_10 AM.png",
+        7: "../In Other Worlds/ChatGPT Image Dec 3, 2026, 01_21_10 AM.png",
+        8: "../In Other Worlds/ChatGPT Image Dec 3, 2026, 01_21_10 AM.png",
+        9: "../In Other Worlds/2bafabc4-a6c7-417a-9974-ab468d01766c.png",
+        10: "../In Other Worlds/2bafabc4-a6c7-417a-9974-ab468d01766c.png",
+        11: "../In Other Worlds/2bafabc4-a6c7-417a-9974-ab468d01766c.png",
+        12: "../In Other Worlds/In Other Worlds_ Neon Frog Timeline.png",
+        13: "../In Other Worlds/In Other Worlds_ Neon Frog Timeline.png",
+        14: "../In Other Worlds/In Other Worlds_ Neon Frog Timeline.png",
+        15: "../In Other Worlds/f0efba5c-b077-42a5-99a2-4bf3c97bc2d6.png",
+        16: "../In Other Worlds/f0efba5c-b077-42a5-99a2-4bf3c97bc2d6.png"
+      },
+      hallKey: "otherworlds",
+      op2Key: "otherworlds",
+      op2Pair: "accountability",
+      files: [
+        "In Other Worlds - In Other Words_Worlds - Treblo.ogg",
+        "In Other Worlds - A Word with Time Inside - Treblo.ogg",
+        "In Other Worlds - Not Quite the Same - Treblo.ogg",
+        "In Other Worlds - The Subjunctive Key - Treblo.ogg",
+        "In Other Worlds - Where The Ceiling Speaks - Treblo.ogg",
+        "In Other Worlds - The Rats Built the Labyrinth - Treblo.ogg",
+        "In Other Worlds - The Workshop of the World - Treblo.ogg",
+        "In Other Worlds - Abridge The Labour - Treblo.ogg",
+        "In Other Worlds - Work Upon The Means - Treblo.ogg",
+        "In Other Worlds - Pulpit & Ignition - Treblo.ogg",
+        "In Other Worlds - Inhabitation - Treblo.ogg",
+        "In Other Worlds - Plant the Ironweed - Treblo.ogg",
+        "In Other Worlds - Write A World That Writes Back - Treblo.ogg",
+        "In Other Worlds - The World Writes Back - Treblo.ogg",
+        "In Other Worlds - What Follows - Treblo.ogg",
+        "In Other Worlds - Plant the Ironweed - Treblo (1).ogg",
+        "In Other Worlds - Carry Me Home - Treblo.ogg"
+      ],
+      notes: [
+        [
+          "Sequence",
+          "From In Other Words / Worlds and A Word with Time Inside into the subjunctive, the labyrinth, and the workshop; the second movement follows labor, inhabitation, and a world that answers back."
+        ],
+        [
+          "Closing",
+          "The two distinct Plant the Ironweed recordings frame the final movement, with the shorter version returning before Carry Me Home."
+        ],
+        [
+          "Recordings",
+          "17 distinct recordings / 54 minutes. The duplicate download of The Subjunctive Key is retained in the source folder and omitted from the playlist."
+        ],
+        [
+          "Art",
+          "Five frog-and-timeline studies follow the movement from words through work to inhabitation."
+        ],
+        [
+          "OP2 Pair",
+          "Launch with The Accountability Sink as the companion album."
+        ]
+      ]
+    },
+    accountability: {
+      key: "accountability",
+      pageSlug: "the-accountability-sink",
+      basePath: "../The Accountability Sink/",
+      label: "THE ACCOUNTABILITY SINK",
+      subtitle: "13 tracks / oracles, golden calves, and the buck stopping nowhere",
+      accentA: "#d0ad62",
+      accentB: "#5aada9",
+      coverImage: "../The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_10_59 AM.png",
+      defaultTrackArt: "../The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_10_59 AM.png",
+      trackArtByIndex: {
+        0: "../The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_09_45 AM.png",
+        1: "../The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_09_45 AM.png",
+        2: "../The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_10_20 AM.png",
+        3: "../The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_10_09 AM.png",
+        4: "../The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_10_20 AM.png",
+        5: "../The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_10_20 AM.png",
+        6: "../The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_09_45 AM.png",
+        7: "../The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_09_45 AM.png",
+        8: "../The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_10_09 AM.png",
+        9: "../The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_11_22 AM.png",
+        10: "../The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_10_46 AM.png",
+        11: "../The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_10_59 AM.png",
+        12: "../The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_10_59 AM.png"
+      },
+      hallKey: "accountability",
+      op2Key: "accountability",
+      op2Pair: "otherworlds",
+      files: [
+        "The Accountability Sink - The Oracle of Omaha - Treblo.ogg",
+        "The Accountability Sink - Warren Buffett - Treblo (1).ogg",
+        "The Accountability Sink - The Oracle's Annual Report - Treblo.ogg",
+        "The Accountability Sink - The Oracle's Moat - Treblo.ogg",
+        "The Accountability Sink - The Unaccountability Machine - Treblo.ogg",
+        "The Accountability Sink - The Buck Stops Nowhere - Treblo.ogg",
+        "The Accountability Sink - The Charitable Trust - Treblo.ogg",
+        "The Accountability Sink - Camel Through the Needle - Treblo.ogg",
+        "The Accountability Sink - The Gospel of the Golden Calf - Treblo.ogg",
+        "The Accountability Sink - The Unaccountability Machine - Treblo (1).ogg",
+        "The Accountability Sink - The Oracle's Empty Plate - Treblo.ogg",
+        "The Accountability Sink - Warren Buffett - Treblo.ogg",
+        "The Accountability Sink - Eulogy For Warren Buffett - Treblo.ogg"
+      ],
+      notes: [
+        [
+          "Sequence",
+          "The Oracle of Omaha opens into the annual report, the moat, and the unaccountability machine. Trust, the needle, and the golden calf form the center of the album."
+        ],
+        [
+          "Closing",
+          "The longer Unaccountability Machine leads into The Oracle’s Empty Plate, the shorter Warren Buffett recording, and Eulogy For Warren Buffett."
+        ],
+        [
+          "Recordings",
+          "13 distinct recordings / 36 minutes. Both Warren Buffett recordings and both distinct Unaccountability Machine recordings are included; the exact duplicate download is retained in the source folder."
+        ],
+        [
+          "Art",
+          "Six sink studies move from the billionaire buffet and the economic moat through hands-off management, the vortex, and the empty basin."
+        ],
+        [
+          "OP2 Pair",
+          "Launch with In Other Worlds as the companion album."
+        ]
+      ]
+    },
     streamsa: {
       key: "streamsa",
       pageSlug: "check-the-streams-a-side",
@@ -5026,6 +5166,8 @@
       .replace(/\.(?:mp3|ogg)$/i, "")
       .replace(/^\d+_/, "")
       .replace(/^coolradio\s*-\s*/i, "")
+      .replace(/^(?:in other worlds|the accountability sink)\s*-\s*/i, "")
+      .replace(/^In Other Words_Worlds/i, "In Other Words / Worlds")
       .replace(/^check the streams\s*-\s*/i, "")
       .replace(/^(Fredric Jameson|Predicting the Future)_\s*/i, "$1: ")
       .replace(/^(Signifier)_Signified/i, "$1 / Signified")
@@ -5291,6 +5433,8 @@
     if (raw === "daefivestar" || raw === "dae-five-star" || raw === "dae-five-star-cut" || raw === "dae-still-open-five-star-cut" || raw === "dae 5 star" || raw === "dae 5★") return "daefivestar";
     if (raw === "daehoned" || raw === "dae-honed" || raw === "dae-honed-for-film" || raw === "dae film" || raw === "dae soundtrack") return "daehoned";
     if (raw === "rentedroom" || raw === "rented-room" || raw === "rented room" || raw === "desert motel") return "rentedroom";
+    if (["otherworlds", "in-other-worlds", "in other worlds", "worlds", "in_other_worlds"].includes(raw)) return "otherworlds";
+    if (["accountability", "the-accountability-sink", "the accountability sink", "sink", "the_accountability_sink"].includes(raw)) return "accountability";
     if (["streamsa", "check-the-streams-a-side", "check-the-streams-a", "check the streams a", "streams-a", "ctsa"].includes(raw)) return "streamsa";
     if (["streamsb", "check-the-streams-b-side", "check-the-streams-b", "check the streams b", "streams-b", "ctsb"].includes(raw)) return "streamsb";
     if (["deepsea", "deep-sea-voyage", "deep_sea_voyage", "deep sea voyage", "dsv"].includes(raw)) return "deepsea";

@@ -303,6 +303,9 @@
     <div class="strip-sec">
       <button class="mode-toggle" id="btn-mode-cycle">SOURCE: SYNTH</button>
       <select class="crate-select" id="crate-select">
+        <option value="otherworlds">IN OTHER WORLDS</option>
+        <option value="accountability">THE ACCOUNTABILITY SINK</option>
+
         <option value="streamsa">CHECK THE STREAMS (A Side)</option>
         <option value="streamsb">CHECK THE STREAMS (B Side)</option>
 
@@ -397,6 +400,50 @@ const haptics = {
 };
 
 const ALBUM_CRATE_DEFS = {
+  otherworlds: {
+    key: "otherworlds",
+    label: "IN OTHER WORLDS",
+    basePath: "In Other Worlds/",
+    files: [
+      "In Other Worlds - In Other Words_Worlds - Treblo.ogg",
+      "In Other Worlds - A Word with Time Inside - Treblo.ogg",
+      "In Other Worlds - Not Quite the Same - Treblo.ogg",
+      "In Other Worlds - The Subjunctive Key - Treblo.ogg",
+      "In Other Worlds - Where The Ceiling Speaks - Treblo.ogg",
+      "In Other Worlds - The Rats Built the Labyrinth - Treblo.ogg",
+      "In Other Worlds - The Workshop of the World - Treblo.ogg",
+      "In Other Worlds - Abridge The Labour - Treblo.ogg",
+      "In Other Worlds - Work Upon The Means - Treblo.ogg",
+      "In Other Worlds - Pulpit & Ignition - Treblo.ogg",
+      "In Other Worlds - Inhabitation - Treblo.ogg",
+      "In Other Worlds - Plant the Ironweed - Treblo.ogg",
+      "In Other Worlds - Write A World That Writes Back - Treblo.ogg",
+      "In Other Worlds - The World Writes Back - Treblo.ogg",
+      "In Other Worlds - What Follows - Treblo.ogg",
+      "In Other Worlds - Plant the Ironweed - Treblo (1).ogg",
+      "In Other Worlds - Carry Me Home - Treblo.ogg"
+    ]
+  },
+  accountability: {
+    key: "accountability",
+    label: "THE ACCOUNTABILITY SINK",
+    basePath: "The Accountability Sink/",
+    files: [
+      "The Accountability Sink - The Oracle of Omaha - Treblo.ogg",
+      "The Accountability Sink - Warren Buffett - Treblo (1).ogg",
+      "The Accountability Sink - The Oracle's Annual Report - Treblo.ogg",
+      "The Accountability Sink - The Oracle's Moat - Treblo.ogg",
+      "The Accountability Sink - The Unaccountability Machine - Treblo.ogg",
+      "The Accountability Sink - The Buck Stops Nowhere - Treblo.ogg",
+      "The Accountability Sink - The Charitable Trust - Treblo.ogg",
+      "The Accountability Sink - Camel Through the Needle - Treblo.ogg",
+      "The Accountability Sink - The Gospel of the Golden Calf - Treblo.ogg",
+      "The Accountability Sink - The Unaccountability Machine - Treblo (1).ogg",
+      "The Accountability Sink - The Oracle's Empty Plate - Treblo.ogg",
+      "The Accountability Sink - Warren Buffett - Treblo.ogg",
+      "The Accountability Sink - Eulogy For Warren Buffett - Treblo.ogg"
+    ]
+  },
   streamsa: {
     key: "streamsa",
     label: "CHECK THE STREAMS (A Side)",
@@ -910,7 +957,7 @@ function loadCrate(key){
 }
 function updateTrackDisplay(){
   const f = currentCrateFiles[currentFileIdx];
-  document.getElementById('track-title').innerText = (f.split(' - ')[1] || f).toUpperCase();
+  document.getElementById('track-title').innerText = (f.split(' - ')[1] || f).replace(/^In Other Words_Worlds$/i, 'In Other Words / Worlds').toUpperCase();
   document.getElementById('track-meta').innerText = ALBUM_CRATE_DEFS[currentCrateKey].label;
 }
 

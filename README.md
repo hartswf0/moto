@@ -17,6 +17,8 @@ Static audio playground + shield jukebox for GitHub Pages.
 
 ### Album keys
 
+- `otherworlds` — In Other Worlds: 17 distinct recordings / 54 minutes
+- `accountability` — The Accountability Sink: 13 distinct recordings / 36 minutes
 - `streamsa` — Check the Streams (A Side): language, signs, and imitation; 32 tracks / 74 minutes
 - `streamsb` — Check the Streams (B Side): ownership, labor, and control; 31 tracks / 73 minutes
 - `deepsea` — Deep Sea Voyage (red selections first, then other color-marked tracks)
@@ -82,6 +84,8 @@ Static audio playground + shield jukebox for GitHub Pages.
 
 The deck embeds two `mandalla.html?embed=1` instances and uses a same-origin audio bridge for playback.
 
+In Other Worlds / The Accountability Sink pair: `mandalla-deck.html?a=otherworlds&b=accountability` or `op2.html?a=otherworlds&b=accountability`.
+
 Check the Streams pair: `mandalla-deck.html?a=streamsa&b=streamsb` or `op2.html?a=streamsa&b=streamsb`. Both sides also appear in the subtractive wrappers, sampler crates, and the shared All-Time / Any-Time / radio catalog.
 
 ### Mandalla NS (subtractive versions)
@@ -104,7 +108,7 @@ Enable Pages in the repository settings and publish from:
 - Branch: `main`
 - Folder: `/ (root)`
 
-The repo includes local audio files used directly by the pages. Most albums are `.mp3`; `river`, `crossroads`, `solar`, `jukebox`, `cyber`, `goleyakh`, `noservice`, `concreto`, `cypher`, `usblegacy`, `ferrous`, `congregation`, `maquina`, `blackwater`, `heishui`, `doppler`, `aeolian`, `chapelring`, `republicdrink`, `sanctuaryshake`, `globalstadium`, `cavalrymarsh`, `midnightsteppe`, `brooklynomen`, `paperglasses`, `inthemiddle`, `mareamemory`, `polliwog`, `lastweekaugust`, `stagnant`, `yegelle`, `firstwintera`, `firstwinterb`, `brutesenate`, `boxback`, `etubrute`, `boxesback`, `southernnoise`, `coatvectors`, `kudzucontact`, `neonbutterfly`, `zonemonolith`, `deepsea`, `streamsa`, and `streamsb` currently use `.ogg`.
+The repo includes local audio files used directly by the pages. Most albums are `.mp3`; `river`, `crossroads`, `solar`, `jukebox`, `cyber`, `goleyakh`, `noservice`, `concreto`, `cypher`, `usblegacy`, `ferrous`, `congregation`, `maquina`, `blackwater`, `heishui`, `doppler`, `aeolian`, `chapelring`, `republicdrink`, `sanctuaryshake`, `globalstadium`, `cavalrymarsh`, `midnightsteppe`, `brooklynomen`, `paperglasses`, `inthemiddle`, `mareamemory`, `polliwog`, `lastweekaugust`, `stagnant`, `yegelle`, `firstwintera`, `firstwinterb`, `brutesenate`, `boxback`, `etubrute`, `boxesback`, `southernnoise`, `coatvectors`, `kudzucontact`, `neonbutterfly`, `zonemonolith`, `deepsea`, `streamsa`, `streamsb`, `otherworlds`, and `accountability` currently use `.ogg`.
 
 ## Media Derivatives
 

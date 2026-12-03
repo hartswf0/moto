@@ -221,6 +221,9 @@
         <div class="strip-sec">
             <button class="mode-toggle" id="btn-mode-cycle">MODE: SYNTH</button>
             <select class="crate-select" id="crate-select">
+        <option value="otherworlds">IN OTHER WORLDS</option>
+        <option value="accountability">THE ACCOUNTABILITY SINK</option>
+
         <option value="streamsa">CHECK THE STREAMS (A Side)</option>
         <option value="streamsb">CHECK THE STREAMS (B Side)</option>
 
@@ -298,6 +301,50 @@
 
 // --- DATA ---
 const ALBUM_CRATE_DEFS = {
+  otherworlds: {
+    key: "otherworlds",
+    label: "IN OTHER WORLDS",
+    basePath: "In Other Worlds/",
+    files: [
+      "In Other Worlds - In Other Words_Worlds - Treblo.ogg",
+      "In Other Worlds - A Word with Time Inside - Treblo.ogg",
+      "In Other Worlds - Not Quite the Same - Treblo.ogg",
+      "In Other Worlds - The Subjunctive Key - Treblo.ogg",
+      "In Other Worlds - Where The Ceiling Speaks - Treblo.ogg",
+      "In Other Worlds - The Rats Built the Labyrinth - Treblo.ogg",
+      "In Other Worlds - The Workshop of the World - Treblo.ogg",
+      "In Other Worlds - Abridge The Labour - Treblo.ogg",
+      "In Other Worlds - Work Upon The Means - Treblo.ogg",
+      "In Other Worlds - Pulpit & Ignition - Treblo.ogg",
+      "In Other Worlds - Inhabitation - Treblo.ogg",
+      "In Other Worlds - Plant the Ironweed - Treblo.ogg",
+      "In Other Worlds - Write A World That Writes Back - Treblo.ogg",
+      "In Other Worlds - The World Writes Back - Treblo.ogg",
+      "In Other Worlds - What Follows - Treblo.ogg",
+      "In Other Worlds - Plant the Ironweed - Treblo (1).ogg",
+      "In Other Worlds - Carry Me Home - Treblo.ogg"
+    ]
+  },
+  accountability: {
+    key: "accountability",
+    label: "THE ACCOUNTABILITY SINK",
+    basePath: "The Accountability Sink/",
+    files: [
+      "The Accountability Sink - The Oracle of Omaha - Treblo.ogg",
+      "The Accountability Sink - Warren Buffett - Treblo (1).ogg",
+      "The Accountability Sink - The Oracle's Annual Report - Treblo.ogg",
+      "The Accountability Sink - The Oracle's Moat - Treblo.ogg",
+      "The Accountability Sink - The Unaccountability Machine - Treblo.ogg",
+      "The Accountability Sink - The Buck Stops Nowhere - Treblo.ogg",
+      "The Accountability Sink - The Charitable Trust - Treblo.ogg",
+      "The Accountability Sink - Camel Through the Needle - Treblo.ogg",
+      "The Accountability Sink - The Gospel of the Golden Calf - Treblo.ogg",
+      "The Accountability Sink - The Unaccountability Machine - Treblo (1).ogg",
+      "The Accountability Sink - The Oracle's Empty Plate - Treblo.ogg",
+      "The Accountability Sink - Warren Buffett - Treblo.ogg",
+      "The Accountability Sink - Eulogy For Warren Buffett - Treblo.ogg"
+    ]
+  },
   streamsa: {
     key: "streamsa",
     label: "CHECK THE STREAMS (A Side)",
@@ -695,7 +742,7 @@ function loadCrate(key) {
 
 function updateTrackDisplay() {
     const file = currentCrateFiles[currentFileIdx];
-    let title = file.replace(/^.*\//, '').replace(/\.(?:mp3|ogg)$/i, '').replace(/^coolradio\s*-\s*/i, '').replace(/^check the streams\s*-\s*/i, '').replace(/^aeolian drift\s*-\s*/i, '').replace(/^the chapel ring\s*-\s*/i, '').replace(/^the republic spilled its drink\s*-\s*/i, '').replace(/^sanctuary shake\s*-\s*/i, '').replace(/^global stadium sunshine\s*-\s*/i, '').replace(/^cavalry of the marsh\s*-\s*/i, '').replace(/^midnight over the steppe\s*-\s*/i, '').replace(/^brooklyn omen\s*-\s*/i, '').replace(/^paper glasses,\s*electric wonder\s*-\s*/i, '').replace(/^in the middle\s*-\s*/i, '').replace(/^marea memory\s*-\s*/i, '').replace(/^polliwog station\s*-\s*/i, '').replace(/^last week of august\s*-\s*/i, '').replace(/^southern noise catharsis\s*-\s*/i, '').replace(/^\d{1,2}[_\s-]+/, '').replace(/\s*-\s*Sonauto$/i, '').replace(/\s*-\s*Treblo\s*\((\d+)\)$/i, ' ($1)').replace(/\s*-\s*Treblo$/i, '').replace(/_/g, ' ').trim();
+    let title = file.replace(/^.*\//, '').replace(/\.(?:mp3|ogg)$/i, '').replace(/^coolradio\s*-\s*/i, '').replace(/^(?:in other worlds|the accountability sink)\s*-\s*/i, '').replace(/^In Other Words_Worlds/i, 'In Other Words / Worlds').replace(/^check the streams\s*-\s*/i, '').replace(/^aeolian drift\s*-\s*/i, '').replace(/^the chapel ring\s*-\s*/i, '').replace(/^the republic spilled its drink\s*-\s*/i, '').replace(/^sanctuary shake\s*-\s*/i, '').replace(/^global stadium sunshine\s*-\s*/i, '').replace(/^cavalry of the marsh\s*-\s*/i, '').replace(/^midnight over the steppe\s*-\s*/i, '').replace(/^brooklyn omen\s*-\s*/i, '').replace(/^paper glasses,\s*electric wonder\s*-\s*/i, '').replace(/^in the middle\s*-\s*/i, '').replace(/^marea memory\s*-\s*/i, '').replace(/^polliwog station\s*-\s*/i, '').replace(/^last week of august\s*-\s*/i, '').replace(/^southern noise catharsis\s*-\s*/i, '').replace(/^\d{1,2}[_\s-]+/, '').replace(/\s*-\s*Sonauto$/i, '').replace(/\s*-\s*Treblo\s*\((\d+)\)$/i, ' ($1)').replace(/\s*-\s*Treblo$/i, '').replace(/_/g, ' ').trim();
     document.getElementById('track-title').innerText = title;
     document.getElementById('track-meta').innerText = `${ALBUM_CRATE_DEFS[currentCrateKey].label} | [${currentFileIdx+1}/${currentCrateFiles.length}]`;
 }

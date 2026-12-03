@@ -1,8 +1,500 @@
 window.ALL_TIME_EMBEDDED_MANIFEST = {
-  "generatedAt": "2026-12-01T03:57:50.075Z",
+  "generatedAt": "2026-12-03T06:29:35.424Z",
   "imagesManifest": "MEDIA_DERIVATIVES/images/manifest.json",
   "audioManifest": "MEDIA_DERIVATIVES/audio/manifest.json",
   "albums": {
+    "otherworlds": {
+      "key": "otherworlds",
+      "label": "IN OTHER WORLDS",
+      "subtitle": "17 tracks / language, work, and worlds that write back",
+      "pageSlug": "in-other-worlds",
+      "hallKey": "otherworlds",
+      "op2Key": "otherworlds",
+      "op2Pair": "accountability",
+      "accentA": "#78e824",
+      "accentB": "#e8dec5",
+      "cover": {
+        "source": "In Other Worlds/In Other Worlds_ Neon Frog Timeline.png",
+        "derivatives": {}
+      },
+      "defaultTrackArt": {
+        "source": "In Other Worlds/In Other Worlds_ Neon Frog Timeline.png",
+        "derivatives": {}
+      },
+      "tracks": [
+        {
+          "index": 1,
+          "title": "In Other Words / Worlds",
+          "file": "In Other Worlds - In Other Words_Worlds - Treblo.ogg",
+          "source": "In Other Worlds/In Other Worlds - In Other Words_Worlds - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-otherworlds-01.html",
+          "audio": {
+            "source": "In Other Worlds/In Other Worlds - In Other Words_Worlds - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "In Other Worlds/In Other Worlds_ Neon Frog Timeline.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 2,
+          "title": "A Word with Time Inside",
+          "file": "In Other Worlds - A Word with Time Inside - Treblo.ogg",
+          "source": "In Other Worlds/In Other Worlds - A Word with Time Inside - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-otherworlds-02.html",
+          "audio": {
+            "source": "In Other Worlds/In Other Worlds - A Word with Time Inside - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "In Other Worlds/In Other Worlds_ Neon Frog Timeline.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 3,
+          "title": "Not Quite the Same",
+          "file": "In Other Worlds - Not Quite the Same - Treblo.ogg",
+          "source": "In Other Worlds/In Other Worlds - Not Quite the Same - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-otherworlds-03.html",
+          "audio": {
+            "source": "In Other Worlds/In Other Worlds - Not Quite the Same - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "In Other Worlds/ChatGPT Image Dec 3, 2026, 01_21_20 AM.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 4,
+          "title": "The Subjunctive Key",
+          "file": "In Other Worlds - The Subjunctive Key - Treblo.ogg",
+          "source": "In Other Worlds/In Other Worlds - The Subjunctive Key - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-otherworlds-04.html",
+          "audio": {
+            "source": "In Other Worlds/In Other Worlds - The Subjunctive Key - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "In Other Worlds/ChatGPT Image Dec 3, 2026, 01_21_20 AM.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 5,
+          "title": "Where The Ceiling Speaks",
+          "file": "In Other Worlds - Where The Ceiling Speaks - Treblo.ogg",
+          "source": "In Other Worlds/In Other Worlds - Where The Ceiling Speaks - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-otherworlds-05.html",
+          "audio": {
+            "source": "In Other Worlds/In Other Worlds - Where The Ceiling Speaks - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "In Other Worlds/ChatGPT Image Dec 3, 2026, 01_21_20 AM.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 6,
+          "title": "The Rats Built the Labyrinth",
+          "file": "In Other Worlds - The Rats Built the Labyrinth - Treblo.ogg",
+          "source": "In Other Worlds/In Other Worlds - The Rats Built the Labyrinth - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-otherworlds-06.html",
+          "audio": {
+            "source": "In Other Worlds/In Other Worlds - The Rats Built the Labyrinth - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "In Other Worlds/ChatGPT Image Dec 3, 2026, 01_21_10 AM.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 7,
+          "title": "The Workshop of the World",
+          "file": "In Other Worlds - The Workshop of the World - Treblo.ogg",
+          "source": "In Other Worlds/In Other Worlds - The Workshop of the World - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-otherworlds-07.html",
+          "audio": {
+            "source": "In Other Worlds/In Other Worlds - The Workshop of the World - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "In Other Worlds/ChatGPT Image Dec 3, 2026, 01_21_10 AM.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 8,
+          "title": "Abridge The Labour",
+          "file": "In Other Worlds - Abridge The Labour - Treblo.ogg",
+          "source": "In Other Worlds/In Other Worlds - Abridge The Labour - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-otherworlds-08.html",
+          "audio": {
+            "source": "In Other Worlds/In Other Worlds - Abridge The Labour - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "In Other Worlds/ChatGPT Image Dec 3, 2026, 01_21_10 AM.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 9,
+          "title": "Work Upon The Means",
+          "file": "In Other Worlds - Work Upon The Means - Treblo.ogg",
+          "source": "In Other Worlds/In Other Worlds - Work Upon The Means - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-otherworlds-09.html",
+          "audio": {
+            "source": "In Other Worlds/In Other Worlds - Work Upon The Means - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "In Other Worlds/ChatGPT Image Dec 3, 2026, 01_21_10 AM.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 10,
+          "title": "Pulpit & Ignition",
+          "file": "In Other Worlds - Pulpit & Ignition - Treblo.ogg",
+          "source": "In Other Worlds/In Other Worlds - Pulpit & Ignition - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-otherworlds-10.html",
+          "audio": {
+            "source": "In Other Worlds/In Other Worlds - Pulpit & Ignition - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "In Other Worlds/2bafabc4-a6c7-417a-9974-ab468d01766c.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 11,
+          "title": "Inhabitation",
+          "file": "In Other Worlds - Inhabitation - Treblo.ogg",
+          "source": "In Other Worlds/In Other Worlds - Inhabitation - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-otherworlds-11.html",
+          "audio": {
+            "source": "In Other Worlds/In Other Worlds - Inhabitation - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "In Other Worlds/2bafabc4-a6c7-417a-9974-ab468d01766c.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 12,
+          "title": "Plant the Ironweed",
+          "file": "In Other Worlds - Plant the Ironweed - Treblo.ogg",
+          "source": "In Other Worlds/In Other Worlds - Plant the Ironweed - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-otherworlds-12.html",
+          "audio": {
+            "source": "In Other Worlds/In Other Worlds - Plant the Ironweed - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "In Other Worlds/2bafabc4-a6c7-417a-9974-ab468d01766c.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 13,
+          "title": "Write A World That Writes Back",
+          "file": "In Other Worlds - Write A World That Writes Back - Treblo.ogg",
+          "source": "In Other Worlds/In Other Worlds - Write A World That Writes Back - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-otherworlds-13.html",
+          "audio": {
+            "source": "In Other Worlds/In Other Worlds - Write A World That Writes Back - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "In Other Worlds/In Other Worlds_ Neon Frog Timeline.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 14,
+          "title": "The World Writes Back",
+          "file": "In Other Worlds - The World Writes Back - Treblo.ogg",
+          "source": "In Other Worlds/In Other Worlds - The World Writes Back - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-otherworlds-14.html",
+          "audio": {
+            "source": "In Other Worlds/In Other Worlds - The World Writes Back - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "In Other Worlds/In Other Worlds_ Neon Frog Timeline.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 15,
+          "title": "What Follows",
+          "file": "In Other Worlds - What Follows - Treblo.ogg",
+          "source": "In Other Worlds/In Other Worlds - What Follows - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-otherworlds-15.html",
+          "audio": {
+            "source": "In Other Worlds/In Other Worlds - What Follows - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "In Other Worlds/In Other Worlds_ Neon Frog Timeline.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 16,
+          "title": "Plant the Ironweed (1)",
+          "file": "In Other Worlds - Plant the Ironweed - Treblo (1).ogg",
+          "source": "In Other Worlds/In Other Worlds - Plant the Ironweed - Treblo (1).ogg",
+          "songPage": "VOLHOLLA/song-otherworlds-16.html",
+          "audio": {
+            "source": "In Other Worlds/In Other Worlds - Plant the Ironweed - Treblo (1).ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "In Other Worlds/f0efba5c-b077-42a5-99a2-4bf3c97bc2d6.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 17,
+          "title": "Carry Me Home",
+          "file": "In Other Worlds - Carry Me Home - Treblo.ogg",
+          "source": "In Other Worlds/In Other Worlds - Carry Me Home - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-otherworlds-17.html",
+          "audio": {
+            "source": "In Other Worlds/In Other Worlds - Carry Me Home - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "In Other Worlds/f0efba5c-b077-42a5-99a2-4bf3c97bc2d6.png",
+            "derivatives": {}
+          }
+        }
+      ]
+    },
+    "accountability": {
+      "key": "accountability",
+      "label": "THE ACCOUNTABILITY SINK",
+      "subtitle": "13 tracks / oracles, golden calves, and the buck stopping nowhere",
+      "pageSlug": "the-accountability-sink",
+      "hallKey": "accountability",
+      "op2Key": "accountability",
+      "op2Pair": "otherworlds",
+      "accentA": "#d0ad62",
+      "accentB": "#5aada9",
+      "cover": {
+        "source": "The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_10_59 AM.png",
+        "derivatives": {}
+      },
+      "defaultTrackArt": {
+        "source": "The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_10_59 AM.png",
+        "derivatives": {}
+      },
+      "tracks": [
+        {
+          "index": 1,
+          "title": "The Oracle of Omaha",
+          "file": "The Accountability Sink - The Oracle of Omaha - Treblo.ogg",
+          "source": "The Accountability Sink/The Accountability Sink - The Oracle of Omaha - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-accountability-01.html",
+          "audio": {
+            "source": "The Accountability Sink/The Accountability Sink - The Oracle of Omaha - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_09_45 AM.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 2,
+          "title": "Warren Buffett (1)",
+          "file": "The Accountability Sink - Warren Buffett - Treblo (1).ogg",
+          "source": "The Accountability Sink/The Accountability Sink - Warren Buffett - Treblo (1).ogg",
+          "songPage": "VOLHOLLA/song-accountability-02.html",
+          "audio": {
+            "source": "The Accountability Sink/The Accountability Sink - Warren Buffett - Treblo (1).ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_09_45 AM.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 3,
+          "title": "The Oracle's Annual Report",
+          "file": "The Accountability Sink - The Oracle's Annual Report - Treblo.ogg",
+          "source": "The Accountability Sink/The Accountability Sink - The Oracle's Annual Report - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-accountability-03.html",
+          "audio": {
+            "source": "The Accountability Sink/The Accountability Sink - The Oracle's Annual Report - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_10_20 AM.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 4,
+          "title": "The Oracle's Moat",
+          "file": "The Accountability Sink - The Oracle's Moat - Treblo.ogg",
+          "source": "The Accountability Sink/The Accountability Sink - The Oracle's Moat - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-accountability-04.html",
+          "audio": {
+            "source": "The Accountability Sink/The Accountability Sink - The Oracle's Moat - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_10_09 AM.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 5,
+          "title": "The Unaccountability Machine",
+          "file": "The Accountability Sink - The Unaccountability Machine - Treblo.ogg",
+          "source": "The Accountability Sink/The Accountability Sink - The Unaccountability Machine - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-accountability-05.html",
+          "audio": {
+            "source": "The Accountability Sink/The Accountability Sink - The Unaccountability Machine - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_10_20 AM.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 6,
+          "title": "The Buck Stops Nowhere",
+          "file": "The Accountability Sink - The Buck Stops Nowhere - Treblo.ogg",
+          "source": "The Accountability Sink/The Accountability Sink - The Buck Stops Nowhere - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-accountability-06.html",
+          "audio": {
+            "source": "The Accountability Sink/The Accountability Sink - The Buck Stops Nowhere - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_10_20 AM.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 7,
+          "title": "The Charitable Trust",
+          "file": "The Accountability Sink - The Charitable Trust - Treblo.ogg",
+          "source": "The Accountability Sink/The Accountability Sink - The Charitable Trust - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-accountability-07.html",
+          "audio": {
+            "source": "The Accountability Sink/The Accountability Sink - The Charitable Trust - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_09_45 AM.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 8,
+          "title": "Camel Through the Needle",
+          "file": "The Accountability Sink - Camel Through the Needle - Treblo.ogg",
+          "source": "The Accountability Sink/The Accountability Sink - Camel Through the Needle - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-accountability-08.html",
+          "audio": {
+            "source": "The Accountability Sink/The Accountability Sink - Camel Through the Needle - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_09_45 AM.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 9,
+          "title": "The Gospel of the Golden Calf",
+          "file": "The Accountability Sink - The Gospel of the Golden Calf - Treblo.ogg",
+          "source": "The Accountability Sink/The Accountability Sink - The Gospel of the Golden Calf - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-accountability-09.html",
+          "audio": {
+            "source": "The Accountability Sink/The Accountability Sink - The Gospel of the Golden Calf - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_10_09 AM.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 10,
+          "title": "The Unaccountability Machine (1)",
+          "file": "The Accountability Sink - The Unaccountability Machine - Treblo (1).ogg",
+          "source": "The Accountability Sink/The Accountability Sink - The Unaccountability Machine - Treblo (1).ogg",
+          "songPage": "VOLHOLLA/song-accountability-10.html",
+          "audio": {
+            "source": "The Accountability Sink/The Accountability Sink - The Unaccountability Machine - Treblo (1).ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_11_22 AM.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 11,
+          "title": "The Oracle's Empty Plate",
+          "file": "The Accountability Sink - The Oracle's Empty Plate - Treblo.ogg",
+          "source": "The Accountability Sink/The Accountability Sink - The Oracle's Empty Plate - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-accountability-11.html",
+          "audio": {
+            "source": "The Accountability Sink/The Accountability Sink - The Oracle's Empty Plate - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_10_46 AM.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 12,
+          "title": "Warren Buffett",
+          "file": "The Accountability Sink - Warren Buffett - Treblo.ogg",
+          "source": "The Accountability Sink/The Accountability Sink - Warren Buffett - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-accountability-12.html",
+          "audio": {
+            "source": "The Accountability Sink/The Accountability Sink - Warren Buffett - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_10_59 AM.png",
+            "derivatives": {}
+          }
+        },
+        {
+          "index": 13,
+          "title": "Eulogy For Warren Buffett",
+          "file": "The Accountability Sink - Eulogy For Warren Buffett - Treblo.ogg",
+          "source": "The Accountability Sink/The Accountability Sink - Eulogy For Warren Buffett - Treblo.ogg",
+          "songPage": "VOLHOLLA/song-accountability-13.html",
+          "audio": {
+            "source": "The Accountability Sink/The Accountability Sink - Eulogy For Warren Buffett - Treblo.ogg",
+            "derivatives": {}
+          },
+          "art": {
+            "source": "The Accountability Sink/ChatGPT Image Dec 3, 2026, 01_10_59 AM.png",
+            "derivatives": {}
+          }
+        }
+      ]
+    },
     "streamsa": {
       "key": "streamsa",
       "label": "CHECK THE STREAMS (A Side)",

@@ -515,6 +515,8 @@
   const dockLogEl = document.getElementById('dockLog');
 
   const DECK_LIBRARY = [
+    { key: "otherworlds", label: "IN OTHER WORLDS" },
+    { key: "accountability", label: "THE ACCOUNTABILITY SINK" },
     { key: "streamsa", label: "CHECK THE STREAMS (A Side)" },
     { key: "streamsb", label: "CHECK THE STREAMS (B Side)" },
     { key:'elephant', label:'Elephant' },
@@ -577,6 +579,7 @@
   ];
 
   const PAIR_PRESETS = [
+    { id: "worlds-sink", label: "In Other Worlds × The Accountability Sink", a: "otherworlds", b: "accountability" },
     { id: "streams-ab", label: "Check the Streams · A + B", a: "streamsa", b: "streamsb" },
     { id:'ele-lo', label:'Elephant × Loom', a:'elephant', b:'loom' },
     { id:'mi-el', label:'Mitte × Elephant', a:'mitte', b:'elephant' },
@@ -642,6 +645,8 @@
 
   function normalizeDeckInputKey(raw){
     const v = String(raw || '').toLowerCase();
+    if (["otherworlds", "in-other-worlds", "in other worlds", "worlds", "in_other_worlds"].includes(v)) return "otherworlds";
+    if (["accountability", "the-accountability-sink", "the accountability sink", "sink", "the_accountability_sink"].includes(v)) return "accountability";
     if (["streamsa", "check-the-streams-a-side", "check-the-streams-a", "check the streams a", "streams-a", "ctsa"].includes(v)) return "streamsa";
     if (["streamsb", "check-the-streams-b-side", "check-the-streams-b", "check the streams b", "streams-b", "ctsb"].includes(v)) return "streamsb";
     if (v === 'geometric-ghosts-of-mitte' || v === 'geometric_ghosts_of_mitte' || v === 'ghosts') return 'mitte';

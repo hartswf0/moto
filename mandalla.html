@@ -1093,6 +1093,56 @@
         const EMBED_MODE = ['1', 'true', 'yes'].includes((URL_STATE.get('embed') || '').toLowerCase());
 
         const ALBUM_CRATE_DEFS = {
+            otherworlds: {
+              key: "otherworlds",
+              label: "IN OTHER WORLDS",
+              shortLabel: "WORLDS",
+              libraryParam: "otherworlds",
+              op2Pair: "accountability",
+              basePath: "In Other Worlds/",
+              files: [
+                "In Other Worlds - In Other Words_Worlds - Treblo.ogg",
+                "In Other Worlds - A Word with Time Inside - Treblo.ogg",
+                "In Other Worlds - Not Quite the Same - Treblo.ogg",
+                "In Other Worlds - The Subjunctive Key - Treblo.ogg",
+                "In Other Worlds - Where The Ceiling Speaks - Treblo.ogg",
+                "In Other Worlds - The Rats Built the Labyrinth - Treblo.ogg",
+                "In Other Worlds - The Workshop of the World - Treblo.ogg",
+                "In Other Worlds - Abridge The Labour - Treblo.ogg",
+                "In Other Worlds - Work Upon The Means - Treblo.ogg",
+                "In Other Worlds - Pulpit & Ignition - Treblo.ogg",
+                "In Other Worlds - Inhabitation - Treblo.ogg",
+                "In Other Worlds - Plant the Ironweed - Treblo.ogg",
+                "In Other Worlds - Write A World That Writes Back - Treblo.ogg",
+                "In Other Worlds - The World Writes Back - Treblo.ogg",
+                "In Other Worlds - What Follows - Treblo.ogg",
+                "In Other Worlds - Plant the Ironweed - Treblo (1).ogg",
+                "In Other Worlds - Carry Me Home - Treblo.ogg"
+              ]
+            },
+            accountability: {
+              key: "accountability",
+              label: "THE ACCOUNTABILITY SINK",
+              shortLabel: "SINK",
+              libraryParam: "accountability",
+              op2Pair: "otherworlds",
+              basePath: "The Accountability Sink/",
+              files: [
+                "The Accountability Sink - The Oracle of Omaha - Treblo.ogg",
+                "The Accountability Sink - Warren Buffett - Treblo (1).ogg",
+                "The Accountability Sink - The Oracle's Annual Report - Treblo.ogg",
+                "The Accountability Sink - The Oracle's Moat - Treblo.ogg",
+                "The Accountability Sink - The Unaccountability Machine - Treblo.ogg",
+                "The Accountability Sink - The Buck Stops Nowhere - Treblo.ogg",
+                "The Accountability Sink - The Charitable Trust - Treblo.ogg",
+                "The Accountability Sink - Camel Through the Needle - Treblo.ogg",
+                "The Accountability Sink - The Gospel of the Golden Calf - Treblo.ogg",
+                "The Accountability Sink - The Unaccountability Machine - Treblo (1).ogg",
+                "The Accountability Sink - The Oracle's Empty Plate - Treblo.ogg",
+                "The Accountability Sink - Warren Buffett - Treblo.ogg",
+                "The Accountability Sink - Eulogy For Warren Buffett - Treblo.ogg"
+              ]
+            },
             streamsa: {
               key: "streamsa",
               label: "CHECK THE STREAMS (A Side)",
@@ -3106,6 +3156,8 @@
                 .replace(/\.(?:mp3|ogg)$/i, '')
                 .replace(/^\d+_/, '')
                 .replace(/^coolradio\s*-\s*/i, '')
+                .replace(/^(?:in other worlds|the accountability sink)\s*-\s*/i, '')
+                .replace(/^In Other Words_Worlds/i, 'In Other Words / Worlds')
                 .replace(/^check the streams\s*-\s*/i, '')
                 .replace(/^(Fredric Jameson|Predicting the Future)_\s*/i, '$1: ')
                 .replace(/^(Signifier)_Signified/i, '$1 / Signified')
@@ -3177,6 +3229,8 @@
         }
 
         function normalizeAlbumKey(raw) {
+            if (["otherworlds", "in-other-worlds", "in other worlds", "worlds", "in_other_worlds"].includes(String(raw || "").trim().toLowerCase())) return "otherworlds";
+            if (["accountability", "the-accountability-sink", "the accountability sink", "sink", "the_accountability_sink"].includes(String(raw || "").trim().toLowerCase())) return "accountability";
             if (["streamsa", "check-the-streams-a-side", "check-the-streams-a", "check the streams a", "streams-a", "ctsa"].includes(String(raw || "").trim().toLowerCase())) return "streamsa";
             if (["streamsb", "check-the-streams-b-side", "check-the-streams-b", "check the streams b", "streams-b", "ctsb"].includes(String(raw || "").trim().toLowerCase())) return "streamsb";
             if (['deepsea', 'deep-sea-voyage', 'deep_sea_voyage', 'deep sea voyage', 'dsv'].includes(String(raw || '').trim().toLowerCase())) return 'deepsea';
