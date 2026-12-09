@@ -23,7 +23,7 @@ Swarm names are lineages, not endorsements.
    * may not stage a fake broadcast, obituary or document that could be clipped and passed off as real.
    Drawn figures stay emblematic (hands, silhouettes, a man-shaped cut-out, a voting card), never a portrait likeness. The pilot shows hands only.
 3. **Quotations.** The lyrics quote real public statements: "Our favorite holding period is forever"; "We delegate almost to the point of abdication"; "My family and I will give up nothing we need or want"; "There's class warfare, all right…". On-screen text may quote these only with a source line, and only once the exact wording is verified against the primary source (the Berkshire shareholder letters, the Giving Pledge letter, the *New York Times* 2006). Lyric paraphrase is never set in quotation marks as his words. The Graeber and Davies lines get the same treatment: cite the book.
-4. **Archival footage.** Only items whose rights are positively established. "Unknown is not permission" (SCION input `[RIGHTS_SCOPE]`). The candidates in `ARCHIVE-LEDGER.md` carry a public-domain mark in archive.org's own metadata, or are US-government FSA/OWI photographs. That metadata is a lead, not a clearance: each needs a check before release. Press, TV and Berkshire-meeting footage of Buffett is **not** cleared and is not planned. If wanted, it is a fair-use commentary question for the producer to decide with counsel, not one for the swarm.
+4. **Archival footage.** The primary source is the Cineosis Lab archive (movingimagearchive.com shots; see `ARCHIVE-LEDGER.md` and `archive/sheets/`). Use only items whose rights are positively established. "Unknown is not permission" (SCION input `[RIGHTS_SCOPE]`). The candidates in `ARCHIVE-LEDGER.md` carry a public-domain mark in archive.org's own metadata, or are US-government FSA/OWI photographs. That metadata is a lead, not a clearance: each needs a check before release. Press, TV and Berkshire-meeting footage of Buffett is **not** cleared and is not planned. If wanted, it is a fair-use commentary question for the producer to decide with counsel, not one for the swarm.
 5. **Text on screen** is diegetic or absent. The critic of the pilot was right that burned-in lyrics break the films' "see it without words" bar. Exceptions are designed into the apparatus: Title after Bass in 02, Identity after Scher in 12, the Life A User's Manual card index in 10, and the ledger strips in 03.
 6. **One clock.** Every film that shows a clock binds it to the master's running time from 03:14:00, the pilot's hour. Across the album it is the same night.
 
@@ -181,6 +181,9 @@ Swarm names are lineages, not endorsements.
 src/analyze.py    masters → src/beatgrids.json   (tempo, beat times, straight-grid fit and residual, sections, vocal proxy, ending)
 src/transcribe.py masters → src/asr.json         (word-timed ASR; only for timing)
 src/align.py      lyrics.md + asr.json → cues.json (294/347 lyric lines timed; the rest marked untimed)
+src/archive_search.py  Cineosis Lab index (offline CLIP search) → archive/candidates.json
+src/archive_live.py    movingimagearchive.com live search → archive/live.json
+src/archive_sheets.py  → archive/shortlist.json + archive/sheets/NN.jpg (contact sheets)
 NN-slug/src/cues.py   film-specific cues measured from the master
 NN-slug/src/film.py   frame(i) → PIL image; deterministic
 NN-slug/src/render.py frames → ffmpeg, master muxed

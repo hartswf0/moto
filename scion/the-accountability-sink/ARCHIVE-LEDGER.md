@@ -1,5 +1,35 @@
 # Archive ledger: candidates, not clearances
 
+## Primary source: the Cineosis Lab archive (movingimagearchive.com)
+
+Footage comes first from the archive `cineosis-lab` already uses: movingimagearchive.com's shot-level search (`cineosis-lab/search.py`), mostly public-domain educational, industrial, amateur and newsreel film. Every hit is a timecoded shot with a clip URL. Two searches feed the slate:
+
+* **Offline:** `src/archive_search.py` runs on the lab's own index (`lab/cache/corpus.json`, 15,149 shots) with its vectors (`lab/cache/emb.npy`). The vectors are CLIP **ViT-B-32 laion2b_s34b_b79k**, the model `lab/analyze.py` used, not the OpenAI weights that `slopfeeder/` uses. Querying with the wrong model gives scores of about 0.15 and junk results. No network needed.
+* **Live:** `src/archive_live.py` uses the same API `search.py` uses, across the whole archive, rate-limited and resumable.
+* **Outputs:** `archive/queries.json` (per film, written from BIBLE.md) → `archive/candidates.json` (offline) + `archive/live.json` → `archive/shortlist.json` and `archive/sheets/NN.jpg` (contact sheets: score, title, year, in-point, which search found it).
+
+The network hosts `www.movingimagearchive.com` and `pub-075ff01374c04555b51c9bc50f258b42.r2.dev` (the clip CDN) were added to the "common ground" environment on 2026-12-09.
+
+Strong early finds, all still to be viewed in motion and rights-checked:
+
+| film | find |
+|---|---|
+| 03 | *Master Hands* (Chevrolet, 1936): factory hands at presses, night-shift floors. It tops both searches and is the planned replacement for the pilot's drawn right-panel hands |
+| 01 | *This Is My Railroad* (1940; a local clip in the lab) and *Mainline U.S.A.* (rail yards); *California Is Climate* (1958, aerial cities); *No Time for Ugliness* (modest houses) |
+| 11 | The whole hand relay is close to castable: *Uruguay* (1949, cattle) → *Best Food in Town* (butcher's hands, chef) → plate; the nurse from *Mental Hospital* (1953) |
+| 05 | *The Electrician* and *Long Distance* (1941): relays and switchboards |
+| 06 | *Consumers Want to Know* (clerks' desks); *Het crematorium Westerveld* (1925; coffin) |
+| 13 | *Bird on a Wire – Morning*; *Industry on Parade*; prairie dawns |
+
+**Exclusions found by looking.**
+* The "gospel choir" query returns 1990s high-school graduation home video (Belmont High School). It shows identifiable private people, possibly minors, so it is excluded from a satire.
+* *All My Babies* (1953, a midwife-training film made with a real Black midwife and her patients) is not to be used as ironic material.
+* Rule: amateur and home footage of private individuals is used, if at all, only where no one is identifiable or the use is plainly respectful, as in film 13.
+
+The lab's README states that rights remain with their holders. Each shot still needs its own check, recorded in the film's `source-ledger.json`.
+
+## Secondary sources (searched before the lab was connected)
+
 Every item below was found through the archive.org and loc.gov search APIs on 2026-12-09.
 
 * **Prelinger items.** Listed only where archive.org's own metadata carries `licenseurl = creativecommons.org/licenses/publicdomain`.
@@ -7,7 +37,7 @@ Every item below was found through the archive.org and loc.gov search APIs on 20
 
 **Status of every row: candidate.** Before a frame of an item is used, record a rights check in that film's `source-ledger.json`: who verified it, how, and on what date. Metadata is a lead, not a clearance.
 
-**Not fetched.** This session's network policy blocks archive.org's download servers (`*.archive.org` data nodes), so no footage has been downloaded or inspected. Shot selection inside each item is still to be done by viewing.
+**Not fetched.** archive.org's download servers are not allowed in this environment. These items are fallbacks; the lab archive above is the primary source and is reachable.
 
 | film | id | title | year | source | use |
 |---|---|---|---|---|---|
