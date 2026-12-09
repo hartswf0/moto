@@ -1,0 +1,71 @@
+{
+ "slam_insulation": {
+  "rows": [
+   {
+    "t": 11.633,
+    "right": 11.061058044433594,
+    "left": 0.6914914846420288
+   },
+   {
+    "t": 19.261,
+    "right": 10.086345672607422,
+    "left": 0.8724396228790283
+   },
+   {
+    "t": 26.436,
+    "right": 11.987663269042969,
+    "left": 0.5064843893051147
+   },
+   {
+    "t": 33.088,
+    "right": 12.713607788085938,
+    "left": 0.6370738744735718
+   }
+  ],
+  "pass": true
+ },
+ "rest_then_denied": {
+  "work_motion": 1.8299765431632598,
+  "rest_motion": 0.4290348949932283,
+  "sleeper_floor": 0.43898969888687134,
+  "last_slam_motion": 12.713607788085938,
+  "criterion": "rest is as still as the sleeper (<= 1.15x its grain/weave floor) and the last hit is > 3x the rest",
+  "round1_criterion_rest_lt_work_over_3": true,
+  "pass": true
+ },
+ "sleeper_still": {
+  "max_left_motion": 0.8039701581001282,
+  "grain_floor_p50": 0.43898969888687134,
+  "pass": true
+ },
+ "unsettled_at_cut": {
+  "right_motion_last_5_frames": [
+   3.766157627105713,
+   3.4888992309570312,
+   2.6375603675842285,
+   1.6595170497894287,
+   1.7844104766845703
+  ],
+  "recoil_px_at_cut": 12.685436488418336,
+  "pass": true
+ },
+ "hard_cut": {
+  "final_frame_mean": 43.2877311706543,
+  "frames": 825,
+  "pass": true
+ },
+ "ledgers": {
+  "left_paper_px_at_end": 954.712,
+  "right_paper_px_at_end": 540.0,
+  "right_paper_changes_only_on_hits": true,
+  "status": "structural"
+ },
+ "frame_fill": {
+  "panel_height_fraction": 0.9444444444444444,
+  "text_on_screen": false,
+  "pass": true
+ },
+ "one_clock": {
+  "status": "structural (same call, same t)"
+ }
+}
