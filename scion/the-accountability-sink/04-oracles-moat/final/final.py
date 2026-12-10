@@ -202,8 +202,8 @@ def hexc(h):
 
 
 @functools.lru_cache(16)
-def lattice(seed=1, cell=30):
-    p = os.path.join(OUT, f'lat_{seed}_{cell}.npz')
+def lattice(seed=1, cell=30, lw=1.0):
+    p = os.path.join(OUT, f'lat_{seed}_{cell}.npz' if lw == 1.0 else f'lat_{seed}_{cell}_w{lw:g}.npz')
     if not os.path.exists(p):
         rng = np.random.default_rng(seed)
         pts = []
@@ -219,8 +219,11 @@ def lattice(seed=1, cell=30):
         lab = lab.astype(np.int32)
         e = np.zeros((H, W), bool)
         e[:, 1:] |= lab[:, 1:] != lab[:, :-1]; e[1:, :] |= lab[1:, :] != lab[:-1, :]
-        lead = cv2.GaussianBlur(e.astype(np.float32), (0, 0), 0.8)
-        lead = np.clip(lead * 2.2, 0, 1)
+        if lw > 1.0:          # heavy, monumental cames (Tekle)
+            k = int(round(2 * lw - 1))
+            e = cv2.dilate(e.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))) > 0
+        lead = cv2.GaussianBlur(e.astype(np.float32), (0, 0), 0.8 * min(lw, 1.0) + 0.2 * (lw > 1.0))
+        lead = np.clip(lead * 2.2 * min(1.0, lw ** 0.5), 0, 1)
         edge = np.clip(cv2.GaussianBlur(1 - lead, (0, 0), 3.0), 0, 1)
         n = int(lab.max()) + 1
         # glass texture: streaks + seed bubbles (fixed per window)
@@ -546,8 +549,135 @@ def reel():
         R.water = lambda: WA
         R.cuts = lambda: [0.0] * 10 + [159.672, 0.0, 168.40, 0.0]   # 'financial saint' halo, 'visionary' twin
         R.lamp = lamp
+        R.OUT = OUT                      # the reel's statics cache lives in final/out, not in reel/
+        repair_window(R)
         _REEL = R
     return _REEL
+
+
+# ------------------------------------------------------------- REPAIR: the window -----
+CODA0 = 198.45          # the last light: the window whole again, then it fails panel by panel
+MOAT_A, MOAT_B = 144.25, 145.22   # the ring floods piece by piece over 'defensible economic moat'
+
+
+def coda_groups(w, G):
+    """the panels, in the order their light goes out (bright to dark, countable), and when."""
+    reg, lan = w.region, w.lancet
+    R_ = G.R
+    figure = np.isin(reg, [R_['robe'], R_['tibeb'], R_['sleeve'], R_['hand'], R_['jar'], R_['flame']])
+    face = reg == R_['face']
+    eyes = np.isin(reg, [R_['eyew'], R_['iris']])
+    halo = reg == R_['halo']
+    moat = reg == R_['moat']
+    left, cen, right = lan == 0, lan == 1, lan == 2
+    upper = w.cy < 250
+    grp = [
+        (left & upper, 199.10),                      # the barn's sky
+        (left & ~upper, 200.20),                     # the barn
+        (right & upper, 201.20),                     # the moon (off screen: the house insert)
+        (right & ~upper, 202.20),                    # the grave
+        (moat, 203.25),                              # the ring
+        (cen & ~(figure | face | eyes | halo | moat), 203.95),   # the granaries, the sky behind him
+        (figure, 204.60),                            # the robe, the hands
+        (halo, 205.15),                              # the halo
+        (face, 205.60),                              # the face
+        (eyes, 206.05),                              # the lenses: the last light
+    ]
+    out = np.full(w.n + 1, np.inf)
+    for m, tt in grp:
+        sel = m & ~np.isfinite(out)
+        out[sel] = tt
+    out[~np.isfinite(out)] = 204.0
+    out[0] = np.inf
+    return out
+
+
+def repair_window(R):
+    T_, G_ = R.T, R.G
+    w = G_.cut()
+    reg = w.region
+    face = reg == G_.R['face']
+    eyew = reg == G_.R['eyew']
+    iris = reg == G_.R['iris']
+    # the saint's face is lit glass (pale amber / ivory), the lens panes are opaque dark gold
+    w.rgb[face] = np.array([1.0, 0.86, 0.62])
+    w.rgb[eyew] = np.array([1.0, 0.78, 0.30])
+    w.rgb[iris] = np.array([0.30, 0.18, 0.06])
+    # the moat: the ring floods piece by piece, from the bottom round to the apex
+    orig_sched = T_.schedule
+    @functools.lru_cache(1)
+    def schedule():
+        S = dict(orig_sched())
+        mt = S['moat_t'].copy()
+        mo = np.nonzero(np.isfinite(mt))[0]
+        ang = np.abs(np.arctan2(w.cx[mo] - 480.0, w.cy[mo] - 230.0)) / np.pi
+        order = mo[np.argsort(ang)]
+        mt[order] = np.linspace(MOAT_A, MOAT_B, len(order))
+        S['moat_t'] = mt
+        return S
+    T_.schedule = schedule
+    T_.EV['moat'] = MOAT_B + 0.05          # the side lancets are cut off once the ring has closed
+    CT = coda_groups(w, G_)
+    orig_light = T_.light
+    def light(t):
+        if t < CODA0:
+            g, broken, flare = orig_light(t)
+            if MOAT_A - 0.1 <= t < 147.9:
+                g = g.copy()
+                mt = T_.schedule()['moat_t']
+                d = t - mt
+                mo = np.isfinite(mt)
+                live = mo & (d < 0)
+                g[live] = np.maximum(g[live], 1.9)   # the ring glows like water until the dark takes it
+                fl = (d >= 0) & (d < 0.16)          # each stone flashes white as the dark water takes it
+                g[fl] = 2.3 * np.exp(-d[fl] / 0.07) + 0.02
+                # the cut-off: once the ring has closed the side lancets go (nearly) black, by distance
+                cut = float(sm((t - MOAT_B - 0.05) / 0.35))
+                side = (w.lancet == 0) | (w.lancet == 2)
+                g[side] *= 1 - 0.75 * cut
+            return g, broken, flare
+        g, _, _ = orig_light(134.0)          # the window whole, at full power
+        g = g.copy()
+        # the relight: the whole window comes back in 0.25 s on the coda's first onset
+        g *= float(sm((t - CODA0) / 0.25)) * 1.15
+        since = t - CT
+        flare = (since >= 0) & (since < 0.12)
+        broken = since >= 0.12
+        g[flare] = np.maximum(g[flare], 1.8)
+        g[broken] = 0.01
+        if t >= DUR - 0.02:
+            g[:] = 0
+        return g, broken, flare
+    T_.light = light
+    orig_dep = T_.deposits
+    def deposits(t):
+        d = orig_dep(t)
+        if t >= CODA0 - 0.6:   # the fallen light is swept up before the last light
+            k = 1 - float(sm((t - (CODA0 - 0.6)) / 0.5))
+            d = [(x, y, rx, ry, col * k) for (x, y, rx, ry, col) in d] if k > 0.01 else []
+        return d
+    T_.deposits = deposits
+    def gains(t):
+        g, broken, flare = T_.light(t)
+        g = g.copy()
+        if t < CODA0:
+            g[face] = np.where(g[face] > 0.05, np.clip(g[face], 0.75, 1.05), g[face])   # lit, unless broken
+            g[eyew] = np.minimum(g[eyew], 0.16)      # opaque lenses, a dull gold
+            g[iris] = 0.015
+            since = t - T_.schedule()['break_t']
+            ring = (since >= 0) & (since < 0.6)
+            g[ring] = np.maximum(g[ring], 1.7 * np.exp(-since[ring] / 0.14))
+            halo = reg == G_.R['halo']
+            d = t - R.cuts()[10]
+            if d > -0.05:
+                g[halo] *= 1 + 0.9 * np.exp(-max(d, 0) / 0.8) * sm((d + 0.05) / 0.08)
+        else:
+            # the lenses glint gold while everything else fails; they are the last light
+            alive = ~broken
+            g[eyew & alive] = np.maximum(g[eyew & alive], 0.5 + 1.1 * float(sm((t - 204.6) / 1.0)))
+            g[iris] = 0.015
+        return g
+    R.gains = gains
 
 
 def win_frame(p, T, u, tl, t_cut):
@@ -600,55 +730,59 @@ SHOTS = [
     # ---------------- I  THE READING ----------------
     Wn(0.0, (480, 262, 960), (480, 250, 860), pillars=1, lift=1.25),
     X(0.86, 'THIS IS NOT\nA SONG', pal='ruby', size=190, rev=0.6),
-    Wn(2.56, *CENTRE_UP),
-    A(4.80, '95873538', 'amber', z=(1.0, 1.15), off=4.5),            # those who prefer to read
-    Wn(7.00, (480, 238, 700), (480, 250, 940), pillars=1, lift=1.1),
-    A(9.14, '2afc78a1', 'cobalt', z=(1.15, 1.0), c=((0.5, 0.5), (0.5, 0.5))),              # shareholders
-    A(11.86, '1f856017', 'violet', z=(1.0, 1.15), cell=24),                                 # mourners
+    Wn(2.56, *CENTRE_UP, lift=1.1),                                                         # the saint, lit face
+    A(4.80, '95873538', 'amber', z=(1.0, 1.15), off=4.5),                                   # those who prefer to read
+    Wn(7.00, (700, 150, 240), (664, 196, 340), lift=1.2),                                   # REPAIR: the night lancet, moon
+    A(9.14, '2afc78a1', 'cobalt', z=(1.0, 1.12)),                                           # good evening
+    A(10.36, '2afc78a1', 'cobalt', z=(1.55, 1.7), off=3, c=((0.5, 0.45), (0.56, 0.45))),   # shareholders (tight)
+    A(11.86, '1f856017', 'violet', z=(1.0, 1.15)),                                          # mourners
     K(13.58, 'hand_can', pal='ruby'),                                                       # old habits
-    Wn(15.20, *BARN),
-    A(17.86, '2343b254', 'gold', z=(1.0, 1.12), cell=24, off=4),                             # Luke 12
+    Wn(15.20, *BARN),                                                                       # today's reading
+    K(16.34, 'desk', pal='amber', pose='paper', turn=0.25,
+      b0=(150, 60, 1770, 1060), b1=(330, 140, 1590, 1000)),                                 # from Luke: he reads
+    A(17.86, '2343b254', 'gold', z=(1.0, 1.3), off=4, gain=1.25, c=((0.5, 0.5), (0.5, 0.4))),   # Luke 12
     A(19.96, '109cf2d4', 'ruby', z=(1.2, 1.0)),                                             # produce
     A(21.50, '84f88bd8', 'emerald', z=(1.0, 1.2)),
     A(23.44, 'd480d9ba', 'gold', z=(1.0, 1.25), c=((0.5, 0.5), (0.5, 0.42))),               # bigger barns  $
-    Wn(25.54, *HALO),
-    Wn(27.56, (480, 250, 720), (480, 240, 600), lift=1.1),                                  # the struck light
-    Wn(29.20, (236, 330, 300), (250, 300, 250), lift=1.15),
+    Wn(25.54, (262, 340, 330), (292, 140, 330), lift=1.15),                                 # then God said: tilt up the barn
+    Wn(27.56, (380, 220, 640), (330, 250, 500), lift=1.1, punch=[28.26]),                   # the struck light
+    A(29.20, 'ed6c2a94', 'gold', z=(1.0, 1.2)),                                             # required of thee: the hoard spills
     # ---------------- II  THE HOLDING COMPANY ----------------
-    A(30.74, 'b60d2e57', 'cobalt', z=(1.0, 1.15), cell=36),                                 # DQ
-    A(31.42, '9fe44125', 'ruby', z=(1.1, 1.0), cell=36),                                    # See's
-    A(32.00, '8fc42ff9', 'ruby', z=(1.0, 1.15), cell=36),                                   # Coca-Cola
-    A(32.66, '96beebf8', 'amber', z=(1.15, 1.0), cell=36),                                  # burger
-    A(33.32, 'edfe5b00', 'cobalt', z=(1.0, 1.1), cell=36),                                  # batteries
-    A(33.90, '18d9bf16', 'violet', z=(1.0, 1.15), cell=36),                                 # underwear mills
-    A(34.52, 'c511aae4', 'gold', z=(1.0, 1.2), cell=32),                                    # freight
-    Wn(36.60, (300, 280, 560), (480, 260, 640)),
-    Wn(38.16, (236, 300, 420), (250, 296, 330)),                                            # this a barn
+    A(30.74, 'b60d2e57', 'cobalt', z=(1.35, 1.5), off=7.0, c=((0.42, 0.5), (0.42, 0.45)), cellpx=64, gain=1.15),  # DQ
+    A(31.42, '9fe44125', 'ruby', z=(1.1, 1.0)),                                             # See's
+    A(32.00, '8fc42ff9', 'ruby', z=(1.0, 1.15)),                                            # Coca-Cola
+    A(32.66, '96beebf8', 'amber', z=(1.15, 1.0)),                                           # burger
+    A(33.32, 'edfe5b00', 'cobalt', z=(1.0, 1.1)),                                           # batteries
+    A(33.90, '18d9bf16', 'violet', z=(1.0, 1.15)),                                          # underwear mills
+    A(34.52, 'c511aae4', 'gold', z=(1.0, 1.2)),                                             # freight
+    A(36.60, '683d17db', 'ruby', z=(1.0, 1.15), off=1.0),                                   # REPAIR: chocolates by hand (HD)
+    Wn(38.16, (250, 400, 300), (252, 300, 380), lift=1.1),                                  # this a barn: low angle
     Wn(39.42, (270, 300, 260), (276, 282, 220), punch=[39.6]),
-    A(40.62, 'db558592', 'gold', z=(1.0, 1.2), cell=28),                                    # this Berkshire  $
+    A(40.62, 'db558592', 'gold', z=(1.0, 1.2)),                                             # this Berkshire  $
     A(43.12, 'f9d2bac5', 'cobalt', z=(1.0, 1.25)),                                          # same biblical problem
-    A(44.82, '6f6a75a7', 'amber', z=(1.0, 1.15), off=3),                                    # larger infrastructure
+    A(44.82, '75e0832f', 'amber', z=(1.0, 1.12), off=1.2),                                  # REPAIR: streamliner at dusk
     A(46.98, '88feb7a2', 'gold', z=(1.1, 1.0)),                                             # grain
-    A(48.76, '8287cff3', 'emerald', z=(1.2, 1.0), cell=26),                                 # shares
+    A(48.76, '8287cff3', 'emerald', z=(1.2, 1.0)),                                          # shares
     A(50.00, 'f036a407', 'cobalt', z=(1.0, 1.2)),
-    Wn(51.44, (236, 310, 300), (236, 290, 240)),
-    A(53.06, 'e5836bb8', 'gold', z=(1.0, 1.3), cell=26),                                    # balance sheet  $
+    Wn(51.44, (290, 384, 150), (282, 330, 240), lift=1.2),                                  # the barn door, extreme detail
+    A(53.06, 'e5836bb8', 'gold', z=(1.0, 1.3)),                                             # balance sheet  $
     A(54.82, '43c87583', 'amber', z=(1.1, 1.0)),                                            # counting room  $
     A(55.74, '7c8cecb3', 'violet', z=(1.0, 1.15)),                                          # greed
     A(57.52, '98fd564a', 'cobalt', z=(1.0, 1.1), off=6),                                    # taught to heirs
     # ---------------- III  THE ORACLE ----------------
     K(59.14, 'lens', pal='violet', expr='gold', b0=(270, 330, 730, 520), b1=(170, 230, 830, 1150),
       flares=[59.30], over=dict(menace=1.0)),                                               # the Oracle of Omaha
-    Wn(60.44, *HALO),
-    K(61.80, 'lens', pal='ruby', expr='watch', b0=(200, 280, 800, 1150), b1=(260, 300, 740, 800),
-      flares=[], over=dict(low=1.0, menace=1.0, lens='white', flare=0.0)),                  # spiritual truth
+    Wn(60.44, (432, 84, 220), (468, 170, 420), lift=1.15),                                  # REPAIR: the torch, raised
+    K(61.80, 'lens', pal='ruby', expr='gold', b0=(150, 220, 850, 1180), b1=(220, 280, 780, 1020),
+      flares=[], over=dict(lens='white', flare=0.0, yaw=-0.40, roll=-0.11, low=0.95, brow_up=32, menace=1.0)),  # spiritual truth
     A(63.38, 'ac2008e0', 'amber', z=(1.0, 1.15), speed=2.0),                                # buy a business
     A(64.74, '5a8ed43b', 'cobalt', z=(1.0, 1.1)),                                           # (time clock)
     A(65.66, 'd799093a', 'gold', z=(1.0, 1.2)),                                             # lost your youth
-    K(67.06, 'lens', pal='violet', expr='sly', b0=(220, 250, 780, 760), b1=(250, 280, 750, 700), flares=[]),
-    Wn(68.16, (290, 230, 300), (290, 300, 330)),                                            # Dalai Lama
+    K(67.06, 'lens', pal='violet', expr='sly', b0=(220, 250, 780, 760), b1=(250, 280, 750, 700), flares=[],
+      over=dict(lens='gold', eyes='none', low=0.7)),
+    Wn(68.16, (270, 112, 240), (250, 250, 400), lift=1.15),                                 # Dalai Lama: down the left lancet
     Wn(70.52, (670, 300, 330), (670, 240, 300)),                                            # Buddha
-    Wn(71.32, (480, 240, 860), (480, 250, 720), pillars=1),                                # liberation
+    A(71.32, '2264ffbb', 'cobalt', z=(1.0, 1.15), flip=True),                               # REPAIR: liberation: the gulls, a man from behind
     K(72.96, 'lens', pal='emerald', expr='oracle', b0=(240, 300, 760, 540), b1=(260, 320, 740, 520), flares=[73.34]),
     A(74.40, '36819db7', 'ruby', z=(1.0, 1.25), c=((0.5, 0.6), (0.45, 0.75))),               # hand turns the burner
     K(75.30, 'frog', pal='cobalt', h0=0.05, h1=0.30),                                       # gratification
@@ -661,95 +795,94 @@ SHOTS = [
     A(84.48, 'bfea4f34', 'gold', z=(1.0, 1.2)),                                             # this a will
     A(86.86, 'eb89b8cc', 'violet', z=(1.0, 1.15), off=4),
     A(88.00, 'b8bd8d63', 'emerald', z=(1.0, 1.2)),                                          # this is Bill
-    Wn(89.36, (480, 260, 760), (480, 250, 660), pillars=1),
-    A(90.48, 'e5836bb8', 'gold', z=(1.2, 1.5), off=6, cell=26),                             # Bill!  $
+    A(89.36, 'e5836bb8', 'gold', z=(1.2, 1.5), off=6),                                      # REPAIR: Bill! the $100 face on the word
+    A(90.48, 'daafc48c', 'amber', z=(1.0, 1.2), off=0.5),                                   # cash bricks  $
     K(92.44, 'palm', pal='gold', k0=0.1, k1=0.9),                                           # the fortune
     A(94.30, '000f3579', 'amber', z=(1.0, 1.15)),                                           # handed to Bill
     A(96.62, 'a43e2358', 'cobalt', z=(1.0, 1.15)),                                          # your children
     A(97.80, 'c20c3729', 'gold', z=(1.1, 1.0)),                                             # distribute  $
     K(99.26, 'desk', pal='ruby', pose='coke', b0=(200, 60, 1720, 1060), b1=(500, 160, 1420, 900)),
-    A(100.76, '8d13b8fc', 'gold', z=(1.0, 1.2)),                                            # what money was worth  $
+    A(100.76, 'f22b6dc8', 'gold', z=(1.05, 1.2), off=0.8, cellpx=80, gain=1.15),            # REPAIR: gold coins tumble  $
     A(101.96, '72f206a1', 'amber', z=(1.0, 1.2)),                                           # bullion  $
     A(103.00, '91eea98b', 'ruby', z=(1.1, 1.0)),                                            # molten silver  $
     A(103.80, '408b1444', 'violet', z=(1.0, 1.15)),                                         # delegated the question
     K(105.28, 'chair', pal='amber'),                                                        # what money was for
-    A(106.64, '72581186', 'gold', z=(1.0, 1.15), cell=24, off=4),                           # king, no kingdom  $
-    A(108.76, '86990282', 'violet', z=(1.0, 1.15)),                                          # patron
-    Wn(110.92, (480, 250, 960), (480, 230, 700), pillars=1),                                # a cathedral
-    Wn(112.16, (480, 200, 420), (480, 160, 300)),
-    A(113.56, '3e4c7c03', 'ruby', z=(1.0, 1.15)),                                           # orchestras
-    A(115.10, '02f7f9cd', 'emerald', z=(1.0, 1.2)),                                         # experimental cities
-    A(116.92, '799360eb', 'cobalt', z=(1.0, 1.2), cell=26),                                 # philosophers
+    A(106.64, '72581186', 'gold', z=(1.0, 1.15), off=5.0),                                  # REPAIR: palace hall, HD, full frame  $
+    A(108.76, 'e60ea75b', 'gold', z=(1.0, 1.15), off=0.3, gain=1.3, cellpx=80),                                  # REPAIR: patron: the chandelier
+    Wn(110.92, (480, 430, 520), (480, 250, 960), pillars=1, lift=1.15),                     # a cathedral: tilt up, pull out
+    Wn(112.16, (550, 190, 300), (480, 128, 220), lift=1.1),                                 # the lit face
+    A(113.56, '3e4c7c03', 'ruby', z=(1.35, 1.5), c=((0.5, 0.32), (0.5, 0.30)), gain=1.3, cellpx=70),   # orchestras
+    A(115.10, 'b42b8986', 'emerald', z=(1.0, 1.1), off=1.5, gain=1.1),                      # REPAIR: experimental cities: the tower
+    A(116.92, '799360eb', 'cobalt', z=(1.0, 1.2)),                                          # philosophers
     # ---------------- V  THE MOAT ----------------
-    A(119.44, 'f2894ed0', 'emerald', z=(1.0, 1.15), cell=26),                               # Instead
-    A(120.42, 'd1a53bd9', 'cobalt', z=(1.0, 1.15), cell=26),
-    A(121.34, 'a9712ff1', 'emerald', z=(1.2, 1.0), cell=26),
-    A(121.88, '5b5fe38d', 'gold', z=(1.0, 1.3), cell=24),                                   # extreme wealth  $
-    A(122.66, '42a838da', 'violet', z=(1.0, 1.15), cell=26),
-    A(123.28, 'e929bb69', 'emerald', z=(1.1, 1.3), cell=26),                                # accounting dept.
-    A(124.00, '0519fdee', 'cobalt', z=(1.0, 1.2), cell=26, ov=dict(kind='shadow', glints=[125.24])),  # community college
-    Wn(126.22, (480, 260, 960), (480, 238, 760), pillars=1),                                # Jesus said
-    Wn(128.04, *CENTRE_UP),
-    A(129.50, '6f4290de', 'gold', z=(1.0, 1.25), cell=24),                                  # the whole world  $
-    Wn(130.74, *HALO),
+    A(119.44, 'f2894ed0', 'emerald', z=(1.0, 1.15)),                                        # Instead
+    A(120.42, 'd1a53bd9', 'cobalt', z=(1.0, 1.15)),
+    A(121.34, 'a9712ff1', 'emerald', z=(1.2, 1.0)),
+    A(121.88, '7a6ff37f', 'gold', z=(1.0, 1.2), cellpx=64),                                 # REPAIR: extreme wealth: coins scatter  $
+    A(122.66, '42a838da', 'violet', z=(1.0, 1.15)),
+    A(123.28, 'e929bb69', 'emerald', z=(1.1, 1.3)),                                         # accounting dept.
+    A(124.00, '0519fdee', 'cobalt', z=(1.0, 1.2), ov=dict(kind='shadow', glints=[125.24])),  # community college
+    Wn(126.22, (720, 250, 500), (480, 236, 720), lift=1.1),                                 # Jesus said: pan from the grave
+    Wn(128.04, (480, 118, 240), (480, 380, 320), lift=1.1),                                 # the whole world: halo down to the water
+    A(129.50, '6f4290de', 'gold', z=(1.0, 1.25)),                                           # the whole world  $
+    Wn(130.74, (480, 117, 110), (480, 120, 190), lift=1.15),                                # lose his own soul: the lenses
     K(132.46, 'lens', pal='emerald', expr='oracle', b0=(250, 300, 750, 560), b1=(240, 280, 760, 600), flares=[133.88]),
-    A(134.42, '8813bc14', 'cobalt', z=(1.0, 1.2), cell=24),                                 # depreciating asset
-    A(135.98, '8287cff3', 'emerald', z=(1.3, 1.0), cell=24, off=0.5),                       # competitive yields
+    A(134.42, '8813bc14', 'cobalt', z=(1.0, 1.2)),                                          # depreciating asset
+    A(135.98, '8287cff3', 'emerald', z=(1.3, 1.0), off=0.5),                                # competitive yields
     Wn(137.76, *AFTER),
-    A(140.02, 'b7c2d9ea', 'gold', z=(1.0, 1.25), cell=24),                                  # below intrinsic value  $
-    Wn(141.34, (400, 310, 520), (440, 300, 470), lift=1.35),                                # THE MOAT: the poor man
-    Wn(143.00, (480, 262, 600), (480, 262, 540), lift=1.35),                               # the ring floods
-    A(144.16, '988e2d32', 'cobalt', z=(1.0, 1.3), cell=24),                                 # defensible
-    A(144.64, 'db558592', 'gold', z=(1.3, 1.5), off=12, cell=24),                           # economic
-    Wn(145.12, (480, 236, 560), (480, 250, 900), pillars=1, lift=1.3),                      # moat: the cut-off
-    Wn(146.96, (660, 300, 300), (650, 320, 360), lift=1.25),                                # this is a grave
+    A(140.02, 'b7c2d9ea', 'gold', z=(1.0, 1.25)),                                           # below intrinsic value  $
+    Wn(141.34, (282, 352, 380), (318, 344, 430), lift=1.4),                                 # THE MOAT: the poor man walks
+    A(143.00, '1dccd3c3', 'night', z=(1.0, 1.15), gain=1.15),                               # the kingdom of God: the safe wheel (HD)
+    A(143.60, '4c951b23', 'gold', z=(1.0, 1.15), off=2.0, gain=1.15, cellpx=80),           # the round vault hatch, a figure inside (HD)  $
+    Wn(144.16, (456, 252, 500), (470, 250, 470), lift=1.4),                                 # defensible economic MOAT: the ring floods
+    A(145.84, '64da8189', 'cobalt', z=(1.0, 1.15), gain=1.15),                              # relax: the vault gate swings shut
+    Wn(146.96, (662, 312, 300), (540, 330, 620), lift=1.3),                                 # this a grave -> the glass cracks
     # ---------------- VI  HOW YOU SAVE ----------------
-    Wn(147.92, (362, 382, 360), (342, 392, 320), lift=1.35),                                # the glass cracks
-    A(149.02, '69209186', 'ruby', z=(1.0, 1.25), cell=22, crack=0.1),                       # how you save
-    A(150.44, '88b6baf2', 'cobalt', z=(1.0, 1.1), cell=22, crack=0.15, ov=dict(kind='shadow', glints=[151.20])),
-    A(151.20, '8d13b8fc', 'gold', z=(1.2, 1.4), off=4, cell=22, crack=0.15),                # $
+    A(149.02, '69209186', 'ruby', z=(1.0, 1.25), crack=0.1),                                # how you save
+    A(150.44, '88b6baf2', 'cobalt', z=(1.0, 1.1), crack=0.15, ov=dict(kind='shadow', glints=[151.20])),
+    A(151.20, '8d13b8fc', 'gold', z=(1.2, 1.4), off=4, crack=0.15),                         # $
     K(152.06, 'palm', pal='gold', k0=0.7, k1=1.0, close=1.0),                               # old
-    A(152.80, 'd799093a', 'violet', z=(1.2, 1.4), off=3, cell=22, crack=0.2),
-    A(153.54, 'd7f5da90', 'cobalt', z=(1.0, 1.2), cell=22, crack=0.2),                      # market crash
-    A(154.34, '97cda27d', 'ruby', z=(1.0, 1.2), off=4, cell=22, crack=0.25),
+    A(152.80, 'd799093a', 'violet', z=(1.2, 1.4), off=3, crack=0.2),
+    A(153.54, 'd7f5da90', 'cobalt', z=(1.0, 1.2), crack=0.2),                               # market crash
+    A(154.34, '97cda27d', 'ruby', z=(1.0, 1.2), off=4, crack=0.25),
     K(155.70, 'burner', pal='ruby', clicks=[155.70, 156.02, 156.24], heat=0.85, turn0=0.4, tilt=0.0,
       b0=(280, 820, 1120, 1260), b1=(250, 760, 1150, 1260)),                                 # household cold
     K(156.56, 'frog', pal='ruby', h0=0.70, h1=0.92, b0=(140, 160, 860, 900), b1=(240, 240, 760, 700)),
-    A(157.94, '32d6cbbc', 'gold', z=(1.0, 1.15), cell=22, crack=0.25),                      # applauded  $
-    K(159.40, 'lens', pal='violet', expr='flare', b0=(200, 250, 800, 1150), b1=(250, 300, 750, 620),
-      flares=[160.06, 160.52], over=dict(flare=0.0)),                                       # financial saint
+    A(157.94, '32d6cbbc', 'gold', z=(1.0, 1.15), crack=0.25),                               # applauded  $
+    K(159.40, 'lens', pal='violet', expr='flare', b0=(160, 220, 840, 1180), b1=(220, 260, 780, 1040),
+      flares=[160.06, 160.52], over=dict(flare=0.0, yaw=0.40, roll=0.11, low=0.95, brow_up=30)),   # financial saint
     Wn(160.52, *HALO, lift=1.2),
     Wn(161.44, (236, 452, 330), (250, 440, 300), lift=1.45),                                # the poor man
-    A(162.94, '16746242', 'night', z=(1.0, 1.2), cell=22, crack=0.3),                       # dinner
-    A(164.18, '0fa14077', 'cobalt', z=(1.0, 1.15), cell=22, crack=0.3, ov=dict(kind='shadow', glints=[164.70])),
-    A(165.24, '684c2166', 'gold', z=(1.0, 1.2), cell=22, crack=0.3),                        # billionaire  $
-    A(166.64, '05242181', 'ruby', z=(1.0, 1.25), cell=22),                                  # refuses dessert
-    A(167.14, '8ffeee5d', 'ruby', z=(1.0, 1.2), cell=22, crack=0.35),                       # mansion table  $
+    A(162.94, '16746242', 'night', z=(1.0, 1.2), crack=0.3),                                # dinner
+    A(164.18, '0fa14077', 'cobalt', z=(1.0, 1.15), crack=0.3, ov=dict(kind='shadow', glints=[164.70])),
+    A(165.24, '684c2166', 'gold', z=(1.0, 1.2), crack=0.3),                                 # billionaire  $
+    A(166.64, '05242181', 'ruby', z=(1.0, 1.25)),                                           # refuses dessert
+    A(167.14, '8ffeee5d', 'ruby', z=(1.0, 1.2), crack=0.35),                                # mansion table  $
     K(168.36, 'lens', pal='gold', expr='gold', b0=(220, 250, 780, 900), b1=(260, 300, 740, 560), flares=[168.64]),
-    Wn(169.76, (360, 385, 640), (360, 380, 560), lift=1.5),                                # same empty plate
-    X(171.20, 'SAME EMPTY\nPLATE', pal='gold', size=190, rev=0.6),
+    X(169.76, 'SAME EMPTY\nPLATE', pal='gold', size=190, rev=0.6),                          # REPAIR: on the words
+    Wn(170.90, (480, 370, 300), (470, 300, 860), pillars=1, lift=1.5),                      # the twin in the blaze, pull out to both
     K(172.68, 'frog', pal='ruby', h0=0.95, h1=1.0, b0=(200, 200, 800, 780), b1=(260, 260, 740, 640)),
     K(174.12, 'stroke', pal='violet', heat=1.0),                                            # that's how you save
     # ---------------- VII  THE LITTLE HOUSE ----------------
     K(175.46, 'sink', pal='cobalt'),
-    A(177.60, 'f79b2427', 'night', z=(1.0, 1.4), cell=26),                                  # the drain
-    A(178.82, '7346d01a', 'cobalt', z=(1.0, 1.15), cell=26),
-    A(180.18, '2f6a257f', 'amber', z=(1.0, 1.1), cell=26),                                  # this'll work
-    A(182.02, '1f05d828', 'emerald', z=(1.0, 1.15), cell=26),                               # that house
+    A(177.60, 'f79b2427', 'night', z=(1.0, 1.4)),                                           # the drain
+    A(178.82, '7346d01a', 'cobalt', z=(1.0, 1.15)),
+    A(180.18, '2f6a257f', 'amber', z=(1.0, 1.1)),                                           # this'll work
+    A(182.02, '1f05d828', 'emerald', z=(1.0, 1.15)),                                        # that house
     K(183.28, 'house', pal='night', b0=(-300, -260, 1360, 1180), b1=(-700, -560, 1760, 1480)),  # every documentary
-    A(184.70, '6f6a75a7', 'amber', z=(1.0, 1.15), off=8, cell=26),                          # not the railroads
-    A(185.96, '85675fa1', 'cobalt', z=(1.0, 1.15), cell=26),                                # not the utilities
-    A(187.02, '0fa14077', 'emerald', z=(1.0, 1.2), off=4, cell=24),                         # not the factories
-    A(188.14, 'c511aae4', 'gold', z=(1.0, 1.25), off=6, cell=26),                           # concentration
-    A(189.30, 'f036a407', 'violet', z=(1.2, 1.0), off=8, cell=26),
-    A(190.34, '325aa49a', 'cobalt', z=(1.0, 1.15), cell=26),                                # (yacht)  $
+    A(184.70, '6f6a75a7', 'amber', z=(1.0, 1.15), off=3.5),                                 # not the railroads
+    A(185.96, 'aac9c303', 'cobalt', z=(1.0, 1.15)),                                         # REPAIR: not the utilities: spillway gates
+    A(187.02, '0fa14077', 'emerald', z=(1.0, 1.2), off=4),                                  # not the factories (full frame now)
+    A(188.14, 'c511aae4', 'gold', z=(1.0, 1.25), off=6),                                    # concentration
+    A(189.30, 'f036a407', 'violet', z=(1.2, 1.0), off=8),
+    A(190.34, '325aa49a', 'cobalt', z=(1.0, 1.15)),                                         # (yacht)  $
     K(191.86, 'house', pal='night', n0=0.3, n1=0.6, l0=0.0, l1=1.0, b0=(-200, -200, 1260, 1120), b1=(160, 80, 900, 800)),  # just the little house
-    A(193.84, 'ec168197', 'gold', z=(1.0, 1.2), cell=28),                                   # the Roman Empire
+    A(193.84, 'ec168197', 'gold', z=(1.0, 1.2)),                                            # the Roman Empire
     K(195.50, 'back', pal='amber', b0=(150, 250, 850, 1000), b1=(250, 330, 750, 850), turn=0.3),   # reasonably priced
     K(197.20, 'house', pal='night', n0=0.6, n1=1.0, l0=1.0, l1=0.15, b0=(160, 80, 900, 800), b1=(-300, -300, 1360, 1180)),
-    Wn(198.50, (480, 220, 420), (480, 240, 560), lift=1.2),
-    Wn(199.80, (480, 250, 700), (480, 250, 900), pillars=1, lift=1.2),                      # the light fails
-    Wn(202.90, (480, 255, 900), (480, 262, 960), pillars=1, lift=1.2),
+    Wn(198.45, (480, 300, 960), (480, 268, 820), pillars=1, lift=1.3),                      # REPAIR: the last light, whole
+    K(200.95, 'chair', pal='amber'),                                                        # the empty chair, while the moon goes
+    Wn(202.90, (480, 214, 640), (480, 122, 240), lift=1.35),                                # push in as the panels fail; the lenses last
 ]
 
 
@@ -774,12 +907,28 @@ def shot_key(i):
 
 
 # ============================================================ arc render ====
+# REPAIR: the glass on the archive varies by act (it read as one filter preset):
+#   I fine-ish church glass, II the barrage in thin-leaded shards, III monumental Tekle pieces
+#   with heavy cames, IV mid, V tight office-grid shards, VI breaking, VII big quiet panes.
+ACT_GLASS = [(0.0, 50, 1.0), (30.70, 40, 0.6), (59.10, 96, 2.2), (82.80, 60, 1.3),
+             (119.40, 38, 0.8), (147.90, 44, 1.0), (175.40, 74, 1.6)]
+
+
+def arc_glass(p, t):
+    cell, lw = 50, 1.0
+    for a, c, l in ACT_GLASS:
+        if t >= a - 0.3:
+            cell, lw = c, l
+    return p.get('cellpx', cell), p.get('lw', lw)
+
+
 def arc_frames(p, f0, f1, t_cut):
     n = f1 - f0
     off = p.get('off', 0.0)
     speed = p.get('speed', 1.0)
     frames = read_frames(p['id'], int(off * FPS), n, speed)
-    L = lattice(p.get('seed', int(p['id'][:6], 16) % 997), p.get('cell', 32) + 16)
+    cell, lw = arc_glass(p, f0 / FPS)
+    L = lattice(p.get('seed', int(p['id'][:6], 16) % 997), cell, lw)
     z0, z1 = p.get('z', (1.0, 1.1))
     (cx0, cy0), (cx1, cy1) = p.get('c', ((0.5, 0.5), (0.5, 0.5)))
     # levels fixed per shot (measured from the clip) so the light does not pump frame to frame
@@ -870,9 +1019,14 @@ def main():
     ids = sorted({p['id'] for _, k, p in SHOTS if k == 'arc'})
     for cid in ids + ['creek']:
         fetch(cid)
-    for s, c in {(p.get('seed', int(p['id'][:6], 16) % 997), p.get('cell', 32) + 16) if k == 'arc' else (p.get('seed', 7), p.get('cell', 34))
-                 for _, k, p in SHOTS if k in ('arc', 'cast')}:
-        lattice(s, c)
+    lats = set()
+    for i, (_, k, p) in enumerate(SHOTS):
+        if k == 'arc':
+            lats.add((p.get('seed', int(p['id'][:6], 16) % 997),) + arc_glass(p, cf[i] / FPS))
+        elif k == 'cast':
+            lats.add((p.get('seed', 7), p.get('cell', 34), 1.0))
+    for a in lats:
+        lattice(*a)
     todo = [i for i in range(len(SHOTS)) if not os.path.exists(os.path.join(SEG, f'{i:03d}_{shot_key(i)}.mp4'))]
     todo.sort(key=lambda i: -(cf[i + 1] - cf[i]) * (3 if SHOTS[i][1] == 'win' else 1))
     print(f'{len(SHOTS)} shots, {len(todo)} to render', flush=True)
@@ -966,7 +1120,7 @@ def ledger():
                                           why=e.get('why'), used=[]))
         r['used'].append(dict(film_in=round(cf[i] / FPS, 3), film_out=round(cf[i + 1] / FPS, 3),
                               src_in=round(a, 2), src_out=round(a + n / FPS * p.get('speed', 1.0), 2),
-                              treatment=f"leaded glass, palette {p['pal']}, cell {p.get('cell', 32) + 16}px"
+                              treatment=f"leaded glass, palette {p['pal']}, cell {arc_glass(p, cf[i] / FPS)[0]}px, lead x{arc_glass(p, cf[i] / FPS)[1]}"
                                         + (f", Reiniger overlay: {p['ov']['kind']}" if 'ov' in p else '')
                                         + (', breaking' if p.get('crack') else '')))
     rows['creek'] = dict(id=CREEK['id'], url=CREEK['url'], page=CREEK['page'], title=CREEK['title'], year=CREEK['year'],

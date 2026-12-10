@@ -207,7 +207,7 @@ A('d2ed8576', 0.5, 77.620, 1.0, (1.02, 1.10))                                   
 A('36819db7', 0.9, 78.670, 1.0, (1.10, 1.18), (.45, .6))                                 # a hand turns the burner up (archive)
 A('5a8ed43b', 0.0, 79.950, 1.0, (1.02, 1.10))                                            # time clock punch
 A('c511aae4', 5.6, 80.830, 1.0, (1.00, 1.08))                                            # freight across the plains (BNSF)
-A('edfe5b00', 1.0, 81.430, 1.0, (1.02, 1.10))                                            # marching batteries (Duracell's category)
+A('edfe5b00', 0.3, 81.430, 0.7, (1.02, 1.10))                                            # marching batteries (Duracell's category)
 K('burner', 82.900, turn=(0.25, 0.45), notch=(83.75,))                                   # HIS hand turns the burner a notch
 A('10c52146', 1.0, 84.380, 1.0, (1.00, 1.08))                                            # chocolates packed by hand (See's category)
 A('8fc42ff9', 0.3, 85.430, 1.0, (1.10, 1.0))                                             # DRINK Coca-Cola (red survives)
