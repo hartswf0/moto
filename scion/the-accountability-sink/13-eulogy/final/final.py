@@ -211,7 +211,7 @@ EDL_NOM = [
     # ---- ACT IV  THE BOIL (one-beat cutting) ----------------------------------------------------
     (84.87, '6e3fa731', dict()),
     (85.61, 'a43e2358', dict()),
-    (86.33, '35524093', dict(fx=('profile',))),                 # HIT: in profile he leans in over the flames, the lens white
+    (86.33, '35524093', dict(fx=('profile',), z=(1.07, 1.11))),                 # HIT: in profile he leans in over the flames, the lens white
     (87.80, '4bc92290', dict()),
     (88.17, 'ed6c2a94', dict()),
     (88.54, 'c3557b98', dict()),
@@ -451,6 +451,11 @@ def fx_profile(img, t, tt):
     import cv2
     C = _cast()
     parts = [p for p in C.oracle_profile(t, 'watch', tilt=0.18) if not p.name.startswith(('fly', 'strand', 'comb'))]
+    for p in parts:   # the white fringe stays round the back of the skull, never a knob on top of it
+        if p.name == 'hair_back':
+            g = [np.asarray(q, np.float64).copy() for q in (p.geom if isinstance(p.geom, list) else [p.geom])]
+            for q in g: q[:, 1] = np.maximum(q[:, 1], 236.0)
+            p.geom = g if isinstance(p.geom, list) else g[0]
     s = H / 820.0
     view = (s, W * 0.47 - 725 * s, 34 - 122 * s)
     col, al = _layer(parts, view, t, {'rim_light': 3.2})
