@@ -821,14 +821,16 @@ def build():
             ('cast', dict(kind='lid', heat0=0.3, heat1=0.4)),
             ('cast', dict(kind='shadow', grow0=0.0, growk=0.6, glint=0.8)),
             ('arc', dict(k='7d284657', o=1.0, z=1.0)),
-            ('oracle', dict(expr='watch', kw=dict(low=1.0, menace=1.0), beatflare=0.0, box=(220, 230, 780, 1000), box1=(260, 260, 740, 820))),
+            ('oracle', dict(expr='watch', kw=dict(low=1.0, menace=1.0, brow_up=38), beatflare=0.0, box=(220, 230, 780, 1000), box1=(260, 260, 740, 820),
+                            rot=-7, shift=(150, 30))),
             ('cast', dict(kind='burner', turn0=0.45, ons=ons, push=0.1)),
             ('cast', dict(kind='can', style='cutout')),
             ('arc', dict(k='408b1444', o=1.0, z=1.0)),
             ('cast', dict(kind='frog', heat0=0.4, heat1=0.55, style='line', push=0.35)),
             ('arc', dict(k='eb89b8cc', o=5.0, z=1.0)),
             ('cast', dict(kind='palm')),
-            ('oracle', dict(expr='sly', kw=dict(low=0.9, menace=1.0, lens='gold'), beatflare=0.7, box=(200, 220, 800, 900), box1=(230, 280, 770, 620))),
+            ('oracle', dict(expr='sly', kw=dict(low=1.0, menace=1.0, lens='gold', brow_up=40), beatflare=0.7, box=(200, 220, 800, 900), box1=(230, 280, 770, 620),
+                            rot=8, shift=(-160, 30))),
             ('cast', dict(kind='shadow', grow0=0.5, growk=0.5, glint=1.0))]
     for i in range(len(seg) - 1):
         kd, q = plan[i % len(plan)]
@@ -879,8 +881,8 @@ def build():
     seg = cutpoints(t_pf1, t_max, 0.4, 1.0, 0.35)
     for i in range(len(seg) - 1):
         add(seg[i], seg[i + 1], 'split', A, ks=[mc(), wc()])
-    add(t_max, snap(72.5), 'oracle', A, expr='oracle', kw=dict(low=1.0, menace=1.0, lens='ticker'), beatflare=1.0,
-        box=(200, 250, 800, 1150), box1=(240, 280, 760, 700))
+    add(t_max, snap(72.5), 'oracle', A, expr='oracle', kw=dict(low=1.0, menace=1.0, lens='ticker', brow_up=40), beatflare=1.0,
+        box=(200, 250, 800, 1150), box1=(300, 290, 780, 700), rot=-6, rot1=-4, shift=(140, 40))
     FLASHES.append((t_max, 1.0))
     seg = cutpoints(snap(72.5), t_w2, 0.38, 0.9, 0.35)
     plan = [lambda i: ('split', dict(ks=[wc(), mc()])),
@@ -1161,7 +1163,7 @@ def frame(i):
 def render_chunk(args):
     a, b, path = args
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'gray', '-s', f'{W}x{H}', '-r', str(FPS),
-                          '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-pix_fmt', 'yuv420p',
+                          '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '23', '-pix_fmt', 'yuv420p',
                           '-x264-params', 'keyint=48', path], stdin=subprocess.PIPE)
     for i in range(a, b):
         p.stdin.write(np.ascontiguousarray(frame(i)).tobytes())

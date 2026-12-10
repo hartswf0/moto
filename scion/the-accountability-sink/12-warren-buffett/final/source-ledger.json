@@ -3,6 +3,37 @@
  "note": "every archival clip used; in/out are seconds inside the downloaded clip file (clip_in/clip_out) and in the parent film (parent_in/out). Rights unverified.",
  "clips": [
   {
+   "id": "0519fdee-38d6-5e75-8eb6-4024ec7681dd",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/55d2e672-342b-50ad-9645-e257bcdccb47/v4-conditional-luna-1/clips/0519fdee-38d6-5e75-8eb6-4024ec7681dd.mp4",
+   "page": "https://www.movingimagearchive.com/sources/belmont-historical-society-presents-roger-hagopian-55d2e672",
+   "title": "Belmont Historical Society Presents Roger Hagopian",
+   "year": 2019,
+   "clip_in_parent": 2158.22,
+   "resolution": "640x480",
+   "library_window": [
+    2158.22,
+    2167.9
+   ],
+   "caricature_checked": null,
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "uses": [
+    {
+     "clip_in": 2.0,
+     "clip_out": 2.98,
+     "parent_in": 2160.22,
+     "parent_out": 2161.2,
+     "where": "IV 65.48-66.46 arc"
+    },
+    {
+     "clip_in": 4.0,
+     "clip_out": 4.57,
+     "parent_in": 2162.22,
+     "parent_out": 2162.79,
+     "where": "IV 87.13-87.70 arc"
+    }
+   ]
+  },
+  {
    "id": "061ce367-426a-5753-ad39-afa573e7c2ed",
    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/automotive-service/clips/0000503103-0000510744.mp4",
    "page": "https://www.movingimagearchive.com/sources/automotive-service",
@@ -33,10 +64,10 @@
     },
     {
      "clip_in": 4.0,
-     "clip_out": 4.6,
+     "clip_out": 4.37,
      "parent_in": 507.1,
-     "parent_out": 507.7,
-     "where": "IV 74.04-74.64 split"
+     "parent_out": 507.47,
+     "where": "IV 75.22-75.59 split"
     },
     {
      "clip_in": 4.0,
@@ -51,6 +82,13 @@
      "parent_in": 507.1,
      "parent_out": 508.7,
      "where": "IV 78.66-80.58 grid"
+    },
+    {
+     "clip_in": 4.0,
+     "clip_out": 4.38,
+     "parent_in": 507.1,
+     "parent_out": 507.48,
+     "where": "IV 85.19-85.58 arc"
     }
    ]
   },
@@ -103,11 +141,11 @@
    "rights": "unverified (movingimagearchive.com clip); clear per use",
    "uses": [
     {
-     "clip_in": 1.0,
-     "clip_out": 1.2,
-     "parent_in": 530.76,
-     "parent_out": 530.96,
-     "where": "V insert"
+     "clip_in": 0.3,
+     "clip_out": 0.89,
+     "parent_in": 530.06,
+     "parent_out": 530.65,
+     "where": "III 40.59-41.18 arc"
     }
    ]
   },
@@ -136,6 +174,24 @@
    ]
   },
   {
+   "id": "182ffbfe-368a-5e6b-bc12-d5fc6f33c6df",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/9eb528d5-f4a5-53fe-b9f0-a72959d839d1/v4-conditional-luna-1/clips/182ffbfe-368a-5e6b-bc12-d5fc6f33c6df.mp4",
+   "title": "Berlin: Symphony of a Great City",
+   "year": null,
+   "clip_in_parent": 2205.75,
+   "resolution": "320x240",
+   "rights": "candidate, unchecked",
+   "uses": [
+    {
+     "clip_in": 0.3,
+     "clip_out": 0.78,
+     "parent_in": 2206.05,
+     "parent_out": 2206.53,
+     "where": "III 39.73-40.21 arc"
+    }
+   ]
+  },
+  {
    "id": "1dccd3c3-d89e-5245-93c5-9cc9926ee391",
    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/dordrecht/clips/0000133320-0000140280.mp4",
    "page": "https://www.movingimagearchive.com/sources/dordrecht",
@@ -151,6 +207,13 @@
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "uses": [
     {
+     "clip_in": 0.5,
+     "clip_out": 0.91,
+     "parent_in": 133.82,
+     "parent_out": 134.23,
+     "where": "IV 60.20-60.60 arc"
+    },
+    {
      "clip_in": 2.0,
      "clip_out": 3.6,
      "parent_in": 135.32,
@@ -163,6 +226,37 @@
      "parent_in": 135.32,
      "parent_out": 136.92,
      "where": "IV 78.66-80.58 grid"
+    },
+    {
+     "clip_in": 0.8,
+     "clip_out": 2.3,
+     "parent_in": 134.12,
+     "parent_out": 135.62,
+     "where": "V wall ground"
+    }
+   ]
+  },
+  {
+   "id": "1f856017-9bf6-5c6b-a93f-4918a43208c1",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/het-crematorium-westerveld/clips/0000050240-0000054680.mp4",
+   "page": "https://www.movingimagearchive.com/sources/het-crematorium-westerveld",
+   "title": "Het crematorium Westerveld",
+   "year": 1925,
+   "clip_in_parent": 50.24,
+   "resolution": "1438x1080",
+   "library_window": [
+    50.24,
+    54.68
+   ],
+   "caricature_checked": null,
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "uses": [
+    {
+     "clip_in": 0.5,
+     "clip_out": 1.32,
+     "parent_in": 50.74,
+     "parent_out": 51.56,
+     "where": "I 2.35-3.17 arc"
     }
    ]
   },
@@ -183,10 +277,10 @@
    "uses": [
     {
      "clip_in": 2.3,
-     "clip_out": 3.13,
+     "clip_out": 2.86,
      "parent_in": 82.25,
-     "parent_out": 83.08,
-     "where": "IV 67.66-68.49 split"
+     "parent_out": 82.81,
+     "where": "IV 68.87-69.43 split"
     },
     {
      "clip_in": 2.3,
@@ -209,10 +303,34 @@
    "uses": [
     {
      "clip_in": 0.3,
-     "clip_out": 0.5,
+     "clip_out": 0.66,
      "parent_in": 480.28,
-     "parent_out": 480.48,
-     "where": "III insert"
+     "parent_out": 480.64,
+     "where": "III 35.99-36.35 arc"
+    }
+   ]
+  },
+  {
+   "id": "2343b254-3fb9-5855-8cde-fa07b3a53c3d",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/onthulling-van-de-gijselaarsbank/clips/0000039320-0000063720.mp4",
+   "page": "https://www.movingimagearchive.com/sources/onthulling-van-de-gijselaarsbank",
+   "title": "Onthulling van de Gijselaarsbank",
+   "year": 1923,
+   "clip_in_parent": 39.32,
+   "resolution": "1440x1080",
+   "library_window": [
+    39.32,
+    53.47
+   ],
+   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "uses": [
+    {
+     "clip_in": 3.0,
+     "clip_out": 3.38,
+     "parent_in": 42.32,
+     "parent_out": 42.7,
+     "where": "II 21.36-21.75 arc"
     }
    ]
   },
@@ -243,39 +361,7 @@
      "clip_out": 0.58,
      "parent_in": 635.33,
      "parent_out": 635.71,
-     "where": "IV 85.19-85.58 arc"
-    }
-   ]
-  },
-  {
-   "id": "35e162d4-2605-5bdc-a89d-3261e4dde58e",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/stemmen-verkiezingen/clips/0000085680-0000107440.mp4",
-   "title": "Stemmen verkiezingen",
-   "year": 1922,
-   "clip_in_parent": 85.68,
-   "resolution": "1440x1080",
-   "rights": "candidate, unchecked",
-   "uses": [
-    {
-     "clip_in": 0.2,
-     "clip_out": 0.64,
-     "parent_in": 85.88,
-     "parent_out": 86.32,
-     "where": "III 31.30-31.74 arc"
-    },
-    {
-     "clip_in": 0.2,
-     "clip_out": 0.9,
-     "parent_in": 85.88,
-     "parent_out": 86.58,
-     "where": "III 41.74-42.44 arc"
-    },
-    {
-     "clip_in": 0.6,
-     "clip_out": 0.8,
-     "parent_in": 86.28,
-     "parent_out": 86.48,
-     "where": "V insert"
+     "where": "IV 89.05-89.43 split"
     }
    ]
   },
@@ -290,10 +376,17 @@
    "uses": [
     {
      "clip_in": 0.5,
-     "clip_out": 1.64,
+     "clip_out": 0.99,
      "parent_in": 1271.2,
-     "parent_out": 1272.34,
-     "where": "III 39.07-40.21 arc"
+     "parent_out": 1271.69,
+     "where": "III 34.82-35.31 arc"
+    },
+    {
+     "clip_in": 0.5,
+     "clip_out": 0.91,
+     "parent_in": 1271.2,
+     "parent_out": 1271.61,
+     "where": "III 38.66-39.07 arc"
     }
    ]
   },
@@ -333,10 +426,28 @@
    "uses": [
     {
      "clip_in": 0.2,
-     "clip_out": 0.4,
+     "clip_out": 0.56,
      "parent_in": 359.99,
-     "parent_out": 360.19,
-     "where": "V insert"
+     "parent_out": 360.35,
+     "where": "III 37.13-37.49 arc"
+    }
+   ]
+  },
+  {
+   "id": "40bc6ea3-71a5-55b5-a5d0-b23371d2f922",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/bfe29208-bb05-539c-8d6a-9b57829243c8/v3-ffmpeg-openclip-1/clips/40bc6ea3-71a5-55b5-a5d0-b23371d2f922.mp4",
+   "title": "Photography",
+   "year": 1946,
+   "clip_in_parent": 361.628,
+   "resolution": "320x240",
+   "rights": "candidate, unchecked",
+   "uses": [
+    {
+     "clip_in": 4.3,
+     "clip_out": 4.87,
+     "parent_in": 365.93,
+     "parent_out": 366.5,
+     "where": "III 33.48-34.05 arc"
     }
    ]
   },
@@ -357,10 +468,10 @@
    "uses": [
     {
      "clip_in": 2.0,
-     "clip_out": 2.6,
+     "clip_out": 2.37,
      "parent_in": 464.66,
-     "parent_out": 465.26,
-     "where": "IV 74.04-74.64 split"
+     "parent_out": 465.03,
+     "where": "IV 75.22-75.59 split"
     },
     {
      "clip_in": 2.0,
@@ -464,10 +575,10 @@
     },
     {
      "clip_in": 1.0,
-     "clip_out": 1.39,
+     "clip_out": 1.38,
      "parent_in": 252.62,
-     "parent_out": 253.01,
-     "where": "IV 86.74-87.13 split"
+     "parent_out": 253.0,
+     "where": "IV 89.05-89.43 split"
     }
    ]
   },
@@ -495,10 +606,80 @@
     },
     {
      "clip_in": 3.0,
+     "clip_out": 3.58,
+     "parent_in": 18.68,
+     "parent_out": 19.26,
+     "where": "IV 74.64-75.22 arc"
+    },
+    {
+     "clip_in": 3.0,
      "clip_out": 4.6,
      "parent_in": 18.68,
      "parent_out": 20.28,
      "where": "IV 78.66-80.58 grid"
+    },
+    {
+     "clip_in": 3.0,
+     "clip_out": 3.25,
+     "parent_in": 18.68,
+     "parent_out": 18.93,
+     "where": "V insert"
+    },
+    {
+     "clip_in": 1.0,
+     "clip_out": 2.5,
+     "parent_in": 16.68,
+     "parent_out": 18.18,
+     "where": "V wall ground"
+    }
+   ]
+  },
+  {
+   "id": "50c3bced-403b-5ec8-af0c-60a3f3c1f9b4",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/brandkastenfabriek-de-haas/clips/0000071600-0000095000.mp4",
+   "page": "https://www.movingimagearchive.com/sources/brandkastenfabriek-de-haas",
+   "title": "Brandkastenfabriek De Haas",
+   "year": 1926,
+   "clip_in_parent": 71.6,
+   "resolution": "1920x1080",
+   "library_window": [
+    83.3,
+    95.0
+   ],
+   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "uses": [
+    {
+     "clip_in": 14.7,
+     "clip_out": 16.2,
+     "parent_in": 86.3,
+     "parent_out": 87.8,
+     "where": "V wall ground"
+    }
+   ]
+  },
+  {
+   "id": "52e4af85-a238-5d16-9708-9c8b4c3f50bd",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/bfe29208-bb05-539c-8d6a-9b57829243c8/v3-ffmpeg-openclip-1/clips/52e4af85-a238-5d16-9708-9c8b4c3f50bd.mp4",
+   "title": "Photography",
+   "year": 1946,
+   "clip_in_parent": 200.267,
+   "resolution": "320x240",
+   "rights": "candidate, unchecked",
+   "uses": [
+    {
+     "clip_in": 2.0,
+     "clip_out": 2.42,
+     "parent_in": 202.27,
+     "parent_out": 202.69,
+     "where": "III 36.35-36.77 arc"
+    },
+    {
+     "clip_in": 3.3,
+     "clip_out": 4.0,
+     "parent_in": 203.57,
+     "parent_out": 204.27,
+     "where": "III 41.74-42.44 arc"
     }
    ]
   },
@@ -554,13 +735,6 @@
      "parent_in": 74.04,
      "parent_out": 75.64,
      "where": "IV 78.66-80.58 grid"
-    },
-    {
-     "clip_in": 1.0,
-     "clip_out": 1.38,
-     "parent_in": 74.04,
-     "parent_out": 74.42,
-     "where": "IV 89.05-89.43 split"
     }
    ]
   },
@@ -592,6 +766,37 @@
      "parent_in": 1207.97,
      "parent_out": 1208.32,
      "where": "IV 88.29-88.64 arc"
+    }
+   ]
+  },
+  {
+   "id": "64da8189-0526-51cb-a051-e25ea6d42174",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/brandkastenfabriek-de-haas/clips/0000098440-0000136427.mp4",
+   "page": "https://www.movingimagearchive.com/sources/brandkastenfabriek-de-haas",
+   "title": "Brandkastenfabriek De Haas",
+   "year": 1926,
+   "clip_in_parent": 98.44,
+   "resolution": "1920x1080",
+   "library_window": [
+    128.07,
+    136.43
+   ],
+   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "uses": [
+    {
+     "clip_in": 30.63,
+     "clip_out": 31.2,
+     "parent_in": 129.07,
+     "parent_out": 129.64,
+     "where": "IV 58.67-59.23 arc"
+    },
+    {
+     "clip_in": 31.63,
+     "clip_out": 33.13,
+     "parent_in": 130.07,
+     "parent_out": 131.57,
+     "where": "V wall ground"
     }
    ]
   },
@@ -636,13 +841,6 @@
    "uses": [
     {
      "clip_in": 0.2,
-     "clip_out": 0.77,
-     "parent_in": 270.87,
-     "parent_out": 271.44,
-     "where": "IV 58.67-59.23 arc"
-    },
-    {
-     "clip_in": 0.2,
      "clip_out": 1.16,
      "parent_in": 270.87,
      "parent_out": 271.83,
@@ -654,13 +852,6 @@
      "parent_in": 270.87,
      "parent_out": 272.47,
      "where": "IV 75.59-77.13 grid"
-    },
-    {
-     "clip_in": 0.5,
-     "clip_out": 0.7,
-     "parent_in": 271.17,
-     "parent_out": 271.37,
-     "where": "V insert"
     }
    ]
   },
@@ -723,6 +914,20 @@
      "parent_in": 87.58,
      "parent_out": 89.18,
      "where": "IV 78.66-80.58 grid"
+    },
+    {
+     "clip_in": 4.5,
+     "clip_out": 4.75,
+     "parent_in": 87.58,
+     "parent_out": 87.83,
+     "where": "V insert"
+    },
+    {
+     "clip_in": 4.0,
+     "clip_out": 5.5,
+     "parent_in": 87.08,
+     "parent_out": 88.58,
+     "where": "V wall ground"
     }
    ]
   },
@@ -757,10 +962,10 @@
     },
     {
      "clip_in": 0.3,
-     "clip_out": 0.69,
+     "clip_out": 0.68,
      "parent_in": 241.91,
-     "parent_out": 242.3,
-     "where": "IV 86.74-87.13 split"
+     "parent_out": 242.29,
+     "where": "IV 89.05-89.43 split"
     }
    ]
   },
@@ -816,13 +1021,30 @@
      "parent_in": 180.55,
      "parent_out": 182.15,
      "where": "IV 78.66-80.58 grid"
-    },
+    }
+   ]
+  },
+  {
+   "id": "7a6ff37f-4c18-57eb-bf86-ce9e2601c989",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/door-to-heaven-the/clips/0000286987-0000292559.mp4",
+   "page": "https://www.movingimagearchive.com/sources/door-to-heaven-the",
+   "title": "Door to Heaven, The",
+   "year": 1941,
+   "clip_in_parent": 286.99,
+   "resolution": "640x480",
+   "library_window": [
+    286.99,
+    292.56
+   ],
+   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "uses": [
     {
-     "clip_in": 0.5,
-     "clip_out": 0.88,
-     "parent_in": 180.55,
-     "parent_out": 180.93,
-     "where": "IV 89.05-89.43 split"
+     "clip_in": 0.2,
+     "clip_out": 0.76,
+     "parent_in": 287.19,
+     "parent_out": 287.75,
+     "where": "IV 57.34-57.90 arc"
     }
    ]
   },
@@ -917,10 +1139,10 @@
    "uses": [
     {
      "clip_in": 2.0,
-     "clip_out": 3.25,
+     "clip_out": 2.63,
      "parent_in": 2.0,
-     "parent_out": 3.25,
-     "where": "III 34.05-35.31 arc"
+     "parent_out": 2.63,
+     "where": "III 32.32-32.95 arc"
     }
    ]
   },
@@ -962,10 +1184,10 @@
     },
     {
      "clip_in": 3.88,
-     "clip_out": 4.26,
+     "clip_out": 4.27,
      "parent_in": 245.69,
-     "parent_out": 246.07,
-     "where": "IV 84.81-85.19 split"
+     "parent_out": 246.08,
+     "where": "IV 86.74-87.13 split"
     }
    ]
   },
@@ -992,18 +1214,18 @@
      "where": "IV 63.29-65.48 grid"
     },
     {
-     "clip_in": 25.16,
-     "clip_out": 25.74,
-     "parent_in": 529.7,
-     "parent_out": 530.28,
-     "where": "IV 74.64-75.22 arc"
-    },
-    {
      "clip_in": 24.14,
      "clip_out": 25.74,
      "parent_in": 528.68,
      "parent_out": 530.28,
      "where": "IV 78.66-80.58 grid"
+    },
+    {
+     "clip_in": 25.36,
+     "clip_out": 25.74,
+     "parent_in": 529.9,
+     "parent_out": 530.28,
+     "where": "IV 84.81-85.19 split"
     }
    ]
   },
@@ -1049,13 +1271,6 @@
      "parent_in": 152.12,
      "parent_out": 153.72,
      "where": "IV 78.66-80.58 grid"
-    },
-    {
-     "clip_in": 3.0,
-     "clip_out": 3.57,
-     "parent_in": 152.12,
-     "parent_out": 152.69,
-     "where": "IV 87.13-87.70 arc"
     }
    ]
   },
@@ -1082,11 +1297,11 @@
      "where": "IV 63.29-65.48 grid"
     },
     {
-     "clip_in": 31.95,
+     "clip_in": 31.74,
      "clip_out": 32.51,
-     "parent_in": 193.7,
+     "parent_in": 193.49,
      "parent_out": 194.26,
-     "where": "IV 70.41-70.97 split"
+     "where": "IV 72.50-73.27 split"
     },
     {
      "clip_in": 30.91,
@@ -1125,6 +1340,13 @@
      "parent_in": 1120.58,
      "parent_out": 1122.18,
      "where": "IV 75.59-77.13 grid"
+    },
+    {
+     "clip_in": 2.5,
+     "clip_out": 2.75,
+     "parent_in": 1120.58,
+     "parent_out": 1120.83,
+     "where": "V insert"
     }
    ]
   },
@@ -1169,48 +1391,17 @@
    "uses": [
     {
      "clip_in": 0.3,
-     "clip_out": 0.71,
-     "parent_in": 263.56,
-     "parent_out": 263.97,
-     "where": "IV 60.20-60.60 arc"
-    },
-    {
-     "clip_in": 0.3,
-     "clip_out": 0.67,
-     "parent_in": 263.56,
-     "parent_out": 263.93,
-     "where": "IV 75.22-75.59 split"
-    },
-    {
-     "clip_in": 0.3,
      "clip_out": 1.9,
      "parent_in": 263.56,
      "parent_out": 265.16,
      "where": "IV 75.59-77.13 grid"
-    }
-   ]
-  },
-  {
-   "id": "95873538-739b-5b36-857b-09df34eb242f",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/don-t-talk-to-strangers/clips/0000100934-0000124291.mp4",
-   "page": "https://www.movingimagearchive.com/sources/don-t-talk-to-strangers",
-   "title": "Don't Talk to Strangers",
-   "year": null,
-   "clip_in_parent": 100.93,
-   "resolution": "640x480",
-   "library_window": [
-    104.15,
-    113.78
-   ],
-   "caricature_checked": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
-   "rights": "unverified - public-domain-leaning archive; clear per use",
-   "uses": [
+    },
     {
-     "clip_in": 5.22,
-     "clip_out": 5.6,
-     "parent_in": 106.15,
-     "parent_out": 106.53,
-     "where": "II 21.36-21.75 arc"
+     "clip_in": 0.3,
+     "clip_out": 0.68,
+     "parent_in": 263.56,
+     "parent_out": 263.94,
+     "where": "IV 84.81-85.19 split"
     }
    ]
   },
@@ -1231,17 +1422,10 @@
    "uses": [
     {
      "clip_in": 6.0,
-     "clip_out": 6.98,
+     "clip_out": 6.56,
      "parent_in": 436.2,
-     "parent_out": 437.18,
-     "where": "IV 65.48-66.46 arc"
-    },
-    {
-     "clip_in": 6.0,
-     "clip_out": 6.99,
-     "parent_in": 436.2,
-     "parent_out": 437.19,
-     "where": "IV 69.43-70.41 split"
+     "parent_out": 436.76,
+     "where": "IV 70.41-70.97 split"
     },
     {
      "clip_in": 6.0,
@@ -1269,10 +1453,10 @@
    "uses": [
     {
      "clip_in": 1.0,
-     "clip_out": 1.77,
+     "clip_out": 1.6,
      "parent_in": 347.08,
-     "parent_out": 347.85,
-     "where": "IV 72.50-73.27 split"
+     "parent_out": 347.68,
+     "where": "IV 74.04-74.64 split"
     },
     {
      "clip_in": 1.0,
@@ -1352,10 +1536,10 @@
     },
     {
      "clip_in": 1.0,
-     "clip_out": 1.38,
+     "clip_out": 1.39,
      "parent_in": 740.74,
-     "parent_out": 741.12,
-     "where": "IV 84.81-85.19 split"
+     "parent_out": 741.13,
+     "where": "IV 86.74-87.13 split"
     }
    ]
   },
@@ -1480,13 +1664,6 @@
      "parent_in": 227.19,
      "parent_out": 228.79,
      "where": "IV 78.66-80.58 grid"
-    },
-    {
-     "clip_in": 0.3,
-     "clip_out": 0.68,
-     "parent_in": 227.19,
-     "parent_out": 227.57,
-     "where": "IV 89.05-89.43 split"
     }
    ]
   },
@@ -1579,13 +1756,6 @@
    "uses": [
     {
      "clip_in": 0.2,
-     "clip_out": 0.76,
-     "parent_in": 255.79,
-     "parent_out": 256.35,
-     "where": "IV 57.34-57.90 arc"
-    },
-    {
-     "clip_in": 0.2,
      "clip_out": 1.8,
      "parent_in": 255.79,
      "parent_out": 257.39,
@@ -1593,10 +1763,10 @@
     },
     {
      "clip_in": 0.2,
-     "clip_out": 0.58,
+     "clip_out": 0.59,
      "parent_in": 255.79,
-     "parent_out": 256.17,
-     "where": "IV 84.81-85.19 split"
+     "parent_out": 256.18,
+     "where": "IV 86.74-87.13 split"
     }
    ]
   },
@@ -1669,10 +1839,10 @@
     },
     {
      "clip_in": 2.5,
-     "clip_out": 3.44,
+     "clip_out": 3.49,
      "parent_in": 734.47,
-     "parent_out": 735.41,
-     "where": "IV 68.49-69.43 split"
+     "parent_out": 735.46,
+     "where": "IV 69.43-70.41 split"
     },
     {
      "clip_in": 2.5,
@@ -1732,13 +1902,6 @@
      "parent_in": 327.56,
      "parent_out": 329.16,
      "where": "IV 78.66-80.58 grid"
-    },
-    {
-     "clip_in": 0.5,
-     "clip_out": 0.89,
-     "parent_in": 327.56,
-     "parent_out": 327.95,
-     "where": "IV 86.74-87.13 split"
     }
    ]
   },
@@ -1766,10 +1929,10 @@
     },
     {
      "clip_in": 1.0,
-     "clip_out": 1.56,
+     "clip_out": 1.77,
      "parent_in": 540.27,
-     "parent_out": 540.83,
-     "where": "IV 70.41-70.97 split"
+     "parent_out": 541.04,
+     "where": "IV 72.50-73.27 split"
     },
     {
      "clip_in": 1.0,
@@ -1818,10 +1981,10 @@
     },
     {
      "clip_in": 1.0,
-     "clip_out": 1.99,
+     "clip_out": 1.56,
      "parent_in": 160.99,
-     "parent_out": 161.98,
-     "where": "IV 69.43-70.41 split"
+     "parent_out": 161.55,
+     "where": "IV 70.41-70.97 split"
     },
     {
      "clip_in": 1.0,
@@ -1863,17 +2026,17 @@
     },
     {
      "clip_in": 10.0,
-     "clip_out": 10.37,
-     "parent_in": 321.31,
-     "parent_out": 321.68,
-     "where": "IV 75.22-75.59 split"
-    },
-    {
-     "clip_in": 10.0,
      "clip_out": 11.6,
      "parent_in": 321.31,
      "parent_out": 322.91,
      "where": "IV 78.66-80.58 grid"
+    },
+    {
+     "clip_in": 10.0,
+     "clip_out": 10.38,
+     "parent_in": 321.31,
+     "parent_out": 321.69,
+     "where": "IV 84.81-85.19 split"
     }
    ]
   },
@@ -1901,10 +2064,31 @@
     },
     {
      "clip_in": 11.88,
+     "clip_out": 13.09,
+     "parent_in": 1390.83,
+     "parent_out": 1392.04,
+     "where": "IV 67.66-68.87 letters"
+    },
+    {
+     "clip_in": 11.88,
      "clip_out": 13.48,
      "parent_in": 1390.83,
      "parent_out": 1392.43,
      "where": "IV 75.59-77.13 grid"
+    },
+    {
+     "clip_in": 11.88,
+     "clip_out": 12.13,
+     "parent_in": 1390.83,
+     "parent_out": 1391.08,
+     "where": "V insert"
+    },
+    {
+     "clip_in": 9.88,
+     "clip_out": 11.38,
+     "parent_in": 1388.83,
+     "parent_out": 1390.33,
+     "where": "V wall ground"
     }
    ]
   },
@@ -1963,10 +2147,10 @@
    "uses": [
     {
      "clip_in": 0.3,
-     "clip_out": 1.13,
+     "clip_out": 0.86,
      "parent_in": 742.24,
-     "parent_out": 743.07,
-     "where": "IV 67.66-68.49 split"
+     "parent_out": 742.8,
+     "where": "IV 68.87-69.43 split"
     },
     {
      "clip_in": 0.3,
@@ -2024,11 +2208,11 @@
      "where": "IV 63.29-65.48 grid"
     },
     {
-     "clip_in": 31.56,
+     "clip_in": 31.51,
      "clip_out": 32.5,
-     "parent_in": 918.02,
+     "parent_in": 917.97,
      "parent_out": 918.96,
-     "where": "IV 68.49-69.43 split"
+     "where": "IV 69.43-70.41 split"
     },
     {
      "clip_in": 30.9,
@@ -2056,10 +2240,10 @@
    "uses": [
     {
      "clip_in": 0.5,
-     "clip_out": 1.27,
+     "clip_out": 1.1,
      "parent_in": 231.7,
-     "parent_out": 232.47,
-     "where": "IV 72.50-73.27 split"
+     "parent_out": 232.3,
+     "where": "IV 74.04-74.64 split"
     },
     {
      "clip_in": 0.5,
@@ -2119,10 +2303,17 @@
    "uses": [
     {
      "clip_in": 0.4,
-     "clip_out": 1.03,
+     "clip_out": 0.84,
      "parent_in": 134.87,
-     "parent_out": 135.5,
-     "where": "III 32.32-32.95 arc"
+     "parent_out": 135.31,
+     "where": "III 31.30-31.74 arc"
+    },
+    {
+     "clip_in": 2.0,
+     "clip_out": 2.45,
+     "parent_in": 136.47,
+     "parent_out": 136.92,
+     "where": "III 37.49-37.94 arc"
     }
    ]
   },

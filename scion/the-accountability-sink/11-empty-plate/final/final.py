@@ -570,7 +570,7 @@ sh(68.94, "clip", k="3cd1694d", s=0.3, z=(1.10, 1.20))                          
 sh(69.57, "clip", k="cdf5aba3", s=7.8, z=(1.12, 1.22))
 sh(69.98, "clip", k="3a4a1687", s=1.6, z=(1.05, 1.15))                                    # "the chef prepared the dinner"
 sh(71.34, "clip", k="0d82cf5a", s=1.4, z=(1.08, 1.16))
-sh(72.20, "cast", c="oracle", expr="lean", lens="ticker", b0=(120, 120, 880, 1000), b1=(330, 250, 690, 560), low=1.0, yaw=0.4, roll=0.14, brow_up=38, flare=(72.55, 72.80), bg="teal", hl=1.8)  # "Warren owned the hut"
+sh(72.20, "cast", c="oracle", expr="lean", lens="ticker", b0=(230, 180, 790, 800), b1=(330, 250, 690, 560), low=1.0, yaw=0.4, roll=0.14, brow_up=38, flare=(72.55, 72.80), bg="teal", hl=1.8)  # "Warren owned the hut"
 sh(73.14, "clip", k="bb8901bc", s=1.0, z=(1.10, 1.20), px=(0, 5))                         # "everybody had a hand"
 sh(73.73, "clip", k="5c79cd36", s=1.2, z=(1.05, 1.15), px=(5, 6))
 sh(74.48, "clip", k="041452d6", s=0.3, z=(1.05, 1.14), px=(6, 6))
@@ -608,12 +608,12 @@ sh(96.13, "clip", k="933fd809", s=17.0, z=(1.15, 1.25), px=(0, 8))
 sh(96.93, "relay", src=[("1700deec", 12.0, "bw", "ketchup")], mode="image", target=("dd6054fd", 5.3), t1=97.85, fly=(0.3, 0.5),
    reveal=("dd6054fd", 5.3), zt=1.45, ft=(0.62, 0.5))                                     # the campaign is built from the workers' pixels
 sh(98.53, "clip", k="4cfa0101", s=1.0, ink="cherry", z=(1.05, 1.15))                      # "class warfare, all right"
-sh(99.32, "cast", c="oracle", expr="flare", b0=(150, 130, 850, 950), b1=(260, 200, 760, 700), low=1.0, brow_up=34, yaw=-0.35, roll=-0.1, lens="white", flare=(99.35, 100.14,), bg="ox", hl=1.6)
+sh(99.32, "cast", c="oracle", expr="flare", b0=(180, 150, 820, 880), b1=(300, 230, 720, 620), low=1.0, brow_up=34, yaw=-0.35, roll=-0.1, lens="white", flare=(99.35, 100.14,), bg="ox", hl=1.6)
 sh(100.53, "clip", k="c2a64396", s=3.5, ink="mint", z=(1.10, 1.20), px=(8, 10))          # "but it's my class"
 sh(101.33, "clip", k="2afc78a1", s=15.0, z=(1.10, 1.20))                                  # "the rich class"
 
 # ===== ACT V · STANDING OVATION (101.74 - 128.5): the scale goes vast; the choir; take away the workers
-sh(101.74, "cast", c="shadow2", g0=0.7, g1=1.0, t0=101.74, t1=103.92, t_stop=102.32, flare=(101.75,), n=7)   # "that's making war": the workers stop; his lenses drink them
+sh(101.74, "cast", c="shadow2", g0=0.7, g1=1.0, t0=101.74, t1=103.92, t_stop=102.32, flare=(), n=7)   # "that's making war": the workers stop; his lenses drink them
 sh(103.92, "clip", k="47af3fa7", s=20.0, ink="mustard", z=(1.10, 1.25))                   # silver ingots
 sh(104.66, "type", a="WE'RE WINNING", b="WE'RE WINNING", px=150, fill=[(104.66, "5b5fe38d", 2.5, 1.1)])
 sh(105.73, "cast", c="oracle", expr="gold", lens="gold", b0=(230, 250, 770, 600), b1=(300, 300, 700, 520), flare=(106.44, 107.26), bg="gold")  # "straight from the Oracle"
@@ -621,7 +621,7 @@ sh(107.52, "clip", k="86990282", s=21.5, z=(1.10, 1.25))                        
 sh(108.45, "clip", k="72581186", s=4.5, ink="mustard", z=(1.05, 1.20))                    # the palace staircase (HD)
 sh(109.82, "clip", k="799360eb", s=0.5, ink="cherry", z=(1.05, 1.20))                     # the rotunda
 sh(111.28, "clip", k="2afc78a1", s=18.4, z=(1.02, 1.22))                                  # "and they gave you": the Rotary ballroom, full scale
-sh(112.06, "clip", k="32d6cbbc", s=3.0, g="bw", ink="mustard", z=(1.05, 1.18))             # "a standing ovation": the banquet on its feet
+sh(112.06, "clip", k="32d6cbbc", s=3.0, g="bw", ink="teal", z=(1.05, 1.18))             # "a standing ovation": the banquet on its feet
 sh(112.80, "clip", k="88592cd3", s=0.2, ink="teal", z=(1.05, 1.15))
 sh(113.18, "clip", k="8654fdf2", s=1.2, g="bw", ink="cherry", z=(1.05, 1.18))             # the gentlemen raise their glasses (HD)
 sh(114.02, "cast", c="desk", pose="coke", bg="red", b1=(200, 80, 1720, 1000))             # he sips at the window, watching
