@@ -2,7 +2,7 @@
 import json, os, time, urllib.request, sys
 import numpy as np
 LIB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = f"{LIB}/out"; os.makedirs(OUT, exist_ok=True)
+OUT = f"{LIB}/out/motif"; os.makedirs(OUT, exist_ok=True)
 CACHE = "/home/user/cineosis-lab/lab/cache"
 Q = {
  "FROG": ["frog", "frog jumping", "frog in water", "frog in a pot", "toad", "tadpoles", "frog cartoon",
