@@ -428,7 +428,10 @@ def measure(mt=None):
         m['motion_test'] = dict(t0=mt['t0'], t1=mt['t1'], frames=mt['frames'],
                                 clock_in_view_frames=sum(1 for c in mt['camera'] if c.get('clock_in_view')))
         m['motion_test_pixels'] = pixel_checks()
-    json.dump(m, open(os.path.join(FILM, 'looks', 'measurements.json'), 'w'), indent=1)
+    mp = os.path.join(FILM, 'looks', 'measurements.json')
+    if not mt and os.path.exists(mp):   # --sheet: keep the last motion-test measurements
+        old = json.load(open(mp)); m.update({k: old[k] for k in ('motion_test', 'motion_test_pixels') if k in old})
+    json.dump(m, open(mp, 'w'), indent=1)
     return m
 
 def look_D_glow(t):

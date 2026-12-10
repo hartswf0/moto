@@ -24,44 +24,49 @@ RATE = 16.0
 
 
 @functools.lru_cache(maxsize=16)
-def slit(role, a, b, width=SW):
-    """Slit-scan: the centre scan line of every frame in [a,b], stacked (rows = time)."""
-    cmd = ['ffmpeg', '-v', 'error', '-ss', f'{a:.3f}', '-t', f'{b - a:.3f}', '-i', shot_path(role),
-           '-vf', f'scale={width}:-2,format=gray', '-f', 'rawvideo', '-']
-    raw = subprocess.run(cmd, capture_output=True, check=True).stdout
-    # infer height from size of one frame
+def clipframes(role, a, b, width=SW):
+    """All frames of the shot in [a,b] as gray (n, hh, width), earliest first."""
     probe = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries',
                             'stream=width,height', '-of', 'csv=p=0', shot_path(role)],
                            capture_output=True, text=True).stdout.strip().split(',')
     sw, sh = int(probe[0]), int(probe[1])
     hh = int(round(sh * width / sw / 2) * 2)
+    cmd = ['ffmpeg', '-v', 'error', '-ss', f'{a:.3f}', '-t', f'{b - a:.3f}', '-i', shot_path(role),
+           '-vf', f'scale={width}:{hh},format=gray', '-f', 'rawvideo', '-']
+    raw = subprocess.run(cmd, capture_output=True, check=True).stdout
     n = len(raw) // (width * hh)
     v = np.frombuffer(raw[:n * width * hh], np.uint8).reshape(n, hh, width).astype(np.float32) / 255
-    rows = v[:, int(hh * 0.55), :]                      # scan line just below centre
-    return rows[::-1].copy()                            # earliest frame at the bottom
+    m = int(hh * 0.04)
+    return v[:, m:hh - m, :]
 
 
-@functools.lru_cache(maxsize=8)
-def model_rows(cid, n=160):
-    """Schematic sediment for the model layers (explicitly drawn, not observed)."""
-    a = np.full((n, SW), 0.86, np.float32)
-    if cid == 'C5':     # ledger: horizontal rules + double column rules (a balance sheet in section)
-        a[::7, :] = 0.45
-        for x in (40, 52, 300, 312, 420, 432, 540, 552):
-            a[:, x] = 0.35
-    else:               # rail ties in section
-        for x in range(0, SW, 9):
-            a[:, x:x + 3] = 0.40
-        a[::23, :] = 0.55
-    return a
+def sweep(role, a, b, h):
+    """Sweeping-slit scan: band row j (top->bottom) is frame row j/h of the frame at time
+    a + (1 - j/h)(b - a).  The shot's time runs upward (earliest at the bottom of the band),
+    a static scene re-forms as a picture, anything that moves is sheared by time."""
+    v = clipframes(role, a, b)
+    n, fh, fw = v.shape
+    j = np.arange(h)
+    fr = ((1 - (j + 0.5) / h) * (n - 1)).astype(int)
+    rr = ((j + 0.5) / h * fh).astype(int).clip(0, fh - 1)
+    return v[fr, rr, :]
 
 
-def layer_rows(cid):
+def model_rows(cid, h):
+    """Schematic sediment for the model layers: the same engraved schematic as PL. V / VI,
+    swept like the shots.  Explicitly drawn, not observed."""
+    from look_a import _schematic
+    ink = _schematic(cid)
+    im = Image.fromarray(((1 - 0.8 * ink) * 255).astype(np.uint8)).resize((SW, max(2, h)), Image.BILINEAR)
+    return np.asarray(im, np.float32) / 255
+
+
+def layer_rows(cid, h=160):
     c = G.CTX[cid]
     if c['kind'] == 'model':
-        return model_rows(cid)
+        return model_rows(cid, h)
     a, b = c['seg']
-    return slit(c['shot'], a, b)
+    return sweep(c['shot'], a, b, max(2, h))
 
 
 def deposits(t):
@@ -85,7 +90,7 @@ def interface_wave(cid, x):
 def tone(rows, h, seed):
     """Map scan rows to a band of height h (rows = film time), sepia-toned sediment."""
     n = rows.shape[0]
-    idx = (np.arange(h)[::-1] * n / max(h, 1)).astype(int) % n
+    idx = (np.arange(h) * n / max(h, 1)).astype(int) % n
     band = rows[idx]
     rng = np.random.default_rng(seed)
     band = band * 0.85 + 0.15 * blur(rng.random(band.shape).astype(np.float32), 0.7)
@@ -124,7 +129,7 @@ def render(t):
         th.append(r / (1 + load / 320.0))
     total = sum(th)
     avail = BASE - TOP
-    sc = min(1.0, avail / max(total, 1))
+    sc = avail / max(total, 1)          # the section is framed to its own depth
     th = [x * sc for x in th]
     xs = np.arange(SW)
     y_bottom = np.full(SW, float(BASE))
@@ -138,7 +143,7 @@ def render(t):
         if h < 1:
             continue
         hh = int(math.ceil(yb.max() - yt.min())) + 2
-        rows = layer_rows(cid)
+        rows = layer_rows(cid, hh)
         tex = tone(rows, hh, G.CTX[cid]['k'])
         y0 = int(math.floor(yt.min()))
         if cid == lifting:
@@ -167,9 +172,9 @@ def render(t):
             d.rectangle([64, ym - 8, 68 + tw, ym + 8], fill=(24, 21, 19))
             d.text((66, ym - 8), tag, font=font(SERIF_I, 12), fill=(236, 220, 190))
     # the find in C1
-    if bands and bands[0][0] == 'C1':
+    if bands and bands[0][0] == 'C1' and bands[0][3] < 90:
         cid, yt, yb, h, ta = bands[0]
-        fs = 120 if len(bands) > 1 else 300
+        fs = 120
         f = house_find(fs)
         fx = SW // 2 - f.width // 2
         fy = int(np.mean(yb) - min(h, 300) / 2 - f.height / 2)
@@ -186,7 +191,7 @@ def render(t):
         cid = lifting
         r = [x for x in deps if x[0] == cid][0][1]
         hh = max(8, int(r * sc))
-        tex = to_img(tone(layer_rows(cid), hh, G.CTX[cid]['k']))
+        tex = to_img(tone(layer_rows(cid, hh), hh, G.CTX[cid]['k']))
         e = G.smooth(u)
         top_y = (bands[-1][1].min() if bands else TOP)
         tgt = node_pos(cid)
@@ -208,7 +213,7 @@ def render(t):
 
 def node_pos(cid):
     k = G.CTX[cid]['k']
-    return (110, 470 - (k - 1) * 66)
+    return (96, 470 - (k - 1) * 70)
 
 
 def matrix_panel(t):
@@ -230,8 +235,7 @@ def matrix_panel(t):
             continue
         x, y = node_pos(cid)
         model = c['kind'] == 'model'
-        rows = layer_rows(cid)
-        thumb = to_img(tone(rows, 40, c['k'])).resize((150, 40))
+        thumb = to_img(tone(layer_rows(cid, 40), 40, c['k'])).resize((150, 40))
         p.paste(thumb, (x - 75, y - 20))
         removed = cid in exc
         d.rectangle([x - 76, y - 21, x + 76, y + 21], outline=(30, 18, 12), width=1 if model else 3)
@@ -242,19 +246,20 @@ def matrix_panel(t):
         d.text((x - 72, y + 6), lab, font=font(MONO, 10), fill=(30, 18, 12))
         if removed:
             ta = [w for w in G.WINDOWS if w[2] == cid and w[3] < 0][0][0]
-            d.text((x - 72, y - 34), f"excavated {ta:.2f} s - kept", font=font(MONO, 10), fill=(150, 25, 20))
+            d.rectangle([x - 40, y - 19, x + 74, y - 5], fill=(150, 25, 20))
+            d.text((x - 37, y - 19), f"EXCAVATED {ta:.2f}", font=font(MONO, 10), fill=(255, 235, 215))
     # dated history column
-    d.text((206, 54), 'DATED', font=font(SERIF_B, 12), fill=(150, 25, 20))
+    d.text((206, 70), 'DATED', font=font(SERIF_B, 12), fill=(150, 25, 20))
     dated = [('C2', 'parable, c. AD 30-90'), ('C1', 'house, 1958')]
     for i, (cid, lab) in enumerate(dated):
         if cid not in M['nodes']:
             continue
-        y = 300 - i * 70
-        d.rectangle([200, y - 14, 350, y + 14], outline=(150, 25, 20), width=2)
+        y = 130 - i * 56 + 40
+        d.rectangle([200, y - 14, 352, y + 14], outline=(150, 25, 20), width=2)
         d.text((206, y - 7), f"{cid} {lab}", font=font(SERIF_I, 11), fill=(150, 25, 20))
     if 'C1' in M['nodes'] and 'C2' in M['nodes']:
-        d.line([(275, 286), (275, 244)], fill=(150, 25, 20), width=2)
-        d.text((200, 330), 'C1 above C2 by date;\nC2 above C1 as deposited.\nmerged -> cycle ' +
+        d.line([(275, 156), (275, 128)], fill=(150, 25, 20), width=2)
+        d.text((200, 196), 'C1 above C2 by date;\nC2 above C1 as deposited.\nmerged -> cycle ' +
                '>'.join(M['merged_cycle'] or []) + '\nkept as two histories', font=font(SERIF_I, 11), fill=(150, 25, 20))
     d.text((14, H - 22), f"observed order acyclic: {M['acyclic']}   transitive-reduced edges: {len(M['obs'])}",
            font=font(MONO, 9), fill=(30, 18, 12))
