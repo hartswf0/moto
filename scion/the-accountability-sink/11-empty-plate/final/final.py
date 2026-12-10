@@ -441,7 +441,7 @@ def sh(t, kind, **kw): L.append((t, kind, kw))
 # ===== ACT I · GRACE (0 - 36.88): the funeral banquet; who gets paid; the hand on the burner; PROFIT -> PROPHET
 sh(0.00, "clip", k="8ffeee5d", s=17.0, z=(1.32, 1.10), f=(0.5, 0.58))                      # "Dearly beloved": the table laid in red
 sh(1.73, "clip", k="408b1444", s=1.0, ink="cherry", z=(1.05, 1.15))                     # the empty chair at the head of the table
-sh(2.57, "clip", k="2afc78a1", s=7.8, z=(1.05, 1.16), f=(0.5, 0.5))                       # the banquet hall
+sh(2.57, "clip", k="2afc78a1", s=14.5, z=(1.05, 1.16), f=(0.5, 0.5))                       # the banquet hall
 sh(3.48, "cast", c="desk", pose="paper", bg="dusk", b1=(160, 60, 1760, 1000))             # "to celebrate a man": from behind, at the window
 sh(5.94, "clip", k="d2ed8576", s=1.0, ink="mustard", z=(1.10, 1.20), px=(0, 0))           # "paid when other people worked"
 sh(6.88, "clip", k="43c87583", s=2.0, z=(1.05, 1.18), f=(0.5, 0.55))                      # the counting room
@@ -459,7 +459,7 @@ sh(19.56, "type", a="PROFIT", b="PROPHET", px=250, t_m=20.55, dur_m=0.8,
 sh(21.73, "cast", c="oracle", expr="watch", low=1.0, brow_up=1.0, b0=(200, 200, 800, 1000), b1=(240, 260, 760, 860), flare=(22.51,), bg="ox")
 sh(23.20, "clip", k="14aa57e5", s=0.3, ink="plum", z=(1.05, 1.15))                        # a stout man in a bowler walks away (stand-in, from behind)
 sh(24.28, "clip", k="54555588", s=1.5, ink="teal", z=(1.10, 1.22))                        # at the wheel, from behind
-sh(25.24, "clip", k="1700deec", s=2.0, g="bw", ink="mint", z=(1.05, 1.15))                # "Hold on, my brother": the line
+sh(25.24, "clip", k="1700deec", s=6.0, g="bw", ink="mint", z=(1.05, 1.15))                # "Hold on, my brother": the line
 sh(27.33, "clip", k="3e0c591a", s=0.5, z=(1.10, 1.25))                                    # the product
 sh(28.08, "clip", k="10c52146", s=1.0, ink="cherry", z=(1.10, 1.25), f=(0.5, 0.6), px=(4, 7))   # "the workers made the product" (pixels appear)
 sh(28.73, "clip", k="4523e39a", s=4.6, z=(1.05, 1.18), px=(7, 8))                         # bottling line
@@ -472,17 +472,17 @@ sh(35.14, "clip", k="c20c3729", s=0.4, z=(1.10, 1.22))                          
 sh(35.99, "cast", c="sink", things=("coin", "coin", "frog"))                              # the drain
 
 # ===== ACT II · APPRECIATION (36.88 - 57.73): loud. Every worker is now pixels; they drain; the money gleams
-sh(36.88, "clip", k="0dcb05f1", s=12.0, g="bw", ink="tangerine", z=(1.05, 1.18), px=(10, 8))
-sh(38.53, "clip", k="d1a53bd9", s=0.3, ink="mustard", z=(1.05, 1.15), px=(8, 8))          # Graeber: the typing pool
+sh(36.88, "clip", k="0dcb05f1", s=12.0, g="bw", ink="tangerine", z=(1.05, 1.18), px=(16, 10))
+sh(38.53, "clip", k="d1a53bd9", s=0.3, ink="mustard", z=(1.05, 1.15), px=(12, 14))          # Graeber: the typing pool
 sh(39.73, "cast", c="shadow", g0=0.1, g1=0.75, flare=(40.94,), n=6)                       # his shadow on the wall over the workers
 sh(41.73, "clip", k="5a8ed43b", s=2.6, ink="ketchup", z=(1.25, 1.35), f=(0.5, 0.45), px=(8, 12))
 sh(42.49, "relay", src=[("c2a64396", 2.0, "bw", "mint")], mode="drain", t1=43.72, drain=(640, 700))   # "the less you get paid for it"
-sh(43.72, "clip", k="edb2bcbc", s=15.0, ink="mint", z=(1.10, 1.20), f=(0.5, 0.55), px=(6, 7))    # "the nurse saves a life"
-sh(44.93, "clip", k="5ad0e0ad", s=2.0, ink="mustard", z=(1.05, 1.15), px=(6, 8))          # "the teacher educates a nation"
-sh(46.51, "clip", k="8f42e3ed", s=3.0, ink="mustard", z=(1.10, 1.18), px=(8, 8))
+sh(43.72, "clip", k="edb2bcbc", s=15.0, ink="mint", z=(1.10, 1.20), f=(0.5, 0.55), px=(10, 12))    # "the nurse saves a life"
+sh(44.93, "clip", k="5ad0e0ad", s=2.0, ink="mustard", z=(1.05, 1.15), px=(10, 12))          # "the teacher educates a nation"
+sh(46.51, "clip", k="8f42e3ed", s=3.0, ink="mustard", z=(1.10, 1.18), px=(12, 16))
 sh(47.34, "relay", src=[("8f42e3ed", 3.8, "bw", "mustard")], mode="drain", t1=48.13, drain=(640, 700), fly=(0.3, 0.5))
-sh(48.13, "clip", k="56a9af80", s=1.0, z=(1.05, 1.18), px=(6, 6))                         # "the engineer builds a bridge"
-sh(49.33, "clip", k="0bf9bcec", s=2.0, z=(1.10, 1.22), px=(7, 9))
+sh(48.13, "clip", k="56a9af80", s=1.0, z=(1.05, 1.18), px=(10, 12))                         # "the engineer builds a bridge"
+sh(49.33, "clip", k="0bf9bcec", s=2.0, z=(1.10, 1.22), px=(12, 16))
 sh(50.13, "clip", k="db558592", s=8.0, ink="teal", z=(1.05, 1.18))                        # "Warren changes his financial designation": the vault
 sh(51.73, "clip", k="e5836bb8", s=6.6, z=(1.10, 1.25))                                    # $100 sheets
 sh(52.53, "clip", k="69209186", s=0.2, ink="mint", z=(1.10, 1.20), px=(8, 10))            # "everybody else gets a salary": the piggy bank
@@ -544,7 +544,7 @@ sh(94.92, "clip", k="d850addd", s=1.0, z=(1.05, 1.15))                          
 sh(95.33, "clip", k="e19c52da", s=4.0, z=(1.05, 1.12))                                    # refreshments card
 sh(95.73, "clip", k="cabde826", s=1.0, z=(1.05, 1.18))                                    # the spread
 sh(96.13, "clip", k="933fd809", s=17.0, z=(1.15, 1.25), px=(0, 8))
-sh(96.93, "relay", src=[("d2ed8576", 2.0, "auto", None)], mode="image", target=("dd6054fd", 5.3), t1=98.13,
+sh(96.93, "relay", src=[("1700deec", 12.0, "bw", "ketchup")], mode="image", target=("dd6054fd", 5.3), t1=98.13,
    reveal=("dd6054fd", 5.3), zt=1.45, ft=(0.62, 0.5))                                     # the campaign is built from the workers' pixels
 sh(98.53, "clip", k="4cfa0101", s=1.0, ink="cherry", z=(1.05, 1.15))                      # "class warfare, all right"
 sh(99.32, "cast", c="oracle", expr="watch", b0=(100, 100, 900, 1150), b1=(220, 220, 780, 820), low=1.0, brow_up=1.0, roll=-0.1, lens="white", flare=(100.14,), bg="ox")
@@ -554,7 +554,7 @@ sh(101.33, "clip", k="2afc78a1", s=15.0, z=(1.10, 1.20))                        
 # ===== ACT V · STANDING OVATION (101.74 - 128.5): the scale goes vast; the choir; take away the workers
 sh(101.74, "cast", c="shadow", g0=0.6, g1=1.0, flare=(102.75, 103.92), n=7)               # "that's making war"
 sh(103.92, "clip", k="47af3fa7", s=20.0, ink="mustard", z=(1.10, 1.25))                   # silver ingots
-sh(104.66, "type", a="WE'RE WINNING", b="WE'RE WINNING", px=150, fill=[(104.66, "8d13b8fc", 0.6, 1.1)])
+sh(104.66, "type", a="WE'RE WINNING", b="WE'RE WINNING", px=150, fill=[(104.66, "5b5fe38d", 2.5, 1.1)])
 sh(105.73, "cast", c="oracle", expr="gold", lens="gold", b0=(230, 250, 770, 600), b1=(300, 300, 700, 520), flare=(106.44, 107.26), bg="gold")  # "straight from the Oracle"
 sh(107.52, "clip", k="86990282", s=21.5, z=(1.10, 1.25))                                  # gilded ceiling
 sh(108.45, "clip", k="72581186", s=4.5, ink="mustard", z=(1.05, 1.20))                    # the palace staircase (HD)
@@ -573,9 +573,9 @@ sh(120.53, "clip", k="1dccd3c3", s=1.5, ink="tangerine", z=(1.05, 1.18))        
 sh(121.73, "clip", k="95873538", s=6.0, ink="cherry", z=(1.05, 1.15))                     # "your philosophy on every financial page"
 sh(122.53, "clip", k="8287cff3", s=2.5, z=(1.30, 1.50))
 sh(123.33, "cast", c="burner", k0=0.55, k1=0.95, heat=0.85, b0=C.BURNER_BOX, b1=(280, 760, 1120, 1260))   # he turns it up again
-sh(124.13, "relay", src=[("6f4290de", 0.3, "bw", "mustard")], mode="away", t1=125.74, order="centre")    # "take away the workers": the money leaves
-sh(125.74, "relay", src=[("0fa14077", 4.0, "bw", "ketchup")], mode="away", t1=126.93, order="random")    # the factories
-sh(126.93, "relay", src=[("7eab61be", 0.5, "auto", None)], mode="away", t1=128.53, order="centre", focus=(700, 300))  # the freight
+sh(124.13, "relay", src=[("6f4290de", 0.3, "bw", "mustard")], mode="away", t1=125.74, order="centre", hold=0.35)    # "take away the workers": the money leaves
+sh(125.74, "relay", src=[("0dcb05f1", 15.0, "bw", "ketchup")], mode="away", t1=126.93, order="random", hold=0.3)    # the factories
+sh(126.93, "relay", src=[("7eab61be", 0.5, "auto", None)], mode="away", t1=128.53, order="centre", focus=(700, 300), hold=0.35)  # the freight
 
 # ===== CODA · WHAT DOES THE ORACLE MANUFACTURE? (128.53 - 144.85)
 sh(128.53, "cast", c="chair")                                                             # the empty chair, still rocking
@@ -681,7 +681,7 @@ def render_relay(t0, t1, kw, ts):
             target = meat
         else:
             target = Clip(tg[0], tg[1], 0.2).graded(0, kw.get("zt", 1.10), *kw.get("ft", (0.5, 0.5)))
-    R = Relay(src, t0 + 0.04, kw["t1"], mode=mode, target=target, region=kw.get("region"), drain=kw.get("drain", (640, 650)),
+    R = Relay(src, t0 + kw.get("hold", 0.04), kw["t1"], mode=mode, target=target, region=kw.get("region"), drain=kw.get("drain", (640, 650)),
               fly=kw.get("fly", (0.45, 0.75)), order=kw.get("order", "near"), focus=kw.get("focus"))
     out = []
     for t in ts:

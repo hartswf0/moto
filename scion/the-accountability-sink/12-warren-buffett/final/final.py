@@ -244,14 +244,12 @@ def glyph(word, w, h, pad=0.05):
     out[p:p + g.size[1], x0:x0 + g.size[0]] = np.asarray(g, np.float32) / 255
     return out
 
-def word_mask(word, box):
+def word_mask(word, box, s=1.0, c=(W / 2, H / 2)):
+    """word stretched into box, then scaled by s about c (bounded memory at any scale)."""
     x0, y0, x1, y1 = [int(round(v)) for v in box]
-    m = np.zeros((H, W), np.float32)
     g = glyph(word, x1 - x0, y1 - y0, 0.0)
-    xa, ya = max(x0, 0), max(y0, 0); xb, yb = min(x1, W), min(y1, H)
-    if xb > xa and yb > ya:
-        m[ya:yb, xa:xb] = g[ya - y0:yb - y0, xa - x0:xb - x0]
-    return m
+    M = np.array([[s, 0, (x0 - c[0]) * s + c[0]], [0, s, (y0 - c[1]) * s + c[1]]], np.float32)
+    return cv2.warpAffine(g, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=0)
 
 def slab(f, word, box, ink=0.04, paper=0.95, a=1.0):
     """a paper slab with the word in black ink (Scher wall brick)."""
@@ -556,10 +554,9 @@ def r_letters(t, tl, d, p):
     open_t = p.get('open', 0.45)
     s = 1.0 + (max(0.0, tl - open_t) / max(d - open_t, 0.1)) ** 2 * p.get('zoomk', 14) if tl > open_t else 1.0 + 0.03 * tl
     cx, cy = p.get('fx', W / 2), p.get('fy', H / 2)
-    bx = [(box[0] - cx) * s + cx, (box[1] - cy) * s + cy, (box[2] - cx) * s + cx, (box[3] - cy) * s + cy]
     if s > 30:
         return inner
-    m = word_mask(p['w'], bx)
+    m = word_mask(p['w'], box, s, (cx, cy))
     ground = p.get('ground', 0.94)
     return inner * m + ground * (1 - m)
 
@@ -1033,7 +1030,7 @@ def frame(i):
 def render_chunk(args):
     a, b, path = args
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'gray', '-s', f'{W}x{H}', '-r', str(FPS),
-                          '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-tune', 'grain', '-pix_fmt', 'yuv420p',
+                          '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '23', '-pix_fmt', 'yuv420p',
                           '-x264-params', 'keyint=48', path], stdin=subprocess.PIPE)
     for i in range(a, b):
         p.stdin.write(np.ascontiguousarray(frame(i)).tobytes())
