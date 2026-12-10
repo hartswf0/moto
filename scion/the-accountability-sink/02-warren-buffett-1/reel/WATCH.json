@@ -1,0 +1,33 @@
+{
+  "film": "02 Warren Buffett (1)",
+  "file": "reel/out/reel.mp4",
+  "duration_s": 56.77,
+  "watchable": true,
+  "loses_me_at_s": 22,
+  "verdict": "Strong open: saturated 1941 Kodachrome floats with weave and retell jumps feel like a music video, and the camel made of parade footage (40-50 s) is the best image in the reel. The middle sags. From about 17 s to 40 s the accumulated paper holes (about 30 or more) sit in fixed screen positions over every cut. They read as a static polka-dot overlay or screen damage, not as debt, and they hide the crowd and coin footage underneath, which is already soft. The coins (28-38 s) are muddy brown with heavy upscale blur. The ending needle is a small centred pill on a flat oxblood field. It is boxed in, and the camel is only visible inside the eye, so the hard cut lands on a vignette rather than a payoff.",
+  "problems": [
+    "0-6 s: visible macroblocking and smear on the first float shot (320x240 source upscaled 4x); it reads as a low-bitrate web rip at first frame.",
+    "8-11 s: the Canal Street wide is dark, blue and muddy.",
+    "~17-40 s: the tithe holes pile up as fixed-position cream rectangles over every shot. This is the most static element of the reel, and it occludes about 15-20% of the picture. It reads as random confetti, not payment.",
+    "28-38 s: the coin shots are muddy and low-contrast, and the B&W coin plate is overexposed and grainy.",
+    "40-50 s: the camel band has a solid black strip along the bottom of frame (about 15-20%), so the composition is letterboxed by the source.",
+    "47-50 s: a long pale peach sky with tiny camels along the bottom; the frame is mostly empty.",
+    "50-56.8 s: the needle ending is boxed in, a small rounded window on a flat dark ground. The camel is never seen half through the eye, which the BIBLE specifies for the hard cut."
+  ],
+  "breaches": [
+    "Rule 4 (archival rights): 'The Money Story' (2000), used for the colour coins, is almost certainly not public domain. Unknown is not permission, so it must be replaced before release.",
+    "Rule 4: all other sources (Krewe of Rex 1941 amateur film, 'Afghanistan' 1973, 'Wonderful World Part II', 'Golden Gate City') are labelled rights-unchecked in REEL.md. None is positively cleared, so the reel is not release-safe.",
+    "Minor rule 2 / private-individual risk: 'Afghanistan' (1973) shows working cameleers, and the 1941 Rex film shows parade riders and crowd. Nobody is singled out or satirised, so this is not a satire breach, but it should be noted in the rights check.",
+    "No breach found on: fabricated likeness (none, silhouettes only), fake documents or news (none), quotations (no on-screen text), altered song (the master is muxed and stream-copied, and the reel ends on a hard cut at the master's last sample, 214.738 s)."
+  ],
+  "fixes": [
+    "Make the holes travel with the image, not with the screen, or cap them. Let at most about 8 be visible at once (older ones heal or are covered by the next cut), so the parade stays legible from 17-40 s.",
+    "Make the debt readable: draw an unbroken path from each hole to a growing paper camel on screen (a token flies in and visibly lands and sticks), instead of a 0.33 s exit out of frame.",
+    "Replace 'The Money Story' coins with a cleared PD coin plate (for example a Prelinger or US-government mint film) and grade it brighter and more saturated to match the Kodachrome.",
+    "Cut or shorten the dark blue Canal Street wide (8-11 s) and the overexposed B&W coin plate; use another colour float shot on those onsets.",
+    "Reframe the camel shots to crop out the black ground band (scale about 1.2x and lift the horizon), or fill the band with parade footage too.",
+    "Ending: push in so the needle fills the frame vertically (eye about 60% of height). Show the camel's front half through the eye and its hump still outside the steel, widening the eye on each onset, so the hard cut lands mid-passage.",
+    "Use a better deblock and denoise before the upscale (or a smaller output frame with a film border) to remove the macroblocking at 0-6 s."
+  ],
+  "full_frames_checked": ["4 s", "20 s", "33 s", "52 s"]
+}

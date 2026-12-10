@@ -1,0 +1,43 @@
+{
+  "film": "01 The Oracle of Omaha",
+  "reel": "01-oracle-of-omaha/reel/out/reel.mp4",
+  "critic": "independent viewer-critic (no maker reasoning seen before judging the strip)",
+  "date": "2026-12-10",
+  "method": "2 fps 10x12 strip of the full 50.04 s, full-size frames at 3, 12, 24, 37, 44 s; scene-cut scan; volumedetect; BIBLE.md album rules; REEL.md archive table read after the visual verdict",
+  "watchable": true,
+  "loses_me_at_s": 23,
+  "verdict": "Keep watching, with one sag. The first 9 s cut fast and tactile (coins, dish rack, vault, grain, wheat), and the crawling copper engraving is a strong, distinctive texture. Then two holds that are nearly still pictures, the engraved house at about 10-15 s and the barn at about 22-28 s, sit in the same flat orange monochrome. The barn hold is where attention drops: at that size the hinge lifts do not read as plates swinging on pins, so it plays like a Ken Burns push, which is the film's own 'bland if'. The sepia-photo release with the car (30-37 s) wins me back, and the gold house-glyph scatter into the lattice, rail yard and pouring grain (38-50 s) is the best stretch. It ends hard on the cut with no fade, as required.",
+  "issues": {
+    "static_or_slide_like": [
+      "Engraved house, about 10-15 s (244.9-249.9 master): picture barely moves; the re-bites and light flashes are too subtle at viewing size.",
+      "Barn, about 22-28 s (257.1-263.0 master): longest stretch with no cut; reads as a still with a slow push."
+    ],
+    "muddy": [
+      "Grain-elevator and factory plates at about 15-20 s are dark brown on brown and hard to parse in one look.",
+      "38-41 s: the house-glyph scatter passes through a near-uniform speckle frame (about 39.5-40.5 s) that reads as noise, not houses.",
+      "Grain pour at about 46 s opens almost black for half a second on the strongest onset of the passage."
+    ],
+    "monotony": "First 30 s are one orange-copper grade with no tonal contrast between strata; the plates do not separate from one another.",
+    "diagram_or_boxed_in": "None. No UI, charts, labels or letterbox; the 'NYC' boxcar stencil is diegetic.",
+    "blank": "None. No black frames before the cut."
+  },
+  "breaches": [],
+  "rule_check": {
+    "likeness_of_real_person": "pass: no Buffett image, voice or silhouette; the hand in the dish rack and the distant car are anonymous.",
+    "fake_documents_or_news": "pass: no broadcast, obituary, letter or document mock-up.",
+    "identifiable_private_individuals_for_satire": "pass, with one caution: the 1931 'Boulder Dam' house is shown over '$31,500, purchased in 1958', which implies it is Buffett's house. It is a generic period house with no address or legible number, so it is acceptable as emblem; do not add any caption that names it.",
+    "unsourced_real_quotes": "pass: no on-screen text quoting anyone.",
+    "altered_song": "not contradicted: audio is 50.03 s AAC, peak -0.7 dB, cut on the last sample with no fade. I did not have the master to sample-compare; the maker should run a sample-exact null test of the excerpt against 234.900-284.955 s of the master.",
+    "release_blocker_not_breach": "Every archive item's rights are unchecked (REEL.md says so), and two items have no year. Under rule 4 ('unknown is not permission') the reel cannot be released until each has been checked."
+  },
+  "fixes": [
+    "Barn hold (257.1-263.0): make the hinge visible. Show a sliver of the plate edge and its pin, and let the barn plate rock or settle on the 259.338 accent (0.61). Or cut once inside the gap to a tighter barn detail and back. Either way, break the 6 s still.",
+    "House hold (244.9-249.9): make each re-bite on 245.66/246.63/248.12/249.02 a visible event: a hard hatch-angle flip plus a raking-light sweep of at least 30% brightness change, or a 2-3 frame plate jolt.",
+    "Give each stratum its own copper tone or patina (bright copper, verdigris, darker bronze, steel) so the deposited plates read as separate layers and the first 30 s are not one orange.",
+    "Lift the shadows on the elevator and factory plates (about +15% mid-tone) so they parse at a glance.",
+    "Grain cut at 281.281: start the grain already lit, with the gold column visible on the onset frame, and let the count build in brightness after it rather than fading up from black.",
+    "Scatter at about 39.5-40.5 s: keep glyph size larger, or hold the house silhouette longer, so the frame never collapses to uniform speckle.",
+    "Before release: clear rights for every archive row in REEL.md and run a sample-exact null test of the audio against the master."
+  ],
+  "summary": "Watchable 50 s reel. It has a distinctive crawling-copper look, a fast opening and a strong gold-glyph ending. Interest dips at about 23 s on the near-static barn hold, where the hinge mechanic does not read. Two still-like holds (house at 10-15 s and barn at 22-28 s), muddy dark plates at about 15-20 s, and a half-second dark open on the 46 s grain are the fixes. There are no BIBLE breaches. Rights are unchecked, which blocks release, and the audio needs a null test against the master."
+}

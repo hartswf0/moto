@@ -1,0 +1,31 @@
+{
+  "film": "07 The Charitable Trust",
+  "file": "07-charitable-trust/reel/out/reel.mp4",
+  "duration_s": 58.444,
+  "critic": "independent viewer-critic (did not read maker reasoning before watching; REEL.md read afterwards only for the rule check)",
+  "method": "ffmpeg fps=2 tile 10x12 strip + full-size frames at 5, 18, 33, 50 s; volumedetect (mean -15.2 dB, max -1.7 dB)",
+  "watchable": true,
+  "loses_me_at_s": 42,
+  "verdict": "The first ~33 s hold: real archive chairs and thrones in shifting grades (silver, sepia, colour, negative, gold) get eaten by fire, with fire and lava cut in on the hits. That is a strong music-video hook. But every burn ends with the same orange coil blob, and by the fourth or fifth print it reads as a repeated transition preset rather than an event. The Dutch intertitle at about 33-37 s works as a reveal. After it the reel is about 21 s of one soft, upscaled 320x240 coil (reel 37-58 s). The throne afterimages are too faint to register at viewing speed, so it plays as a screensaver. I drift at about 42 s.",
+  "issues": {
+    "diagram_or_slide": "No diagrams or UI. The intertitle holds about 4 s as a static card (acceptable: it is diegetic archive and the coil glows behind it).",
+    "blank": "Only the intended fade to black in the last ~1.5 s.",
+    "muddy": "The coil tail is soft and blown-out orange (upscaled 320x240). The crematorium room and flowered throne are washed out. From about 50 s the coil goes red-brown and murky well before the fade.",
+    "boxed_in": "No frames or panels. The burn holes have a hard glowing outline that reads as a sticker or cut-out matte laid over the footage rather than burning paper (clear in the frame at 18 s)."
+  },
+  "breaches": [
+    "No hard breach found. There is no Buffett likeness, no fabricated document or news (the crematorium intertitle is a genuine 1925 archival card), no quotation marks, and no burned-in lyrics. The audio is a straight excerpt of the master (23.104 s to the end). It is not altered, and the cut to black lands on the last sample.",
+    "To check (rule 2 / private individuals): the 'Tomorrow Always Comes' (1941) throne shots show two child actors who can be identified. They are not satirised, but in a satire video about a living person they sit next to the 'empty throne'. Confirm the film is public domain and consider cropping or replacing them.",
+    "To check (rule 4): rights are unchecked for all nine clips (Cineosis/movingimagearchive). The 'HAGHE-FILM' credit is visible on the intertitle. Positive PD clearance is needed before release; 'unknown is not permission'."
+  ],
+  "fixes": [
+    "Cut the coil-only tail from ~21 s to about 8-10 s of solo coil. Keep printing burning archive through the breakdown (more thrones, the unused 60bc215c furniture-refinishing clip), so the coil only takes over at 'I'm finna face it' and does not sit there for 20 s.",
+    "Make the throne afterimages in the tail strong: full-strength 3-5 frame flashes on the measured onsets, a different throne or chair each time, not faint ghosts. Or cross-cut the coil with the forge and lava every 2-3 s.",
+    "Vary what each burn reveals: use the second coil take, the forge, ash or the next print underneath instead of the identical coil, so the burn is not a repeated preset. Save the full coil reveal for the end.",
+    "Soften the burn-hole rim: thinner, broken, flickering edge; add char curl/lift and smoke; drop the uniform bright outline that makes it look like a matte sticker.",
+    "Grade the coil tail for contrast (deeper blacks, less clipped yellow) and add grain/shimmer to hide the 320x240 upscale. Hold brightness until the true fade at ~76 s instead of letting it go muddy red from ~50 s.",
+    "Crop or replace the child-actor throne shots, or document their clearance.",
+    "Consider the 0-23 s intro passage ('You cannot make a king. / You can only ask.') as the alternative. The lead's (nostalgia) conceit needs that voice, and this passage plays without it."
+  ],
+  "summary": "Strong, watchable opening of archive thrones burning to music. It loses me at ~42 s because the last ~21 s is one soft, upscaled coil and every earlier burn reveals the same coil blob. No rule breach; child actors and unchecked rights need clearance. Main fix: shorten the solo coil tail to ~8-10 s, vary the reveals, and make the afterimages strong."
+}

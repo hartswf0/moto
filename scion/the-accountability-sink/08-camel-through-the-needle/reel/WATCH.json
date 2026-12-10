@@ -1,0 +1,50 @@
+{
+  "film": "08-camel-through-the-needle",
+  "reel": "08-camel-through-the-needle/reel/out/reel.mp4",
+  "critic": "independent viewer-critic (did not see maker reasoning before watching)",
+  "duration_s": 49.4,
+  "watchable": true,
+  "loses_me_at_s": 44.5,
+  "verdict": "Keep watching. The needle-eye shots (about 10-15 s and 29-34 s) are the hook: a real camel trapped in a steel eye is a strong, wordless image, and the cut to the green vector camel at about 35 s is a good surprise. The first ~10 s (rotunda, library, coins) are handsome but obvious illustration, and the library shot is close to static. Attention drops in the last ~5 s: from about 44.3 s the frame is one small green dot on black, then pure black from about 47.3 s to 49.4 s. That is about 5 s of a near-empty frame, which reads as 'video over' before the audio ends.",
+  "per_section": [
+    {"t": "0-3", "shot": "rotunda ceiling, slow rotate", "note": "pretty, warm; fine opener"},
+    {"t": "3-5.5", "shot": "library stacks", "note": "near-static push, closest thing to a slide; weakest beat"},
+    {"t": "5.5-10.5", "shot": "B&W coins pour", "note": "good motion, slightly grey and muddy"},
+    {"t": "10.5-15", "shot": "needle eye 1, camel inside", "note": "strongest idea, but the camel inside is soft upscaled SD and it is a hard vertical frame-in-frame (boxed in by design)"},
+    {"t": "15-19", "shot": "hands at needle", "note": "soft and muddy flesh tones, hard to read what the hands are doing"},
+    {"t": "19-22", "shot": "1940 sewing-machine needle", "note": "dark but readable; good rhythmic stab"},
+    {"t": "22-25.5", "shot": "oscilloscope Lissajous", "note": "real footage but reads as an abstract screensaver; meaning is the most opaque here"},
+    {"t": "25.5-29", "shot": "colour coins, glints", "note": "lively"},
+    {"t": "29-34", "shot": "needle eye 2, camel head", "note": "pays off eye 1; same camel clip is noticeable"},
+    {"t": "34-35.5", "shot": "camel legs full frame", "note": "nice release"},
+    {"t": "35.5-43", "shot": "green vector camel grows, overfills tube", "note": "a striking register change; when overfilled (about 38-41 s) it breaks into line fragments and the camel stops reading"},
+    {"t": "43-44.5", "shot": "collapse to line then dot", "note": "CRT switch-off works"},
+    {"t": "44.5-49.4", "shot": "dot then black", "note": "about 5 s of near-blank frame; lose interest here"}
+  ],
+  "flags": {
+    "diagram_like": "Vector camel plus needle reads a little like a line diagram (a camel shape next to a tall rectangle with an oval), but it is animated, so this is acceptable",
+    "static_slide": "Library stacks at about 3-5.5 s is nearly static",
+    "blank": "About 44.5-49.4 s: a single dot, then black",
+    "muddy": "Hands at 15-19 s; the B&W coins and the eye-shot camel interior are soft",
+    "boxed_in": "Both eye shots confine the only sharp image to a narrow vertical capsule in the centre third of the frame. This is intentional, but the outer two-thirds is blurred dark mush for 9 s"
+  },
+  "breaches": [],
+  "rule_notes": [
+    "Likeness (rule 2): no breach. No Buffett or other real-person likeness; people appear only as hands and distant silhouettes.",
+    "Fake documents/news (rule 2): no breach. No broadcast, obituary or document staging seen.",
+    "Identifiable private individuals for satire: no breach. The hands are anonymous archival.",
+    "Quotations (rule 3): no breach. There is no on-screen text at all.",
+    "Altered song (rule 1): no audible evidence of alteration; the audio peaks at -0.5 dBFS and the tail is natural. The tape-slow effect is in the master, not added. Rule 1 says films cut to black on the last sample and 'none fades early'. Here the picture reaches black about 2 s before the end, over near-silence. The master is not altered, but the spirit of the rule is borderline.",
+    "Not a listed category, but rule 4 (rights) is open: The Money Story (2000) and Years of Grandeur (2007) are flagged in REEL.md as unlikely public domain. 'Unknown is not permission' means both must be replaced or cleared before release."
+  ],
+  "fixes": [
+    "Tail: keep the dot alive and pulsing (or let it drift slowly into the eye position) until about 0.3 s before the final sample, then hard-cut to black on the last sample per rule 1. This cuts the dead air from about 5 s to under 1 s.",
+    "Overfill (about 38-41 s): limit growth so that a recognisable camel silhouette (hump plus head) stays inside frame, or push the camera back as it grows, so it reads as a camel jamming the eye rather than as stray lines.",
+    "Library shot (3-5.5 s): replace it with footage that moves (a tracking shot along the stacks, or pages turning), or cut it to under 1.5 s and give the time to the coins.",
+    "Eye shots: fill the dead blurred surround with movement (caravan silhouettes crossing, heat shimmer, a slow rack of the needle). Alternatively, sharpen and denoise the interior camel, or use a higher-res source, so the one sharp area earns its centre-only framing.",
+    "Second eye shot: use a different camel clip, or the same caravan at a later moment, so the repetition does not read as reuse.",
+    "Hands (15-19 s): grade up the contrast and crop tighter on the needle and thread so the action reads; or swap in a sharper hand-threading clip.",
+    "Replace The Money Story (2000) and the Custom House (2007) footage with PD-marked equivalents (Prelinger coin and mint footage, a PD rotunda), then log the clearance in ARCHIVE-LEDGER.md."
+  ],
+  "summary": "Watchable and often striking. The needle-eye frame-in-frame and the switch to the green CRT camel carry it. The weakest stretches are the literal, near-static opening (library) and the last ~5 s of dot and black, where I lose interest at about 44.5 s. There are no likeness, fake-document, private-individual or quotation breaches. The rights for two post-2000 archive clips are unresolved, and the early fade to black sits uneasily with rule 1's cut-on-last-sample wording."
+}
