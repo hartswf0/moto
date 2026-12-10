@@ -115,13 +115,13 @@ def cuts():
 SHOTS = [
     dict(name='nave, wide push', a=(480, 250, 960), b=(480, 238, 780), pillars=1),
     dict(name='tilt up the icon: moat water -> robe -> halo', a=(480, 392, 250), b=(480, 118, 250)),
-    dict(name='after-lancet: moon down to the grave', a=(676, 118, 220), b=(664, 318, 260)),
+    dict(name='after-lancet: moon down to the grave', a=(650, 150, 330), b=(640, 300, 380)),
     dict(name='then-lancet: the barn', a=(236, 300, 250), b=(296, 288, 236)),
     dict(name='THE MOAT: poor man walks, offers, ring floods', a=(332, 322, 430), b=(400, 338, 300)),
     dict(name='pull back: the cut-off', a=(480, 236, 640), b=(480, 250, 900), pillars=1),
     dict(name='first pieces break (then-lancet foot + floor)', a=(362, 382, 360), b=(342, 392, 320)),
     dict(name='the foot of the window: fallen light, black moat', a=(318, 418, 440), b=(352, 414, 400)),
-    dict(name='the hoard, a push on every "saved"', a=(480, 262, 320), b=(480, 238, 236), punches=list(T.SAVED)),
+    dict(name='the hoard, a push on every "saved"', a=(480, 300, 340), b=(480, 214, 236), punches=list(T.SAVED)),
     dict(name='medium: the sides failing', a=(420, 262, 600), b=(446, 252, 540), pillars=1),
     dict(name='"financial saint": the halo', a=(480, 150, 300), b=(480, 112, 224)),
     dict(name='"cannot afford dinner": the floor twin', a=(236, 452, 330), b=(250, 452, 290)),
@@ -436,11 +436,11 @@ def render(t):
     yy, xx = np.mgrid[0:HO, 0:WO].astype(np.float32)
     vig = 1 - 0.38 * (((xx - WO / 2) / (WO / 2)) ** 2 * 0.6 + ((yy - HO / 2) / (HO / 2)) ** 2 * 0.5)
     img *= vig[..., None]
-    img = img / (1 + 0.35 * img)                 # soft shoulder: highlights roll off, not clip
-    img *= 1.30
+    img = img / (1 + 0.55 * img)                 # soft shoulder: highlights roll off, not clip
+    img *= 1.42
     rng = np.random.default_rng(int(t * 1000))
     gr = cv2.resize(rng.normal(0, 1, (HO // 2, WO // 2)).astype(np.float32), (WO, HO))
-    img += (0.010 + 0.02 * np.sqrt(np.clip(img.mean(2), 0, 1)))[..., None] * gr[..., None]
+    img += (0.006 + 0.012 * np.sqrt(np.clip(img.mean(2), 0, 1)))[..., None] * gr[..., None]
     img = np.clip(img, 0, 1) ** (1 / 1.12)
     return (img * 255 + 0.5).astype(np.uint8)
 

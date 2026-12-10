@@ -70,12 +70,11 @@ SRC = {  # key: (query, index in search results, source in-point s, seconds need
     'ceiling': ('cathedral ceiling painting', 0, 39.6, 3.2),     # Years of Grandeur (2007), Custom House rotunda murals
     'library': ('public library reading room books', 5, 0.0, 2.5),  # The National Library of Medicine (1963), stacks
     'coins':   ('coins pouring', 4, 0.0, 5.6),                    # Door to Heaven (1941), coins into a tray
-    'camel1':  ('camel caravan desert', 0, 20.6, 5.2),           # Wonderful World (Part II), sunset caravan, close
+    'camel1':  ('camel caravan desert', 0, 21.1, 6.2),           # Wonderful World (Part II), sunset caravan, close (both eye shots, 0.65x)
     'hands':   ('threading a needle close up', 5, 1.0, 4.0),      # A Fortune in Two Old Trunks (1951), hands only
     'sewing':  ('sewing machine needle close up', 7, 2.4, 3.2),   # Easy Does It (1940), machine needle
     'scope':   ('oscilloscope screen glowing trace', 1, 0.0, 2.9),  # Mobile Lab: Any Questions? (1974), Lissajous
     'coins2':  ('coins pouring', 2, 0.0, 4.0),                    # The Money Story (2000), coin glints
-    'camel2':  ('camel caravan desert', 0, 10.5, 5.2),           # Wonderful World (Part II), sunset caravan, long
     'legs':    ('camel caravan desert', 2, 16.2, 1.6),            # Afghanistan (1973), camel legs in dust
 }
 SW, SH = 1344, 756
@@ -97,10 +96,13 @@ def clip(key):
     return _CL[key]
 
 def frame_at(key, u):
-    F, _ = clip(key); n = len(F); k = int(u * FPS)
-    if k >= n:                         # ping-pong rather than freeze
-        p = 2 * (n - 1); k = k % p; k = p - k if k >= n else k
-    return np.asarray(F[k], np.float32) / 255
+    F, _ = clip(key); n = len(F); x = u * FPS
+    def idx(k):                        # ping-pong rather than freeze
+        p = 2 * (n - 1); k = k % p; return p - k if k >= n else k
+    k = int(x); f = x - k
+    a = np.asarray(F[idx(k)], np.float32) / 255
+    if f < .02: return a
+    return a * (1 - f) + np.asarray(F[idx(k + 1)], np.float32) / 255 * f   # frame blend for slow motion
 
 def move(img, z, px=0.0, py=0.0, rot=0.0):
     """camera: zoom z (1 = fill), pan in fractions of the source, small rotation (deg)."""
@@ -138,11 +140,12 @@ def shot(key, t, ts, te, z0, z1, p0=(0, 0), p1=(0, 0), r0=0.0, r1=0.0, speed=1.0
 # ---------------------------------------------------------------- the needle's eye (coevolution as a picture)
 _BRUSH = cv2.GaussianBlur(np.tile(_rng.normal(0, 1, (1, W)).astype(np.float32), (H, 1)), (0, 0), 1.2)
 
-def needle_eye(t, key, ts, te, cx, eye_a, eye_b, cam_z, cam_p, tilt, push):
+def needle_eye(t, key, ts, te, cx, eye_a, eye_b, cam_z, cam_p, tilt, push, tone=None, gamma=1.0, speed=1.0, off=0.0):
     """steel needle in macro; the eye is the only sharp window onto the camel footage.
     eye_a: eye half-width px, eye_b: eye half-height px, cam_z: footage zoom inside the eye."""
     u = t - ts
-    src = frame_at(key, u)
+    src = frame_at(key, off + u * speed)
+    if tone is not None: src = np.clip(src.mean(-1, keepdims=True) * np.asarray(tone, np.float32) * 1.15 - .04, 0, 1) ** gamma
     inside = move(src, cam_z, *cam_p)
     bg = cv2.GaussianBlur(move(src, cam_z * .8, cam_p[0], cam_p[1]), (0, 0), 18) * .30
     # coordinates in needle space (tilt + slow push)
@@ -193,7 +196,7 @@ class CRT:
         P, Cc = MU.camel_graph(g, phase); P, _ = MU.solve(P, Cc, 30)
         P = P / ch
         eye_h = (eh / ch) if not frozen else 1.0 + 1.0 / cam_h       # Sketchpad equality: eye = camel + 1 px
-        m = 0.0 if frozen else 9.0 * max(MU.growth_rate(G['t']), 0.0) * 1.4
+        m = 0.0 if frozen else 9.0 * max(MU.growth_rate(G['t']), 0.0) * .55
         nx = 1.30
         P = P + np.array([nx - .26 - P[:, 0].max(), 0])
         nc = np.array([nx, eye_h * .5 + .05])
@@ -270,9 +273,9 @@ def render_frame(t):
         return shot('coins', t, C['coins'], C['eye1'], 1.10, 1.55, (.0, .05), (.05, -.02), 0, -4, tone=(1.0, .86, .62), gain=1.15, gamma=1.15)
     if t < C['hands']:        # "Still doesn't fit.": the eye, narrow; at 191.197 the needle widens, the camel grows more
         st = ease((t - C['eye1b']) / .5)
-        return needle_eye(t, 'camel1', C['eye1'], C['hands'], cx=0,
+        return needle_eye(t, 'camel1', C['eye1'], C['hands'], cx=W * .5,
                           eye_a=70 + 18 * st + 4 * (t - C['eye1']), eye_b=H * .36,
-                          cam_z=1.55 + .45 * st + .05 * (t - C['eye1']), cam_p=(.06, .03),
+                          cam_z=1.55 + .45 * st + .05 * (t - C['eye1']), cam_p=(.06, .03), speed=.65,
                           tilt=2.5 - 1.2 * (t - C['eye1']) / 4.9, push=1.0 + .012 * (t - C['eye1']))
     if t < C['sewing']:       # "most intelligent investor, most disciplined possessor": hands at a needle
         return shot('hands', t, C['hands'], C['sewing'], 1.15, 1.40, (.02, 0), (-.02, .02), sat=.85, gain=1.05)
@@ -284,9 +287,9 @@ def render_frame(t):
         return shot('coins2', t, C['coins2'], C['eye2'], 1.10, 1.40, (-.03, 0), (.03, .02), gain=1.0)
     if t < C['legs']:         # "your financial biography has reached its inevitable ending": wider eye, bigger camel
         st = ease((t - C['eye2b']) / .5)
-        return needle_eye(t, 'camel2', C['eye2'], C['legs'], cx=W * .02,
+        return needle_eye(t, 'camel1', C['eye2'], C['legs'], cx=W * .52, speed=.62, off=.65 * (C['hands'] - C['eye1']),
                           eye_a=118 + 30 * st + 3 * (t - C['eye2']), eye_b=H * .40,
-                          cam_z=2.3 + .9 * st + .12 * (t - C['eye2']), cam_p=(-.02, -.06),
+                          cam_z=2.0 + .45 * st + .06 * (t - C['eye2']), cam_p=(-.04 - .055 * (t - C['eye2']), -.06),
                           tilt=-1.5 + .8 * (t - C['eye2']) / 5, push=1.03 + .015 * (t - C['eye2']))
     if t < C['crt']:          # the camel itself, full frame, striding
         return shot('legs', t, C['legs'], C['crt'], 1.15, 1.30, (0, .05), (.02, .05), tone=WARM, gain=1.25, lift=-.05, gamma=1.25)

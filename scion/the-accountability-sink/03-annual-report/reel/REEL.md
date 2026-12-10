@@ -1,7 +1,7 @@
 # 03 · The Oracle's Annual Report: reference reel
 
-* **File:** `out/reel.mp4`. 1280x720, 24 fps, 826 frames, **34.412 s**, 20.3 MB (x264 crf 23, AAC 160k; Revision 2). The audio is `.masters/03.ogg`, unaltered and muxed by `harness.write_reel`.
-* **Code:** `reel.py`. Run `python3 -I reel.py` (about 2.5 min on 4 processes with a warm cache). Use `--frames 0,279,...` to write probe stills.
+* **File:** `out/reel.mp4`. 1280x720, 24 fps, **34.412 s**, 21.5 MB (x264 crf 23, AAC 160k; Revision 3; 826 frames rendered, ffmpeg -shortest ends the file on the master's last sample). The audio is `.masters/03.ogg`, unaltered and muxed by `harness.write_reel`.
+* **Code:** `reel.py`. Run `python3 -I reel.py` (about 4.5 min on 4 processes with a warm cache). Use `--frames 0,279,...` to write probe stills.
 * **Strip:** `reel-strip.jpg` (2 fps, 8x9).
 * **Edit list:** `out/edl.json`.
 * **Onsets:** `out/onsets.json`. Measured with librosa: onset_strength/onset_detect at sr 22050, hop 256, on the full mix and on the HPSS percussive part. Slam attacks are taken where the percussive RMS first reaches half of the peak.
@@ -206,3 +206,129 @@ The best photographic alternative is the *Mental Hospital* close-up. It shows tw
   * No independent critic has watched it in real time.
   * The blue night and the amber footage are still two looks.
   * Rights are unchecked for every clip, including *Mental Hospital*.
+
+## Revision 3 (the patient plate removed; a non-patient resting hand)
+
+### Removed: *Mental Hospital* (1953), clip 4ffceaf3
+
+Revision 2's sleeper plate was an elderly **patient's** hands in a 1953 mental-hospital film. The album rules exclude patients and private individuals in vulnerable settings as material for satire, so it is gone: removed from `reel.py`, `out/clips/4ffceaf3.mp4` and its matte cache `out/cache/plate_v2.npz` deleted. No frame of it is in the reel.
+
+### The new plate ("you")
+
+| film | year | clip id | archive in–out (s) | file | what it is |
+|---|---|---|---|---|---|
+| *Hi Diddle Diddle* (studio feature comedy) | 1943 | 0f4dd907-3ad7-5e5c-905c-174711b8c7f6 (`sources/df507914-…/v4-conditional-luna-1/clips/0f4dd907-….mp4`) | 2035.32–2037.49 (film frames 1–50 used = 2.08 s; frame 0 is a dissolve in from a crowd, frames 51–52 are the next shot, a face) | 320x240, 23.976 fps; copied to `out/clips/0f4dd907.mp4` | A man's hand with a wedding ring, resting flat at the padded rail of a roulette/gaming table, a chip under the index fingertip. Hard key light, black background, felt below. Near-still: only the fingers' small settle. **Hands only**: no face, no identifiable person, nothing of Warren Buffett. Candidate, rights unchecked (archive.org carries the film with a public-domain mark). |
+
+Why this one: of everything found it is the only clean, still, well-lit, single adult hand in a neutral setting, and the four fingers are separately readable as a silhouette. It is not "a sleeper", it is "a resting hand at the table": a gambler's ringed hand on a chip, which suits the film's "made money in your sleep" at least as well. The weakness is resolution (see below).
+
+**Higher-res copy (not used):** archive.org item `HiDiddleDiddle` has a 614x480 h.264 (`HiDiddleDiddle1943.mp4`, same 4378.5 s runtime, so the same timecode). Its download host is blocked by this session's network policy, so it was not fetched. Swapping it in (same in-point, re-run GrabCut) would roughly double the plate's real resolution.
+
+### Searches (Revision 3)
+
+**Live, `sweep/harness.search()` against movingimagearchive.com** (cached in `out/live-extra.json` at the repo root), 23 queries. Top hits (id, title, year, in–out s):
+
+1. "a hand resting on a desk": 80348b14 *Working Together* 1951 307.4–310.4 (writing); a25c9237 *All My Babies* 1953 940.7; 4555453d *Uruguay* 1949 1015.2–1020.8 (hands signing on white paper); 07c53647 *Something New From Something Old* 1958.
+2. "an office worker's idle hand on the desk": b8d315b7 *Data Assessment…* 2003; *Court to Court* 2001/2004 (video, people at desks); f71b1a0d *Basic Typing* 1944.
+3. "a hand resting on a newspaper": 4763059e / 80361c36 *All My Babies* 1953; c87ef931 *Consumers Want to Know* 1960 (hands busy); dc1eff2c *Gardening* 1940 (leafing a catalogue).
+4. "hand on a train seat": 678067d7 *Master Hands* 1843.3; 105a3a6a *RCA Presentation* 1939; 6505bd1b *Ole' 23* 1980; b6055857 *Duck and Cover* 1951 (empty bus seats). No hand on a seat.
+5. "a hand resting on a table, close-up": 5726cc2b *Parks as Classrooms* 1994; 4ffceaf3 *Mental Hospital* (excluded); cc861810 *Everyday Courtesy* 1948; 228110dc *Care of the Skin* 1949; 0f4dd907 *Hi Diddle Diddle* 2035.3.
+6. "a hand on the arm of a chair": b77f3b4d *Master Hands* 1622.0; 08fbc2e5 *Have I Told You Lately…* 1958; 1fa901f9 *Great New Star* 1952.
+7. "a hand resting on a counter": only 2008 congressional-hearing video (*Energy in the Americas*).
+8. "a hand on a windowsill at night": 72be546d *Don't Talk to Strangers*; 3ed2b942 *Alaska's Silver Millions* 1936; b849fcbb *Bookkeeping and You* 1947.
+9. "close-up of a man's hand lying still on a desk": a25c9237 *All My Babies*; 4555453d *Uruguay*; 34c2d78d *Act Your Age* 1949 (holding an envelope).
+10. "fingers resting on a typewriter": *Basic Typing* 1944 (46eae582, 57bf76de, dd25363e: typing); a7ad169b / 17c994f6 *De Joodsche invalide* 1939 (an invalids' home: excluded).
+11. "a hand resting on a telephone": 0b0b3090 *Story Without End* 1950; c732ab2c *Town and the Telephone* 1950; 3f70f881 *Berlin: Symphony of a Great City*.
+12. "a hand on a tram seat": d32463af *Visibility and Communications* 2004; 6505bd1b *Ole' 23*; 33dc2d25 *De Joodsche invalide*.
+13. "hand with a ring resting on a desk": 7624ff26 *Wonder of Water* 1958 (colour, hand moving on wood); a25c9237; 235e4b0e *Uruguay* 1949 (a group of men).
+14. "businessman's hand on the desk, close-up": 61cd2e6d *Bookkeeping and Accounting* 1945 (writing); 576d08b9 *Astronauts…*.
+15. "a hand resting on a chair arm in a dark room": 678067d7 *Master Hands*; 756ba4f4 *Don't Be Afraid* 1953; 7c23c574 *Safety in Offices* 1944.
+16. "a man's hand on the armrest": 33dc2d25 *De Joodsche invalide*; 8bf9c17c *Evolution of the Oil Industry* 1934.
+17. "hand resting on a bar counter": 2b31fc5e *Vicious Circle* 1964; a0f34217 *What's It to You?* 1955.
+18. "close-up of a hand at rest on a white tablecloth": 050679bc *Don't Talk to Strangers*; 05d0d040 *The Inner City* 1958; f68ad20e *1965 Parade of Homes*.
+19. "a hand resting on an open book": d62b5465 *Coffee House Rendezvous* 1969; 144096d6 *The Children Must Learn* 1940.
+20. "a still hand on a dark background": 0870ef3a *Door to Heaven* 1941; cc861810; 7987f81b / 73c16614 *Master Hands*.
+21. "a man's hand with a wedding ring lying flat on a table": 7624ff26 *Wonder of Water*; e38dd00c *The Inner City* 1958; f3dd6a6c *Learning to Set Type* 1959.
+22. "hand resting on a railway compartment seat": b6055857 *Duck and Cover*; 33dc2d25; 105a3a6a.
+23. "fingers drumming on a desk": e2c4b48d *Friendship Seven* 1962; 4424efd0 *This is Coffee* 1961.
+
+**Offline, the Cineosis Lab CLIP index** (`cineosis-lab/lab/cache/corpus.json` + `emb.npy`, ViT-B-32 laion2b_s34b_b79k, queried the same way as `src/archive_search.py`), 24 queries:
+"close-up of a hand resting on a desk", "a man's hand resting on a table", "a hand at rest on the arm of a chair", "a hand resting on a newspaper", "a hand on a train seat", "an idle hand on an office desk", "a hand on a windowsill at night", "close-up of a relaxed hand, fingers spread, black and white film", "a hand lying still on a wooden table in low light", "a man's hand with a wedding ring resting on a desk", "a hand resting on a bar counter", "shadow of a hand on a wall", "a man's hand with a ring lying flat", "a hand lying flat on a table, fingers clearly visible, dramatic lighting", "a hand resting on a typewriter", "fingers drumming on a desk", "a hand on a chair arm, close-up, no face", "a businessman's hand on a desk at night", "a hand on the edge of a table in the dark", "an open palm lying face up", "a hand resting on a blanket in moonlight", "the shadow of a hand on a sheet", "a hand on a steering wheel at night", "a hand resting on a railing".
+
+*Hi Diddle Diddle* 0f4dd907 (2035.32–2037.49) and its sister shot d4a37e1b (1991.58–1993.58, the same set-up 44 s earlier) were the **#1 or #2 hit for 9 of the 24** (top score 0.368 for "a hand lying flat on a table, fingers clearly visible, dramatic lighting"). Other recurring top hits: 4ffceaf3 *Mental Hospital* (excluded), 9fe06489 / 228110dc *Care of the Skin* 1949 (640x480, but a child's hand: excluded), 3137838a / 24f30c1f *Master Hands* (workers), ea553edf *Victory Gardens* (hands peeling, moving), dc1eff2c *Gardening* 1940, b6055857 *Duck and Cover* (empty bus), c6628f12 *It Takes Everybody to Build This Land* 1951 (320x240, a hand sliding over bark, outdoors, moving), f9b96513 / cc0a746d *Taking the "X" out of X-Rays* (640x480: a hand's **shadow** on a white sheet, held by a real hand; the shadow fallback if needed).
+
+Candidate frames were looked at (contact sheets of thumbnails, then full clips decoded) before choosing.
+
+**Runners-up and why not:**
+* d4a37e1b *Hi Diddle Diddle* (same set-up, 2.0 s): the ring finger sits differently, so it cannot be cut into the same loop; 0f4dd907 has the cleaner finger gaps.
+* 4555453d *Uruguay* 1949 (320x240): two hands signing on white paper, moving all through.
+* 3e4b0f51 *Fashion's Favorite (Part II)* (320x240): fingers fiddling with a fastener on grey.
+* 7624ff26 *Wonder of Water* 1958 (colour, 320x240): a hand walking across wood.
+* f9b96513 *Taking the "X" out of X-Rays* (640x480): a hand's shadow on a sheet; kept as the shadow fallback, not needed.
+* Excluded on the rules: *Mental Hospital*, *De Joodsche invalide* (an invalids' home), *All My Babies* (childbirth, patients), *Care of the Skin* (a child), *Colaci* home movies.
+
+**Honest finding:** the archive has nothing at 640x480 or better that is an adult's hand, still, alone, in a neutral setting. The 1080p material is all *Master Hands* workers. The best non-patient hand is the 320x240 *Hi Diddle Diddle* insert.
+
+### Matte (`build_plate`, cached as `out/cache/plate_v3.npz`)
+
+1. **Decode.** Upscale 2x to a 640x480 plate (Lanczos, unsharp 0.6), so the plate size and camera units are unchanged. Keep film frames 1–50.
+2. **GrabCut per frame.** It is seeded by a hand polygon (`HAND_POLY`): the eroded core is sure-foreground, the pixels outside the dilated polygon and anything darker than 35/255 are sure-background, and the band between them is left to GrabCut. Its three channels are grey, smoothed grey, and local texture (the felt is grainy, the skin smooth). This is needed because the skin and the felt are equally bright, so the Rev-2 luminance key cannot work.
+3. **Clean up and SDF.** Temporal gaussian (σ 1.2 frames), the largest component only, opening, hole fill, then the signed distance field as before.
+4. **What the matte shows.** The middle and ring fingers and the ring and little fingers are cleanly separated. The index and middle fingers touch in the photograph, so their gap is a crease, not a hole (see below).
+5. **Playback.** The 2.08 s take plays forward and back on the same 9 s cosine, so the fingers' small settle reads as breathing at rest.
+
+### Changes beyond the swap
+
+* **The hand reads as a HAND inside bright footage** (Rev-2 weak point):
+  * The real-skin rim is wider (3.2 plate px, was 2.6).
+  * A cool moonlight **edge light** runs on that rim. It scales with the footage brightness, so it never drowns.
+  * The footage is shaded down just inside the outline (a dark contour, like the hand's thickness).
+  * The hand's own shading prints through more strongly (0.5 + 0.8·skin, was 0.75 + 0.45).
+  * The **creases** between touching fingers (the skin's valleys, from a 9 px high-pass) print as dark lines, so the index and middle fingers separate.
+  * In the HOLD and T1/T2 frames the four fingers now read individually even over bright liners or sparks.
+* **Night key.** The plate is re-lit only through its own matte: a soft pool on the hand, with the felt and rail falling to blue-black. The skin stays bright while the table goes dark. Nothing is painted.
+* **The slam-4 tear runs through the hard cut** (Rev-2 weak point).
+  * The HOLD now ends looser (z 1.6, framed lower on the fingertips and felt; was z 2.2), so 45 % of the frozen frame is still night at the slam (was 23 %).
+  * The HOLD's pre-slam fray is 0.5 (was 0.9).
+  * The slam-4 tear has its own speed (`TEAR[3]`: power 0.25, span 1.8 s; slam 1 is unchanged at 1.0 / 0.6). Measured on the frozen frame, 32 % of the night is still there 0.6 s after the slam, 15 % at 1.2 s, and about 10 % on the last frame.
+  * The burn and lip decay are scaled to the span, so the fibrous lip is still glowing when the master ends.
+* **Cameras re-aimed.** Every night and tenant camera is re-aimed on the new plate, and all views stay inside it.
+  * N3 is now the **gilt fingertip on the chip** (z 1.95–2.1).
+  * D3 is **the ring** (z 1.95–2.05).
+  * T4 ends at z 2.4.
+  * The ECUs are looser than in Rev 2 (2.3–2.5) to limit the upscale.
+* **Renamed shots.** "N1 you, at rest", "N4 you, still at rest", "HOLD: you rest, they work".
+* **Unchanged from Revision 2:**
+  * every cut time, the slam attacks and the ending;
+  * the card, its stamp onset and REST IN PEACE;
+  * the pour, rod and stream crops;
+  * the tear's look and the slam-1 tear;
+  * the shake, the flash and the finish grain.
+  All 26 cuts still pass `on()` (0.0 ms from a measured onset, except the 4.226 section beat).
+
+### Iterations (watched: the 2 fps strip `reel-strip.jpg` plus full-size frames from the mp4 at 75, 190, 282, 285, 570, 640, 700, 790, 805, 812, 824)
+
+1. **Probes before rendering** (18 stills).
+   * The hand read at once as a hand, with four fingers and the ring.
+   * Inside the outline, the index and middle fingers merged into one blob over the footage.
+   * Slam 4 was over by about 0.9 s: the frozen frame was only 23 % night.
+   * Fixed: the looser HOLD end, less pre-fray, and a slower slam-4 tear (tuned by measuring the night fraction, not by eye).
+2. **Render 1.**
+   * The tear runs to the last frame: there is torn night with a burning lip along the bottom at 34.4 s.
+   * The edge light makes the outline read on every tenant shot.
+   * The index/middle merge remained, so I added the crease print.
+3. **Render 2 (this file).**
+   * All four fingers separate inside the outline (T1, T2, T4, the whole HOLD).
+   * Slam 1, the card and the cuts are unchanged.
+   * The file is 21.5 MB.
+
+### Still weak (honest)
+
+* **Resolution.** The plate is 320x240, upscaled 4–8x on screen, so the N3 and D3 ECUs are visibly soft, with mush rather than skin pores, and N2/D1 are soft too. It is softer than the Rev-2 plate was. The fix is the 614x480 archive.org copy, once that host is allowed.
+* **It is a gambler's hand at a roulette rail, not a sleeper.** The lyric's "in your sleep" now lands on an idle ringed hand on a chip. I think this is apt, but it is a change of image, and it is the director's call.
+* **The wrist and back of the hand run off the top and right of the plate,** so the outline is a hand cut by the frame edge, never the whole silhouette. The fingers carry the read.
+* **The crease lines are a photographic high-pass,** so over very busy footage they also pick up skin texture as faint dark streaks.
+* **The HOLD is looser than Rev 2** (z 1.6). The liners fill the outline, but the outline no longer fills the frame at slam 4. This was traded for a slam-4 tear that is still running at the cut.
+* **Inherited:**
+  * no independent real-time viewing;
+  * the night and sodium looks are still two looks;
+  * rights are unchecked for every clip, including *Hi Diddle Diddle*.

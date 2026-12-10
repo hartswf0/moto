@@ -318,7 +318,11 @@ def night(t, cam, gold=0.0, tenant=None, tear_amt=0.0, spill_gain=1.0, want_sdf=
         tex = _warp(np.clip((g8.astype(np.float32) / 255 + 0.03) / (gb + 0.03) * 128, 0, 255).astype(np.uint8), A, res=Image.BILINEAR) / 0.502
         tex = np.clip(tex, 0.6, 1.5)
         # a double exposure: the workers inside, the real hand's skin still printed over them
-        inside = tenant * (0.62 + 0.38 * tex[..., None]) * (0.75 + 0.45 * g[..., None]) + (g ** 1.5)[..., None] * MOON * 0.14
+        inside = tenant * (0.62 + 0.38 * tex[..., None]) * (0.5 + 0.8 * g[..., None]) + (g ** 1.5)[..., None] * MOON * 0.14   # the hand's own shading (finger creases) prints through
+        # the creases between touching fingers (index and middle meet in this take) print as dark valleys
+        gw = _warp(np.asarray(Image.fromarray(g8).filter(ImageFilter.GaussianBlur(9)), np.uint8), A, res=Image.BILINEAR)
+        crease = np.clip((gw - g) / 0.07, 0, 1) ** 1.2
+        inside = inside * (1 - 0.7 * crease)[..., None]
         # the outline must read as FINGERS whatever the footage does: the footage is shaded down just
         # inside the edge (a dark contour, like the hand's own thickness) ...
         depth = np.clip(-eff, 0, None) / (7.0 * sc)
@@ -521,7 +525,7 @@ EDL = [   # night cameras are in PLATE pixels (640x480 plate; z 1 = 600 px acros
     (on(14.118), 'foot',   dict(name='F a hand in the mould',             key='slap', c0=1.0, z=(1.2, 1.08), p0=(0.0, -0.3), p1=(0.0, 0.3))),
     (on(15.720), 'foot',   dict(name='F pour again: the stream, close', key='stream', c0=18.95, z=(1.05, 1.12), p0=(0.0, 0.1), p1=(0.1, 0.0))),
     (on(16.672), 'card',   dict(name='C the time card: OUT stamped on the onset', rows=0, stamp_at=on(17.148), rip=False, cam0=dict(z=1.15, cx=760, cy=760, rot=-0.10, ox=0, oy=0), cam1=dict(z=1.7, cx=1050, cy=720, rot=-0.05, ox=0, oy=0))),
-    (on(17.786), 'night',  dict(name='N4 you, still asleep',              cam0=dict(z=1.25, cx=350, cy=232), cam1=dict(z=1.36, cx=355, cy=235), gold=(0.0, 0.25))),
+    (on(17.786), 'night',  dict(name='N4 you, still at rest',              cam0=dict(z=1.25, cx=350, cy=232), cam1=dict(z=1.36, cx=355, cy=235), gold=(0.0, 0.25))),
     (SL[1],      'foot',   dict(name='SLAM 2: sparks',                    key='spring', c0=12.19 + (SL[1] - 19.25), z=(1.05, 1.2), p0=(0.2, 0.0), p1=(0.0, 0.2), slam=1)),
     (on(20.968), 'night',  dict(name='D1 you (gilt, still)',              cam0=dict(z=1.4, cx=370, cy=225), cam1=dict(z=1.46, cx=372, cy=227), gold=(0.9, 0.9))),
     (on(22.384), 'foot',   dict(name='D2 pour (metal only)',              key='cast', c0=16.3, z=(1.1, 1.18), p0=(0.2, 0.3), p1=(0.0, 0.2))),
@@ -531,7 +535,7 @@ EDL = [   # night cameras are in PLATE pixels (640x480 plate; z 1 = 600 px acros
     (on(25.252), 'foot',   dict(name='D6 spring',                         key='spring', c0=6.0, z=(1.4, 1.5), p0=(0.0, 0.0), p1=(0.1, 0.0))),
     (on(25.414), 'tenant', dict(name='T4 the push: sparks inside you',     key='spring', c0=16.4, cam0=dict(z=1.2, cx=340, cy=240), cam1=dict(z=2.4, cx=400, cy=265), fz=(1.1, 1.2), gold=(0.6, 0.2), crack=(0.0, 0.9))),
     (SL[2],      'card',   dict(name='SLAM 3: REST IN PEACE stamped',     rows=2, rip=True, cam0=dict(z=1.12, cx=760, cy=1080, rot=0.05, ox=0, oy=0), cam1=dict(z=1.22, cx=760, cy=1070, rot=0.045, ox=0, oy=0), slam=2)),
-    (on(27.620), 'tenant', dict(name='HOLD: voice-free; you sleep, they work', key='liners', c0=0.9, cam0=dict(z=1.06, cx=335, cy=245), cam1=dict(z=1.9, cx=385, cy=270), fz=(1.3, 1.7), fp=(-0.6, 1.0), hold=True)),
+    (on(27.620), 'tenant', dict(name='HOLD: voice-free; you rest, they work', key='liners', c0=0.9, cam0=dict(z=1.06, cx=335, cy=245), cam1=dict(z=1.6, cx=370, cy=300), fz=(1.3, 1.7), fp=(-0.6, 1.0), hold=True)),
     (SL[3],      'foot',   dict(name='SLAM 4: sand slapped; the outline tears; hard cut', key='slap', c0=8.92 + (SL[3] - 33.083), z=(1.05, 1.16), p0=(0, 0), p1=(0, 0.1), slam=3, shatter=True)),
 ]
 SEGS = []
@@ -597,7 +601,7 @@ def seg_gamma(s):
     return _gam[k]
 
 # slam 1 rips in ~0.4 s; slam 4 (rev 3) is slower so the rip is still running at the hard cut (master end)
-TEAR = {0: dict(power=1.0, span=0.6), 3: dict(power=0.42, span=1.4)}
+TEAR = {0: dict(power=1.0, span=0.6), 3: dict(power=0.25, span=1.8)}   # slam 4: ~10 % of the night still there on the last frame
 
 _frozen = {}
 def frozen_night(si):
