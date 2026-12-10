@@ -202,8 +202,8 @@ def cell_IOW_S028(c):
     im, d = canvas((10, 12, 22)); t = c['t']
     ws = [(w, a, b) for w, a, b in WORDS if 92.4 <= a <= t + .01]
     rate = len([1 for w, a, b in WORDS if t - 6 <= a <= t]) / 6.0  # measured words/s, last 6 s
-    speed = 4.0  # m per song-second (declared)
-    lead = 7.0   # camera trails the voice by the declared reading distance (s)
+    speed = 3.0  # m per song-second (declared)
+    lead = 5.0   # camera trails the voice by the declared reading distance (s)
     zc = (t - lead) * speed; f = 120; hor = 92
     d.polygon([(0, H), (W, H), (W // 2 + 6, hor), (W // 2 - 6, hor)], fill=(28, 30, 40))
     for k in range(0, 40):
@@ -214,14 +214,14 @@ def cell_IOW_S028(c):
     for i, (w, a, b) in enumerate(ws):
         z = a * speed - zc
         if z <= .6 or z > 60: continue
-        side = -1 if i % 2 else 1; X0 = side * 2.6; Hh = 0.5 + 1.1 * min(b - a, 1.4)  # building height = sung duration
+        side = -1 if i % 2 else 1; X0 = side * 1.9; Hh = 0.5 + 1.1 * min(b - a, 1.4)  # building height = sung duration
         items.append((z, w, X0, Hh, a))
     for z, w, X0, Hh, a in sorted(items, reverse=True):
         sx = W / 2 + f * X0 / z; sy0 = hor + f * 1.6 / z; sy1 = hor + f * (1.6 - Hh) / z
         cap = (sy0 - sy1); fs = int(max(4, min(44, cap * .8)))
         cur = a <= t < a + 1.5
         txt = w.upper().strip('.,?'); font = F(fs, True); tw = d.textlength(txt, font=font)
-        x0 = sx if X0 > 0 else sx - tw
+        x0 = min(max(sx - tw / 2, 2), W - tw - 14)
         d.rectangle([x0 - 2, sy1, x0 + tw + 2, sy0], fill=(40, 40, 52) if not cur else (90, 40, 30))
         d.text((x0, sy1 + (cap - fs) / 2), txt, font=font, fill=GOLD if cur else (220, 215, 200))
         ok = fs >= 9; d.text((x0 + tw + 3, sy1), 'ok' if ok else 'x', font=F(7), fill=(120, 220, 120) if ok else RED)
@@ -230,7 +230,7 @@ def cell_IOW_S028(c):
     d.rectangle([W / 2 - sxd, syd - f * 3.4 / zd, W / 2 + sxd, syd], outline=RED, width=1)
     d.text((W / 2 - 40, syd - f * 3.4 / zd - 11), 'DOOR: no route', font=F(8, True), fill=RED)
     d.rectangle([0, 0, W, 26], fill=(0, 0, 0))
-    d.text((4, 2), 'street of the questions 92.4 s -> t; each building = one sung word at its ASR onset x 6 m/s', font=F(8), fill=(200, 195, 185))
+    d.text((4, 2), 'street of the questions 92.4 s -> t; each building = one sung word at its ASR onset x 3 m/s', font=F(8), fill=(200, 195, 185))
     d.text((4, 13), f'height = sung duration; camera trails voice by {lead}s; read test: glyph >= 9px (ok/x); rate {rate:.1f} w/s', font=F(8), fill=(200, 195, 185))
     return arr(im)
 
@@ -385,22 +385,29 @@ def cell_PAE_036(c):
     Wt = np.clip(Wt, 0, 1); Wt = Wt / (Wt.sum(0) + 1e-9) * mask
     focus = int(np.argmax(durs))
     own = np.zeros((gh, gw), bool); w, x0, ww, top = slabs[focus]; own[:, x0:x0 + ww] = True
-    leak = float((Wt[focus] * (mask & ~own)).max())
+    nbr = np.zeros((gh, gw), bool)
+    for j in (focus - 1, focus + 1):
+        if 0 <= j < n: _, xj, wj, _ = slabs[j]; nbr[:, xj:xj + wj] = True
+    leak_adj = float((Wt[focus] * (mask & nbr)).max()); leak_far = float((Wt[focus] * (mask & ~own & ~nbr)).max())
     heat = Wt[focus]; rgb = np.stack([heat * 255, heat * 120, (1 - heat) * 90 * mask], -1)
     top_im = Image.fromarray(rgb.astype(np.uint8)).resize((W, 135), Image.NEAREST)
-    # deform: each handle moves up by its measured sung duration x rms; linear blend skinning of mask pixels
-    disp = np.array(durs) * 20 * (0.5 + c['rms']); ys, xs = np.nonzero(mask)
-    dy = (Wt[:, ys, xs] * disp[:, None]).sum(0); out = np.zeros((gh, gw), bool)
-    out[np.clip((ys - dy).astype(int), 0, gh - 1), xs] = True
+    # deform: each handle moves up by its measured sung duration x rms; per-column linear blend skinning
+    disp = np.array(durs) * 22 * (0.5 + c['rms']); dyc = np.zeros(gw)
+    for x_ in range(gw):
+        col = mask[:, x_]
+        if col.any(): dyc[x_] = (Wt[:, col, x_].mean(1) * disp).sum()
+    out = np.zeros((gh, gw), bool)
+    for x_ in range(gw): out[:, x_] = np.roll(mask[:, x_], -int(round(dyc[x_])))
     bot = Image.fromarray((np.stack([out * 225, out * 200, out * 150], -1)).astype(np.uint8)).resize((W, 135), Image.NEAREST)
     im = Image.new('RGB', (W, H)); im.paste(top_im, (0, 0)); im.paste(bot, (0, 135)); d = ImageDraw.Draw(im)
     for k, (w, x0, ww, top) in enumerate(slabs):
-        d.text((x0 * 3 + 2, 80 * 1.5 + 2), w.upper()[:int(ww * 3 / 7)], font=F(8, True), fill=(255, 255, 255))
+        d.text((x0 * 3 + 3, 80 * 1.5 + 2 - 12), w.upper()[:max(2, int(ww * 3 / 7))], font=F(8, True), fill=(255, 255, 255))
         d.ellipse([hx[k] * 3 - 3, hs[k] * 1.5 - 3, hx[k] * 3 + 3, hs[k] * 1.5 + 3], fill=(90, 200, 255))
+        yb = 135 + (80 - int(round(dyc[x0 + ww // 2]))) * 1.5 - 14
+        d.text((x0 * 3 + 3, yb), w.upper()[:max(2, int(ww * 3 / 7))], font=F(8, True), fill=INK)
     d.text((4, 2), f'weight map of handle "{slabs[focus][0]}" (longest sung word, {durs[focus]:.2f}s) on the slab wall', font=F(8, True), fill=(255, 255, 255))
-    d.text((4, 13), f'bounded [0,1], sum=1 inside; leak outside own slab = {leak:.2f}  (harmonic proxy for BBW, declared)', font=F(8), fill=(230, 230, 230))
-    d.text((4, 138), 'deformed wall: each handle lifted by its sung duration x rms (LBS)', font=F(8, True), fill=GOLD)
-    d.text((4, 149), 'the question bends as one body: influence leaks across words by design of the silhouette', font=F(8), fill=(220, 210, 190))
+    d.text((4, 13), f'bounded [0,1], sum=1; leak: adjacent slab {leak_adj:.2f}, remote slabs {leak_far:.2f} (harmonic proxy, declared)', font=F(8), fill=(230, 230, 230))
+    d.text((4, 252), 'deformed: each handle lifted by its sung duration x rms (LBS); who\'s and machine pull hardest', font=F(8, True), fill=GOLD)
     return arr(im)
 
 # ============================================================ IOW:S095 Castle of Crossed Destinies
@@ -539,7 +546,9 @@ def cell_IOW_S044(c):
     for i in range(5):
         for j in range(5):
             v = T[i, j]; d.rectangle([6 + j * 14, 174 + i * 14, 18 + j * 14, 186 + i * 14], fill=tuple(int(255 - 200 * v) for _ in range(3)))
-    gx0, gy0, s = 220, 18, 21; manual = (7, 5)
+    gx0, gy0, s = 220, 18, 21
+    fives = [(r, k) for r in range(len(grid)) for k in range(12) if grid[r][k] == 5 and r > 0]
+    manual = fives[-1] if fives else (7, 5)  # the painter's one decision: last code-5 cell left unpainted
     d.text((gx0, 4), 'GOUACHE (realisation)', font=F(8, True), fill=INK)
     rr = np.random.default_rng(44)
     for r, row in enumerate(grid):

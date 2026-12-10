@@ -1,0 +1,234 @@
+[
+ {
+  "id": "PAE:009",
+  "title": "Takeo Igarashi — As-Rigid-as-Possible Puppetry",
+  "family": "Research Pioneers",
+  "says": "ARAP: bend an image like paper/cut-out, preserving local shape under handle drags; no inverted triangles, protected features rigid.",
+  "mechanism_on_song": "The 1948 worker (What Is Business?) is lifted off the plate as a triangulated sheet, feet pinned, head handle dragged 7.5 deg per refrain, so he reaches horizontal (rest) only at the fade; spine length isometric, min triangle area ratio and inversion count shown.",
+  "measured_inputs": [
+   "refrain index + phase (measurements.json onsets)",
+   "plate 8 What Is Business? @46%"
+  ],
+  "t": 61.765,
+  "strength": 2,
+  "why": "Real ARAP primitives (pinned handle, drag handle, mesh, area invariant) and the drag is the song clock; but arc-bending is an isometric approximation, not an energy solve, and a crate-carrier bent backwards reads more as a fall than as sleep."
+ },
+ {
+  "id": "IOW:S005",
+  "title": "Kinoautomat: Man and His House",
+  "family": "world",
+  "says": "Kinoautomat: audience-voted branching film; each vote counted once, every transition resolves to a segment or an explicit gap.",
+  "mechanism_on_song": "The refrain is literally a referendum ('which one of you'). Choice window = the sung line span; voters = beats in it; ballot = beat onset vs refrain-section median (A 'you' = ticker running while you slept, B 'your workers' = man into dark doorway). Refrain 5 measures 5:5 -> TIE -> explicit gap: nobody is chosen to rest. Branch graph shows all 12 windows.",
+  "measured_inputs": [
+   "onset at beat_times",
+   "refrain onsets",
+   "plates: ticker query, plate 8"
+  ],
+  "t": 61.765,
+  "strength": 3,
+  "why": "The lyric is a vote prompt and the protocol (window, pseudonymous voters, tally, gap rule) is replayable without footage; the measured tie at t_def is a gift. Voters are beats, not people: disclosed."
+ },
+ {
+  "id": "ALL:096",
+  "title": "BLA BLA — Gesture and Response Fable",
+  "family": "Interactive and database media",
+  "says": "BLA BLA: a small character state machine that reacts to gesture timing; repetition makes it guarded, waiting makes it invite.",
+  "mechanism_on_song": "Gestures = onset peaks of the master; the 12x refrain is the same request tapped over and over. A drawn figure's state (attend/hurried/guarded/invites) is computed from gesture density and silence; only silence > 0.9 s lets it offer the pillow. At t_def it is HURRIED.",
+  "measured_inputs": [
+   "onset_curve peaks 51-63 s",
+   "refrain onsets"
+  ],
+  "t": 61.765,
+  "strength": 2,
+  "why": "The state machine and the 'waiting is input' rule are the lineage's own; on a linear song the visitor is the band, so the interactivity is simulated by measured audio."
+ },
+ {
+  "id": "ALL:057",
+  "title": "Moments — Microevent Attention",
+  "family": "Conceptual microfilms",
+  "says": "Moments: a brief ordinary event (onset, change, aftermath) given felt completeness; at least one long hold that outlasts the expected cut.",
+  "mechanism_on_song": "One microevent per refrain: the worker carries the crate (clip 40%), crosses into the dark (56%), the doorway empty (66%). Panel widths are the refrain-5 RMS envelope: onset->peak 1.81 s, peak->fall under 60% 0.16 s, aftermath 3.92 s. The empty doorway is the long hold.",
+  "measured_inputs": [
+   "rms_curve refrain 5",
+   "plate 8 @40/56/66%"
+  ],
+  "t": 61.765,
+  "strength": 3,
+  "why": "The aftermath-as-longest-hold is the lineage's protected condition and the song's own envelope assigns it to the empty doorway; it is exactly this film's thesis."
+ },
+ {
+  "id": "IOW:S012",
+  "title": "Cybernetic Serendipity",
+  "family": "archive",
+  "says": "Cybernetic Serendipity: an exhibition as runnable index of apparatus contracts; no inclusion without evidence; reconstructions distinct from originals.",
+  "mechanism_on_song": "The 13-film slate hung as an exhibition: each booth = film with its lead apparatus (BIBLE), power = measured master loudness, loan record = archive shortlist hits, status ORIGINAL only if look/method evidence exists on disk, else RECONSTRUCTION ONLY. Eulogy is the closing room / exit corridor.",
+  "measured_inputs": [
+   "beatgrids loudness_db_mean",
+   "archive/shortlist.json hit counts",
+   "file existence",
+   "BIBLE leads"
+  ],
+  "t": 61.765,
+  "strength": 1,
+  "why": "The evidence-gated index is honest and measured, but it is about the slate, not this song; the eulogy is only a room in it. Better as an ensemble host than a single."
+ },
+ {
+  "id": "PAE:019",
+  "title": "Moho Pro — Smart-Bone Character Laboratory",
+  "family": "Studios & Software",
+  "says": "Moho: bone hierarchy, smart-bone corrective actions, switch layers for front/quarter/profile; bone lengths invariant.",
+  "mechanism_on_song": "An original cut-out rig with a 'rest' smart-bone dial driven by refrain index (0.33 at t_def); switch layer chosen by beats since refrain onset //6; belly corrective fires past 0.6; spine length shown constant across onion-skinned poses.",
+  "measured_inputs": [
+   "refrain index/phase",
+   "beat_times since refrain onset"
+  ],
+  "t": 61.765,
+  "strength": 1,
+  "why": "Primitives are present, but a generic puppet lying down could belong to any rig lineage; nothing in this song asks for profile/quarter switching."
+ },
+ {
+  "id": "ALL:074",
+  "title": "The Falls — A World Emerging From a Directory",
+  "family": "Structural and found-footage cinema",
+  "says": "The Falls: a world built from a finite directory of fictional case records with identical fields, cross-references and unknowns kept unknown.",
+  "mechanism_on_song": "Directory of the Missing Sleep: 12 fictional entries, one per refrain; entry 05 opens at t_def, cites 04, points to 06; 'hours slept' UNKNOWN; 'the other party' is a MISSING ENTRY ('you' has no record). Evidence object = barn rafters (no person).",
+  "measured_inputs": [
+   "refrain index/onsets",
+   "plate 19 barn rafters"
+  ],
+  "t": 61.765,
+  "strength": 2,
+  "why": "Finite records with accumulating cross-references map cleanly onto 12 identical repetitions; fictional names are flagged and no archival person is attached. Risk: a satire-register device in the one film that puts satire down."
+ },
+ {
+  "id": "IOW:S102",
+  "title": "Schotter",
+  "family": "creative",
+  "says": "Schotter: a grid whose controlled deviation changes organisation across space; declared randomness rules and seed.",
+  "mechanism_on_song": "Row = repetition (12), column = beat (16). Each square's rotation/displacement = (1 - template match of that repetition) x onset strength on that beat, seed 1968. Disorder is not a designed gradient: refrain 5 (match 1.00, the template) is perfectly ordered; others break where the song differs.",
+  "measured_inputs": [
+   "refrain match scores",
+   "onset at beat_times",
+   "t (sung squares)"
+  ],
+  "t": 61.765,
+  "strength": 2,
+  "why": "Nees's mechanism with the parameter field measured from the song; legible, but an abstraction with no picture of rest."
+ },
+ {
+  "id": "IOW:S056",
+  "title": "SHRDLU",
+  "family": "world",
+  "says": "SHRDLU: language operates a block world; actions only with preconditions; ambiguous references must not mutate state.",
+  "mechanism_on_song": "The lyrics of record are typed into a block world (pyramid YOU on BED1, cubes W1-W4 standing, BOX$ on BED2). Lines 1 and 3 assert sleeping(YOU), not sleeping(W). The refrain query fails: 'one of you' ambiguous over 5 referents, 'deserves' undefined, rest(W) blocked because the money occupies the free bed. NO STATE CHANGED, asked 5 of 12 times.",
+  "measured_inputs": [
+   "lyric at t",
+   "cues lines",
+   "refrain index"
+  ],
+  "t": 61.765,
+  "strength": 3,
+  "why": "The refusal trace is the song's argument: the question can be asked 12 times and the world never changes. Fully the lineage's mechanism."
+ },
+ {
+  "id": "ALL:102",
+  "title": "The Unknown Photographer — Evidenced Archive, Imagined Space",
+  "family": "Interactive and database media",
+  "says": "Unknown Photographer: imagined space built around gaps in archival evidence; original image unaltered; fiction labelled; unknowns kept unknown.",
+  "mechanism_on_song": "The 1948 frame stays unaltered beside evidence labels (ESTABLISHED title/clip/action; UNKNOWN name, shift, whether he slept). The darkest opening in the frame is measured and its shape becomes the doorway of an AUTHORED FICTION room: a made, empty bed at dawn. 'We do not know.'",
+  "measured_inputs": [
+   "plate 8 @46%",
+   "measured dark-band columns/top"
+  ],
+  "t": 61.765,
+  "strength": 3,
+  "why": "Gap-generates-architecture is exactly the lineage, and it answers the bible's 'worker finally asleep' without fabricating it. Measured opening is the right-hand dark band, not the door behind him: disclosed."
+ },
+ {
+  "id": "OUL:boucle-la",
+  "title": "Boucle-là !",
+  "family": "Potential media",
+  "says": "Boucle-la: a palindrome of identical panels around one unpaired hinge; adjacency alone changes who is on the defensive.",
+  "mechanism_on_song": "The four lines of record as immutable panels [A,B,C,H,C,B,A] (plates 2,19,8,13), hinge = the refrain. Before the hinge the lines accuse 'you'; after it the same lines answer 'which one': them; and 'money in your sleep' becomes the reason the answer is not you.",
+  "measured_inputs": [
+   "cues lines + t0",
+   "plates 2,19,8,13"
+  ],
+  "t": 61.765,
+  "strength": 2,
+  "why": "The speech-act shift by adjacency is real on these lyrics; but the song itself is not palindromic (refrain only repeats), so the mirror lives only in the picture order. Audio untouched."
+ },
+ {
+  "id": "IOW:S099",
+  "title": "The Open Work",
+  "family": "cinema",
+  "says": "Open Work: permitted variation is part of identity; separate author invariants, performer contribution and invention; verify openness.",
+  "mechanism_on_song": "12 RMS envelopes of the same sung line overlaid; band = spread. Contract: invariant = words, 16 beats, 12x; open = energy (match 0.52-1.00); participant none; model invention none. Only the light of one dawn strip may vary, slice by slice, with each realization's energy. 5% of the bar is invariant.",
+  "measured_inputs": [
+   "rms per refrain window",
+   "match scores",
+   "plate 2"
+  ],
+  "t": 61.765,
+  "strength": 2,
+  "why": "Measures the variability contract instead of claiming openness; the finding (the question is fixed, only its loudness varies) is apt. Visually overlaps Schotter's data source; the image share is small."
+ },
+ {
+  "id": "IOW:S041",
+  "title": "Deep Contact",
+  "family": "archive",
+  "says": "Deep Contact: touch regions on a body image route to video clips; precedence for overlaps; unknown branches stay marked.",
+  "mechanism_on_song": "Hit regions on the 1948 worker (head, hands, crate, back, legs, doorway) with precedence; the touch event is the peak of his own measured motion between clip 44% and 48%. It lands on BACK -> night-shift floor clip. HEAD -> UNKNOWN BRANCH: no licensed footage of this man asleep.",
+  "measured_inputs": [
+   "frame difference plate 8 @44/48%",
+   "plates: night-shift, time clock, walking-home queries"
+  ],
+  "t": 61.765,
+  "strength": 2,
+  "why": "Region geometry, precedence and marked unknown branch are the lineage's; touch is replaced by his own motion (disclosed), which makes the body choose its next labour."
+ },
+ {
+  "id": "IOW:S123",
+  "title": "WE: Variant of a Manifesto",
+  "family": "cinema",
+  "says": "Vertov interval montage: relations between shots (movement vector, light) are the edit, each cut tracing to a declared relation.",
+  "mechanism_on_song": "Four holders (worker, bird on wire, fog time-lapse, barn rafters) with measured movement vectors (centroid of brightening minus darkening, scaled by mean frame difference) and light. Cuts locked to refrain onsets 4-7; the interval table declares continuation / opposition / stillness-answers-motion.",
+  "measured_inputs": [
+   "frame differences per plate",
+   "mean luminance",
+   "refrain onsets"
+  ],
+  "t": 61.765,
+  "strength": 2,
+  "why": "Interval table is real and measured; the relations are crude (two-frame centroids) and the montage claim needs motion, not a still."
+ },
+ {
+  "id": "IOW:S170",
+  "title": "Neural Radiance Fields",
+  "family": "engineering",
+  "says": "NeRF inquiry: view-dependent radiance; separate rendering accuracy from geometry; mark unobserved regions.",
+  "mechanism_on_song": "Look C's virtual camera yaw at the 12 refrain onsets; only some poses have an archival frame. The novel view at t_def (yaw 113) borrows radiance from the nearest observed frames and hatches the rest UNOBSERVED. Views of the worker asleep: 0, so that region must stay hatched.",
+  "measured_inputs": [
+   "refrain onsets",
+   "LOOKS C max yaw 333",
+   "plates 12,19,2,8,5,1"
+  ],
+  "t": 61.765,
+  "strength": 2,
+  "why": "Turns the radiance-field honesty rule into a refusal to paint the unfilmed sleep; there is no actual field fitted (flat frames), so it is an audit diagram more than a render. Observed/unobserved assignment per pose is authored (every other onset), not measured."
+ },
+ {
+  "id": "IOW:S045",
+  "title": "Kawano's Computer-Based Art meetings",
+  "family": "archive",
+  "says": "Kawano: computational poetic grammar; separate syntactic validity from human editorial selection; audit-ready.",
+  "mechanism_on_song": "Lexicon restricted to the lyrics of record; S -> NP VP ADV, seeded by beat index. The song's lines are derivable; validity and editorial columns are separate. The grammar generates the line the song withholds: 'Your workers made money in your sleep.' Editor keeps it.",
+  "measured_inputs": [
+   "cues lines",
+   "beat_index seed"
+  ],
+  "t": 61.765,
+  "strength": 3,
+  "why": "Recombining the song's own words exposes its mechanism in one generated line; validity vs selection is the lineage's exact split."
+ }
+]

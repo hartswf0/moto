@@ -1,0 +1,230 @@
+[
+ {
+  "id": "IOW:S129",
+  "title": "Soft Cinema (DATABASE CINEMA RUNTIME)",
+  "family": "cinema",
+  "says": "Editing moves to viewing time: explicit selection and layout rules over a tagged, versioned corpus, with a replayable trace.",
+  "mechanism_on_song": "Four Soft-Cinema screen regions; region r reads the word sung 2r words before t, maps it to a tag (absence/machine/money/press), and picks an unused corpus asset with seed beat_index*31+r. The selection trace is printed under the frame.",
+  "measured_inputs": [
+   "ASR word onsets (measurements.json)",
+   "beat_index",
+   "plates #1 #2 + local shots 182ffbfe, fd98e48d"
+  ],
+  "t": 107.9,
+  "strength": 2,
+  "why": "The mechanism is genuinely Soft Cinema (rule, seed, region, trace) and replays. But the tag dictionary is authored, and the corpus is small (6 assets), so different words land on similar images."
+ },
+ {
+  "id": "IOW:S174",
+  "title": "Paint3D (RELIGHTABLE SURFACE FOUNDRY)",
+  "family": "engineering",
+  "says": "Separate albedo from baked illumination so a surface survives relighting; check seams and mark inferred vs measured.",
+  "mechanism_on_song": "The empty door is split into inferred illumination and invariant albedo, then relit only by the press flashes fired on this beat (Look C rig, seeded by beat index; all 7 at closure). The door's own surface never changes, whatever press light hits it.",
+  "measured_inputs": [
+   "beat_index (flash subset)",
+   "close_beat 107.903",
+   "door src time (Look A loop)",
+   "rms"
+  ],
+  "t": 107.9,
+  "strength": 1,
+  "why": "The decomposition is a blur-ratio estimate, not a real UV/albedo solve. The metaphor (the surface keeps no mark of who stood there) is real, but the image reads as a technical demo."
+ },
+ {
+  "id": "IOW:S092",
+  "title": "The Burning of the Abominable House (COMBINATORIAL DEED THEATRE)",
+  "family": "world",
+  "says": "A finite cast and finite deeds, with assignments enumerated exhaustively; only constraint-admissible stories survive.",
+  "mechanism_on_song": "Cast: singer, busy man, people involved, machine, nobody. Deeds: the lyric's five verbs, each at its ASR onset. All 100 actor/recipient assignments are enumerated against four constraints (addressee never shown; no self-deed; unsigned, per track 06; machine not responsible for itself). 44 are admissible, and the only admissible actor of 'is responsible for the machine' is NOBODY.",
+  "measured_inputs": [
+   "ASR onsets of the 5 deed verbs",
+   "lyric at t",
+   "cast/constraints from BIBLE + track 06"
+  ],
+  "t": 107.9,
+  "strength": 3,
+  "why": "It is Calvino's procedure (raw vs admissible counts, recountable by permutations(5,2)x5), and it says something the song says: once every constraint is applied, nobody is the actor. Weakness: the constraints are authored, so the result is partly built in."
+ },
+ {
+  "id": "IOW:S067",
+  "title": "Busoni Chart for HPSCHD (COMPOSITION CHART COMPILER)",
+  "family": "archive",
+  "says": "Read a compositional chart into candidate operations with confidence; unresolved mappings are never compiled as fact.",
+  "mechanism_on_song": "The song's own section chart (beatgrids sections, bar height = mean dB, lyric bars from cues). The region at t (section 9) is read: measured mappings (rms to event density; the next region falls to -54.7 dB, then silence) are inked and compiled, while hypotheses (I Ching pick; 'who is asked') stay grey and are marked NOT compiled.",
+  "measured_inputs": [
+   "sections + mean_db (beatgrids)",
+   "rms at t",
+   "cue line spans"
+  ],
+  "t": 107.9,
+  "strength": 2,
+  "why": "It performs the reading/compiling distinction honestly. As a film image it is a diagram, and the Cage chart's visual language is only loosely evoked."
+ },
+ {
+  "id": "IOW:S221",
+  "title": "A Deleuzian Cineosis (CINEOSIS TESTABLE TAXONOMY)",
+  "family": "cinema",
+  "says": "A sign label is not evidence; run discriminating tests on intervals and keep disagreement and unclassifiable cases.",
+  "mechanism_on_song": "The door shot at t_def is put through five measured or structural tests (motion energy over 0.2 s, agent/reaction, face close-up, off-screen sound address, disconnected space). Competing labels are weighted; any-space-whatever and sonsign both pass, and the verdict keeps the disagreement. The discriminating test is the missing face, which no source may supply.",
+  "measured_inputs": [
+   "door frames at Look A loop time",
+   "rms at t",
+   "lyric at t"
+  ],
+  "t": 107.9,
+  "strength": 2,
+  "why": "The bench works, and the key insight is film-specific: the classification fails exactly where BIBLE forbids an image. The weights are judged, not measured."
+ },
+ {
+  "id": "IOW:S082",
+  "title": "Physiological Station (PHYSIOLOGICAL MOTION ATLAS)",
+  "family": "archive",
+  "says": "Indexed motion observations: fixed plate, cadence, landmarks; label uncertain scale and cadence, and no generalisation beyond the sample.",
+  "mechanism_on_song": "Marey fixed-plate chronophotograph of the 1932 press pack: one edge-map exposure per measured beat across the final question, on black, with a tracked max-motion landmark. Its record card labels scale UNKNOWN, cadence = song beat 0.769 s, and source fps assumed.",
+  "measured_inputs": [
+   "beat times in the cue span 104.44-107.90",
+   "press pack live index (LOOKS D)",
+   "tempo"
+  ],
+  "t": 107.9,
+  "strength": 2,
+  "why": "It is archival and structurally Marey. The landmark track is short (4 points) and the multiple exposure is busy; it records the askers' motion, which suits the film's rule."
+ },
+ {
+  "id": "OUL:oubapo",
+  "title": "Oubapo (One image, two orders of captions)",
+  "family": "OUL",
+  "says": "One frozen plate in a 3x3 grid with one frozen caption per cell; row and column routes make the hinge cell 22 point to different referents.",
+  "mechanism_on_song": "Nine cells of the same empty-door frame (182ffbfe at 1.75 s), captioned only with verbatim lyric lines. Read by rows, 22 'Who is accountable for it?' follows 'There's a lot of money moving around', so it = the money. Read by columns, it follows 'He calls it a sink', so it = the sink. Both routes share 11 'Mr. Buffett!' and end on 33, which is lit at t_def because it is being sung.",
+  "measured_inputs": [
+   "lyric at t (active cell)",
+   "cue lyric text",
+   "door plate frame"
+  ],
+  "t": 107.9,
+  "strength": 3,
+  "why": "It is the exact Oubapo fixture (route orders as specified, a hinge with two referents, a shared start and end), built only from the song's words. The 'it' ambiguity is the song's thesis: the sink is where the money's accountability goes."
+ },
+ {
+  "id": "IOW:S189",
+  "title": "ReAct (EVIDENCE ACTION INTERLEAVER)",
+  "family": "engineering",
+  "says": "Interleave reasoning with real tool actions under explicit uncertainty; no invented evidence; block repeated equivalent actions.",
+  "mechanism_on_song": "The question at 104.44 s is run as a Thought/Action/Observation loop over the film's real tools: the ledger file ('None of it is cleared'), live harness.plates hit counts, and the door plate. The master's echo 'machine... machine...' is a repeated equivalent ask[], which the guard BLOCKS. The final claim is: actor UNSUPPORTED, not inferred. The budget is the measured beats left.",
+  "measured_inputs": [
+   "ARCHIVE-LEDGER.md read at render",
+   "harness.plates hit count",
+   "beats remaining",
+   "lyric at t"
+  ],
+  "t": 107.9,
+  "strength": 3,
+  "why": "Every observation is a real tool return, and the repeat-guard maps onto the song's own echo. The image is a text trace with two thumbnails, so its cinematic value depends on staging."
+ },
+ {
+  "id": "IOW:S266",
+  "title": "Contaminant Jelly Orchestra (AUDIOVISUAL CREATURE SCORE)",
+  "family": "cinema",
+  "says": "Musical onsets drive creature bodies under a single rule; a controlled exception, disableable, is compared against a matched control.",
+  "mechanism_on_song": "One jelly per sung word of the last question; bell contraction = measured onset strength at that word's ASR onset, and size = rms. A paired control row is drawn against an exception row in which only WHO'S has its rule disabled (the asked-for subject never answers).",
+  "measured_inputs": [
+   "ASR word onsets",
+   "onset curve",
+   "rms curve"
+  ],
+  "t": 107.9,
+  "strength": 1,
+  "why": "The control/exception structure is correct, but at 480x270 the pulses are hard to tell apart and the jelly imagery belongs to another project (LOOKS refused the jellyfish HUD). Viable only as a channel in an ensemble."
+ },
+ {
+  "id": "IOW:S118",
+  "title": "Memex (ASSOCIATIVE TRAIL ENGINE)",
+  "family": "archive",
+  "says": "Archive as authored trails: items linked by annotated associative edges; stale links retained; association is not a factual claim.",
+  "mechanism_on_song": "A two-screen Memex desk. The trail is keyed by the ASR onsets of the last eight words (BUSY to dark doorway, INVESTMENTS to 1922 crowd, KNOW to press pack, WHO'S to empty door, UNACCOUNTABILITY to radio studio). At t_def it reaches MACHINE?, which resolves to '[Buffett footage]': an UNRESOLVED LINK that is kept, with the item absent. Every edge is labelled ASSOCIATIVE, not a claim.",
+  "measured_inputs": [
+   "ASR word onsets",
+   "plates #1 #2 #3",
+   "local shots",
+   "ARCHIVE-LEDGER clearance"
+  ],
+  "t": 107.9,
+  "strength": 3,
+  "why": "It is Bush's mechanism, and the ledger's legal state becomes visible structure: the trail arrives at a link it may not open. It doubles as a satire-safety device."
+ },
+ {
+  "id": "IOW:S132",
+  "title": "Rhizome ArtBase (LIVE NET ART COLLECTION)",
+  "family": "archive",
+  "says": "Born-digital works exist as original, captured, emulated and reconstructed manifestations; never substitute a screenshot; mark broken dependencies.",
+  "mechanism_on_song": "The collected work is this film's own Look C motion test. The cell shows four manifestations at t: the original playable mp4 at 9.90 s, the capture (test-sheet, marked NOT the work), emulated (not attempted), and a reconstruction of the word wall from measurements.json boxes alone. The dependency check runs at render time: masters, shots, looks.py and ffmpeg are OK, and 'addressee footage' is BROKEN.",
+  "measured_inputs": [
+   "file-existence checks at render",
+   "motion-test time = t-98.00",
+   "word boxes + src (asr/inferred)"
+  ],
+  "t": 107.9,
+  "strength": 2,
+  "why": "It is a real ArtBase record of a real born-digital work, with a sharp final line. It is a catalogue rather than an image, though, and becomes strong only if the film shows its own manifestations."
+ },
+ {
+  "id": "IOW:S163",
+  "title": "Neural GPU and Neural Programmer (LEARNED ALGORITHM TESTBENCH)",
+  "family": "world",
+  "says": "Does a learner implement the algorithm or match examples? Test exhaustively on small cases, then on held-out length.",
+  "mechanism_on_song": "Task: add with carry ('pass the buck'). Bit strings come from the master (onset > median on 12 beats from the 'money moving around' and 'profit extracted' onsets). A memoriser trained on lengths up to 6 PASSES all 5,460 exhaustive small cases but gets 5 bits wrong at held-out length 12. The carry row is the activation trace.",
+  "measured_inputs": [
+   "onset curve at beats",
+   "ASR line onsets 55.28 / 90.82"
+  ],
+  "t": 107.9,
+  "strength": 1,
+  "why": "The testbench is real and the result is genuine. But the link to the song is an analogy (carry = buck): the bits are measured, yet arbitrary as meaning, and the final carry happens not to overflow."
+ },
+ {
+  "id": "IOW:S167",
+  "title": "Genie 2 (IMAGE TO RESPONSIVE ENVIRONMENT)",
+  "family": "world",
+  "says": "An image becomes an action-responsive world; measure revisit consistency; never infer mesh or persistent objects from rendered output.",
+  "mechanism_on_song": "The initial image is the empty door. The actions are the beats of the final question (F = step into the door if onset > line median, else T = turn) and are then inverted to revisit the start. The revisit error is 6.5/255 on observed pixels, and 51% of pixels are unsupported (magenta). Behind the door is marked 'never observed', with no room or occupant generated.",
+  "measured_inputs": [
+   "beats in cue span",
+   "onset per beat",
+   "door frame at Look A time"
+  ],
+  "t": 107.9,
+  "strength": 2,
+  "why": "The lineage's proof (revisit, intervention, no inferred mesh) is enforced literally. The refusal to generate the space behind the door is the film's rule enacted by a world-model mechanism. The transforms are crude stand-ins for a world model."
+ },
+ {
+  "id": "IOW:S231",
+  "title": "Ways of Worldmaking (WORLD VERSION FOUNDRY)",
+  "family": "world",
+  "says": "Competing world versions made by documented operations (composition, weighting, ordering, deletion), with none privileged.",
+  "mechanism_on_song": "The last 26 ASR words are built into four versions: composition (chunked by cue line), weighting (size = sung duration), ordering (ranked by rms at onset: loudest FOR), and deletion (every addressee term removed, so YOU/YOU'RE/BUSY/MAN become blanks). Each version states what it keeps and what it drops.",
+  "measured_inputs": [
+   "ASR word onsets",
+   "rms at each onset",
+   "cue lines"
+  ],
+  "t": 107.9,
+  "strength": 2,
+  "why": "Goodman's operations are applied literally, and the deletion world (the questions survive, the addressee does not) is the film in one panel. A four-panel layout is a sheet, not a shot."
+ },
+ {
+  "id": "IOW:S267",
+  "title": "Donkey Water scene studies / Make Photo (WATER WORLD PRODUCTION STUDIO)",
+  "family": "world",
+  "says": "A resource-conserving playable world whose routes and budgets also make cinema; shaders never alter authoritative state.",
+  "mechanism_on_song": "The terrain is the master's mean rms in 32 tiles across the song. 100 units of water ('money') are released at the 55.28 s 'money moving around' onset and flow by steepest descent one step per beat (68 beats to t_def). The budget is audited at 100.00. The beat strobe shader is applied after a state hash, and the hash is unchanged. The largest pool is held in the loudness basin at tile 14 with owner field: none; by t_def it has not reached the quiet SINK.",
+  "measured_inputs": [
+   "rms curve",
+   "beat times 55.28..t",
+   "ASR onset of MONEY line",
+   "beat phase (shader)"
+  ],
+  "t": 107.9,
+  "strength": 2,
+  "why": "The conservation and shader/state separation are real and checkable. The measured result undercuts the obvious metaphor (the money does not reach the sink by the defining beat), which is more honest data than a staged flow."
+ }
+]
