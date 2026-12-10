@@ -80,3 +80,22 @@ the jugular** and play as one album film. Excitement over politeness. Never bore
   24 fps, master muxed unaltered, < ~120 MB), `final/FINAL.md` (acts with timecodes,
   motifs/cast used, money shots used, cut list, sources), `final/final-strip.jpg`
   (1 fps tile), `final/source-ledger.json`.
+
+## THE ORACLE — make him SINISTER (director's note, 2026-12-10, binding for cast critic/repair and all films)
+The first pass is too cuddly — a friendly grandpa avatar. Keep the charm as the MASK and let
+the menace show through it:
+- **The smile that never reaches the eyes.** Mouth grins; eyes are flat, hooded, watching.
+  Glasses lenses go **opaque with reflected numbers / ticker tape / gold glint** so we often
+  can't see his eyes at all. Lenses that flare white on a beat.
+- **Scale and angle.** Shoot him from below, huge, or as a vast shadow on the wall behind
+  workers; or tiny and far away while his shadow/glasses fill the frame. Never eye-level cosy.
+- **Asymmetry and attitude:** one eyebrow raised, head tilted, 3/4 views, leaning in.
+- **Hands:** long fingers around the Cherry Coke can; a hand stroking the frog's pot lid;
+  a hand turning the burner up a notch while the smile holds; coins sliding into the palm.
+- **Light:** hard underlight or a single desk lamp; deep shadows; the glint of the glasses
+  the only highlight. The back-view silhouette must read as HIM (glasses arms over the ears,
+  white wisps, Coke can in hand, newspaper) and feel like someone watching the world from a window.
+- **Behaviour in films:** he is never seen doing anything wrong — he just smiles, sips,
+  and the water gets hotter. He turns the burner up. He folds the newspaper and the
+  workers vanish. That calm is the horror.
+Still drawn/stylized, never photoreal, never generated "footage".
