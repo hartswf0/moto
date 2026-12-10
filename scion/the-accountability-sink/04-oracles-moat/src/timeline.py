@@ -56,8 +56,8 @@ MOMENTS = [
          src="ASR 'soul' 28.26 s +0.34", lyric='("...this night thy soul shall be required of thee!")'),
     dict(key='M2', t=round(EV['moat'] + 0.22, 2), name='the moat (defining)',
          src="ASR 'moat' 145.12 s +0.22", lyric='"And whether the kingdom of God had a defensible economic moat."'),
-    dict(key='M3', t=round(EV['house'] + 0.40, 2), name='the last light',
-         src="ASR 'house' 192.52 s +0.40", lyric='"Just the little house."'),
+    dict(key='M3', t=round(EV['house'] + 0.10, 2), name='the last light',
+         src="ASR 'house' 192.52 s +0.10", lyric='"Just the little house."'),
 ]
 MOTION = (141.30, 12.0)    # defining passage window: 141.30-153.30 s
 

@@ -397,7 +397,7 @@ def render_A(W_, t, Wd, Hd):
         lines.append((f'P*={W_.Ps[j]:.2f}  (solved)', f))
         lines.append((f'NEXT {nxt}:', fb))
         lines += [(l, f) for l in wrap(DESC[nxt], 21)]
-        if nxt == 'H': lines.append(('display_status: withheld', fb))
+        if nxt == 'H': lines += [('display_status:', fb), ('  withheld', fb)]
         for i, (l, ff) in enumerate(lines):
             yy = y0 + int(gh * 0.04) + i * int(fs * 1.25)
             if 0 <= yy < Hd - fs: d.text((tx, yy), l, font=ff, fill=(60, 40, 25))
@@ -510,8 +510,8 @@ def render_B(W_, stack_state, t, Wd, Hd):
 # ================================================================= LOOK C: ash conserved (x IOW:S265)
 PG = (160, 120)
 def C_layout(Wd, Hd):
-    sh = int(Hd * 0.52); sw = int(sh * 4 / 3)
-    return ((Wd - sw) // 2, int(Hd * 0.10), sw, sh)
+    sh = int(Hd * 0.50); sw = int(sh * 4 / 3)
+    return ((Wd - sw) // 2, int(Hd * 0.15), sw, sh)
 
 class Ash:
     def __init__(self, W_):

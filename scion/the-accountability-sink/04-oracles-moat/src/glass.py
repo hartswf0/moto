@@ -175,7 +175,7 @@ def cut() -> Window:
     # large icon eyes
     for ex in (467, 493):
         d.polygon([(ex - 13, 115), (ex - 6, 108), (ex + 4, 107), (ex + 13, 114), (ex + 5, 122), (ex - 6, 122)], fill=R['eyew'])
-        d.ellipse([ex - 4.5, 109.5, ex + 4.5, 119.5], fill=R['iris'])
+        d.ellipse([ex - 3.8, 110.5, ex + 3.8, 118.5], fill=R['iris'])
     d.rectangle([380, 372, 580, SILL], fill=R['groundC'])
     # replacement profiles of the arms (cut once, each its own bit)
     poses = {

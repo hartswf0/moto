@@ -55,6 +55,14 @@ def _font(path, size):
     return ImageFont.truetype(path, size)
 
 
+def _fit(d, text, font, width):
+    if d.textlength(text, font=font) <= width - 4:
+        return text
+    while d.textlength(text + '…', font=font) > width - 4:
+        text = text[:-1]
+    return text + '…'
+
+
 def sheet():
     cw, ch = 440, 353          # cells crop the frame to x150-810, y10-540 (window + floor); full frames in the mp4
     left, gap, lab = 230, 10, 64
@@ -89,8 +97,8 @@ def sheet():
             infos[(name, m['key'])] = {k: v for k, v in info.items() if isinstance(v, (int, float))}
             S.paste(Image.fromarray(fr).crop((150, 10, 810, 540)).resize((cw, ch), Image.LANCZOS), (x, y))
             ly = T.lyric_at(m['t'])
-            d.text((x, y + ch + 4), f"{name.split()[0]} · {m['key']} · {m['t']:.2f} s · {m['lyric']}"[:80], font=_font(FONT, 11), fill=(225, 218, 200))
-            d.text((x, y + ch + 20), f"cue line @{ly['t0']:.2f} s: {ly['text']}"[:84], font=_font(FONT, 10), fill=(150, 146, 135))
+            d.text((x, y + ch + 4), _fit(d, f"{name.split()[0]} · {m['key']} · {m['t']:.2f} s · {m['lyric']}", _font(FONT, 11), cw), font=_font(FONT, 11), fill=(225, 218, 200))
+            d.text((x, y + ch + 20), _fit(d, f"cues.json line @{ly['t0']:.2f}-{ly['t1']:.2f} s: {ly['text']}", _font(FONT, 10), cw), font=_font(FONT, 10), fill=(150, 146, 135))
             f10 = _font(FONT, 10)
             line, yy = '', y + ch + 34
             for wd in prims[j].split():
