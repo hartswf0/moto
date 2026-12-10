@@ -115,13 +115,47 @@ def fetch(cid):
         return p
     if cid == 'creek':
         url, ss, dur = CREEK['url'], 0.0, 14.0
+        sw, shh = 640, 360
     else:
         e = LIB[cid]
         url, ss, dur = e['source_url'], max(0.0, e['in'] - e['clip_in']), e['out'] - e['in']
+        try:
+            sw, shh = map(int, e['resolution'].lower().split('x'))
+        except Exception:
+            sw, shh = 640, 480
+    # REPAIR: HD scans are kept at 1280x720 (they were thrown away at 640x360), and baked-in
+    # pillarbox / letterbox bars are measured and cropped off BEFORE the 16:9 cover-crop, so
+    # every archival frame is full frame.
+    tw, th = (1280, 720) if sw >= 1280 else (640, 360)
+    crop = bars(url, ss, dur, cid)
+    vf = (f'{crop},' if crop else '') + f'fps=24,scale={tw}:{th}:force_original_aspect_ratio=increase,crop={tw}:{th},setsar=1'
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', f'{ss:.3f}', '-i', url, '-t', f'{dur:.3f}',
-                    '-vf', 'fps=24,scale=640:360:force_original_aspect_ratio=increase,crop=640:360,setsar=1',
-                    '-an', '-c:v', 'libx264', '-crf', '15', '-preset', 'fast', p], check=True, timeout=600)
+                    '-vf', vf, '-an', '-c:v', 'libx264', '-crf', '15', '-preset', 'fast', p], check=True, timeout=600)
     return p
+
+
+def bars(url, ss, dur, cid):
+    """measure black pillar/letterbox bars over the used range; return an ffmpeg crop= or ''."""
+    if cid == 'creek':
+        return ''
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-ss', f'{ss:.3f}', '-i', url, '-t', f'{min(dur, 8):.3f}',
+                        '-vf', 'cropdetect=limit=0.10:round=2:reset=0', '-an', '-f', 'null', '-'],
+                       capture_output=True, text=True, timeout=600)
+    import re
+    m = re.findall(r'w:(\d+) h:(\d+) x:(\d+) y:(\d+)', r.stderr)
+    sz = re.search(r'Stream.*Video.*?, (\d{3,4})x(\d{3,4})', r.stderr)
+    if not m or not sz:
+        return ''
+    w, h, x, y = map(int, m[-1]); SW, SH = int(sz.group(1)), int(sz.group(2))
+    cw = w < SW * 0.95 and w > SW * 0.45 and abs(x - (SW - w - x)) < SW * 0.08
+    ch = h < SH * 0.95 and h > SH * 0.45 and abs(y - (SH - h - y)) < SH * 0.08
+    if not (cw or ch):
+        return ''
+    if not cw:
+        w, x = SW, 0
+    if not ch:
+        h, y = SH, 0
+    return f'crop={w}:{h}:{x}:{y}'
 
 
 def read_frames(cid, start_f, n, speed=1.0):
