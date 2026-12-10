@@ -258,7 +258,7 @@ def plate_frame(t):
     sd = PLATE_SDF[i].astype(np.float32) * (1 - u) + PLATE_SDF[j].astype(np.float32) * u
     return g.astype(np.uint8), m.astype(np.uint8), sd
 
-MOON = np.array([0.60, 0.74, 1.02], np.float32)
+MOON = np.array([0.74, 0.84, 1.02], np.float32)
 GILT = np.array([1.30, 0.90, 0.46], np.float32)
 
 def night(t, cam, gold=0.0, tenant=None, tear_amt=0.0, spill_gain=1.0, want_sdf=False):
@@ -291,7 +291,8 @@ def night(t, cam, gold=0.0, tenant=None, tear_amt=0.0, spill_gain=1.0, want_sdf=
         gb = np.asarray(Image.fromarray(g8).filter(ImageFilter.GaussianBlur(6)), np.float32) / 255
         tex = _warp(np.clip((g8.astype(np.float32) / 255 + 0.03) / (gb + 0.03) * 128, 0, 255).astype(np.uint8), A, res=Image.BILINEAR) / 0.502
         tex = np.clip(tex, 0.6, 1.5)
-        inside = tenant * (0.72 + 0.28 * tex[..., None]) * (0.85 + 0.35 * g[..., None])
+        # a double exposure: the workers inside, the real hand's skin still printed over them
+        inside = tenant * (0.62 + 0.38 * tex[..., None]) * (0.75 + 0.45 * g[..., None]) + (g ** 1.5)[..., None] * MOON * 0.14
         lum = float(tenant.mean())
         spill = np.asarray(Image.fromarray((hole * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(40 * sc ** 0.5)), np.float32) / 255
         img = img + spill[..., None] * SODIUM * (0.10 + 0.9 * lum) * spill_gain * (0.25 + 0.9 * g[..., None])
@@ -441,12 +442,12 @@ def tear(base_rgb, frozen_rgb, sdo, center, dt, power=1.0):
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     th = np.arctan2(yy - cy, xx - cx)
     k = max(0.0, dt - 0.01)
-    R = power * 1100 * (1 - math.exp(-k / 0.42)) + power * 140 * k     # front distance from the outline
+    R = power * 900 * min(k / 0.6, 1.6) ** 1.6            # accelerating, like a rip running     # front distance from the outline
     rip = np.zeros((H, W), np.float32)
     for a0, amp, wd in n['rips']:
         d = np.angle(np.exp(1j * (th - a0)))
         rip = np.maximum(rip, amp * np.exp(-(d / (wd * (1 + 2 * k))) ** 2))
-    rip_len = power * 900 * (1 - math.exp(-k / 0.16))                  # tear lines run ahead of the front
+    rip_len = power * 700 * min(k / 0.35, 1.8) ** 1.2                  # tear lines run ahead of the front
     eff = sdo - R * (0.55 + 0.45 * n['low']) - rip * rip_len * (0.7 + 0.3 * n['fib']) - 10 * (n['fib'] - 0.5)
     # a slight outward lift of the remaining paper near the front (it curls away)
     s = 1 + 0.05 * min(1.0, k / 0.3)
@@ -481,11 +482,11 @@ EDL = [   # night cameras are in PLATE pixels (640x480 film frame; z 1 = 600 px 
     (on(9.044),  'foot',   dict(name='F spring coiling',                  key='spring', c0=1.4, z=(1.12, 1.24), p0=(-0.3, 0.0), p1=(0.2, 0.0))),
     (on(9.996),  'tenant', dict(name='T2 closer',                         key='press', c0=6.0, cam0=dict(z=1.7, cx=320, cy=310, rot=0.03), cam1=dict(z=1.95, cx=315, cy=315, rot=0.02), fz=(1.15, 1.2))),
     (on(10.948), 'foot',   dict(name='F lathe, approach',                 key='lathe', c0=30.0, z=(1.18, 1.3), p0=(0.2, 0.3), p1=(0.0, 0.5))),
-    (on(11.436), 'tenant', dict(name='T3 ECU, the outline frays',         key='lathe', c0=38.13 + (on(11.436) - 11.625), cam0=dict(z=2.3, cx=300, cy=320), cam1=dict(z=2.6, cx=300, cy=320), fz=(1.1, 1.1), crack=(0.4, 1.0), cont=True)),
+    (on(11.436), 'tenant', dict(name='T3 ECU, the outline frays',         key='lathe', c0=38.13 + (on(11.436) - 11.625), cam0=dict(z=1.5, cx=315, cy=300), cam1=dict(z=1.75, cx=310, cy=305), fz=(1.1, 1.1), crack=(0.4, 1.0), cont=True)),
     (SL[0],      'foot',   dict(name='SLAM 1: lathe contact; the outline tears', key='lathe', c0=38.13 + (SL[0] - 11.625), z=(1.1, 1.2), p0=(0, 0), p1=(0.1, -0.1), slam=0, shatter=True, cont=True)),
     (on(12.365), 'foot',   dict(name='F sand moulds',                     key='sand', c0=8.0, z=(1.1, 1.22), p0=(-0.4, 0.2), p1=(0.3, 0.0))),
     (on(14.118), 'foot',   dict(name='F a hand in the mould',             key='slap', c0=1.0, z=(1.2, 1.08), p0=(0.0, -0.3), p1=(0.0, 0.3))),
-    (on(15.720), 'foot',   dict(name='F pour again: a hand and a rod over the spout', key='rod', c0=12.0, z=(1.05, 1.15), p0=(-0.2, -0.2), p1=(0.0, -0.1))),
+    (on(15.720), 'foot',   dict(name='F pour again: a hand and a rod over the spout', key='rod', c0=11.95, z=(1.05, 1.15), p0=(-0.2, -0.2), p1=(0.0, -0.1))),
     (on(16.672), 'card',   dict(name='C the time card: OUT stamped on the onset', rows=0, stamp_at=on(17.148), rip=False, cam0=dict(z=1.15, cx=760, cy=760, rot=-0.10, ox=0, oy=0), cam1=dict(z=1.7, cx=1050, cy=720, rot=-0.05, ox=0, oy=0))),
     (on(17.786), 'night',  dict(name='N4 you, still asleep',              cam0=dict(z=1.25, cx=330, cy=265), cam1=dict(z=1.36, cx=330, cy=275), gold=(0.0, 0.25))),
     (SL[1],      'foot',   dict(name='SLAM 2: sparks',                    key='spring', c0=12.19 + (SL[1] - 19.25), z=(1.05, 1.2), p0=(0.2, 0.0), p1=(0.0, 0.2), slam=1)),
@@ -497,7 +498,7 @@ EDL = [   # night cameras are in PLATE pixels (640x480 film frame; z 1 = 600 px 
     (on(25.252), 'foot',   dict(name='D6 spring',                         key='spring', c0=6.0, z=(1.4, 1.5), p0=(0.0, 0.0), p1=(0.1, 0.0))),
     (on(25.414), 'tenant', dict(name='T4 the push: sparks inside you',     key='spring', c0=16.4, cam0=dict(z=1.2, cx=320, cy=280), cam1=dict(z=2.8, cx=300, cy=330), fz=(1.1, 1.2), gold=(0.6, 0.2), crack=(0.0, 0.9))),
     (SL[2],      'card',   dict(name='SLAM 3: REST IN PEACE stamped',     rows=2, rip=True, cam0=dict(z=1.12, cx=760, cy=1080, rot=0.05, ox=0, oy=0), cam1=dict(z=1.22, cx=760, cy=1070, rot=0.045, ox=0, oy=0), slam=2)),
-    (on(27.620), 'tenant', dict(name='HOLD: voice-free; you sleep, they work', key='liners', c0=0.9, cam0=dict(z=1.05, cx=320, cy=255), cam1=dict(z=3.3, cx=290, cy=340), fz=(1.3, 1.7), fp=(-0.6, 1.0), hold=True)),
+    (on(27.620), 'tenant', dict(name='HOLD: voice-free; you sleep, they work', key='liners', c0=0.9, cam0=dict(z=1.05, cx=320, cy=255), cam1=dict(z=1.75, cx=310, cy=330), fz=(1.3, 1.7), fp=(-0.6, 1.0), hold=True)),
     (SL[3],      'foot',   dict(name='SLAM 4: sand slapped; the outline tears; hard cut', key='slap', c0=8.92 + (SL[3] - 33.083), z=(1.05, 1.16), p0=(0, 0), p1=(0, 0.1), slam=3, shatter=True)),
 ]
 SEGS = []
@@ -660,7 +661,7 @@ def render(f):
             dt = t - s['t0']
             rgb, sdo, center = frozen_night(s['i'])
             if dt < 1.6:
-                img = tear(img, rgb, sdo, center, dt, power=1.0 if s['slam'] == 0 else 0.8)
+                img = tear(img, rgb, sdo, center, dt, power=1.0 if s['slam'] == 0 else 0.6)
     if s.get('slam') is not None or s['kind'] == 'card' and s.get('slam') is not None:
         fl = flash(t)
         img = img + fl * np.array([1.0, 0.92, 0.8], np.float32) * 0.9

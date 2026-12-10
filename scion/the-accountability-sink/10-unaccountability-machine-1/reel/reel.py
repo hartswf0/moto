@@ -160,7 +160,7 @@ SHOTS = [
     (190.860, 'carver',   2.0, 1.55, 1.75, (.5, .72), (.5, .70), dict(bw=True)),   # "What should we write?"
     (192.362, 'STONE_EPI', 0, 1.0, 1.0, None, None, {}),                            # three gilt epitaphs, "No."
     (198.562, 'garden',   3.0, 1.10, 1.35, (.4, .55), (.6, .55), dict(bw=True, gain=.85)),
-    (200.118, 'stage2',  20.0, 1.60, 1.35, (.5, .55), (.5, .55), dict(gain=.75)),  # far off, the stage waits
+    (200.118, 'stage2',  8.0, 1.10, 1.30, (.5, .62), (.5, .62), dict(gain=.8)),  # far off, the stage waits
     (202.277, 'ages',     2.0, 1.10, 1.45, (.5, .55), (.5, .40), dict(warm=.45)),   # "organizational configuration"
     (204.808, 'conveyor', 11.0, 1.10, 1.35, (.45, .5), (.6, .5), dict(bw=True)),
     (206.364, 'carver',   6.0, 1.45, 1.80, (.5, .70), (.47, .72), dict(bw=True)),  # "a more accurate inscription"
