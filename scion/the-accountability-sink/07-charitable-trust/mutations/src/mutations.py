@@ -63,7 +63,7 @@ def lyric_at(t):
         if l.get('timed') and l['t0'] - 0.05 <= t <= l['t1'] + 0.05: best = l['text']
     if best: return best
     if t < 30.48: return '(You cannot make a king. / You can only ask.  8x loop, untimed)'
-    if t < 60.0: return '(between cues)'
+    if t < 60.0: return '(instrumental bars between cues)'
     return '(telephone chop, untimed)'
 
 # ---------------------------------------------------------------- stills
@@ -626,13 +626,19 @@ def render_C(W_, A, t, s, Wd, Hd):
     if nxt:
         d.text((sx, sy + sh + int(sh * 0.09)), f'NEXT {nxt}: ' + DESC[nxt] + (' [withheld]' if nxt == 'H' else ''), font=f, fill=(225, 205, 170))
     cn = s['cnt']
-    d.text((int(Wd * 0.02), int(Hd * 0.02)), f'print {cn["unplaced_or_on_print"]:6d} + air {cn["air"]:6d} + tray {cn["tray"]:6d} + coil {cn["coil"]:6d} + smoke {cn["smoke_loss"]:5d} = {cn["total"]}', font=f, fill=(200, 185, 160))
+    d.text((int(Wd * 0.02), int(Hd * 0.02)), f'pixel-particles  print {cn["unplaced_or_on_print"]}  air {cn["air"]}  tray {cn["tray"]}', font=f, fill=(200, 185, 160))
+    d.text((int(Wd * 0.02), int(Hd * 0.02) + int(fs * 1.3)), f'coil {cn["coil"]}  smoke(lost) {cn["smoke_loss"]}  = {cn["total"]} conserved', font=f, fill=(200, 185, 160))
     return im
 
 # ================================================================= sheet, test, measurements
 BT = BG['beat_times']
 def beat_near(t): return min(BT, key=lambda b: abs(b - t))
-MOMENTS = [beat_near(17.1), 35.72, beat_near(60.6)]   # beat 26 (print E mid-burn) · cue t1 'I fall in love...' · beat inside 'I'm finna face it'
+MOMENTS = None   # set in main(): beat 26 (print E mid-burn) · first beat at which print G is half-concealed (measured) · beat inside 'I'm finna face it'
+def moments(W_):
+    hG = W_.hist[6]
+    tG = next(PLACE[6] + (i + 1) / FPS for i, (T, c) in enumerate(hG) if legible(c.astype(np.float32)) <= 0.5)
+    mid = min([b for b in BT if b >= tG])
+    return [beat_near(17.1), mid, beat_near(60.6)], tG
 LOOKS = [
     ('A  GATE LEDGER', 'IOW:S126', 'edge lettering = the offset relation; strip = ledger (motif 03)'),
     ('B  STRATA', 'IOW:S184', 'burn-through holes -> observed relations -> Harris matrix'),
@@ -690,8 +696,10 @@ def test(W_, ash, t0=52.0, dur=12.0):
 
 def main():
     what = sys.argv[1] if len(sys.argv) > 1 else 'all'
+    global MOMENTS
     W_ = World(); ash = Ash(W_)
-    meas = dict(placements=PLACE, ends=ENDS, P_single=W_.Ps, L_at_next_placement=W_.ledger_L, Lstar=LSTAR, genome=GEN)
+    MOMENTS, tG = moments(W_)
+    meas = dict(moments=MOMENTS, G_half_concealed_at=tG, placements=PLACE, ends=ENDS, P_single=W_.Ps, L_at_next_placement=W_.ledger_L, Lstar=LSTAR, genome=GEN)
     if what in ('sheet', 'all'):
         stack = Stack(W_); meas['P_stack'] = stack.Ps
         meas.update(sheet(W_, stack, ash))
