@@ -692,7 +692,7 @@ SHOTS = [
     A(166.64, '05242181', 'ruby', z=(1.0, 1.25), cell=22),                                  # refuses dessert
     A(167.14, '8ffeee5d', 'ruby', z=(1.0, 1.2), cell=22, crack=0.35),                       # mansion table  $
     K(168.36, 'lens', pal='gold', expr='gold', b0=(220, 250, 780, 900), b1=(260, 300, 740, 560), flares=[168.64]),
-    Wn(169.76, (350, 418, 440), (350, 412, 400), lift=1.5),                                # same empty plate
+    Wn(169.76, (360, 385, 640), (360, 380, 560), lift=1.5),                                # same empty plate
     X(171.20, 'SAME EMPTY\nPLATE', pal='gold', size=190, rev=0.6),
     K(172.68, 'frog', pal='ruby', h0=0.95, h1=1.0, b0=(200, 200, 800, 780), b1=(260, 260, 740, 640)),
     K(174.12, 'stroke', pal='violet', heat=1.0),                                            # that's how you save
@@ -860,7 +860,7 @@ def assemble():
             f.write(f"file 'seg/{i:03d}_{shot_key(i)}.mp4'\n")
     out = os.path.join(OUT, 'final.mp4')
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-i', MASTER,
-                    '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '21', '-preset', 'slow', '-pix_fmt', 'yuv420p',
+                    '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '23', '-preset', 'slow', '-pix_fmt', 'yuv420p',
                     '-r', str(FPS), '-c:a', 'aac', '-b:a', '256k', '-t', f'{DUR:.3f}', '-movflags', '+faststart', out], check=True)
     print('wrote', out, os.path.getsize(out) / 1e6, 'MB')
 

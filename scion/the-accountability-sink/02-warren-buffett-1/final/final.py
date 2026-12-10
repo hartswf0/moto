@@ -73,15 +73,15 @@ SCENES = [
                           K("frog", view="close", bg="cream"),
                           K("lid", bg="ox")]),
     # ---------------- ACT III  WE RAN THE NUMBERS (48.1 - 87.0): the office archive; the Oracle revealed ------
-    (S(48.09), S(55.36), [A("8287cff3", 0.0, "full", duo="ink"),
+    (S(48.09), S(55.36), [A("8287cff3", 0.0, "wide", "ink", duo="ink", slide="r"),
                           A("f2894ed0", 1.0, "rect", "red", slide="l"),
                           A("221ee09a", 0.5, "full"),
                           A("9af58e95", 3.0, "full", push=0.12),
                           A("e3d16032", 2.0, "circle", "red", slide="u"),
                           A("c8e6dab7", 4.0, "rect", "ox", slide="r"),
-                          A("4ac66a9f", 0.5, "full")]),
+                          A("4ac66a9f", 0.5, "tall", "red", slide="d")]),
     (S(55.36), S(62.08), [K("needle_camel", eye=0.05),
-                          A("camelsil", 22.0, "full", zoom=1.18, ay=0.0),
+                          A("camelsil", 25.5, "circle", "ox", zoom=1.7, ay=0.1, slide="u"),
                           A("c8187763", 0.0, "full", push=0.18, ay=0.2),
                           A("86990282", 0.5, "arch", "ox", slide="u")]),
     (S(62.08), S(69.24), [K("oracle", expr="smile", view="bust", bg="cream"),
@@ -91,13 +91,13 @@ SCENES = [
                           A("f6433334", 0.5, "rect", "red", slide="r"),
                           A("b5bb1c4f", 1.5, "circle", "ox", slide="l")]),
     (S(69.24), S(87.02), [A("db558592", 10.0, "full"),
-                          A("b7c2d9ea", 0.5, "full", push=0.12),
+                          A("b7c2d9ea", 0.5, "full", push=0.12, duo="ink"),
                           A("c7589243", 0.3, "full"),
                           A("ac2008e0", 2.0, "circle", "ox", slide="d"),
-                          A("91eea98b", 0.5, "full"),
+                          A("91eea98b", 0.5, "full", duo="ink"),
                           K("frog", view="wide", bg="red"),
                           A("43c87583", 1.0, "full"),
-                          A("f221f77a", 1.5, "full"),
+                          A("f221f77a", 1.5, "rect", "red", duo="force", slide="r"),
                           A("c20c3729", 0.5, "full"),
                           A("ed6c2a94", 0.5, "full"),
                           K("palm", n=9, close_at=0.8),
@@ -109,9 +109,9 @@ SCENES = [
     (S(91.24), S(101.42), [A("72581186", 0.5, "full", push=0.1),
                            A("799360eb", 1.0, "rect", "ox", slide="r"),
                            A("d0efafc1", 0.5, "full", push=0.14),
-                           A("a43e2358", 0.3, "full"),
-                           A("d2ed8576", 1.0, "full"),
-                           K("desk", pose="paper", bg="ox", turn=0.3),
+                           A("a43e2358", 0.3, "full", duo="ink"),
+                           A("d2ed8576", 1.0, "circle", "cream", duo="ink", slide="u"),
+                           K("oracle_back", src="d2ed8576", ct=3.0),
                            A("7c8cecb3", 1.0, "rect", "red", slide="l")]),
     (S(101.42), S(111.24), [K("bag"),
                             A("96beebf8", 1.5, "full", push=0.12),
@@ -119,9 +119,9 @@ SCENES = [
                             K("shadow", g0=0.0, g1=0.5),
                             A("97e9dfbc", 2.0, "full"),
                             K("shadow", g0=0.5, g1=1.0)]),
-    (S(111.24), S(117.14), [A("7a4f7c1d", 3.0, "full"),
-                            A("325aa49a", 1.0, "full", push=0.1),
-                            A("1e13e74d", 1.0, "full"),
+    (S(111.24), S(117.14), [A("7a4f7c1d", 8.0, "full", duo="ink"),
+                            A("325aa49a", 1.0, "wide", "red", duo="teal", slide="l"),
+                            A("1e13e74d", 1.0, "full", duo="force"),
                             A("99084d6e", 2.0, "wide", "ink", slide="r")]),
     (S(117.14), S(121.6), [K("burner", view="close", n0=0, n1=1),
                            K("frog", view="close", bg="ox"),
@@ -156,12 +156,16 @@ SCENES = [
                             A("db558592", 18.0, "full")]),
     # ---------------- ACT VI  THE ANNUAL MEETING (158.0 - 193.0): loudest; the tithe camel; brands parade -----
     (S(157.97), S(168.04), [A("c8187763", 4.0, "full", push=0.16),
+                            A("72581186", 6.0, "circle", "red", slide="u"),
                             A("47caf0ed", 3.0, "full"),
                             A("rex_arch", 0.2, "full", retell=True),
+                            A("c7589243", 1.0, "tall", "ox", slide="d"),
                             A("e9b6df36", 6.0, "full"),
+                            A("8ffeee5d", 8.0, "rect", "ink", slide="l"),
                             A("bbccfe44", 6.0, "full"),
                             A("rex_cart", 0.0, "full", retell=True)]),
     (S(168.04), S(172.44), [A("86990282", 2.5, "full", push=0.16, ay=0.3),
+                            A("d0efafc1", 2.0, "circle", "ox", slide="r"),
                             A("eaf16419", 2.0, "rect", "red", slide="r"),
                             A("dc821998", 4.0, "full")]),
     (S(172.44), S(178.9), [X("brands", bgsrc="rex_flower", i0=0),
@@ -171,10 +175,12 @@ SCENES = [
     (S(178.9), S(183.61), [K("needle_camel", eye=0.05, big=True),
                            A("408b1444", 1.0, "full", push=0.1),
                            K("chair", bg="glow")]),
-    (S(183.61), S(193.0), [A("coffee", 0.0, "full", gain=1.2),
+    (S(183.61), S(193.0), [A("coffee", 0.0, "full", gain=1.45),
                            K("oracle", expr="flare", view="bust"),
+                           A("6f4290de", 0.5, "circle", "red", slide="l"),
                            A("27650769", 1.0, "full"),
-                           A("coffee", 9.0, "full", gain=1.2),
+                           A("coffee", 9.0, "full", gain=1.45),
+                           A("db558592", 14.0, "wide", "ox", duo="ink", slide="r"),
                            K("palm", n=14, close_at=0.45),
                            A("rex_teal", 0.0, "full")]),
     # ---------------- ACT VII  THE INEVITABLE ENDING (193.0 - 214.738) ---------------------------------------
@@ -486,8 +492,8 @@ def cs_needle_camel(sp, t, k):
     big = sp.get("big", False)
     stop = min(1.0, u * 1.6)
     cs = 0.9 if big else 0.62
-    cam = C.place(C.camel(t, walk=stop < 1, speed=1.6, load=4 if big else 1), -900 + 1150 * stop, 120 if big else 260, cs)
-    ndl = C.needle(1180, 450, 880, eye=sp.get("eye", 0.05))
+    cam = C.place(C.camel(t, walk=stop < 1, speed=1.6, load=4 if big else 1), -900 + 980 * stop, 120 if big else 260, cs)
+    ndl = C.needle(960, 450, 880, eye=sp.get("eye", 0.05))
     v = C.fit((0, 0, 1600, 900), W, H, 0.0)
     C.render(cv, C.stack(cam, ndl), "cutout", v, t=t)
     return cast_out(cv)
@@ -572,7 +578,7 @@ def r_title(sp, t, k):
         base = draw_ruler(base, W * 0.5 + 350 * math.cos(ang), H * 0.74 + 350 * math.sin(ang), 760, ang)
     elif obj == "capital":
         y = -300 + (H * 0.6 + 300) * min(1, d / 0.16)
-        base = draw_capital(base, W * 0.5, y, 220, t)
+        base = draw_capital(base, W * 0.5, y + 60, 200, t)
     elif obj in ("sow", "sprout"):
         for j in range(4):   # furrows
             y0 = H * 0.66 + j * 48
@@ -587,12 +593,12 @@ def r_title(sp, t, k):
                 q = min(q, 1.0)
                 x = 1700 - 1500 * (j / 9) - 300 * q
                 y = 120 + 620 * q * q + 40 * (j % 2)
-                parts += C.coin(x, y, 34, spin=t * 4 + j, tilt=0.6, seed=j, name=f"sw{j}")
+                parts += C.coin(x, y, 62, spin=t * 4 + j, tilt=0.6, seed=j, name=f"sw{j}")
             else:
                 gx = 180 + 175 * j; g = min(1, max(0, (d - 0.08 * j) / 0.6))
                 parts += [C.S(f"st{j}", np.array([(gx, 830), (gx + 8 * math.sin(t * 3 + j), 830 - 330 * g)]), "frog", 10)]
                 if g > 0.3:
-                    parts += C.coin(gx + 8 * math.sin(t * 3 + j), 830 - 330 * g, 30 * g, spin=t * 2 + j, tilt=1.0, seed=j, name=f"sp{j}")
+                    parts += C.coin(gx + 8 * math.sin(t * 3 + j), 830 - 330 * g, 50 * g, spin=t * 2 + j, tilt=1.0, seed=j, name=f"sp{j}")
         C.render(cv, parts, "cutout", C.fit((0, 0, 1920, 1080), W, H, 0.0), t=t)
         base = cast_out(cv)
     # the type: lyric of record, slapped down word by word
@@ -679,7 +685,7 @@ def r_camelfill(sp, t, k, caravan=False):
     if caravan:
         ct = sp["ct"] + (t - ts); zoom, ay = 2.4, 0.18
     else:
-        ct = sp["ct"] + (t - ts) * 0.62 - 0.9 * nret; ct = 20.6 + (ct - 20.6) % 6.0; zoom, ay = 1.18, 0.0
+        ct = sp["ct"] + (t - ts) * 0.62 - 0.9 * nret; ct = 20.6 + (ct - 20.6) % 6.0; zoom, ay = 1.75, 0.72
     a, _ = frame("camelsil", ct, "clamp")
     base = cover(a, W, H, u, 0.08, zoom, 0.5, ay, seed=k)
     sky = grade(base, False, sat=1.4) * np.array([1.05, 0.95, 0.9], np.float32)
@@ -735,7 +741,7 @@ def r_needle(sp, t, k):
     out = out * (1 - needle) + CREAM * shade * needle
     ring = np.clip(cv2.dilate(e, np.ones((9, 9), np.uint8))[..., None] - e, 0, 1)
     out = out * (1 - 0.45 * ring)
-    z = [1.0, 1.28, 1.6][sp["z"]]
+    z = [1.0, 1.12, 1.25][sp["z"]]
     s = z * (1.0 + 0.05 * d / 5.6)
     M = np.float32([[s, 0, (1 - s) * cx], [0, s, (1 - s) * ey]])
     return cv2.warpAffine(out, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
