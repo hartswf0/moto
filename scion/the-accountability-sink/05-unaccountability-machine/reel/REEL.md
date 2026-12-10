@@ -141,3 +141,40 @@ All are from movingimagearchive.com. Every item is a **candidate, rights uncheck
   * b3ef2f32 opens almost white.
 * **What was dropped.** The homeostat simulation itself (S111 needles and uniselector) is not in frame. Only its descendant survives: the drip score, water level and drain. The ultrastable editor of look D was not used, because its cut placement wasn't musical enough.
 * **Clearance.** The Eames *Communications Primer* was tried and removed: its picture was weak and its PD status is unclear. Rights for every clip are unchecked.
+
+## Repair (after the viewer critic's WATCH.json)
+
+The critic called it watchable but lost interest at about 50 s (reel time), where the cabinet slit became a boxed, near-black frame for about 5 s and then 1.9 s of black. The changes below tackle the breach first, then the causes. Reel time = song time − 14.40.
+
+* **Rule 5 breach fixed.** The burned-in "WHERE DOES IT GO?" type has been removed, and `type_plate` and `TYPE` are deleted.
+  * The line is now answered by the picture alone: the real sink basin (4104a81c) holds for 0.8 s, then the drain swirls it away.
+  * No text is set anywhere in the reel. The only lettering left is incidental archive: the "STORM THREAT" on the map and the lamp-panel labels.
+  * No BIBLE exception is needed, so none was added.
+* **Root cause of the 50 s loss: the slit concept.** It made the last 6 s depend on a strip 0.02–0.41 W wide, and it opened on a 1.2 s hairline, which was the 0.5 s "black gap".
+  * The slit is replaced by an **open cabinet door** (`door_width`, `cabinet_frame`). At the 63.507 cut it already shows 0.62 W of lit hands (fb98eb71, hands lacing relay wiring), so there is no hairline and no gap.
+  * It swings to 0.97 W on the measured cumulative RMS of "Who is responsible…" (64.70–65.76).
+  * On the measured "machine…" echoes it pulls to a step each time: 0.88, 0.80, 0.74, 0.69 and 0.64. The echoes are at 66.281, 66.990, 67.825, 68.232 and 69.474 s.
+  * The echo cut at 66.281 goes to a second hand shot (17f3a803 at 16.8 s: a hand with a ring writing beside a dial telephone).
+  * The door leaf is dim wood with spill, not a black box.
+  * It goes **hard black, with no grain**, at 69.85 s (reel 55.45), the last audible sound, and stays black to the master's end.
+* **Repeated keysets cut to 2.** The two kept are 0198608c (adding machine, 30.56, accent 1.58) and a4109b03 ("Mr. Buffett…", 40.37). The others are replaced by different machinery:
+  * 27.18: the lever-key panel and coiled cord (17f3a803 at 21 s).
+  * 28.58: the whole relay rack (17f3a803 at 11.3 s).
+  * 46.28: a hand on the ticket book (9d994bbe at 0–1.27 s, before the operator's face at 1.5 s).
+  * 47.69: a hand sweeping the cable fan (fb98eb71 at 9 s).
+  * 50.55: cords on the lamp panel (51f9f132 at 2.5 s).
+  * 58.60: a piston plunging into the bubbling well (42430e14 at 9.3 s).
+  * 62.52: the brimming water channels (3b200206 at 5 s).
+  * The old slit shot of a4109b03 is gone too.
+* **Muddy shots fixed.**
+  * 17–19 s reel: 3b200206 now enters at 3.5 s, past its dark head, with gain 0.85 instead of 0.62. b3ef2f32 gets gain 0.85 to tame its white opening.
+  * 21–23 s reel: the dark riveted-panel lever (d0544d59) is swapped for a tap filling a pot (39d31cbb, *This is Coffee* 1961, a new candidate whose rights are unchecked).
+  * 42430e14 gets gain 1.15 and 4774c7f6 gets gain 1.9.
+* **The waterline now reads as water** (`submerge` rewritten).
+  * The flat cyan tint and the uniform pale meniscus hairline are gone.
+  * Underwater, the picture is refracted, softened and loses contrast and light with depth, with multiplicative caustics. Its colour comes only from the Musicolour light already on the picture.
+  * The surface has a broken specular glint, scaled by the local surface slope and the scene's light, and a darker total-internal-reflection band 2–10 px below it.
+  * Above the surface, a refraction lens about 9 px deep lifts the picture behind the meniscus.
+* **Not done (optional).** There is no homeostat needle re-centring after each question line. A drawn needle would be an overlay against amendment 2 ("no UI"), and the archive has no real homeostat. The BIBLE's homeostat and vector-HUD apparatus therefore stays absent: the drip-score water level and drain carry the "absorbs every disturbance" thesis.
+* **Rights.** Every clip is still a candidate whose rights are unchecked (Rule 4 ledger check outstanding), including the new 39d31cbb.
+* **Re-rendered.** The strip `reel/reel-strip.jpg` was made with fps=2 and tile 10x12. The audio is still the unaltered master excerpt, stream-copied.

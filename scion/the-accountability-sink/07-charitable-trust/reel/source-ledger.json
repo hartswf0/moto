@@ -1,0 +1,143 @@
+{
+ "film": "07",
+ "status": "CANDIDATE - NOT CLEARED. Release is blocked until every row has rights_status 'cleared' with evidence.",
+ "source": "movingimagearchive.com (Cineosis Lab) clip CDN; the lab README states rights remain with their holders",
+ "removed_in_v4": [
+  {
+   "key": "throne",
+   "id": "0d780483",
+   "title": "Tomorrow Always Comes (Part II)",
+   "year": 1941,
+   "reason": "two identifiable child actors beside the throne (WATCH rule-2 flag); removed everywhere incl. tail afterimages"
+  },
+  {
+   "key": "frame",
+   "id": "71771af2",
+   "title": "The Photographer",
+   "year": 1948,
+   "reason": "replaced by the refinishing clip's gilt frame (fewer sources to clear)"
+  }
+ ],
+ "clips": [
+  {
+   "key": "chairW",
+   "id": "b1c278e3",
+   "title": "Something New From Something Old",
+   "year": 1958,
+   "use": "carved empty chair; 2 prints + tail flash 69.172",
+   "people": "no people",
+   "rights_status": "unchecked",
+   "evidence": null
+  },
+  {
+   "key": "chairB",
+   "id": "408b1444",
+   "title": "Something New From Something Old",
+   "year": 1958,
+   "use": "empty armchair; 2 prints + tail flash 75.952",
+   "people": "no people",
+   "rights_status": "unchecked",
+   "evidence": null
+  },
+  {
+   "key": "refin",
+   "id": "60bc215c",
+   "title": "Something New From Something Old",
+   "year": 1958,
+   "use": "gilt frame corner (0-3 s), hands pouring/wiping (18.7-24.5 s), hand on wood (29.7-36 s)",
+   "people": "hands only; the identifiable man at 5-10 s and 57 s is not used",
+   "rights_status": "unchecked",
+   "evidence": null
+  },
+  {
+   "key": "weld",
+   "id": "5dfeb307",
+   "title": "The Welding Operator",
+   "year": 1942,
+   "use": "welder making a steel chair frame, 0.2-2.8 s",
+   "people": "adult worker, welding mask down, face not visible in the used range",
+   "rights_status": "unchecked",
+   "evidence": null
+  },
+  {
+   "key": "crem",
+   "id": "5b135863",
+   "title": "Het crematorium Westerveld (HAGHE-FILM)",
+   "year": 1925,
+   "use": "intertitle card (credit cropped off) and empty receiving room 3.9-9.5 s",
+   "people": "no people",
+   "rights_status": "unchecked",
+   "evidence": null
+  },
+  {
+   "key": "hall",
+   "id": "82fff4f8",
+   "title": "Het crematorium Westerveld (HAGHE-FILM)",
+   "year": 1925,
+   "use": "hall with bier in the open door, 14.0-15.3 s",
+   "people": "no people",
+   "rights_status": "unchecked",
+   "evidence": null
+  },
+  {
+   "key": "ash",
+   "id": "c25f9a6f",
+   "title": "Fire",
+   "year": 1946,
+   "use": "paper burning in a wastebasket (burn underlay)",
+   "people": "no people",
+   "rights_status": "unchecked",
+   "evidence": null
+  },
+  {
+   "key": "wild",
+   "id": "c9bdbe3b",
+   "title": "Watershed Wildfire",
+   "year": 1958,
+   "use": "flame wall",
+   "people": "no people",
+   "rights_status": "unchecked",
+   "evidence": null
+  },
+  {
+   "key": "lava",
+   "id": "ff6c70ce",
+   "title": "Lava Fountain 1",
+   "year": 1955,
+   "use": "lava fountain",
+   "people": "no people",
+   "rights_status": "unchecked",
+   "evidence": null
+  },
+  {
+   "key": "lavan",
+   "id": "d8189150",
+   "title": "Lava Flow - Night 3",
+   "year": 1955,
+   "use": "lava flow (underlay + tail cross-cut)",
+   "people": "no people",
+   "rights_status": "unchecked",
+   "evidence": null
+  },
+  {
+   "key": "forge",
+   "id": "3fcbe3f9",
+   "title": "Master Hands",
+   "year": 1936,
+   "use": "forge fire (print, underlay, tail cross-cut)",
+   "people": "worker in silhouette",
+   "rights_status": "unchecked",
+   "evidence": null
+  },
+  {
+   "key": "coil",
+   "id": "aab04bd9",
+   "title": "Master Hands (Part III)",
+   "year": 1936,
+   "use": "red-hot wire wound into a coil, 0.2-4.3 s and 5.5-8 s",
+   "people": "no people in the used range",
+   "rights_status": "unchecked",
+   "evidence": null
+  }
+ ]
+}

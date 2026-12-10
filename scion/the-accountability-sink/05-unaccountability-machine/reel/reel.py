@@ -13,7 +13,7 @@ Three lineages fused (see REEL.md):
   * IOW:S015 Musicolour (Pask): six coloured lights, one per mel band of the master,
     each habituating (leaky integral, tau 6 s). They light the black-and-white archive.
   * OUL:99-ways-subjective x IOW:S080 Mechanical Turk: "Who is responsible..." is seen
-    from inside the cabinet: only a door slit of light, the operator's hands lit by it.
+    from inside the cabinet: the door stands open on the operator's hands, lit through it.
 Every cut is snapped to a librosa onset measured from the master (out/cuts.json).
 Archive is candidate, rights unchecked. Hands, machines, water only: no faces.
 """
@@ -116,36 +116,36 @@ PLAN = [
     (20.93, "0ad9d726", 0.3, 1.0, "hand probing a relay bank"),
     (23.08, "6ba0c937", 0.5, 1.0, "tap filling a tin trough"),
     (25.03, "51f9f132", 0.0, 1.0, "hand at a lamp/jack panel"),
-    (27.18, "b0d2b96c", 3.8, 1.0, "a finger on the keyset"),
-    (28.58, "17f3a803", 3.2, 1.0, "switch keys"),
+    (27.18, "17f3a803", 21.0, 1.0, "lever-key panel, coiled cord (repair: was keyset)"),
+    (28.58, "17f3a803", 11.3, 1.0, "the whole relay rack (repair: was keyset)"),
     (29.66, "7c421a3a", 1.0, 1.0, "rushing water (accent 1.21)"),
-    (30.56, "0198608c", 0.5, 1.0, "adding-machine keys (accent 1.58)"),
-    (31.09, "3b200206", 1.5, 1.0, "water channels (accent 1.62)"),
+    (30.56, "0198608c", 0.5, 1.0, "adding-machine keys (accent 1.58) -- keyset 1 of 2"),
+    (31.09, "3b200206", 3.5, 1.0, "lit water channels (accent 1.62) (repair: in-point past the dark head)"),
     (32.52, "b3ef2f32", 0.0, 1.0, "black pool spreads ('And you know, Warren Buffett')"),
     (33.95, "302f6306", 2.0, 1.0, "network map ('poster child')"),
-    (35.38, "d0544d59", 0.5, 0.8, "a lever on a riveted panel"),
+    (35.38, "39d31cbb", 0.5, 0.8, "a tap fills a pot (repair: was the muddy riveted panel)"),
     (37.18, "42430e14", 0.5, 0.8, "bubbles to the drain (quiet before the questions)"),
-    (40.37, "a4109b03", 0.0, 1.0, "'Mr. Buffett, I'm sorry, I'll be brief'"),
-    (42.52, "ff84179e", 0.0, 1.0, "'where is responsibility?'"),
+    (40.37, "a4109b03", 0.0, 1.0, "'Mr. Buffett, I'm sorry, I'll be brief' -- keyset 2 of 2"),
+    (42.52, "ff84179e", 0.0, 1.0, "'where is responsibility?' pen at the board, then the dial"),
     (45.38, "c94eee31", 0.0, 1.0, "hands at dials"),
-    (46.28, "0198608c", 1.8, 1.0, "'a lot of money moving around'"),
-    (47.69, "3784bf3e", 1.0, 1.0, "finger on buttons"),
+    (46.28, "9d994bbe", 0.0, 0.9, "'a lot of money moving around': a hand on the ticket book (repair: was keys)"),
+    (47.69, "fb98eb71", 9.0, 1.0, "a hand sweeps the cable fan (repair: was keypad)"),
     (49.13, "6b8a18e6", 0.0, 1.0, "'a lot of people involved'"),
-    (50.55, "17f3a803", 9.5, 1.0, "relay frame"),
+    (50.55, "51f9f132", 2.5, 1.0, "cords on the lamp panel (repair: was keyset+rack)"),
     (51.99, "4774c7f6", 0.0, 1.0, "'profit being extracted'"),
     (53.24, "48efa02c", 0.0, 1.0, "a sink takes it"),
-    (54.06, "4104a81c", 14.0, 1.0, "VORTEX: 'Where does it go?' as type"),
+    (54.06, "4104a81c", 14.0, 1.0, "VORTEX: 'Where does it go?' -- the real drain swirls the picture away (no type)"),
     (56.99, "5ffb1786", 0.0, 1.0, "'I know you're a busy man'"),
-    (58.60, "b0d2b96c", 0.0, 1.0, "keyset"),
+    (58.60, "42430e14", 9.3, 1.0, "a piston plunges into the bubbling well (repair: was keyset)"),
     (60.02, "9d994bbe", 5.3, 1.0, "'You have a lot of investments'"),
     (61.28, "7c421a3a", 3.5, 1.0, "rushing water"),
-    (62.52, "51f9f132", 2.5, 1.0, "'But we really need to know'"),
-    (63.51, "a4109b03", 0.3, 0.7, "SLIT: inside the cabinet"),
-    (66.28, "42430e14", 1.5, 0.7, "SLIT: echo 'machine...' -> the drain"),
+    (62.52, "3b200206", 5.0, 1.0, "'But we really need to know': the channels brim"),
+    (63.51, "fb98eb71", 0.0, 0.8, "CABINET: the door is open, the operator's hands lace the wiring"),
+    (66.28, "17f3a803", 16.8, 0.75, "CABINET, echo 'machine...': a hand writes beside the dial"),
 ]
 CROPS = {"4774c7f6": (0.25, 0.0, 1.0, 1.0)}
-GAIN = {"3b200206": 0.62, "4774c7f6": 1.6, "48efa02c": 1.3}  # set by eye from reel-strip.jpg
-VORTEX_ID, SLIT_START = 24, 30
+GAIN = {"3b200206": 0.85, "4774c7f6": 1.9, "48efa02c": 1.3, "42430e14": 1.15, "b3ef2f32": 0.85}  # set by eye from reel-strip.jpg
+VORTEX_ID, CABINET_START = 24, 30
 
 
 def build_cuts():
@@ -277,27 +277,12 @@ def level_curve():
 
 LEVEL = level_curve()
 
-# ------------------------------------------------------------------ type for the vortex
-from PIL import Image, ImageDraw, ImageFont  # noqa: E402
-
-
-def type_plate():
-    im = Image.new("L", (W, H), 0)
-    d = ImageDraw.Draw(im)
-    f = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Black.otf", 150)
-    for txt, y in (("WHERE DOES", 170), ("IT GO?", 360)):
-        bb = d.textbbox((0, 0), txt, font=f)
-        d.text(((W - (bb[2] - bb[0])) / 2, y), txt, font=f, fill=255)
-    a = np.asarray(im, np.float32) / 255
-    return cv2.GaussianBlur(a, (0, 0), 1.2)
-
-
-TYPE = type_plate()
+# Rule 5: no type. "Where does it go?" is answered by the real drain, not by lettering.
 _Y, _X = np.mgrid[0:H, 0:W].astype(np.float32)
 
 
 def vortex(img, t, t0, cx=0.5, cy=0.56):
-    """The type lies still for 0.8 s, then the drain takes it (and the picture) over 2.2 s."""
+    """The basin holds still for 0.8 s, then the drain takes the picture over 2.2 s."""
     u = np.clip((t - t0 - 0.8) / 2.2, 0, 1)
     X0, Y0 = W * cx, H * cy
     dx, dy = _X - X0, _Y - Y0
@@ -313,23 +298,32 @@ def vortex(img, t, t0, cx=0.5, cy=0.56):
     return out * (1 - u * 0.85 * (1 - hole))[..., None]
 
 
-# ------------------------------------------------------------------ slit (Turk, 99 ways)
-def slit_width(t):
+# ------------------------------------------------------------------ cabinet door (Turk, 99 ways)
+T_SHUT = 69.85     # last audible sound: hard black from here to the master's end
+
+
+def door_width(t):
+    """Fraction of the frame the open cabinet door shows. It is never a slit: it opens from 0.62 W
+    (the operator's hands are already visible at the cut), swings wide on the measured loudness of
+    "Who is responsible..." to 0.97 W, and pulls to a step on every measured "machine..." echo."""
+    if t >= T_SHUT:
+        return 0.0
     if t < 64.70:
-        return 0.006 + 0.003 * math.sin(t * 9)        # the seam: a hairline
-    if t < 65.76:  # opens with the measured loudness of "Who is responsible..."
+        return 0.62 + 0.06 * (t - 63.51) / (64.70 - 63.51)
+    if t < 65.76:
         seg = RMSN[(RMS_T >= 64.70) & (RMS_T <= t)].sum()
         tot = RMSN[(RMS_T >= 64.70) & (RMS_T <= 65.76)].sum()
-        return 0.006 + 0.40 * (seg / tot)
-    steps = [(65.76, 0.406)] + [(snap(x)[0], w) for x, w in
-                                ((66.28, 0.27), (66.99, 0.16), (67.82, 0.08), (68.23, 0.05),
-                                 (69.47, 0.02))] + [(69.85, 0.0)]
+        e = seg / tot
+        return 0.68 + 0.29 * (1 - (1 - e) ** 2)
+    steps = [(65.76, 0.97)] + [(snap(x)[0], w) for x, w in
+                               ((66.28, 0.88), (66.99, 0.80), (67.82, 0.74), (68.23, 0.69),
+                                (69.47, 0.64))]
     w = steps[0][1]
     for (ta, wa), (tb, wb) in zip(steps, steps[1:]):
         if t >= tb:   # each step eases over 0.18 s from its measured onset
             e = min(1.0, (t - tb) / 0.18)
             w = wa + (wb - wa) * (1 - (1 - e) ** 3)
-    return max(0.0, w)
+    return w
 
 
 # ------------------------------------------------------------------ grain, vignette
@@ -372,15 +366,14 @@ def render(only=None):
         if k == 0:   # fade up from black over the first 0.6 s
             g = g * min(1, (t - T0) / 0.6)
         L = light_map(fi, t)
-        if k >= SLIT_START:
-            img = slit_frame(g, L, t, water)
+        if t >= T_SHUT:   # last audible sound: hard black, no grain, to the master's end
+            yield np.zeros((H, W, 3), np.uint8), t
+            continue
+        if k >= CABINET_START:
+            img = cabinet_frame(g, L, t, water)
         else:
             img = (g ** 1.15)[..., None] * L * (1 + 0.2 * acc)
             if k == VORTEX_ID:
-                ink = TYPE[..., None] * np.array([0.92, 0.90, 0.84], np.float32) * (0.55 + 0.45 * g[..., None])
-                tt = (t - cut["t"])
-                vis = min(1, tt / 0.25)
-                img = img * (1 - 0.85 * TYPE[..., None] * vis) + ink * vis * 0.95
                 img = vortex(img, t, cut["t"])
             elif k >= 2:
                 img = submerge(img, water, LEVEL[fi], t)
@@ -390,44 +383,68 @@ def render(only=None):
 
 
 def submerge(img, water, lvl, t):
-    """Everything below the waterline is refracted by the wave field, cooled and caustic-lit."""
+    """A real-looking waterline over the picture. Under it the picture is refracted by the wave
+    field, softened, losing contrast and light with depth, and modulated by caustics (no tint:
+    water in a basin takes the colour of the light on it). At the surface: no drawn line. The
+    meniscus is a specular glint whose strength follows the local surface slope and the light on
+    the scene, a dark total-internal-reflection band just under it, and above it a lens of
+    refraction where the meniscus climbs the glass and lifts the picture behind it."""
     h = cv2.GaussianBlur(water.h, (0, 0), 1.5)
     gy, gx = np.gradient(h)
     D = cv2.resize(np.dstack([gx, gy]), (W, H), interpolation=cv2.INTER_CUBIC) * 60
     hrow_y = int(np.clip(GH * (1 - lvl), 0, GH - 1))
     surf = cv2.resize(h[hrow_y:hrow_y + 1], (W, 1), interpolation=cv2.INTER_CUBIC)[0] * 22
     yw = (H * (1 - lvl) + surf + 4 * np.sin(_X[0] / 140 + t * 1.1) + 2 * np.sin(_X[0] / 37 - t * 2.3)).astype(np.float32)
-    below = np.clip((_Y - yw[None, :]) / 4.0, 0, 1)
-    mx = (_X + D[..., 0] * below).astype(np.float32)
-    my = (_Y + D[..., 1] * below - 6 * below).astype(np.float32)
+    dy = _Y - yw[None, :]                          # + below the surface, - above
+    below = np.clip(dy / 2.5 + 0.5, 0, 1)
+    above_lens = np.exp(np.minimum(dy, 0) / 9.0) * (dy < 0)   # 1 at the surface, fading upwards
+    mx = (_X + D[..., 0] * below + 0.25 * D[..., 0] * above_lens).astype(np.float32)
+    my = (_Y + D[..., 1] * below - 6 * below + 7.0 * above_lens).astype(np.float32)
     ref = cv2.remap(img.astype(np.float32), mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    ref = cv2.GaussianBlur(ref, (0, 0), 1.6)
+    soft = cv2.GaussianBlur(ref, (0, 0), 1.8)
+    depth = np.clip(dy / (0.6 * H), 0, 1)[..., None]
+    mean = cv2.GaussianBlur(soft, (0, 0), 25)
+    under = mean + (soft - mean) * (0.78 - 0.25 * depth)          # contrast loss with depth
     caus = cv2.GaussianBlur(np.clip(-cv2.resize(cv2.Laplacian(h, cv2.CV_32F), (W, H)) * 4, 0, 1), (0, 0), 3)[..., None]
-    depth = np.clip((_Y - yw[None, :]) / H, 0, 1)[..., None]
-    under = ref * (np.array([0.62, 0.82, 0.92], np.float32) * (1 - 0.45 * depth)) + caus * np.array([0.25, 0.35, 0.38])
+    under = under * (0.86 - 0.30 * depth) * (1 + 0.55 * caus)
     b = below[..., None]
-    menisc = np.exp(-((_Y - yw[None, :]) ** 2) / 3.0)[..., None] * 0.28
-    return img * (1 - b) + under * b + menisc
+    out = ref * (1 - b) + under * b
+    # just under the surface: the total-internal-reflection band (darker, 2-10 px)
+    tir = np.exp(-((dy - 6.0) ** 2) / 18.0)[..., None]
+    out = out * (1 - 0.30 * tir)
+    # the glint: follows the surface slope and the light already on the picture, so it breaks up
+    slope = np.gradient(yw)
+    glint_x = np.clip(0.25 + 1.6 * slope, 0, 1.4)[None, :]
+    lum = cv2.GaussianBlur(img.mean(2), (0, 0), 6)
+    glint = np.exp(-((dy + 0.8) ** 2) / 1.6) * glint_x * (0.15 + 0.85 * lum)
+    out = out + glint[..., None] * 0.42 * (0.5 + 0.5 * img / (img.mean(2, keepdims=True) + 1e-3))
+    return out
 
 
-def slit_frame(g, L, t, water):
-    w = slit_width(t) * W
-    lean = 0.035
-    xc = W * 0.54 + (_Y - H / 2) * lean
-    d = np.abs(_X - xc)
-    m = np.clip((w / 2 - d) / 6.0 + 0.5, 0, 1) if w > 0.5 else np.zeros_like(d)
-    m = m * (0.85 + 0.25 * rms_at(t) / 0.4)
-    spill = cv2.GaussianBlur(m, (0, 0), 90) * 0.9
-    lit = m + spill + 0.05 + 0.10 * rms_at(t)
-    # the slit refracts through the same water (the drain is right outside the door)
-    gy, gx = np.gradient(water.h)
-    D = cv2.resize(np.dstack([gx, gy]), (W, H)) * 14
-    g2 = cv2.remap(g.astype(np.float32), (_X + D[..., 0]).astype(np.float32), (_Y + D[..., 1]).astype(np.float32), cv2.INTER_LINEAR,
-                   borderMode=cv2.BORDER_REFLECT)
-    warm = np.array([1.0, 0.86, 0.66], np.float32)
-    img = (g2 ** 1.1)[..., None] * lit[..., None] * warm * (0.6 + 0.6 * L)
-    haze = cv2.GaussianBlur(m, (0, 0), 14)[..., None] * 0.10 * warm
-    return img + haze
+LEAF = cv2.GaussianBlur(np.random.default_rng(7).normal(0, 1, (H, W)).astype(np.float32), (0, 0), sigmaX=1.5, sigmaY=40) * 8
+
+
+def cabinet_frame(g, L, t, water):
+    """Inside the cabinet: the door stands open (door_width) and the operator's hands are lit by
+    the warm light through it. The door's inner face is not black: it carries spill and a soft
+    wooden edge, so the frame never becomes a box of darkness."""
+    w = door_width(t) * W
+    lean = 0.03
+    xl = W * 0.5 - w / 2 + (_Y - H / 2) * lean      # opening is centred, the door leaf leans
+    xr = W * 0.5 + w / 2 + (_Y - H / 2) * lean
+    m = np.clip((_X - xl) / 14.0 + 0.5, 0, 1) * np.clip((xr - _X) / 14.0 + 0.5, 0, 1)
+    spill = cv2.GaussianBlur(m, (0, 0), 70) * 0.35
+    lit = m * (0.95 + 0.20 * rms_at(t) / 0.4) + spill + 0.04
+    gy, gx = np.gradient(water.h)                  # the drain outside still trembles the light
+    D = cv2.resize(np.dstack([gx, gy]), (W, H)) * 6
+    g2 = cv2.remap(g.astype(np.float32), (_X + D[..., 0]).astype(np.float32), (_Y + D[..., 1]).astype(np.float32),
+                   cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    warm = np.array([1.0, 0.88, 0.70], np.float32)
+    img = (g2 ** 1.05)[..., None] * lit[..., None] * warm * (0.75 + 0.45 * L)
+    # the door leaf's lit edge (a wooden jamb catching the light), not a graphic line
+    edge = (np.exp(-((_X - xl + 6) ** 2) / 30.0) + np.exp(-((_X - xr - 6) ** 2) / 30.0)) * 0.10
+    leaf = (1 - m) * (0.03 + 0.05 * spill + 0.012 * LEAF)  # the door's inner face: dim, faint wood grain
+    return img + (edge + leaf)[..., None] * warm
 
 
 def main():
@@ -442,7 +459,7 @@ def main():
                    accents=[[round(float(a), 3), round(float(s), 2)] for a, s in zip(ON_T, ON_S)
                             if s >= 1.0 and T0 <= a <= T1],
                    drip_score=[[round(float(e[0]), 3), e[1], round(float(e[2]), 4)] for e in EVENTS],
-                   slit_steps=[snap(x)[0] for x in (66.28, 66.99, 67.82, 68.23, 69.47)]),
+                   door_steps=[snap(x)[0] for x in (66.28, 66.99, 67.82, 68.23, 69.47)], hard_black=T_SHUT),
               open(os.path.join(HERE, "out", "cuts.json"), "w"), indent=1)
     hq = os.path.join(HERE, "out", "reel_hq.mp4")
     harness.write_reel((f for f, _ in render()), hq, FILM, T0, DUR, fps=FPS, w=W, h=H)

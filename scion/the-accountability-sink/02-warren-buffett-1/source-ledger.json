@@ -1,0 +1,31 @@
+{
+ "film": "02",
+ "scope": "reel/out/reel.mp4 (repair, 2026-12-10)",
+ "method": "Two independent records per source: (1) movingimagearchive.com source page, 'Provenance and rights' block (public_domain_status, original collection, source_url); (2) the archive.org item metadata API (archive.org/metadata/<id>/metadata), field licenseurl. Accepted only where the holding collection itself dedicates the item to the public domain (Prelinger Archives / Prelinger Home Movies). Metadata is recorded evidence, not a legal opinion; producer sign-off is still required before release.",
+ "verified_by": "sweep repair agent (automated), film 02",
+ "date": "2026-12-10",
+ "used": [
+  {"clips": ["c64af8dd", "a2b68f44", "cffe70f3", "260b7ebc", "d6f222be", "4e207544", "3140091e", "91ebc064", "1c9b670c"],
+   "title": "[Amateur film: Parade of Krewe of Rex, New Orleans, February 25, 1941]", "year": 1941,
+   "archive_org": "https://archive.org/details/Paradeof1941", "collection": "prelingerhomemovies, prelinger",
+   "licenseurl": "http://creativecommons.org/licenses/publicdomain/", "mia_status": "public_domain",
+   "status": "PD dedication by holding collection",
+   "people": "crowds and costumed riders, wide/mid shots; nobody singled out, named or satirised; the film is used as spectacle, not as a target"},
+  {"clips": ["8d9a9fc4 (clips/camelsil.mp4)"], "title": "Wonderful World (Part II)", "year": null,
+   "creator": "Handy (Jam) Organization", "archive_org": "https://archive.org/details/wonderful_world_2",
+   "collection": "prelinger", "licenseurl": "http://creativecommons.org/licenses/publicdomain/", "mia_status": "public_domain",
+   "status": "PD dedication by holding collection", "people": "distant silhouettes only, not identifiable"},
+  {"clips": ["ee6406de"], "title": "Time For Coffee", "year": null, "creator": "William J. Ganz Company",
+   "archive_org": "https://archive.org/details/TimeForCoffe", "collection": "prelinger",
+   "licenseurl": "http://creativecommons.org/licenses/publicdomain/", "mia_status": "public_domain",
+   "status": "PD dedication by holding collection", "people": "hands and forearms only"}
+ ],
+ "removed": [
+  {"clips": ["6a6f1d6a", "8d13b8fc"], "title": "The Money Story", "year": 2000, "creator": "Bureau of the Mint",
+   "archive_org": "https://archive.org/details/gov.usmint.money", "why": "Labelled PD (US-government work) on both records, but a 2000 agency video may contain contracted or third-party material; the critic flagged it and a Prelinger-dedicated coin plate was available, so it is not used."},
+  {"clips": ["23d38b11"], "title": "Afghanistan", "year": 1973, "creator": "National Archives (CIA/NSC record group)",
+   "archive_org": "https://archive.org/details/gov.archives.arc.1601463", "why": "Marked CC0 by NARA, but the original producer of this newsreel is not stated (possibly a foreign or contracted production) and it shows identifiable working cameleers. Unknown is not permission: replaced by the cleared Wonderful World caravan."},
+  {"clips": ["6f4290de"], "title": "Golden Gate City", "creator": "Castle Films", "archive_org": "https://archive.org/details/golden_gate_city",
+   "why": "Rights fine (Prelinger PD dedication); cut for picture reasons (overexposed B&W coin plate)."}
+ ]
+}

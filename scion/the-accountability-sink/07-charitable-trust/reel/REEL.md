@@ -101,3 +101,41 @@ All clips come from movingimagearchive.com (Cineosis Lab) at the r2 URLs listed 
    * The coil take is shortened to 4.1 s, which removes the dropout.
    * Rendered in full.
    * The crf 23 encode was 49 MB because of the grain. It was re-encoded two-pass at 2.9 Mb/s (audio stream copied), giving **22.1 MB**.
+
+## Repair (v4, after WATCH.json: watchable, loses the viewer at 42 s)
+The reel was re-cut and re-rendered (`out/reel.mp4`, same passage 23.104 → 81.549 s, master unaltered and muxed by `harness.write_reel`). The strip is `reel-strip.jpg` (2 fps, 10×12). Sections above that describe v3 shots (the throne, *The Photographer*, the 18 s coil tail and the throne afterimages) are superseded by this section.
+
+### Breaches and clearance flags
+* **Child actors (rule 2).** *Tomorrow Always Comes* (0d780483) is removed from the reel entirely: from all four print slots and from the tail afterimages. Cropping was rejected because the two children stand inside the throne's silhouette in every frame. The critic also called the throne the weakest picture. Every remaining person is an adult shown as hands only, or with the face hidden: a welder with his mask down (*The Welding Operator*, 0.2–2.8 s), a forge worker in silhouette, and hands refinishing furniture. The identifiable man in the refinishing clip (5–10 s, 57 s) is not used.
+* **HAGHE-FILM credit.** The intertitle is now decoded with a `card` fit that keeps the top 78 % of the frame, so the production credit (at about 93 % of the frame height) is no longer in picture. The card text itself is unchanged. It is a diegetic archival card.
+* **Archive rights (rule 4).** I cannot establish positive public-domain clearance from here, so this is **not fixed. It is a release blocker.** `source-ledger.json` lists all 12 clips now in use (id, title, year, use, people visible). Every clip is marked `rights_status: "unchecked"`, and the file says release is blocked until each one has evidence. *The Photographer* was dropped, so there is one fewer source to clear.
+
+### Root cause of "loses me at 42 s", and the fixes
+The cause was structural, not cosmetic. **One under-layer, the coil, served every burn, and the coil was also the whole ending.** So each burn previewed the ending, the reveal was spent by 33 s, and the 18 s tail repeated a picture that had already appeared about ten times.
+1. **Every burn reveals something different underneath.** The under-layer is now set per print: burning wastebasket paper (*Fire*, 1946), the forge, night lava, the flame wall, or **the next print** (the gilt frame burns into the receiving room, and the negative chair burns into the hand on wood). The coil never appears in a burn hole before the last print, so **the full coil reveal is saved for 67.849 s.**
+2. **Prints keep burning through the breakdown.** At 54.149 s the refinishing hands (60bc215c, the critic's suggested clip) start a slow toast and ignite on 57.702. At 60.024 ("I'm finna face it") the crematorium card is laid, with the HAGHE credit cropped. It toasts, ignites on 62.926, and **burns to reveal the room it names**: the curtain parts on the empty chairs. That room burns away into the coil on 67.849.
+3. **The coil alone now lasts about 8 s instead of 18.6 s, and it is broken up.** The tail runs: coil take A (67.849) → forge cut (70.705) → coil take B (71.773) → night lava (74.397) → coil take A, cooling (75.952 → black at 78.623). **Full-strength 4–5 frame flashes** of a different empty seat land on measured tail onsets: the carved chair at 69.172 (.28), the receiving room at 73.329 (.24) and the gold armchair at 75.952 (.23).
+4. **The burn looks less like a sticker.**
+   * Three front shapes are used: the hotplate spiral, burning in from an edge, and several ignition points.
+   * Rim width and heat vary along the front through noise, so parts of the edge glow and parts are only charred.
+   * There is a grey ash fringe at the hole.
+   * The burning edge **lifts**: it is displaced away from the hole and catches light, and it casts a shadow into the hole.
+   * A smoke field is injected at the rim and rises and curls.
+5. **The coil is re-graded.**
+   * A contrast curve gives a black ground and a white-hot core.
+   * An unsharp mask is applied on the 320×240 upscale.
+   * Grain goes up to 0.038 in the tail, and the heat shimmer is noise-modulated.
+   * The coil now plays at 0.85–0.9×, not 0.38–0.53×, which removes the soft frame-blend smear.
+   * The cooling starts at 76.6 s, so the coil stays incandescent, not red-brown, until the real fade.
+   * The b/w forge, which used to come out as a grey-white blob, is now mapped to incandescence (`hotbw`).
+6. **The washed-out throne is gone** (see the child-actor point above).
+
+New measured onsets used, from the same `librosa` analysis: 62.926 (.27), 69.172 (.28), 71.773 (.21) and 74.397 (.22) as accents or cuts.
+
+### Considered and not done: the 0–23 s "You cannot make a king" intro
+I kept this passage. The intro is the obvious alternative, and the (nostalgia) idea of trying to make a king could carry it. But a reel from 0 s would have to stop inside the loud 24.8–64.6 s section, with no hard-cut ending. It would also lose "I'm finna face it" (60.0 s, the BIBLE's defining passage) and the telephone fade that the coil cools with. Adding the intro to this passage would make the reel 81.5 s long. The empty-seat prints now carry "make a king": a chair being welded, a frame being refined, a throne-like armchair. They do this without the spoken line. If the conductor prefers the intro, it is a separate cut.
+
+### Remaining weak points
+* **Rights.** All clips are unchecked. This blocks release.
+* **The hall shot (50.2 s)** is mostly the bright garden seen through the door. The bier reads only briefly.
+* **The coil is still 320×240 source.** Sharpening and grain hide the softness at 2 fps, but a close look still shows it.

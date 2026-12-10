@@ -60,3 +60,35 @@ No public statements are quoted, no likeness of Buffett appears in any form, and
 * **Stamp/stamp-hit sync in "Make it quick"** is cut on the onsets, but the in-points were chosen by eye. The physical impact inside each clip lands near the cut, not exactly on it.
 * **People in frame.** 1940s–60s clerks and workers and 1925 crematorium staff are visible and could be identifiable. They are shown sympathetically (the "people who made his fortune") and are not satirised, but a rights and identity check is needed. Rights are unchecked for every clip, and *What Makes Us Tick* (1952 animation) and the 1990s Fed films especially need verification.
 * "A moment of silence" is `timed:false` in cues.json; the reel uses ASR 95.89 s.
+
+## Repair (2026-12-10, after WATCH.json: watchable, loses me at 37 s)
+This section overrides the cut table, the Archive section and the weak-points list above wherever they disagree. `out/reel.mp4` was re-rendered: 55.08 s, 1280×720, 24 fps, h264 + AAC, master muxed unaltered by `harness.write_reel` (one pass, no re-encode after it). The strip `reel-strip.jpg` was remade at 2 fps (10×12) and read before this note was written.
+
+**Breaches fixed**
+1. **Bookbinders woman (old 46–52 s).** Both Bookbinders shots (104.722 forward, 134.072 reversed) are now framed at 2× on the bottom ~37 % of the frame. Only hands, paper and the edge of a pendant show; her face is outside the crop for the whole shot. No fresh stamp lands on the shot. The old 4.3 s reversed close-up at 136.139 is gone.
+2. **Westerveld 1925 funeral footage.** All four uses (1919f7f7, dc9cd0b7) are withdrawn. The producer could not rule inside this pass, so I took WATCH's alternative and swapped in non-funeral material. The press flash now lands on a shipping crate being lowered into a rail car (*Big Trains Rolling* 1955, e915961c). The "moment of silence" rests on hands turning a page (*National Archives Building* 1937, a US government film). "Pass it along" is cargo lifted by a ship's derrick (*Rochester* 1963). "nobody's wrong" (122.625, the largest onset) falls on the crate again. The buck now ends up in a crate going nowhere, not a coffin, and that reads closer to the lyric with no eulogy borrowed.
+3. **Rule 4 (rights).** There is a new `source-ledger.json` with one row per clip used. Each row records the producer, collection, archive page, the archive's own Rights field (all `public_domain`), the US-law basis, the use and the people in frame. It also records who checked it (this automated pass, not counsel), when (2026-12-10) and how. I removed every clip whose public-domain status I could not establish:
+   * *Inside the Fed* 1994 (×2): Federal Reserve System, not clearly a 17 U.S.C. 105 agency.
+   * *Money Connection* 1997: FRB San Francisco is a private corporation, so the film is in copyright by default.
+   * *What Makes Us Tick* 1952: the PD status rests on the Prelinger designation alone.
+
+   Their replacements are hands and money from *What Is Money?* (Coronet 1947) and a cash drawer from the same film. Three rows are US government works: FLETC 1986, NARA 1937 and PHS 1963. The other fifteen rest on the Prelinger designation of no notice or no renewal; renewal searches are still to do, and EB Films, NBC and Coronet are the priority. **Release is still blocked** until a named human sets each row to `cleared`. I documented rights; I cannot clear them.
+
+**Root cause of "loses me at 37 s", and the listed fixes**
+* **Cause.** The reverse leg was built from the darkest, slowest material (the two reversed coffin shots, 8 s), and the whole grade was dimmed (0.40 / 0.52) for the light-spot conceit. A dark scene played backwards does not read as backwards.
+* **Fix.** The reverse leg now replays the most recognisable chorus shots in exact reverse order. It runs on measured beats, with dissolves because there are no onsets in 123.25–133.68 (beatgrid 125.597 / 127.292 / 128.987 / 130.728 / 132.400), then cuts on onsets again:
+  * the crate rises back out of the car;
+  * the bar cart rolls back;
+  * the cargo comes back down;
+  * the coin flies back up out of the register;
+  * the dollar folds back up;
+  * the bills are taken back (133.677);
+  * the hands and paper go back (134.072);
+  * clerks (134.490), drafting hall (136.139), insurance office (140.481) and the first hall (140.875).
+
+  *Look to Lockheed* is dropped because it never appeared in the forward leg. Each shot in the palindrome is now a forward shot, mirrored.
+* **Brightness.** The room dim is raised to 0.62 (forward) and 0.80 (outro), and there is a per-shot gamma `g` for the dark sources. Measured 1 fps luma of the new reel: outro 36–54 s mean **78** (it was ~45–55); 7–31 s mean ~95; the coffin dips are gone.
+* **Hook.** The opening hall is lifted (g 0.65, luma ~60 at 0–2 s, it was ~40), and the buck has a hotter core (+50 %), so it reads as a lamp spot on the desk from the first frame. The opening is still a moody interior; it is not a bright action shot.
+* **Stamp pile.** At most `PILE = 3` fresh impressions are visible; older ones sink to a 12 % ghost in 0.3 s. Impressions are smaller (0.62–0.78), and the big 5th strike moved from centre frame to the lower third. The cargo, the cart and the crate stay readable under the ink.
+
+**Still weak.** The sources are still 320×240 upscaled. The page at 98.9–102 s is a near-blank sheet with a hand at the edge; it reads as quiet, not as a strong image. *Big Trains Rolling* is colour footage graded to silver like the rest.

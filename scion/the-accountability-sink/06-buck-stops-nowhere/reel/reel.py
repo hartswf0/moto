@@ -10,7 +10,7 @@ Fusion of three lineages from this film's layers, made to be watched:
   * OUL:cercle-vicieux: after the last chorus the reel runs its own shots BACKWARDS in reverse
     order (coffin carried back out, the paper handed back), ending on the first shot -- while the
     ink stays and the stamp runs dry.
-Archive = candidates, rights unchecked (see REEL.md). Master unaltered (harness.write_reel).
+Archive: per-clip rights record in source-ledger.json (see REEL.md "Repair"). Master unaltered (harness.write_reel).
 """
 import os, sys, json, subprocess, math
 import numpy as np, cv2
@@ -62,42 +62,49 @@ def shot(src, i, sp, t, spots=(), z=(1.0, 1.08), c=(0.5, 0.5), dx=0.0, **kw):
     S.append(dict(src=src, i=i, sp=sp, t=t, spots=list(spots), z=z, c=c, dx=dx, **kw))
 
 # A  "Ask the manager, ask the board" x2 -- the light (the buck) hops desk to desk
-shot('f2894ed0', 0.3, 1, T0, [(89.466, .52, .70), (90.488, .30, .80)], (1.02, 1.12), (.5, .55), dx=.02, lit=1)
-shot('8a28a139', 14.5, 1, 91.371, [(91.371, .64, .72), (91.812, .40, .80)], (1.04, 1.12), (.5, .55), dx=-.03, lit=1)
-shot('6bce1199', 3.2, 1, 93.042, [(93.042, .44, .74), (93.878, .70, .66)], (1.02, 1.10), (.5, .55), dx=.03, lit=1)
-shot('bbccfe44', 1.5, 1, 94.737, [(94.737, .60, .58), (95.202, .40, .86)], (1.02, 1.08), (.5, .5), lit=1, freeze_at=95.89)
-# B  "A moment of silence" -- press flash; the light finally comes to rest, on the coffin
-shot('1919f7f7', 0.6, 0.5, 96.223, [(96.223, .52, .58), (96.897, .50, .62)], (1.0, 1.16), (.5, .52), lit=1, flash=1, rest=1)
-shot('dc9cd0b7', 2.6, 0.5, 98.917, [(98.917, .42, .62)], (1.04, 1.16), (.5, .55), dx=.02, lit=1, rest=1)
+shot('f2894ed0', 0.3, 1, T0, [(89.466, .52, .70), (90.488, .30, .80)], (1.02, 1.12), (.5, .55), dx=.02, lit=1, g=0.65)
+shot('8a28a139', 14.5, 1, 91.371, [(91.371, .64, .72), (91.812, .40, .80)], (1.04, 1.12), (.5, .55), dx=-.03, lit=1, g=0.75)
+shot('6bce1199', 3.2, 1, 93.042, [(93.042, .44, .74), (93.878, .70, .66)], (1.02, 1.10), (.5, .55), dx=.03, lit=1, g=0.8)
+shot('bbccfe44', 1.5, 1, 94.737, [(94.737, .60, .58), (95.202, .40, .86)], (1.02, 1.08), (.5, .5), lit=1, freeze_at=95.89, g=0.85)
+# B  "A moment of silence" -- press flash; the light finally comes to rest, on a shipping crate
+#    (repair: the 1925 Westerveld funeral footage is withdrawn -- see REEL.md "Repair")
+shot('e915961c', 0.3, 0.5, 96.223, [(96.223, .52, .50), (96.897, .48, .48)], (1.0, 1.14), (.5, .5), lit=1, flash=1, rest=1)
+shot('985dc1bc', 9.0, 0.5, 98.917, [(98.917, .62, .62)], (1.04, 1.14), (.5, .5), dx=.02, lit=1, rest=1, g=1.6, spk=0.35)
 # C  "Make it quick, make it quick" -- stamps, on every onset
 shot('0c08c64c', 0.0, 1, 101.982, z=(1.14, 1.02), c=(.45, .5))
 shot('33b03161', 0.3, 1, 102.632, z=(1.14, 1.02))
 shot('8d1a8969', 0.5, 1, 103.213, z=(1.16, 1.03), c=(.45, .4))
 shot('be0dce77', 0.2, 1, 103.677, z=(1.14, 1.02))
-shot('dc202ff1', 0.4, 1, 104.304, z=(1.12, 1.02))
+shot('fd5e545e', 0.8, 1, 104.304, z=(1.12, 1.02))
 # D  "The people who made his fortune are still getting paid an hourly wage"
-shot('98d06e73', 6.0, 1, 104.722, z=(1.0, 1.10), c=(.45, .5), dx=.03)
+#    Bookbinders framed on hands and paper only (rows below the workers' faces)
+shot('98d06e73', 9.0, 1, 104.722, z=(1.95, 2.10), c=(.62, .92), dx=.04)
 shot('8a28a139', 37.2, 1, 106.998, z=(1.02, 1.10), dx=-.03)
 shot('46ec5e38', 0.4, 1, 108.484, z=(1.0, 1.08))
 # E  last chorus -- NOWHERE is stamped on the picture at each sung "nowhere"
-shot('f221f77a', 0.2, 1, 109.784, z=(1.0, 1.10), c=(.5, .5))
-shot('1273d10a', 3.6, 1, 112.477, z=(1.10, 1.0))
-shot('99c63263', 8.1, 1, 114.173, z=(1.0, 1.08))
-shot('1919f7f7', 9.4, 1, 115.868, z=(1.0, 1.08), c=(.5, .55))
-shot('b7c2d9ea', 0.3, 1, 117.563, z=(1.0, 1.10), c=(.5, .55), dx=.02)
+shot('53af49c2', 8.0, 1, 109.784, z=(1.0, 1.10), c=(.5, .5))                 # bills handed over
+shot('9332b65c', 1.2, 1, 112.477, z=(1.10, 1.0))                             # a dollar unfolded
+shot('9332b65c', 4.0, 1, 114.173, z=(1.0, 1.08))                             # coin falls ("watch it fall")
+shot('2efe7bdb', 4.5, 1, 115.868, z=(1.0, 1.08), c=(.5, .5))                 # cargo lifted
+shot('b7c2d9ea', 0.3, 1, 117.563, z=(1.0, 1.10), c=(.5, .55), dx=.02)        # cart of bars ("pass it along")
 shot('76552ec7', 13.0, 1, 119.234, z=(1.0, 1.08))
 shot('f2894ed0', 4.0, 1, 120.930, z=(1.12, 1.02))
 shot('0c08c64c', 0.05, 1, 121.998, z=(1.16, 1.04), c=(.45, .5))
-shot('dc9cd0b7', 5.0, 0.6, 122.625, z=(1.0, 1.10), c=(.5, .5))
-# F  outro (quiet, -27 dB): the reel runs back on itself; the ink does not
-shot('dc9cd0b7', 8.8, -0.6, 125.597, [(125.597, .55, .50)], (1.10, 1.0), (.5, .5), lit=1, xfade=0.8)
-shot('1919f7f7', 16.0, -0.5, 129.40, [(129.40, .50, .58)], (1.14, 1.02), (.5, .52), lit=1, xfade=1.2)
-shot('6bce1199', 8.4, -1, 133.677, [(133.677, .70, .66)], (1.10, 1.04), (.5, .55), lit=1)
-shot('8a28a139', 20.0, -1, 134.072, [(134.072, .40, .80)], (1.12, 1.04), (.5, .55), lit=1)
-shot('bbccfe44', 7.0, -0.7, 134.490, [(134.490, .40, .86), (136.139, .60, .58)], (1.08, 1.0), (.5, .5), lit=1)
-shot('98d06e73', 12.0, -0.6, 136.139, [(136.139, .62, .70), (138.5, .40, .64)], (1.10, 1.0), (.45, .5), lit=1)
-shot('c26fb53f', 8.0, -1, 140.481, [(140.481, .50, .70)], (1.10, 1.04), (.5, .55), lit=1)
-shot('f2894ed0', 9.4, -0.6, 140.875, [(140.875, .30, .80), (141.49, .52, .70)], (1.14, 1.0), (.5, .55), lit=1, out_at=143.33)
+shot('e915961c', 1.0, 0.6, 122.625, z=(1.0, 1.10), c=(.5, .5))              # the crate ("nobody's wrong")
+# F  outro (quiet, -27 dB): the reel runs back on itself, recognisable shots first; the ink does not.
+#    No onsets in 123.25-133.68, so the reverse leg changes by dissolves on measured beats
+#    (beatgrids 125.597, 127.292, 128.987, 130.728, 132.400), then cuts on onsets again.
+shot('e915961c', 6.5, -1.0, 125.597, [(125.597, .50, .45)], (1.10, 1.0), (.5, .5), lit=1, xfade=0.8, g=0.7)   # crate rises back out
+shot('b7c2d9ea', 4.0, -1.0, 127.292, [(127.292, .55, .55)], (1.10, 1.0), (.5, .55), lit=1, xfade=0.6, g=0.8)  # cart rolls back
+shot('2efe7bdb', 9.0, -1.0, 128.987, [(128.987, .50, .45)], (1.08, 1.0), (.5, .5), lit=1, xfade=0.6)   # cargo lowers back
+shot('9332b65c', 5.6, -1.0, 130.728, [(130.728, .55, .40)], (1.08, 1.0), (.5, .5), lit=1, xfade=0.5, g=0.65)   # coin flies back up
+shot('9332b65c', 3.2, -1.0, 132.400, [(132.400, .50, .55)], (1.08, 1.0), (.5, .5), lit=1, xfade=0.4, g=0.75)   # dollar folds back
+shot('53af49c2', 10.6, -1, 133.677, [(133.677, .50, .50)], (1.10, 1.04), (.5, .5), lit=1, g=0.85)               # bills taken back
+shot('98d06e73', 11.0, -1, 134.072, [(134.072, .50, .60)], (2.10, 1.95), (.62, .92), lit=1, g=0.8)             # hands, paper back
+shot('6bce1199', 8.4, -1, 134.490, [(134.490, .70, .66), (135.3, .44, .74)], (1.10, 1.02), (.5, .55), lit=1, g=0.75)
+shot('8a28a139', 20.0, -0.8, 136.139, [(136.139, .40, .80), (138.5, .64, .72)], (1.12, 1.0), (.5, .55), lit=1, g=0.8)
+shot('bbccfe44', 7.0, -1, 140.481, [(140.481, .40, .86)], (1.08, 1.02), (.5, .5), lit=1, g=0.8)
+shot('f2894ed0', 9.4, -0.6, 140.875, [(140.875, .30, .80), (141.49, .52, .70)], (1.14, 1.0), (.5, .55), lit=1, out_at=143.33, g=0.7)
 for k, s in enumerate(S):
     s['t1'] = S[k + 1]['t'] if k + 1 < len(S) else T1
 
@@ -190,9 +197,10 @@ def stamp_patch(seed):
     a = cv2.GaussianBlur(a, (0, 0), 0.9)
     return a
 
+PILE = 3       # repair: the 29-31 s pile-up hid the picture; keep it readable
 STRIKES = []   # (time, x, y, angle, scale, strength, seed)
 _r = np.random.default_rng(66)
-POS = [(.27, .25), (.73, .76), (.72, .26), (.27, .75), (.50, .50),
+POS = [(.27, .25), (.73, .76), (.72, .26), (.27, .75), (.50, .82),
        (.22, .22), (.78, .80), (.78, .20), (.22, .80), (.50, .16), (.50, .86)]
 for j, t in enumerate(NOWHERE):
     ts = snap(t, 0.12)
@@ -200,7 +208,7 @@ for j, t in enumerate(NOWHERE):
     strength = 0.95 if not late else max(0.12, 0.42 - 0.06 * sum(1 for q in NOWHERE if 125 < q < t))
     x, y = POS[j % len(POS)]
     x += _r.uniform(-.03, .03); y += _r.uniform(-.03, .03)
-    STRIKES.append((ts, x, y, _r.uniform(-14, 14), (1.15 if j == 4 else _r.uniform(0.72, 0.92)), strength, 100 + j))
+    STRIKES.append((ts, x, y, _r.uniform(-14, 14), (0.95 if j == 4 else _r.uniform(0.62, 0.78)), strength, 100 + j))
 PATCH = {s[6]: stamp_patch(s[6]) for s in STRIKES}
 
 def ink_layer(T):
@@ -217,6 +225,9 @@ def ink_layer(T):
         k = stren
         if T > 123.3 and ts < 123.3:                              # old ink soaks into the picture
             k *= 0.10 + 0.90 * math.exp(-(T - 123.3) / 2.0)
+        later = [q[0] for q in STRIKES if ts < q[0] <= T]
+        if len(later) >= PILE:                                    # repair: at most PILE fresh impressions;
+            k *= 0.12 + 0.88 * math.exp(-(T - later[PILE - 1]) / 0.3)   # older ones sink to a ghost
         a = np.maximum(a, warped * k)
         shake = max(shake, 14 * stren * math.exp(-age / 0.09))
     return a, shake
@@ -229,10 +240,10 @@ def frame(fi):
     T = T0 + fi / FPS
     k = max(j for j, s in enumerate(S) if s['t'] <= T + 1e-9)
     s = S[k]
-    L = autolevel(shot_image(s, T, fi))
+    L = autolevel(shot_image(s, T, fi)) ** s.get('g', 1.0)   # repair: per-shot gamma (dark sources lifted)
     if s.get('xfade') and T - s['t'] < s['xfade'] and k > 0:      # slow dissolve where no onset exists
         u = ease((T - s['t']) / s['xfade'])
-        L = u * L + (1 - u) * autolevel(shot_image(S[k - 1], T, fi))
+        L = u * L + (1 - u) * autolevel(shot_image(S[k - 1], T, fi)) ** S[k - 1].get('g', 1.0)
     ink, shake = ink_layer(T)
     lum = L
     if s.get('lit'):
@@ -245,9 +256,10 @@ def frame(fi):
         on = 1.0
         if s.get('out_at') and T >= s['out_at']:
             on = math.exp(-(T - s['out_at']) / 0.25)
-        dim = 0.40 if T < 123.3 else 0.52
+        dim = 0.62 if T < 123.3 else 0.80   # repair: was 0.40 / 0.52 (outro read at luma ~45-55)
         light = dim + (1 - dim) * np.maximum(m * on, _burn['m'] * on)
-        lum = L * light + 0.30 * m * on * (0.5 + 0.5 * L) + 0.25 * spot_mask(p, rad * 0.25) * on
+        kk = s.get('spk', 1.0)
+        lum = L * light + kk * (0.42 * m * on * (0.5 + 0.5 * L) + 0.45 * spot_mask(p, rad * 0.25) * on)   # hotter buck
     # grade: warm silver
     rgb = np.stack([lum * 1.03, lum * 0.985, lum * 0.90], -1)
     if s.get('flash'):
