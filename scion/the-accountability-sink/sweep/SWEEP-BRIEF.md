@@ -75,3 +75,31 @@ code listings and UI panels. These are films. From here on:
   diagram FAILS regardless of how clever it is.
 - **Critic:** add verdict `diagram` for any cell/ensemble whose frame is mostly
   text/UI, and count them.
+
+## Conductor's amendment 2 — WATCHABLE OR IT DOESN'T COUNT  (user: "none of these are that good for watching")
+Supersedes the Stage E and Stage V deliverables above.
+
+**Stage E primary deliverable is now a REEL, not a sheet:**
+`sweep/NN/out/reel.mp4` — 30–45 s, 1280×720, 24 fps, the unaltered master excerpt
+muxed (use `harness.write_reel`). Pick the 2–3 strongest ensembles and cut them together
+on measured beats/lines across one continuous passage of the song (the chorus or the
+defining passage). Rules:
+- **Motion, not slides.** Archival footage plays as footage (`harness.clip`, never a
+  frozen `plate`). Things move every frame: camera drift/push, matter, light, cuts on
+  measured hits. No frame may hold still for more than 2 s unless stillness IS the idea
+  and the song is quiet there.
+- **Full-frame images.** No UI panels, code, charts, ledgers, checkboxes or labels in
+  frame. Text only if it is diegetic (a sign, a card, a punched tape) or the lyric of
+  record set as type that is itself the image. Explain the mechanism in ENSEMBLES.md.
+- **Picture rhythm follows the music.** Cuts/accents land on measured onsets; quote the
+  numbers in ENSEMBLES.md.
+- **Watch it yourself before finishing:** extract one frame per second
+  (`ffmpeg -i reel.mp4 -vf fps=1,scale=320:-1,tile=8x5 sweep/NN/reel-strip.jpg`), Read
+  it, and fix anything that is a diagram, blank, static or muddy. Repeat until you would
+  keep watching.
+Then `sweep/NN/ensembles.jpg` = frames pulled from the reel (3 per ensemble), and the
+≥8 ensembles may be documented more briefly in ENSEMBLES.md.
+
+**Stage V critic** must Read `reel-strip.jpg` first and give a `watchable` verdict
+(yes/no + the second where it loses you) before anything else, and put it in VERDICT.json
+as `{"watchable": bool, "loses_me_at_s": number|null, ...}`.

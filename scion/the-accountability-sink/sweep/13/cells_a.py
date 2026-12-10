@@ -47,7 +47,7 @@ def wrap(d, xy, s, n, font, fill, lh=11):
 def cell_PAE_009(c):
     src = P(*BIZ).astype(np.float32)
     k, ph = refrain_k(c['t']); theta = math.radians(90 * (k + ph) / 12)   # handle drag: 12 refrains -> fully lying down
-    bx, by, L, hw = 150.0, 268.0, 262.0, 70.0
+    bx, by, L, hw = 140.0, 268.0, 262.0, 88.0
     R = L / max(theta, 1e-3)
     C = (bx + R, by)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -74,21 +74,23 @@ def cell_PAE_009(c):
     d.ellipse([hd[0] - 6, hd[1] - 6, hd[0] + 6, hd[1] + 6], outline=GOLD, width=3)
     d.text((hd[0] + 9, hd[1] - 6), 'handle: head (drag)', font=F(9, True), fill=GOLD)
     amin = (R - hw) / R
-    d.rectangle([300, 6, 476, 92], fill=(10, 10, 10))
-    d.text((306, 10), 'ARAP sheet over archival cut-out', font=F(9, True), fill=GOLD)
-    d.text((306, 24), f'refrain {k+1}/12 + {ph:.2f}', font=F(9), fill=CREAM)
-    d.text((306, 36), f'handle angle {math.degrees(theta):.1f} deg of 90', font=F(9), fill=CREAM)
-    d.text((306, 48), f'spine length kept: {L:.0f}px (isometric)', font=F(9), fill=CREAM)
-    d.text((306, 60), f'min tri area ratio {amin:.2f}  inverted: 0', font=F(9), fill=CREAM)
-    d.text((306, 72), 'protected: head rigid (s>0.8L)', font=F(9), fill=CREAM)
-    d.text((6, 254), 'each refrain bends the 1948 worker 7.5 deg further toward lying down; he is horizontal only at the fade', font=F(8), fill=GREY)
+    d.rectangle([300, 150, 476, 236], fill=(10, 10, 10))
+    d.text((306, 154), 'ARAP sheet over archival cut-out', font=F(9, True), fill=GOLD)
+    d.text((306, 168), f'refrain {k+1}/12 + {ph:.2f}', font=F(9), fill=CREAM)
+    d.text((306, 180), f'handle angle {math.degrees(theta):.1f} deg of 90', font=F(9), fill=CREAM)
+    d.text((306, 192), f'spine length kept: {L:.0f}px (isometric)', font=F(9), fill=CREAM)
+    d.text((306, 204), f'min tri area ratio {amin:.2f}  inverted: 0', font=F(9), fill=CREAM)
+    d.text((306, 216), 'protected: head rigid (s>0.8L)', font=F(9), fill=CREAM)
+    d.text((170, 244), '+7.5 deg per refrain; horizontal only at the fade', font=F(8), fill=GREY)
     return arr(im)
 
 # ---------------------------------------------------------------- IOW:S005 Kinoautomat
+def KINO_THR(c):
+    hs = c['hop_s']; return float(np.median([c['onset_curve'][int(b / hs)] for b in BT if b >= REF[0]]))
 def kino_vote(c, t0, t1):
     bi = [i for i, b in enumerate(BT) if t0 <= b <= t1]
     hs = c['hop_s']; on = np.array([c['onset_curve'][int(BT[i] / hs)] for i in bi])
-    med = float(np.median(on)) if len(on) else 0
+    med = KINO_THR(c)
     votes = ['A' if v > med else 'B' for v in on]
     return bi, on, votes
 def cell_IOW_S005(c):
@@ -109,7 +111,10 @@ def cell_IOW_S005(c):
         d.rectangle([x, y, x + 18, y + 18], fill=(200, 150, 70) if v == 'A' else (90, 140, 170))
         d.text((x + 5, y + 3), v, font=F(10, True), fill=INK)
     d.text((14 + len(votes) * 22 + 6, 169), f'A {nA}  B {nB}  -> {win}', font=F(11, True), fill=GOLD)
-    d.text((14, 188), 'vote rule: beat onset > window median = A, else B; each beat counted once', font=F(8), fill=GREY)
+    if win == 'TIE':
+        d.rectangle([150, 70, 330, 100], fill=(10, 10, 10), outline=RED, width=2)
+        d.text((158, 74), 'TIE -> EXPLICIT GAP', font=F(12, True), fill=RED); d.text((158, 89), 'no segment plays; nobody is chosen to rest', font=F(8), fill=CREAM)
+    d.text((14, 188), f'vote rule: beat onset > refrain-section median ({KINO_THR(c):.3f}) = A ("you"), else B; each beat counted once', font=F(8), fill=GREY)
     # branch graph over all 12 refrains
     d.text((14, 204), 'branch graph (12 choice windows, same rule):', font=F(8, True), fill=CREAM)
     for r in range(12):
@@ -191,20 +196,20 @@ def cell_ALL_057(c):
     ia = ip + int(np.argmax(r[ip:] < thr)) if (r[ip:] < thr).any() else len(r) - 1
     dur = [ip * hs, (ia - ip) * hs, (len(r) - ia) * hs]
     names = ['onset: carrying the crate', 'change: crosses the threshold', 'aftermath: the doorway, empty']
-    ats = [.31, .46, .66]   # clip time 7.7 / 11.3 / 16.2 s of 24.5 s (What Is Business?, LOOKS.md: 7.7-15 walk)
-    widths = [max(60, int(456 * x / sum(dur))) for x in dur]; widths[-1] = 456 - widths[0] - widths[1] - 0
+    ats = [.40, .56, .66]   # clip time 9.8 / 13.7 / 16.2 s of 24.5 s (What Is Business?, LOOKS.md: 7.7-15 walk)
+    widths = [max(110, int(456 * x / sum(dur))) for x in dur]; ex = sum(widths) - 456; widths[int(np.argmax(widths))] -= ex
     x = 12
     for j in range(3):
         tile = fit(P(8, ats[j]), widths[j] - 4, 170); im.paste(tile, (x, 28))
-        d.text((x, 202), names[j], font=F(8, True), fill=GOLD if j == 2 else CREAM)
-        d.text((x, 214), f'{dur[j]:.2f}s', font=F(9), fill=CREAM)
+        wrap(d, (x, 202), names[j], (widths[j] - 6) // 6, F(8, True), GOLD if j == 2 else CREAM, 10)
+        d.text((x, 222), f'{dur[j]:.2f}s', font=F(9), fill=CREAM)
         x += widths[j]
     d.text((12, 6), f'one microevent per refrain; durations measured from refrain {k+1} RMS envelope', font=F(10, True), fill=GOLD)
     d.text((12, 17), 'onset->RMS peak | peak->falls under 60% | remainder of the 16 beats', font=F(8), fill=GREY)
     xs = np.linspace(12, 468, len(r)); ys = 262 - r / r.max() * 30
     d.line(list(zip(xs, ys)), fill=DAWN, width=1)
-    for xx in [12 + widths[0], 12 + widths[0] + widths[1]]: d.line([xx, 228, xx, 266], fill=GREY)
-    d.text((300, 230), 'the long hold is the empty doorway', font=F(8), fill=CREAM)
+    for xx in [12 + widths[0], 12 + widths[0] + widths[1]]: d.line([xx, 234, xx, 266], fill=GREY)
+    d.text((300, 222), 'the long hold is the empty doorway', font=F(8), fill=CREAM)
     return arr(im)
 
 # ---------------------------------------------------------------- IOW:S012 Cybernetic Serendipity
@@ -446,7 +451,7 @@ def cell_IOW_S099(c):
     base = fit(P(2, .5), 456, 54)
     for r in range(12):
         w = 38; sl = base.crop((r * w, 0, r * w + w, 54)); m = float(envs[r].mean() / max(E.mean(1).max(), 1e-6))
-        im.paste(dim(sl, .25 + .85 * m), (12 + r * w, 168))
+        im.paste(dim(sl, min(1.0, .25 + .75 * m)), (12 + r * w, 168))
         if r == k: d.rectangle([12 + r * w, 168, 12 + r * w + w - 1, 221], outline=GOLD, width=2)
     rows = [('INVARIANT (author)', 'the words; 16 beats; 12 times'), ('OPEN (performer, measured)', f'energy, match {min(MATCH):.2f}-{max(MATCH):.2f}'),
             ('PARTICIPANT', 'none: the listener cannot vote here'), ('MODEL INVENTION', 'none'),
@@ -463,18 +468,19 @@ def cell_IOW_S041(c):
     diff = np.abs(gray(a0) - gray(a1)); diff = np.asarray(Image.fromarray(diff.astype(np.uint8)).filter(ImageFilter.GaussianBlur(9)), np.float32)
     ty, tx = np.unravel_index(np.argmax(diff), diff.shape)
     im = Image.fromarray(a0); d = ImageDraw.Draw(im)
-    regions = [  # (name, box, precedence, target)
-        ('HEAD', (110, 10, 190, 80), 1, None),
-        ('CRATE / SHOULDER', (100, 0, 230, 120), 2, ('night shift floor', Q_NIGHT)),
-        ('HANDS', (120, 40, 230, 150), 3, ('time clock', Q_CARD)),
-        ('LEGS', (100, 140, 220, 270), 4, ('walking home', None)),
-        ('DOORWAY', (230, 0, 380, 270), 5, ('UNKNOWN', None))]
+    regions = [  # (name, box, precedence, target)  geometry authored on the measured frame (clip 44%)
+        ('HEAD', (68, 12, 122, 66), 1, None),
+        ('HANDS', (180, 30, 240, 110), 2, ('time clock', Q_CARD)),
+        ('CRATE', (105, 0, 235, 85), 3, ('night shift floor', Q_NIGHT)),
+        ('BACK', (52, 60, 236, 185), 4, ('night shift floor', Q_NIGHT)),
+        ('LEGS', (70, 180, 180, 270), 5, ('walking home', 'a worker walking home at sunrise carrying a lunch pail')),
+        ('DOORWAY', (236, 0, 292, 270), 6, ('UNKNOWN', None))]
     hit = None
     for nm, (x0, y0, x1, y1), pr, tg in sorted(regions, key=lambda r: r[2]):
         inside = x0 <= tx <= x1 and y0 <= ty <= y1
         if inside and hit is None: hit = (nm, tg)
         d.rectangle([x0, y0, x1, y1], outline=GOLD if (hit and hit[0] == nm) else (120, 200, 230), width=2 if (hit and hit[0] == nm) else 1)
-        d.text((x0 + 3, y0 + 3 if nm != 'CRATE / SHOULDER' else y1 - 12), f'{pr} {nm}', font=F(8, True), fill=CREAM)
+        d.text((x0 + 3, y0 + 3 if nm not in ('BACK',) else y1 - 12), f'{pr} {nm}', font=F(8, True), fill=CREAM)
     d.ellipse([tx - 9, ty - 9, tx + 9, ty + 9], outline=RED, width=3)
     d.rectangle([384, 4, 476, 266], fill=(14, 14, 14))
     d.text((388, 8), 'touch event', font=F(8, True), fill=RED)
@@ -483,7 +489,7 @@ def cell_IOW_S041(c):
     nm, tg = hit if hit else ('none', None)
     d.text((388, 74), nm[:15], font=F(8), fill=CREAM)
     if tg and tg[1]:
-        im.paste(fit(P(1, .5, tg[1]), 88, 56), (386, 88)); d.text((388, 146), '-> ' + tg[0], font=F(8), fill=CREAM)
+        im.paste(fit(P(1 if tg[1] != Q_NIGHT else 2, .5, tg[1]), 88, 56), (386, 88)); d.text((388, 146), '-> ' + tg[0], font=F(8), fill=CREAM)
     else: d.text((388, 92), '-> ' + (tg[0] if tg else 'none'), font=F(8, True), fill=RED)
     wrap(d, (388, 166), 'HEAD -> UNKNOWN BRANCH: no licensed footage of this man asleep. Precedence 1 wins overlaps.', 16, F(7), (200, 150, 140), 9)
     wrap(d, (388, 226), 'his own movement, not the viewer, chooses the next clip', 16, F(7), GREY, 9)
@@ -491,12 +497,15 @@ def cell_IOW_S041(c):
 
 # ---------------------------------------------------------------- IOW:S123 Vertov intervals
 def motion_vec(i, at, q=None):
-    a = gray(P(i, at, q, 160, 90)); b = gray(P(i, at + .04, q, 160, 90))
-    A = np.fft.fft2(a - a.mean()); B = np.fft.fft2(b - b.mean()); R = A * np.conj(B); R /= np.abs(R) + 1e-6
-    r = np.abs(np.fft.ifft2(R)); y, x = np.unravel_index(np.argmax(r), r.shape)
-    if y > 45: y -= 90
-    if x > 80: x -= 160
-    return float(-x), float(-y), float(a.mean())
+    """measured movement between clip at and at+6%: direction = centroid of brightening minus centroid of
+    darkening (where a bright subject went), magnitude scaled by mean |frame difference|."""
+    a = gray(P(i, at, q, 160, 90)); b = gray(P(i, at + .06, q, 160, 90)); df = b - a
+    yy, xx = np.mgrid[0:90, 0:160]
+    pos, neg = np.clip(df - 6, 0, None), np.clip(-df - 6, 0, None)
+    if pos.sum() < 50 or neg.sum() < 50: return 0.0, 0.0, float(a.mean())
+    cp = np.array([(xx * pos).sum(), (yy * pos).sum()]) / pos.sum(); cn = np.array([(xx * neg).sum(), (yy * neg).sum()]) / neg.sum()
+    v = (cp - cn); m = float(np.abs(df).mean()); n = np.hypot(*v) + 1e-6
+    return float(v[0] / n * m), float(v[1] / n * m), float(a.mean())
 def cell_IOW_S123(c):
     im, d = canvas((236, 228, 210))
     shots = [(8, .46, 'worker -> doorway'), (13, .5, 'bird on wire'), (2, .5, 'fog field timelapse'), (19, .5, 'barn rafters')]
@@ -508,7 +517,7 @@ def cell_IOW_S123(c):
         cx, cy = x + 55, 57; m = math.hypot(vx, vy); s = 30 / max(m, 1) if m else 0
         d.line([cx, cy, cx + vx * s, cy + vy * s], fill=RED, width=3); d.ellipse([cx - 3, cy - 3, cx + 3, cy + 3], fill=RED)
         d.text((x, 94), nm, font=F(8, True), fill=INK)
-        d.text((x, 105), f'v=({vx:+.0f},{vy:+.0f})px lum {lum:.0f}', font=F(7), fill=(90, 80, 70))
+        d.text((x, 105), f'v=({vx:+.1f},{vy:+.1f}) lum {lum:.0f}', font=F(7), fill=(90, 80, 70))
         d.text((x, 115), f'cut in @ {cuts[j]:.2f}s' if j < len(cuts) else '', font=F(7), fill=(90, 80, 70))
     d.text((6, 132), 'interval table (Vertov): angle / speed / light change at each cut', font=F(9, True), fill=INK)
     for j in range(3):
@@ -532,7 +541,7 @@ def cell_IOW_S170(c):
     views = [(12, .5, 'bird'), (19, .5, 'rafters'), (2, .5, 'fog'), (8, .46, 'worker'), (5, .5, 'tree'), (1, .5, 'low fog')]
     cx, cy, R = 96, 138, 80
     d.ellipse([cx - R, cy - R, cx + R, cy + R], outline=(60, 60, 80))
-    d.text((6, 6), 'which views exist? camera yaw at the 12 refrain onsets', font=F(9, True), fill=GOLD)
+    d.text((6, 6), 'which views exist? virtual camera yaw (LOOKS C) at the 12 refrain onsets', font=F(9, True), fill=GOLD)
     obs = []
     for r in range(12):
         yw = 333 * (REF[r] - REF[0]) / (c['duration'] - REF[0]); a = math.radians(yw - 90)
@@ -557,10 +566,11 @@ def cell_IOW_S170(c):
     if right_w > 4: im.paste(fit(P(after[1][0], after[1][1]), right_w, vh), (vx0 + vw - right_w, 24))
     d.text((vx0 + left_w + 6, 90), 'UNOBSERVED', font=F(11, True), fill=(240, 150, 140))
     d.text((vx0 + left_w + 6, 106), 'density unknown', font=F(8), fill=(240, 150, 140))
-    d.text((vx0, 8), f'radiance from "{before[1][2]}" | gap | "{after[1][2]}"', font=F(8), fill=CREAM)
+    d.text((vx0, 182 - 0), '', font=F(8), fill=CREAM)
+    d.text((vx0, 24 + vh + 2), f'radiance from "{before[1][2]}" | gap | "{after[1][2]}"', font=F(8), fill=CREAM)
     rows = ['rendering accuracy: only inside observed frusta', 'geometry: none recovered (flat archival frames)',
             'views of the worker asleep: 0  -> stays hatched', 'the film must not paint the sleep it never filmed']
-    for j, s in enumerate(rows): d.text((vx0, 188 + j * 13), s, font=F(8, j >= 2), fill=CREAM if j < 2 else DAWN)
+    for j, s in enumerate(rows): d.text((vx0, 200 + j * 13), s, font=F(8, j >= 2), fill=CREAM if j < 2 else DAWN)
     return arr(im)
 
 # ---------------------------------------------------------------- IOW:S045 Kawano poetic grammar
@@ -587,7 +597,7 @@ def cell_IOW_S045(c):
         if key: d.rectangle([4, y - 2, 476, y + 13], fill=(250, 220, 170))
         d.text((8, y), s + '.', font=F(9, key), fill=INK if ok else (160, 150, 140))
         d.text((250, y), 'valid' if ok else 'reject', font=F(8), fill=(40, 110, 40) if ok else RED)
-        dec = 'KEEP: the song never says this; the grammar does' if key else ('keep (in song)' if s0 else ('discard: banal' if ok else '-'))
+        dec = 'KEEP: song withholds it' if key else ('keep (in song)' if s0 else ('discard: banal' if ok else '-'))
         d.text((300, y), dec, font=F(8, key), fill=RED if key else (90, 80, 70))
     d.text((8, 236), 'Validity (machine) and selection (editor) are separate columns. The song\'s three lines are', font=F(8), fill=INK)
     d.text((8, 248), 'derivable; recombining their own words yields the line they withhold.', font=F(8, True), fill=INK)

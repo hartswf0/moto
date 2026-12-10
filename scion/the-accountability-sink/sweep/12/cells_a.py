@@ -58,10 +58,10 @@ def motion_series(shot, fps=4, w=64, hh=36):
                           '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True).stdout
     fr = np.frombuffer(raw, np.uint8).reshape(-1, hh, w).astype(np.float32)
     m = np.abs(np.diff(fr, axis=0)).mean((1, 2)); np.save(p, m); return m
-def attempts_from_asr(t_from, gap=0.9):
+def attempts_from_asr(t_from, gap=1.5):
     ws = [(w, a, b) for w, a, b in WORDS if a >= t_from]; units, cur = [], [ws[0]]
     for prev, nxt in zip(ws, ws[1:]):
-        if nxt[1] - prev[1] > max(gap, 0) and nxt[1] - min(prev[2], prev[1] + 1.4) > gap: units.append(cur); cur = [nxt]
+        if nxt[1] - prev[1] > gap: units.append(cur); cur = [nxt]  # pause = onset-to-onset gap > 1.5 s
         else: cur.append(nxt)
     units.append(cur)
     return [(u[0][1], min(u[-1][2], u[-1][1] + 1.4), ' '.join(x[0] for x in u)) for u in units]
@@ -69,12 +69,12 @@ def cell_ALL_075(c):
     im, d = canvas((24, 22, 19)); t = c['t']
     sa = door_src(t); sb = (t - 31.3) % 12.0
     im.paste(LF('182ffbfe', sa, 236, 132), (4, 16)); im.paste(LF('fd98e48d', 0.2 + sb * .98, 236, 132), (240, 16))
-    d.text((4, 2), f'SESSION A  voice/door  own clock: song {t:.2f}s -> src {sa:.2f}s', font=F(8, True), fill=GOLD)
-    d.text((240, 2), f'SESSION B  1932 press pack  own clock: src {sb:.2f}s', font=F(8, True), fill=(150, 190, 220))
+    d.text((4, 3), f'A  voice/door  src {sa:.2f}s', font=F(8, True), fill=GOLD)
+    d.text((240, 3), f'B  1932 press pack  src {sb:.2f}s', font=F(8, True), fill=(150, 190, 220))
     # A: attempt units from ASR word onsets (gap > 0.9 s = pause); internal order kept
     t0s, t1s = 31.3, 112.85; X = lambda s: 4 + (s - t0s) / (t1s - t0s) * 472
     units = attempts_from_asr(31.3); y = 156
-    d.text((4, y - 9), 'A: attempts (sung phrases) and pauses, durations kept, no score', font=F(8), fill=(200, 195, 185))
+    d.text((4, y - 9), 'A: attempts (sung phrases; pause = onset gap > 1.5 s), durations kept, no score', font=F(8), fill=(200, 195, 185))
     prev = t0s
     for a, b, txt in units:
         if a - prev > .9:
@@ -85,7 +85,7 @@ def cell_ALL_075(c):
         prev = b
     d.line([X(t), y - 4, X(t), y + 22], fill=RED, width=1)
     cu = [u for u in units if u[0] <= t <= u[1] + .5] or [units[-1]]
-    d.text((4, y + 22), f'current attempt: "{cu[0][2]}"  ({cu[0][1]-cu[0][0]:.2f}s, abandoned: no reply follows)', font=F(8), fill=(230, 220, 200))
+    d.text((4, y + 22), f'current attempt: "{cu[0][2][:60]}" ({cu[0][1]-cu[0][0]:.2f}s); no reply follows', font=F(8), fill=(230, 220, 200))
     # B: attempt/pause from the pack's own measured motion energy (frame difference, 4 fps)
     m = motion_series('fd98e48d'); thr = np.median(m); y = 206
     d.text((4, y - 9), 'B: press pack attempts = motion above its own median (4 fps frame diff), own time base 0-12 s', font=F(8), fill=(200, 195, 185))
@@ -179,7 +179,7 @@ def cell_PAE_018(c):
         a = ang + k * np.pi / 2; x2, y2 = cx + 78 * np.cos(a), cy + 78 * np.sin(a) * .35
         d.line([cx, cy, x2, y2], fill=(40, 30, 20), width=LW)
         d.arc([x2 - 14, y2 - 14, x2 + 14, y2 + 14], 0, 270, fill=(40, 30, 20), width=LW)
-    d.text((cx - 50, cy + 86), 'DOOR (empty: no occupant drawn)', font=F(8, True), fill=(40, 30, 20))
+    d.text((cx - 60, cy - 96), 'DOOR (empty: no occupant drawn)', font=F(8, True), fill=(40, 30, 20))
     # the questioner as a flat drawn puppet (no likeness; a hat, a notebook, a mouth driven by measured rms)
     def figure(x0, y0, s, turn, mouth):
         d.ellipse([x0 - 14 * s, y0 - 14 * s, x0 + 14 * s, y0 + 14 * s], outline=(30, 20, 15), width=LW, fill=(225, 205, 170))
@@ -192,7 +192,8 @@ def cell_PAE_018(c):
     d.rectangle([4, 182, 168, 256], fill=(236, 226, 200), outline=(40, 30, 20))
     d.text((8, 184), 'turn sheet (same line weight)', font=F(8, True), fill=(40, 30, 20))
     for k, tr in enumerate((-1, 0, 1)): figure(32 + k * 52, 212, .45, tr, .3)
-    d.text((176, 230), f'invariant: stroke = {LW}px in every pose and scale (not scaled with the rig)', font=F(8), fill=(20, 15, 10))
+    d.rectangle([172, 228, 476, 256], fill=(236, 226, 200), outline=(40, 30, 20))
+    d.text((176, 230), f'invariant: stroke = {LW}px in every pose and scale (not rig-scaled)', font=F(8), fill=(20, 15, 10))
     d.text((176, 242), f'expression: mouth open = rms {c["rms"]:.2f} at t; rig pose = beat {c["beat_index"]}', font=F(8), fill=(20, 15, 10))
     return arr(im)
 
@@ -201,9 +202,9 @@ def cell_IOW_S028(c):
     im, d = canvas((10, 12, 22)); t = c['t']
     ws = [(w, a, b) for w, a, b in WORDS if 92.4 <= a <= t + .01]
     rate = len([1 for w, a, b in WORDS if t - 6 <= a <= t]) / 6.0  # measured words/s, last 6 s
-    speed = 6.0  # m per song-second (declared)
-    lead = 3.2   # camera trails the voice by the declared reading distance (s)
-    zc = (t - lead) * speed; f = 260; hor = 92
+    speed = 4.0  # m per song-second (declared)
+    lead = 7.0   # camera trails the voice by the declared reading distance (s)
+    zc = (t - lead) * speed; f = 120; hor = 92
     d.polygon([(0, H), (W, H), (W // 2 + 6, hor), (W // 2 - 6, hor)], fill=(28, 30, 40))
     for k in range(0, 40):
         z = (k + 1) * 3 - (zc % 3)
@@ -213,19 +214,19 @@ def cell_IOW_S028(c):
     for i, (w, a, b) in enumerate(ws):
         z = a * speed - zc
         if z <= .6 or z > 60: continue
-        side = -1 if i % 2 else 1; X0 = side * 3.2; Hh = 1.0 + 1.6 * min(b - a, 1.4)  # building height = sung duration
+        side = -1 if i % 2 else 1; X0 = side * 2.6; Hh = 0.5 + 1.1 * min(b - a, 1.4)  # building height = sung duration
         items.append((z, w, X0, Hh, a))
     for z, w, X0, Hh, a in sorted(items, reverse=True):
         sx = W / 2 + f * X0 / z; sy0 = hor + f * 1.6 / z; sy1 = hor + f * (1.6 - Hh) / z
-        cap = (sy0 - sy1); fs = int(max(4, min(80, cap * .8)))
+        cap = (sy0 - sy1); fs = int(max(4, min(44, cap * .8)))
         cur = a <= t < a + 1.5
         txt = w.upper().strip('.,?'); font = F(fs, True); tw = d.textlength(txt, font=font)
-        x0 = sx - tw / 2 if X0 > 0 else sx - tw / 2
+        x0 = sx if X0 > 0 else sx - tw
         d.rectangle([x0 - 2, sy1, x0 + tw + 2, sy0], fill=(40, 40, 52) if not cur else (90, 40, 30))
         d.text((x0, sy1 + (cap - fs) / 2), txt, font=font, fill=GOLD if cur else (220, 215, 200))
         ok = fs >= 9; d.text((x0 + tw + 3, sy1), 'ok' if ok else 'x', font=F(7), fill=(120, 220, 120) if ok else RED)
     # forbidden geometry: the door at the route end
-    zd = 112.85 * speed - zc; sxd = f * 2.4 / zd; syd = hor + f * 1.6 / zd
+    zd = 112.85 * speed - zc; sxd = f * 2.0 / zd; syd = hor + f * 1.6 / zd
     d.rectangle([W / 2 - sxd, syd - f * 3.4 / zd, W / 2 + sxd, syd], outline=RED, width=1)
     d.text((W / 2 - 40, syd - f * 3.4 / zd - 11), 'DOOR: no route', font=F(8, True), fill=RED)
     d.rectangle([0, 0, W, 26], fill=(0, 0, 0))
@@ -307,14 +308,14 @@ def cell_IOW_S062(c):
     x0, y0, x1, y1 = 40, 92, 300, 232
     for k in range(0, x1 - x0, 12): d.text((x0 + k, y0 - 2), '$' if 'MONEY' in pick['material'][0] else '%' if 'PROFIT' in pick['material'][0] else '#', font=F(8), fill=(120, 100, 60))
     d.rectangle([x0, y0 + 8, x1, y1], outline=INK, width=4)
-    d.text((x1 + 6, y0 + 8), 'walls: C1', font=F(8), fill=BLUE)
+    d.text((x0 + 6, y0 + 32), 'walls: C1', font=F(8), fill=BLUE)
     dx = (x0 + x1) // 2; d.arc([dx - 22, y1 - 22, dx + 22, y1 + 22], 180, 360, fill=INK, width=2)
     for k in range(4):
         a = c['beat_phase'] * np.pi / 2 + k * np.pi / 2; d.line([dx, y1, dx + 22 * np.cos(a), y1 - 22 * abs(np.sin(a))], fill=INK, width=2)
     d.text((dx + 26, y1 - 14), 'entry: C2', font=F(8), fill=BLUE)
     if 'FLASH' in pick['light'][0] or 'QUESTION' in pick['light'][0]:
         for k in range(5): d.polygon([(x0 + 30 + k * 50, y0 + 14), (x0 + 22 + k * 50, y0 + 26), (x0 + 38 + k * 50, y0 + 26)], fill=GOLD)
-        d.text((x1 + 6, y0 + 22), 'light: C3', font=F(8), fill=BLUE)
+        d.text((x0 + 6, y0 + 44), 'light: C3', font=F(8), fill=BLUE)
     d.rectangle([x0 + 70, y0 + 46, x1 - 70, y1 - 40], outline=RED, width=1)
     d.text((x0 + 76, y0 + 52), 'occupied area (C4):', font=F(8, True), fill=RED)
     d.text((x0 + 76, y0 + 64), 'UNFILLED - no occupant', font=F(8), fill=RED); d.text((x0 + 76, y0 + 75), 'evidence; none drawn', font=F(8), fill=RED)
@@ -334,14 +335,14 @@ def cell_PAE_015(c):
         thetas.append(th); im.paste(fr, (4 + k * 79, 4)); d.line([4 + k * 79 + col, 4, 4 + k * 79 + col, 60], fill=GOLD)
         d.text((6 + k * 79, 61), f'ex{k} {s:.1f}s th~{th:+.0f}', font=F(7), fill=(200, 200, 200))
     # layered 2.5D door actor; pose angle from the loop's position on the measured beat
-    phi = (c['beat_index'] + c['beat_phase']) * np.pi / 4; cx, cy, R = 160, 170, 70
+    phi = (c['beat_index'] + c['beat_phase']) * np.pi / 4 + np.pi / 8; cx, cy, R = 150, 172, 80  # rest pose 22.5 deg
     wings = []
     for k in range(4):
         a = phi + k * np.pi / 2; depth = np.sin(a); x2 = cx + R * np.cos(a)
         wings.append((depth, k, x2))
     for depth, k, x2 in sorted(wings):
         conf = .5 + .5 * depth; col = tuple(int(v) for v in (np.array([200, 170, 120]) * (.4 + .6 * conf)))
-        poly = [(cx, cy - 60), (x2, cy - 60 + 10 * depth), (x2, cy + 60 - 10 * depth), (cx, cy + 60)]
+        sc = 1 + .18 * depth; poly = [(cx, cy - 62), (x2, cy - 62 * sc), (x2, cy + 62 * sc), (cx, cy + 62)]
         if conf < .45:
             for j in range(4): d.line([poly[j], poly[(j + 1) % 4]], fill=(120, 120, 140), width=1)
             d.text((x2 - 10, cy + 64), f'L{k} c{conf:.2f} FLAG', font=F(7), fill=RED)
@@ -353,7 +354,7 @@ def cell_PAE_015(c):
     d.text((280, 150), 'visibility layer "occupant":', font=F(8, True), fill=RED)
     d.text((280, 162), 'present in 0 of 6 examples', font=F(8), fill=RED)
     d.text((280, 174), '-> not learned, not generated', font=F(8), fill=RED)
-    d.text((280, 196), f'pose phi = beat {c["beat_index"]}+{c["beat_phase"]:.2f} x 45deg', font=F(8), fill=(210, 205, 195))
+    d.text((280, 196), f'pose phi = (beat {c["beat_index"]}+{c["beat_phase"]:.2f}) x 45deg + 22.5', font=F(8), fill=(210, 205, 195))
     d.text((280, 208), f'example th spread {np.ptp(thetas):.0f}deg: hypothesis', font=F(8), fill=(210, 205, 195))
     d.text((280, 220), 'low-confidence wings flagged for', font=F(8), fill=(210, 205, 195)); d.text((280, 232), 'human correction, not hidden', font=F(8), fill=(210, 205, 195))
     edge_band(d, 'actor = the 1927 revolving door (182ffbfe), not a person | 6 sparse examples -> 4-layer turning puppet')
@@ -435,7 +436,7 @@ def cell_IOW_S095(c):
 def cell_IOW_S057(c):
     im, d = canvas((6, 10, 8)); t = c['t']; G = (120, 230, 140); fm = F(9, mono=True)
     d.text((4, 3), 'NLS  file /ACCOUNTABILITY  view: outline, level 2      site A: voice   site B: pack', font=F(8, mono=True), fill=(90, 160, 100))
-    qs = [l for l in LINES if '?' in l['text'] or 'responsibility' in l['text']]
+    qs = [l for l in LINES if l['t0'] >= 31 and ('?' in l['text'] or 'responsibility' in l['text'])]
     stmt = [('1', 'WHO\'S RESPONSIBLE FOR THE UNACCOUNTABILITY MACHINE?', 104.44)] + \
            [(f'1{chr(97+k)}', l['text'].upper()[:40], l['t0']) for k, l in enumerate([q for q in qs if q['t0'] < 104])]
     y = 20

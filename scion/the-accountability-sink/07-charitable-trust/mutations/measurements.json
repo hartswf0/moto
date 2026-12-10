@@ -76,6 +76,31 @@
   "orders_allowed": 1,
   "acyclic": true
  },
+ "ash_conservation": {
+  "steps": 1536,
+  "all_equal_total": true,
+  "N": 134400,
+  "at_60_92": [
+   {
+    "t": 60.9167,
+    "unplaced_or_on_print": 0,
+    "air": 0,
+    "tray": 0,
+    "smoke_loss": 17229,
+    "coil": 117171,
+    "total": 134400
+   }
+  ],
+  "final": {
+   "t": 63.9583,
+   "unplaced_or_on_print": 0,
+   "air": 0,
+   "tray": 0,
+   "smoke_loss": 17229,
+   "coil": 117171,
+   "total": 134400
+  }
+ },
  "H_asset_exists": false,
  "relation": [
   {

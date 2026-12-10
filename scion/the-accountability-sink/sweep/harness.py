@@ -152,3 +152,33 @@ def grid(cells, path, title, sub="", cols=4):
         for k, line in enumerate(_wrap(c.get("says", "") + (" | " + c["note"] if c.get("note") else ""), 80)[:3]):
             d.text((x, y + ch + 19 + 12 * k), line, font=f3, fill=(200, 195, 185))
     im.save(path, quality=86)
+
+def clip(film, i=0, query=None, fps=24, w=W, h=H, max_s=None):
+    """Decode an archival clip (candidate, rights unchecked) as MOVING frames: list of HxWx3 uint8.
+    Cached as out/clips/<key>.npy. Use this, not plate(), for anything meant to be watched."""
+    ps = plates(film, query)
+    if not ps: return []
+    p = ps[i % len(ps)]
+    d = f"{ROOT}/out/clips"; os.makedirs(d, exist_ok=True)
+    key = hashlib.md5(f"{p['videoUrl']}{fps}{w}{h}{max_s}".encode()).hexdigest()[:12]
+    npy = f"{d}/{key}.npy"
+    if not os.path.exists(npy):
+        cmd = ["ffmpeg", "-loglevel", "error", "-i", p["videoUrl"]]
+        if max_s: cmd += ["-t", str(max_s)]
+        cmd += ["-vf", f"fps={fps},scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}",
+                "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
+        raw = subprocess.run(cmd, capture_output=True, timeout=300).stdout
+        arr = np.frombuffer(raw, np.uint8)
+        n = len(arr) // (w * h * 3)
+        np.save(npy, arr[: n * w * h * 3].reshape(n, h, w, 3))
+    return list(np.load(npy))
+
+def write_reel(frames_iter, path, film, t0, dur, fps=24, w=1280, h=720):
+    """Pipe frames (HxWx3 uint8 at w x h) to ffmpeg and mux the UNALTERED master excerpt [t0, t0+dur]."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+        "-s", f"{w}x{h}", "-r", str(fps), "-i", "-", "-ss", str(t0), "-t", str(dur), "-i",
+        f"{ROOT}/.masters/{film}.ogg", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "23",
+        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", path], stdin=subprocess.PIPE)
+    for f in frames_iter: p.stdin.write(np.ascontiguousarray(f, np.uint8).tobytes())
+    p.stdin.close(); p.wait()

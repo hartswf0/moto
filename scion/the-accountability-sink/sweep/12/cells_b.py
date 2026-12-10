@@ -77,16 +77,17 @@ def cell_IOW_S129(c):
     TAG = {'WHO': 'absence', "WHO'S": 'absence', 'RESPONSIBLE': 'absence', 'ACCOUNTABLE': 'absence',
            'UNACCOUNTABILITY': 'machine', 'MACHINE?': 'machine', 'MONEY': 'money', 'PROFIT': 'money',
            'INVESTMENTS': 'money', 'PEOPLE': 'press', 'INVOLVED': 'press', 'KNOW': 'press', 'BUSY': 'machine'}
-    regions = [(6, 22, 236, 140), (246, 22, 474, 96), (246, 102, 474, 176), (6, 146, 236, 214)]
+    regions = [(6, 20, 236, 128), (246, 20, 474, 88), (246, 94, 474, 162), (6, 134, 236, 196)]
     im, d = canvas((10, 10, 12))
     txt(d, (6, 4), 'SOFT CINEMA runtime . corpus v12b . selection at viewing time', 10, GOLD, True)
-    ws = sung(c['t']); trace = []
+    ws = sung(c['t']); trace = []; used = set()
     for r, (x0, y0, x1, y1) in enumerate(regions):
         w = ws[-1 - r * 2]                                     # region r reads the word sung 2r words ago
         tag = TAG.get(w['word'], None)
         seed = c['beat_index'] * 31 + r
         cands = [k for k, a in enumerate(corpus) if a[1] == tag] or list(range(len(corpus)))
-        k = cands[seed % len(cands)]
+        free = [k for k in cands if k not in used] or [k for k in range(len(corpus)) if k not in used]
+        k = free[seed % len(free)]; used.add(k)
         aid, atag, fn = corpus[k]
         ww, hh = x1 - x0, y1 - y0
         if fn is not None:
@@ -97,9 +98,9 @@ def cell_IOW_S129(c):
         d.rectangle([x0, y1 - 12, x0 + 150, y1], fill=(0, 0, 0))
         txt(d, (x0 + 2, y1 - 12), f'R{r} {aid} [{atag}]', 9, GOLD)
         trace.append(f'R{r}: word "{w["word"]}"@{w["t0"]:.2f} -> tag {tag or "none->any"} '
-                     f'-> seed {seed} % {len(cands)} -> {aid}')
-    y = 218
-    for line in trace: txt(d, (6, y), line, 9, (200, 196, 186)); y += 11
+                     f'-> seed {seed} % {len(free)} (unused) -> {aid}')
+    y = 200
+    for line in trace: txt(d, (6, y), line, 9, (200, 196, 186)); y += 13
     foot(d, f'trace replayable: rule=tag(word[n-2r]), seed=beat_index*31+r, beat {c["beat_index"]}  t={c["t"]:.2f}s')
     return arr(im)
 
@@ -111,7 +112,7 @@ def cell_IOW_S174(c):
     seeded by beat index). The albedo is invariant; only illumination moves."""
     src = clip(DOOR, door_t(c['t']), 160, 120).convert('L')
     a = np.asarray(src, float) / 255 + 1e-3
-    illum = np.asarray(src.filter(ImageFilter.GaussianBlur(14)), float) / 255 + 1e-3
+    illum = np.asarray(src.filter(ImageFilter.GaussianBlur(6)), float) / 255 + 1e-3
     alb = np.clip(a / illum * 0.5, 0, 1)
     rng = np.random.default_rng(c['beat_index'])
     nf = 7 if c['t'] >= MEAS['close_beat'] - 0.05 else int(rng.integers(2, 5))
@@ -127,7 +128,7 @@ def cell_IOW_S174(c):
     im, d = canvas((12, 12, 12))
     txt(d, (6, 4), 'RELIGHTABLE SURFACE . empty door 182ffbfe as a UV texture', 10, GOLD, True)
     tiles = [(Image.fromarray((a * 255).clip(0, 255).astype(np.uint8)), 'BAKED (source light)'),
-             (Image.fromarray((illum * 255).clip(0, 255).astype(np.uint8)), 'ILLUMINATION (inferred)'),
+             (Image.fromarray((255 * (illum - illum.min()) / (np.ptp(illum) + 1e-6)).astype(np.uint8)), 'ILLUMINATION (inferred, stretched)'),
              (Image.fromarray((alb * 255).astype(np.uint8)), 'ALBEDO (inferred, invariant)')]
     for i, (t_, lab) in enumerate(tiles):
         im.paste(t_.convert('RGB'), (6 + i * 158, 24)); txt(d, (6 + i * 158, 146), lab, 9, (210, 205, 190))
@@ -252,9 +253,10 @@ def cell_IOW_S221(c):
              ('face as close-up', 'none (structural: no addressee)', False),
              ('sound refers off-screen', f'voice rms {c["rms"]:.2f} names "you"', True),
              ('space disconnected from agent', 'door w/o occupant', True)]
-    y = 162
+    y = 158
     for q, v, ok in tests:
-        txt(d, (6, y), ('YES ' if ok else 'no  ') + q, 9, GOLD if ok else (150, 145, 135)); txt(d, (210, y), v, 9); y += 13
+        txt(d, (6, y), ('YES ' if ok else 'no  ') + q, 9, GOLD if ok else (150, 145, 135)); txt(d, (6 + 222, y), '', 9)
+        txt(d, (6, y + 9), '      ' + v, 8, (170, 165, 150)); y += 18
     cands = [('action-image (S-A-S\')', 0.05 if motion > 6 else 0.0, 'needs agent: FAILS'),
              ('affection-image (face)', 0.0, 'no face: FAILS'),
              ('any-space-whatever', 0.7, 'empty, disconnected: PASSES'),
@@ -263,12 +265,13 @@ def cell_IOW_S221(c):
     txt(d, (256, 24), 'competing labels (evidence-weighted)', 10, GOLD, True)
     for i, (n, s, why) in enumerate(cands):
         y = 42 + i * 22
-        d.rectangle([256, y + 12, 256 + int(200 * s), y + 17], fill=GOLD if s > 0.5 else (90, 85, 75))
-        txt(d, (256, y), n, 9, (230, 225, 210)); txt(d, (256 + int(200 * s) + 4, y + 9), why, 8, (170, 165, 150))
-    txt(d, (256, 160), 'verdict: DISAGREEMENT KEPT', 10, RED, True)
-    txt(d, (256, 174), 'opsign/sonsign vs any-space-whatever:', 9)
-    txt(d, (256, 186), 'the label is not the evidence; the', 9)
-    txt(d, (256, 198), 'discriminating test is the missing face.', 9)
+        d.rectangle([256, y + 12, 256 + int(100 * s), y + 17], fill=GOLD if s > 0.5 else (90, 85, 75))
+        txt(d, (256, y), n, 9, (230, 225, 210)); txt(d, (362, y + 9), why[:26], 8, (170, 165, 150))
+    txt(d, (256, 162), 'verdict: DISAGREEMENT KEPT', 10, RED, True)
+    txt(d, (256, 178), 'any-space-whatever vs sonsign both pass;', 9)
+    txt(d, (256, 190), 'the label is not the evidence: the', 9)
+    txt(d, (256, 202), 'discriminating test is the missing face,', 9)
+    txt(d, (256, 214), 'and no source may supply one.', 9)
     foot(d, f't={c["t"]:.2f}s  lyric "{c["lyric"][:40]}..."  motion measured on 2 frames')
     return arr(im)
 
@@ -280,10 +283,10 @@ def cell_IOW_S082(c):
     uncertain scale/cadence."""
     l = [x for x in LINES if x['t0'] <= c['t'] <= x['t1'] + 0.4][-1]
     bts = [b for b in BEATS if l['t0'] <= b <= c['t'] + 0.01]
-    acc = np.zeros((200, 360), float); pts = []
+    acc = np.zeros((200, 330), float); pts = []
     prev = None
     for b in bts:
-        g = np.asarray(clip(PACK, pack_t(b), 360, 200).convert('L'), float)
+        g = np.asarray(clip(PACK, pack_t(b), 330, 200).convert('L'), float)
         e = np.abs(np.diff(g, axis=0, prepend=g[:1])) + np.abs(np.diff(g, axis=1, prepend=g[:, :1]))
         acc = np.maximum(acc, e * 0.8)
         if prev is not None:
@@ -299,8 +302,8 @@ def cell_IOW_S082(c):
     for i, p in enumerate(pts):
         d.ellipse([6 + p[0] - 3, 22 + p[1] - 3, 6 + p[0] + 3, 22 + p[1] + 3], fill=GOLD); txt(d, (10 + p[0], 22 + p[1]), str(i + 1), 8, GOLD)
     txt(d, (6, 4), 'STATION PHYSIOLOGIQUE . press pack fd98e48d, one exposure per beat', 10, GOLD, True)
-    x = 372
-    rows = [('film ID', 'fd98e48d (1932)'), ('subject', 'press pack'), ('', 'subject of press: off-frame'),
+    x = 342
+    rows = [('film ID', 'fd98e48d (1932)'), ('subject', 'press pack'), ('', 'their subject: off-frame'),
             ('camera', 'unknown, fixed?'), ('interval', f'{l["t0"]:.2f}-{c["t"]:.2f}s'),
             ('exposures', f'{len(bts)} (beats)'), ('cadence', f'{60/c["tempo"]:.3f}s song beat'),
             ('', 'src fps 29.97 (assumed)'), ('scale', 'UNKNOWN'), ('', 'no reference rod'),
@@ -388,7 +391,7 @@ def cell_IOW_S266(c):
     im, d = canvas((6, 14, 26))
     txt(d, (6, 4), 'CREATURE SCORE . bell pulse = onset at each word (measured)', 10, GOLD, True)
     for half, (y0, lab) in enumerate([(30, 'CONTROL: every word drives its creature'),
-                                       (150, 'EXCEPTION: "you" slot disabled (addressee unseen)')]):
+                                       (150, 'EXCEPTION: rule disabled for WHO\'S only (the asked-for subject never answers)')]):
         txt(d, (6, y0 - 8 + 0), lab, 9, RED if half else (160, 200, 230))
         for i, w in enumerate(ws):
             x = 30 + i * (440 // max(1, len(ws)))
@@ -576,6 +579,13 @@ def cell_IOW_S231(c):
     operation from Goodman ch.1 (composition, weighting, ordering, deletion), with retained relation
     and omitted feature stated. No version is claimed to be 'the' world."""
     ws = sung(c['t'])[-26:]
+    def flow(x, y, items, f, xmax, lh, col=(230, 225, 210)):
+        cx = x
+        for s_, cl in items:
+            tw = d.textlength(s_ + ' ', font=f)
+            if cx + tw > xmax: cx = x; y += lh
+            d.text((cx, y), s_, font=f, fill=cl); cx += tw
+
     im, d = canvas((24, 22, 20))
     txt(d, (6, 2), 'WORLD VERSIONS of the last 26 sung words (ASR) . Goodman ch.1 operations', 10, GOLD, True)
     pan = [(6, 18), (244, 18), (6, 142), (244, 142)]
@@ -587,30 +597,29 @@ def cell_IOW_S231(c):
     # 1 composition: group by the lyric's own repeated frame "THERE'S A LOT OF"
     x, y = box(0, 'COMPOSITION (chunk by line)', 'line membership', 'word timing')
     lines = [l for l in LINES if l['t0'] <= c['t'] and l['t0'] >= 92]
-    for k, l in enumerate(lines): txt(d, (x, y + k * 12), '[' + l['text'][:40] + ']', 8)
+    for k, l in enumerate(lines): flow(x, y + k * 0, [], F(8), x + 224, 11)
+    yy = y
+    for l in lines:
+        for ln in h._wrap('[' + l['text'] + ']', 44): txt(d, (x, yy), ln, 8); yy += 10
     # 2 weighting: size by sung duration (onset to next onset)
     x, y = box(1, 'WEIGHTING (size = sung duration)', 'durations', 'syntax')
     cx = x
-    for i, w in enumerate(ws[-12:]):
+    for i, w in enumerate(ws[-10:]):
         j = WORDS.index(w); dur = min(1.4, (WORDS[j + 1]['t0'] if j + 1 < len(WORDS) else c['t']) - w['t0'])
-        sz = int(7 + dur * 14); f = F(sz, True)
+        sz = int(6 + dur * 11); f = F(sz, True)
         tw = d.textlength(w['word'], font=f)
-        if cx + tw > x + 224: cx = x; y += 22
+        if cx + tw > x + 224: cx = x; y += 18
         d.text((cx, y), w['word'], font=f, fill=(230, 225, 210)); cx += tw + 4
     # 3 ordering: by loudness at onset, not by time
     x, y = box(2, 'ORDERING (by rms at onset)', 'loudness rank', 'sequence')
     ranked = sorted(ws[-14:], key=lambda w: -rms_at(c, w['t0']))
-    txt(d, (x, y), ' > '.join(w['word'] for w in ranked[:7]), 8); txt(d, (x, y + 12), ' > '.join(w['word'] for w in ranked[7:]), 8)
-    txt(d, (x, y + 30), f'loudest: {ranked[0]["word"]} ({rms_at(c, ranked[0]["t0"]):.2f})', 9, GOLD)
-    # 4 deletion: remove every word that refers to the addressee (YOU/YOU'RE/MAN)
+    flow(x, y, [(f'{k+1}.{w["word"]}', (230, 225, 210)) for k, w in enumerate(ranked)], F(8), x + 224, 11)
+    txt(d, (x, y + 58), f'loudest: {ranked[0]["word"]} ({rms_at(c, ranked[0]["t0"]):.2f})', 9, GOLD)
+    # 4 deletion: remove every word that refers to the addressee
     x, y = box(3, 'DELETION (all addressee terms)', 'questions', 'the addressee')
     gone = {'YOU', "YOU'RE", 'MAN', 'BUSY'}
-    cx = x
-    for w in ws[-16:]:
-        s = w['word'] if w['word'] not in gone else '_' * len(w['word'])
-        tw = d.textlength(s + ' ', font=F(9))
-        if cx + tw > x + 224: cx = x; y += 12
-        d.text((cx, y), s, font=F(9), fill=(230, 225, 210) if w['word'] not in gone else (90, 80, 70)); cx += tw
+    flow(x, y, [(w['word'] if w['word'] not in gone else '_' * len(w['word']), (230, 225, 210) if w['word'] not in gone else RED)
+                for w in ws[-24:]], F(8), x + 224, 11)
     foot(d, f't={c["t"]:.2f}s; four versions, none privileged; adequacy depends on purpose')
     return arr(im)
 
