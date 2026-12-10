@@ -99,3 +99,9 @@ the menace show through it:
   and the water gets hotter. He turns the burner up. He folds the newspaper and the
   workers vanish. That calm is the horror.
 Still drawn/stylized, never photoreal, never generated "footage".
+
+## DISK BUDGET (binding — the disk filled up once)
+Disk is shared by all agents and limited. Keep each film's caches under ~1.5 GB: cache decoded
+clips at render size only (uint8, not float), delete frame dumps / critic frames / debug
+renders once used, and never cache full-length raw frame arrays. Before finishing, delete
+everything under final/out/ except final.mp4 and small json.
