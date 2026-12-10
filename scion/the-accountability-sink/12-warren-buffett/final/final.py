@@ -695,7 +695,7 @@ def build():
     add(t_resp, snap(6.6), 'arc', A, k='d1a53bd9', o=0.2, z=1.02)
     SLABS.append((t_resp, snap(6.6), 'RESPONSIBILITY', (60, 470, W - 60, 640)))
     montage(snap(6.6), t_org, A, [('e3d16032', 3.0, {'z': 1.0}), ('7c8cecb3', 1.5), ('5a8ed43b', 0.5), ('c2a64396', 1.0)])
-    add(t_org, w('and', 9.0), 'grid', A, n=(2, 2), t0=t_org, ons=onsets_in(t_org, 9.4, 0.35),
+    add(t_org, w('and', 9.0), 'grid', A, n=(2, 2), t0=t_org, ons=onsets_in(t_org, 9.4, 0.0),
         pool=[('d2ed8576', 0.5), ('c2a64396', 2.0), ('88b6baf2', 5.0), ('d1a53bd9', 1.5), ('e3d16032', 8.0), ('061ce367', 1.0)])
     t_un = w('un'); t_mach = w('machine')
     montage(w('and', 9.0), t_un, A, [('4ac66a9f', 0.3), ('8287cff3', 2.0), ('98d1535d', 5.5), ('061ce367', 2.5),
@@ -822,7 +822,7 @@ def build():
     seg = cutpoints(snap(60.6), snap(63.3), 0.45, 1.0, 0.35)
     for i in range(len(seg) - 1):     # 2-up: wealth | wealth
         add(seg[i], seg[i + 1], 'split', A, ks=[mc(), mc()])
-    add(snap(63.3), t_ppl0, 'grid', A, n=(2, 2), t0=snap(63.3), ons=onsets_in(snap(63.3), t_ppl0, 0.3), pool=money[10:22])
+    add(snap(63.3), t_ppl0, 'grid', A, n=(2, 2), t0=snap(63.3), ons=onsets_in(snap(63.3), t_ppl0, 0.0), pool=money[10:22])
     add(t_ppl0, t_ppl, 'arc', A, k='97cda27d', o=6.0, z=1.0)
     add(t_ppl, t_x, 'letters', A, w='PEOPLE', k='c2a64396', o=1.5, open=0.35, zoomk=20)
     flashes(t_money, t_x, thr=0.55, gap=0.45, scale=0.8)
@@ -854,7 +854,7 @@ def build():
     for i in range(len(seg) - 1):
         kd, q = plan[i % len(plan)]
         if kd == 'grid':
-            q = dict(q, t0=seg[i], ons=onsets_in(seg[i], seg[i + 1], 0.25))
+            q = dict(q, t0=seg[i], ons=onsets_in(seg[i], seg[i + 1], 0.0))
         add(seg[i], seg[i + 1], kd, A, **q)
     # wave 3: the boil -- fastest cutting; boil, molten gold, lenses flaring, the frog at full heat
     seg = cutpoints(t_w3, t_prof0, 0.3, 0.75, 0.3)
@@ -1030,7 +1030,7 @@ def frame(i):
 def render_chunk(args):
     a, b, path = args
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'gray', '-s', f'{W}x{H}', '-r', str(FPS),
-                          '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '23', '-pix_fmt', 'yuv420p',
+                          '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '24', '-pix_fmt', 'yuv420p',
                           '-x264-params', 'keyint=48', path], stdin=subprocess.PIPE)
     for i in range(a, b):
         p.stdin.write(np.ascontiguousarray(frame(i)).tobytes())
