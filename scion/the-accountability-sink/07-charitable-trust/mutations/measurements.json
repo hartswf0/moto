@@ -1,0 +1,123 @@
+{
+ "placements": [
+  0.0,
+  4.203,
+  7.477,
+  10.077,
+  12.678,
+  17.903,
+  20.526
+ ],
+ "ends": [
+  4.203,
+  7.477,
+  10.077,
+  12.678,
+  17.903,
+  20.526,
+  60.0
+ ],
+ "P_single": [
+  1.4894381451963146,
+  2.223518339940608,
+  11.400322884855207,
+  10.687805964318496,
+  0.8650497640954924,
+  11.709432037679061,
+  0.22277484090732194
+ ],
+ "L_at_next_placement": [
+  0.12,
+  0.12,
+  0.11990740740740741,
+  0.12,
+  0.12,
+  0.12,
+  0.12
+ ],
+ "Lstar": 0.12,
+ "genome": {
+  "ns": 3,
+  "D": 12.0,
+  "lam": 0.3,
+  "k0": 10.042768461593832,
+  "Ea": 3.0,
+  "q": 6.0,
+  "tau_coil": 0.4,
+  "dt": 0.041666666666666664
+ },
+ "P_stack": [
+  1.4896089822594172,
+  2.3144814516854466,
+  10.553730359353528,
+  10.4672692158571,
+  0.857133639571174,
+  11.197697020958008,
+  0.22279819007993765
+ ],
+ "B_t1.5": {
+  "observed_pairs": 0,
+  "orders_allowed": 1,
+  "acyclic": true
+ },
+ "B_t30.48": {
+  "observed_pairs": 0,
+  "orders_allowed": 5040,
+  "acyclic": true
+ },
+ "B_t60.92": {
+  "observed_pairs": 0,
+  "orders_allowed": 5040,
+  "acyclic": true
+ },
+ "H_asset_exists": false,
+ "relation": [
+  {
+   "image": "A",
+   "shown_from": 0.0,
+   "burns_until": 4.203,
+   "describes": "B"
+  },
+  {
+   "image": "B",
+   "shown_from": 4.203,
+   "burns_until": 7.477,
+   "describes": "C"
+  },
+  {
+   "image": "C",
+   "shown_from": 7.477,
+   "burns_until": 10.077,
+   "describes": "D"
+  },
+  {
+   "image": "D",
+   "shown_from": 10.077,
+   "burns_until": 12.678,
+   "describes": "E"
+  },
+  {
+   "image": "E",
+   "shown_from": 12.678,
+   "burns_until": 17.903,
+   "describes": "F"
+  },
+  {
+   "image": "F",
+   "shown_from": 17.903,
+   "burns_until": 20.526,
+   "describes": "G"
+  },
+  {
+   "image": "G",
+   "shown_from": 20.526,
+   "burns_until": 60.0,
+   "describes": "H"
+  },
+  {
+   "image": "H",
+   "display_status": "withheld",
+   "describes": null
+  }
+ ]
+}
