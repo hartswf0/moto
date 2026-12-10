@@ -249,6 +249,7 @@ T_CLOSE = WALL[-1]['t0']                        # 107.58, ASR onset of "machine?
 CLOSE_BEAT = LK.beat_after(T_CLOSE)             # 107.903
 WRECT = (96, 22, 1184, 698)
 FLY = 0.30
+FINAL_POP = onset_near(110.968)
 
 def wall_layout(t):
     """screen boxes of placed slabs; the wall pushes toward camera after closure."""
@@ -328,6 +329,10 @@ def wall_frame(t, i):
         w = math.exp(-(t - CLOSE_BEAT) / 0.16) if t - CLOSE_BEAT < 1.0 else 0
         out = out * (1 - w) + 255 * w
         out = out * (0.86 + 0.25 * s)
+        # last strong onset of the track (110.968 s, strength 0.87): one more full exposure
+        if 0 <= t - FINAL_POP < 0.6:
+            w2 = 0.85 * math.exp(-(t - FINAL_POP) / 0.12)
+            out = out * (1 - w2) + 255 * w2
     gr = np.kron(GRAIN[(i + 3) % 8], np.ones((2, 2), np.float32))[..., None]
     out = out + gr * 4
     return np.clip(out, 0, 255).astype(np.uint8)
@@ -377,7 +382,13 @@ def main():
                 print(f'{t:.2f}', flush=True)
             yield render(t, i)
     harness.write_reel(gen(), path, '12', start, dur)
-    print(path)
+    # write_reel encodes at crf 23; the grain pushes that past the 25 MB budget, so the
+    # VIDEO stream alone is re-encoded at crf 27. The audio stream is copied untouched.
+    tmp = path + '.tmp.mp4'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-map', '0', '-c:v', 'libx264', '-crf', '27',
+                    '-preset', 'slow', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', tmp], check=True)
+    os.replace(tmp, path)
+    print(path, os.path.getsize(path) / 1e6, 'MB')
 
 if __name__ == '__main__':
     main()

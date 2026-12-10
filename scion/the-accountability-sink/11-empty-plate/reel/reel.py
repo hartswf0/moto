@@ -71,9 +71,9 @@ S = [
  (75.326, "clip", "7912fddc", 0.2, dict(z=(1.10, 1.20), f=(0.5, 0.6))),
  (76.240, "clip", "1ace8e88", 0.0, dict(z=(1.30, 1.40), f=(0.42, 0.72))),     # a hand brings an empty plate (cue 76.24)
  (77.729, "plate", None, 0, {}),                                              # the relay onto the plate; taken at 80.12
- (81.180, "clip", "7209ec0c", 0.0, dict(z=(1.04, 1.10), f=(0.5, 0.5), loop=True)),   # same little house (ASR 81.18)
- (83.440, "clip", "48f33c49", 16.4, dict(z=(1.05, 1.15), f=(0.5, 0.5), loop=True)),  # same little drink (ASR 83.44)
- (84.780, "clip", "0ac92e3c", 0.4, dict(z=(1.10, 1.02), f=(0.45, 0.5), loop=True)),  # same little lifestyle (ASR 84.78)
+ (81.180, "clip", "7209ec0c", 0.0, dict(z=(1.00, 1.14), f=(0.5, 0.5), loop=True)),   # same little house (ASR 81.18)
+ (83.440, "clip", "48f33c49", 16.4, dict(z=(1.02, 1.18), f=(0.5, 0.5), loop=True)),  # same little drink (ASR 83.44)
+ (84.780, "clip", "0ac92e3c", 0.4, dict(z=(1.16, 1.02), f=(0.45, 0.5), loop=True)),  # same little lifestyle (ASR 84.78)
  (86.529, "clip", "7209ec0c", 1.0, dict(z=(1.10, 1.25), f=(0.5, 0.5), ht=(5, 9))),    # "...what they want you to think"
  (87.330, "clip", "48f33c49", 20.5, dict(z=(1.05, 1.18), f=(0.5, 0.5), ht=(7, 11))),
  (88.932, "clip", "0ac92e3c", 1.0, dict(z=(1.15, 1.30), f=(0.45, 0.5), ht=(9, 14))),
@@ -154,14 +154,17 @@ def glyph(ch):
 def word_frame(t):
     t_swap = 63.20                                   # ASR word onset of the second "steak/stake"
     pulse = sum(math.exp(-(t - a) / 0.12) for a in ACCENTS if 0 <= t - a < 0.6)
-    # fill footage: meat in the pan, then the butcher's raw cut on the second "Everybody relax" (60.44 cue),
+    # fill footage: meat in the pan, then the butcher's steak on the board (cdf5aba3) on the second "Everybody relax" (60.44 cue),
     # then running paper once the letters have become STAKE
     if t < 60.44: fill = clipframe("0d82cf5a", 0.2 + (t - 58.526))
-    elif t < t_swap + 0.35: fill = clipframe("3cd1694d", 2.0 + (t - 60.44))
+    elif t < t_swap + 0.35: fill = clipframe("cdf5aba3", 5.3 + (t - 60.44))
     else: fill = clipframe("f679a020", 7.0 + (t - t_swap))
     z = 1.05 + 0.05 * (t - 58.526) / 5.6
-    fill = place(fill, z, 0.5, 0.5)
-    bg = cv2.GaussianBlur(fill, (0, 0), 9).astype(np.float32) * 0.22
+    if 60.44 <= t < t_swap + 0.35: fill = place(fill, z + 0.25, 0.42, 0.5)    # the butcher's steak on the board
+    else: fill = place(fill, z, 0.5, 0.5)
+    lo, hi = np.percentile(fill, [2, 99.0]); hi = max(hi, lo + 40)
+    fill = np.clip(10 + (fill.astype(np.float32) - lo) * 238 / (hi - lo), 0, 255).astype(np.uint8)
+    bg = cv2.GaussianBlur(fill, (0, 0), 7).astype(np.float32) * 0.34
     mask = np.zeros((H, W), np.float32)
     p = ease((t - t_swap) / 0.42)
     order = {"S": 0, "T": 1, "E": 2, "A": 3, "K": 4}
@@ -182,7 +185,9 @@ def word_frame(t):
             mask[ya:yb, xa:xb] = np.maximum(mask[ya:yb, xa:xb], g[ya - Y:yb - Y, xa - X:xb - X])
     shadow = cv2.GaussianBlur(mask, (0, 0), 14)[..., None]
     m = mask[..., None]
+    edge = np.clip(cv2.dilate(mask, np.ones((5, 5), np.uint8)) - mask, 0, 1)[..., None]   # a lit paper-cut edge
     out = bg * (1 - m) * (1 - 0.55 * shadow) + fill.astype(np.float32) * 1.1 * m
+    out = out * (1 - 0.55 * edge) + np.array([235, 222, 196], np.float32) * 0.55 * edge
     return np.clip(out, 0, 255).astype(np.uint8)
 
 # ---------------------------------------------------------------- THE PLATE (Look D, full frame)
@@ -329,7 +334,7 @@ def clip_frame(t, s, end):
     local = loop_local(t, st) if o.get("loop") else (t - st)
     f = clipframe(cid, s_in + local)
     z0, z1 = o.get("z", (1.04, 1.12)); fx, fy = o.get("f", (0.5, 0.5))
-    z = z0 + (z1 - z0) * x
+    z = z0 + (z1 - z0) * (min(local / 0.8, 1.0) if o.get("loop") else x)
     img = place(f, z, fx, fy)
     img = levels(img, s)
     img = sharpen(img)
@@ -339,7 +344,7 @@ def clip_frame(t, s, end):
     return img
 
 # ---------------------------------------------------------------- post
-GRAIN = [np.random.default_rng(100 + i).normal(0, 1, (H, W)).astype(np.float32) for i in range(6)]
+GRAIN = [cv2.GaussianBlur(np.random.default_rng(100 + i).normal(0, 1, (H, W)).astype(np.float32), (0, 0), 0.8) * 1.6 for i in range(6)]
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 VIG = (1 - 0.28 * (((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2) ** 1.3)[..., None]
 
@@ -347,7 +352,7 @@ def post(img, t, i):
     f = img.astype(np.float32)
     acc = sum(math.exp(-(t - a) / 0.09) for a in ACCENTS if 0 <= t - a < 0.4)
     f = f * (1 + 0.16 * acc) + 10 * acc
-    g = GRAIN[i % 6][..., None] * 6.0
+    g = GRAIN[i % 6][..., None] * 3.2
     f = f * VIG + g
     # gate weave
     dx, dy = 1.2 * math.sin(i * 1.7), 1.0 * math.sin(i * 2.3 + 1)

@@ -90,6 +90,8 @@ EPI = {  # the lyric of record (190.86-197.60 s), offered as gilt, then scraped 
     'leg': text_mask(['LEGENDARY', 'CAPITAL', 'ALLOCATOR'], 140, 210),
 }
 EPI_C = {k: carve(v, .6) for k, v in EPI.items()}
+_rm = np.maximum(np.maximum(EPI['inv'], EPI['fin']), EPI['leg'])
+RESIDUE = carve(_rm, .3)  # what the scrape left: a smear of all three proposals
 LIES = text_mask(['HERE LIES', '__'], 175, 250, gap=1.5)
 LIES_C = carve(LIES, 1.0)
 
@@ -133,13 +135,13 @@ GRAIN = [RNG.normal(0, 1, (HH // 2, W // 2)).astype(np.float32) for _ in range(6
 VY = np.linspace(-1, 1, HH)[:, None]; VX = np.linspace(-1, 1, W)[None, :]
 VIG = np.clip(1 - 0.38 * (VX ** 2 * 0.8 + VY ** 2) ** 1.3, 0, 1)[..., None]
 
-def grade(f, fi, warm=0.0, bw=False, gain=1.0, grain=0.035, flicker=0.03):
+def grade(f, fi, warm=0.0, bw=False, gain=1.0, grain=0.02, flicker=0.03):
     if bw:
         l = f.mean(-1, keepdims=True); f = l * np.array([1.06, 1.0, 0.88])  # silver-sepia
     if warm:
         f = f * np.array([1 + warm * .12, 1 + warm * .02, 1 - warm * .14])
     fl = 1 + flicker * math.sin(fi * 2.7) * math.sin(fi * 0.71)
-    g = np.repeat(np.repeat(GRAIN[(fi * 5) % 6], 2, 0), 2, 1)[..., None]
+    g = np.repeat(np.repeat(GRAIN[(fi // 2) % 6], 2, 0), 2, 1)[..., None]
     f = f * gain * fl * VIG + grain * g
     f = np.clip(f, 0, 1)
     f = f ** 0.95
@@ -158,10 +160,12 @@ SHOTS = [
     (190.860, 'carver',   2.0, 1.55, 1.75, (.5, .72), (.5, .70), dict(bw=True)),   # "What should we write?"
     (192.362, 'STONE_EPI', 0, 1.0, 1.0, None, None, {}),                            # three gilt epitaphs, "No."
     (198.562, 'garden',   3.0, 1.10, 1.35, (.4, .55), (.6, .55), dict(bw=True, gain=.85)),
+    (200.118, 'stage2',  20.0, 1.60, 1.35, (.5, .55), (.5, .55), dict(gain=.75)),  # far off, the stage waits
     (202.277, 'ages',     2.0, 1.10, 1.45, (.5, .55), (.5, .40), dict(warm=.45)),   # "organizational configuration"
     (204.808, 'conveyor', 11.0, 1.10, 1.35, (.45, .5), (.6, .5), dict(bw=True)),
     (206.364, 'carver',   6.0, 1.45, 1.80, (.5, .70), (.47, .72), dict(bw=True)),  # "a more accurate inscription"
-    (211.008, 'STONE_BLANK', 0, 1.0, 1.0, None, None, {}),                          # quiet: bare stone, light rising
+    (211.008, 'garden2',  2.0, 1.05, 1.30, (.45, .55), (.55, .5), dict(bw=True, gain=.8)),  # the quiet: stones in a garden
+    (212.564, 'STONE_BLANK', 0, 1.0, 1.0, None, None, {}),                          # bare stone, gilt residue, light rising
     (215.675, 'STONE_LIES1', 0, 1.0, 1.0, None, None, {}),                          # H1
     (216.465, 'ages',    10.0, 1.30, 1.55, (.5, .6), (.5, .45), dict(warm=.45)),
     (217.246, 'STONE_LIES2', 0, 1.0, 1.0, None, None, {}),                          # H2
@@ -173,7 +177,7 @@ SHOTS = [
     (228.121, 'stage2',   4.0, 1.25, 1.45, (.5, .55), (.55, .55), dict()),
     (229.677, 'gears',   36.0, 1.10, 1.40, (.5, .5), (.5, .5), dict(bw=True)),
     (231.232, 'ages',    15.5, 1.25, 1.55, (.5, .6), (.5, .5), dict(warm=.45)),
-    (232.788, 'biggear', 10.0, 1.05, 1.30, (.5, .5), (.5, .5), dict(bw=True)),
+    (232.788, 'biggear',  0.5, 1.50, 1.65, (.30, .5), (.33, .5), dict(bw=True)),
     (234.344, 'stage',   10.0, 1.15, 1.40, (.5, .6), (.5, .55), dict(warm=.05)),
     (235.900, 'acro',     3.5, 1.05, 1.30, (.5, .4), (.5, .5), dict(bw=True)),
     (237.455, 'conveyor', 6.0, 1.10, 1.35, (.5, .5), (.6, .5), dict(bw=True)),
@@ -233,15 +237,16 @@ def stone_shot(kind, t, t_s, fi):
         if t >= NO_T:  # "No." the scrape flares and the gilt dust flies
             f = f + 0.35 * max(0, 1 - (t - NO_T) / 0.3)
             f = dust(f, t - NO_T, 7, n=200, strength=.8)
-        return grade(f, fi, grain=.03)
+        return grade(f, fi, grain=.02)
     if kind == 'STONE_BLANK':
-        light = 0.05 + 0.4 * ease(lt / 4.6)
-        img = stone_frame(lt, light)
+        light = 0.15 + 0.5 * ease(lt / 3.1)
+        res = max(0.0, 0.35 - 0.25 * (t - QUIET_TAPS[1]) / 1.5) if t >= QUIET_TAPS[1] else 0.35
+        img = stone_frame(lt, light, RESIDUE, gild=res, carve_amt=0.18)
         f = cam_crop(img, 1.0 + 0.06 * lt, .5, .45)
         for q in QUIET_TAPS:
             if 0 <= t - q < 0.9:
                 f = dust(f, t - q, int(q * 10), n=40, strength=.6)
-        return grade(f, fi, gain=0.5 + 0.5 * ease(lt / 4.6), grain=.04)
+        return grade(f, fi, gain=0.75 + 0.35 * ease(lt / 3.1), grain=.03)
     if kind.startswith('STONE_LIES'):
         n = int(kind[-1])
         light = [0.35, 0.55, 0.7][n - 1] + 0.05 * lt
@@ -254,7 +259,7 @@ def stone_shot(kind, t, t_s, fi):
         f = cam_crop(img, z, cx + jx, cy + jy)
         f = f + 0.45 * max(0, 1 - lt / 0.12)  # strike flash
         f = dust(f, lt, 100 + n, n=300)
-        return grade(f, fi, grain=.035)
+        return grade(f, fi, grain=.022)
     if kind == 'STONE_END':
         # the bare inscription lit by the puppet show: the stage footage is reflected in the polished face
         img = stone_frame(lt, 0.5 + 0.1 * lt, LIES_C)
@@ -296,5 +301,12 @@ if __name__ == '__main__':
         sheet = Image.new('RGB', (640 * 3, 360 * ((len(ims) + 2) // 3)))
         for i, im in enumerate(ims): sheet.paste(im, (640 * (i % 3), 360 * (i // 3)))
         sheet.save(os.path.join(HERE, 'out', 'stills.jpg')); sys.exit()
-    H.write_reel(frames(), out, '10', T0, DUR)
+    raw = os.path.join(HERE, 'out', 'reel-crf.mp4')
+    H.write_reel(frames(), raw, '10', T0, DUR)
+    # size cap (<25 MB): re-encode the picture only at ~3 Mb/s; the AAC master excerpt is stream-copied untouched
+    import subprocess
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', raw, '-c:v', 'libx264', '-preset', 'slow',
+                    '-b:v', '2900k', '-maxrate', '3600k', '-bufsize', '7000k', '-pix_fmt', 'yuv420p',
+                    '-c:a', 'copy', '-movflags', '+faststart', out], check=True)
+    os.remove(raw)
     print(out, os.path.getsize(out) / 1e6, 'MB')
