@@ -105,6 +105,44 @@ def sky(kind):
         im = _grad("#bfe3f5", "#fde9f0")
     return im.astype(np.float32)
 
+def lightning(t):
+    """(intensity 0..1, seed) of the lightning strike on the latest strong onset in the storm passages."""
+    if not (L["passed"] - 0.2 < t < L["write"] or L["H1"] - 0.2 < t < L["groove_end"]): return 0.0, 0
+    i = np.searchsorted(ON, t) - 1
+    for j in (i, i - 1, i - 2):
+        if 0 <= j < len(ON) and ONS[j] >= 0.55 and 0 <= t - ON[j] < 0.32:
+            d = t - ON[j]
+            return float(math.exp(-d / 0.09) * (0.6 + 0.4 * (int(d * 48) % 2 == 0))), j
+    return 0.0, 0
+
+def storm_sky(img, t):
+    k, seed = lightning(t)
+    if k <= 0.02: return
+    img += k * 0.55 * np.array([0.75, 0.75, 1.0], np.float32)
+    rng = np.random.default_rng(seed)
+    x = rng.uniform(120, W - 120); y = -10.0; pts = [(x, y)]
+    while y < H * 0.75:
+        y += rng.uniform(30, 70); x += rng.normal(0, 38); pts.append((x, y))
+    lay = np.zeros((H, W), np.float32)
+    p_ = (np.asarray(pts) * 16).round().astype(np.int32)
+    cv2.polylines(lay, [p_], False, 1.0, 3, cv2.LINE_AA, shift=4)
+    glow = cv2.GaussianBlur(lay, (0, 0), 9)
+    img += (k * (lay + 2.5 * glow))[..., None] * np.array([1.0, 0.98, 1.0], np.float32)
+
+@functools.lru_cache(None)
+def rain_layer():
+    rng = np.random.default_rng(21)
+    lay = np.zeros((H * 2, W), np.float32)
+    for _ in range(900):
+        x, y = rng.uniform(-200, W), rng.uniform(0, 2 * H); l = rng.uniform(30, 70)
+        cv2.line(lay, (int(x), int(y)), (int(x + 0.28 * l), int(y + l)), float(rng.uniform(0.35, 0.9)), 1, cv2.LINE_AA)
+    return lay
+
+def add_rain(img, t, k=0.3):
+    lay = rain_layer(); off = int(t * 1500) % H
+    r = lay[off:off + H][..., None]
+    img[:] = img * (1 - k * r) + k * r * np.array([0.88, 0.9, 1.0], np.float32)
+
 @functools.lru_cache(None)
 def grain_bank():
     rng = np.random.default_rng(11)
@@ -300,7 +338,13 @@ def _along(pts, u):
     k = 0 if seg[i] == 0 else d / seg[i]
     return pts[i] + (pts[i + 1] - pts[i]) * min(1, k)
 
-def bucks_at(t):
+def _buck_pos(b, t):
+    u = (t - b["t0"]) / (b["t1"] - b["t0"])
+    u = min(1.0, max(0.0, u))
+    e = u * u * (3 - 2 * u) * 0.35 + u * 0.65
+    return _along(b["pts"], e)
+
+def bucks_at(t, trails=False):
     out = []
     for b in BUCKS:
         if b["t0"] <= t <= b["t1"] + (0.6 if not b["stay"] else 1e9):
@@ -309,11 +353,10 @@ def bucks_at(t):
                 if b["b"] == 0:   # swirling into the drain
                     a = (u - 1) * 14; r = 30 * max(0, 1 - (u - 1) * 1.6)
                     p = np.array([HS.CX + r * math.cos(a), HS.BY1 - 120 + 0.4 * r * math.sin(a)])
-                    out.append((p, a, max(0, 1 - (u - 1) * 1.6))); continue
-                u = 1
-            e = u * u * (3 - 2 * u) * 0.35 + u * 0.65
-            p = _along(b["pts"], e)
-            out.append((p, t * 7 + b["t0"], 1.0))
+                    out.append((p, a, max(0, 1 - (u - 1) * 1.6), None)); continue
+                out.append((_buck_pos(b, t), t * 7 + b["t0"], 1.0, None)); continue
+            tr = [_buck_pos(b, t - k * 0.035) for k in range(8, -1, -1) if t - k * 0.035 >= b["t0"]] if trails else None
+            out.append((_buck_pos(b, t), t * 7 + b["t0"], 1.0, tr))
     return out
 
 # --------------------------------------------------------------- what plays on each room's screen
@@ -361,6 +404,63 @@ def circ(img, c, r, col, w=-1):
     cv2.circle(img, _pt(c), max(1, int(round(r * 16))), col, w if w < 0 else max(1, int(round(w))), cv2.LINE_AA, shift=4)
 def rgbf(h): return tuple(float(v) / 255 for v in HS.hexc(h)[:3])
 
+def puppet_fear(t, mode):
+    """0 = the painted smile, 0.5 = blank, 1 = frightened. Rises with the heat and in the crises."""
+    f = float(np.clip((frog_heat(t) - 0.35) / 0.55, 0, 0.7))
+    if mode in ("shiver", "blame"): f = max(f, 0.55)
+    if mode in ("thrash", "collapse"): f = 1.0
+    if mode == "dance": f = max(f, 0.75)
+    if t < L["soul"]: f = min(f, 0.25 if mode not in ("blame",) else 0.6)
+    return f
+
+def costume(img, slot, hp, r, s, tint, sh, hip, rot, P, shp, torso):
+    """distinct silhouettes per floor: top hats + ties, green visors, engineer caps, bobbed hair + specs,
+    paper hats + aprons, flat caps / hard hats."""
+    job = HS.ROOMS[slot["room"]]["name"]; k = slot["k"]
+    C_ = lambda h_: tint(np.array(rgbf(h_)))
+    up = np.array([0, -1.0])
+    if job in ("board", "omaha"):
+        poly(img, [hp + [-1.25 * r, -0.62 * r], hp + [1.25 * r, -0.62 * r], hp + [1.25 * r, -0.8 * r], hp + [-1.25 * r, -0.8 * r]], C_("#1d1a22"))
+        poly(img, [hp + [-0.75 * r, -0.75 * r], hp + [0.75 * r, -0.75 * r], hp + [0.7 * r, -2.2 * r], hp + [-0.7 * r, -2.2 * r]], C_("#1d1a22"))
+        poly(img, [hp + [-0.72 * r, -0.95 * r], hp + [0.72 * r, -0.95 * r], hp + [0.72 * r, -1.15 * r], hp + [-0.72 * r, -1.15 * r]], C_("#8a1f2e"))
+        poly(img, [P(sh + rot((-3, 2))), P(sh + rot((3, 2))), P(sh + rot((4, 30))), P(sh + rot((0, 36))), P(sh + rot((-4, 30)))], C_("#c0303a"))
+        poly(img, [P(sh + rot((-9, 0))), P(sh + rot((9, 0))), P(sh + rot((0, 10)))], C_("#fffaf2"))
+    elif job in ("count", "vault"):
+        poly(img, [hp + [-1.0 * r, -0.65 * r], hp + [1.0 * r, -0.65 * r], hp + [0.85 * r, -0.95 * r], hp + [-0.85 * r, -0.95 * r]], C_("#3f2f28"))
+        poly(img, [hp + [-0.3 * r, -0.45 * r], hp + [1.7 * r, -0.2 * r], hp + [1.6 * r, -0.5 * r], hp + [-0.3 * r, -0.75 * r]] if k % 2 == 0 else
+             [hp + [0.3 * r, -0.45 * r], hp + [-1.7 * r, -0.2 * r], hp + [-1.6 * r, -0.5 * r], hp + [0.3 * r, -0.75 * r]], (0.25, 0.75, 0.45))
+        for sx_ in (-1, 1): line(img, P(sh + rot((sx_ * 15, 22))), P(sh + rot((sx_ * 15, 30))), C_("#d9b45a"), max(1, 3 * s))
+    elif job in ("rail", "crew"):
+        poly(img, [hp + [-1.0 * r, -0.4 * r], hp + [1.0 * r, -0.4 * r], hp + [1.05 * r, -1.25 * r], hp + [-1.05 * r, -1.25 * r]], C_("#3a5a8a"))
+        for j_ in range(3): line(img, hp + [(-0.7 + 0.7 * j_) * r, -0.45 * r], hp + [(-0.7 + 0.7 * j_) * r, -1.2 * r], C_("#f4f0e6"), max(1, 0.18 * r))
+        poly(img, [hp + [0.6 * r, -0.4 * r], hp + [1.8 * r, -0.3 * r], hp + [1.7 * r, -0.55 * r], hp + [0.6 * r, -0.6 * r]], C_("#24324a"))
+        poly(img, [P(sh + rot((-10, -2))), P(sh + rot((10, -2))), P(sh + rot((0, 12)))], C_("#d8402e"))   # bandana
+    elif job in ("insure", "claims"):
+        if job == "insure":   # bobbed hair + specs
+            cv2.ellipse(img, _pt(hp + [0, -0.25 * r]), (int(1.15 * r * 16), int(1.0 * r * 16)), 0, 180, 360, C_("#5a2f24"), -1, cv2.LINE_AA, shift=4)
+            for sx_ in (-1, 1): poly(img, [hp + [sx_ * 1.15 * r, -0.3 * r], hp + [sx_ * 1.2 * r, 0.6 * r], hp + [sx_ * 0.85 * r, 0.5 * r], hp + [sx_ * 0.9 * r, -0.3 * r]], C_("#5a2f24"))
+            if s > 0.3:
+                for sx_ in (-1, 1): circ(img, hp + [sx_ * 6 * s, -2 * s], 4.5 * s, (0.15, 0.12, 0.1), max(1, 1.2 * s))
+        else:                  # bowler hats
+            cv2.ellipse(img, _pt(hp + [0, -0.55 * r]), (int(0.85 * r * 16), int(0.85 * r * 16)), 0, 180, 360, C_("#2a2a30"), -1, cv2.LINE_AA, shift=4)
+            poly(img, [hp + [-1.3 * r, -0.5 * r], hp + [1.3 * r, -0.5 * r], hp + [1.2 * r, -0.68 * r], hp + [-1.2 * r, -0.68 * r]], C_("#2a2a30"))
+    elif job in ("candy", "soda"):
+        col = "#fffaf2"
+        poly(img, [hp + [-1.0 * r, -0.5 * r], hp + [1.0 * r, -0.5 * r], hp + [0.0, -1.6 * r]] if job == "candy" else
+             [hp + [-1.05 * r, -0.5 * r], hp + [1.05 * r, -0.5 * r], hp + [0.8 * r, -1.2 * r], hp + [-0.8 * r, -1.2 * r]], C_(col))
+        if job == "soda": line(img, hp + [-0.95 * r, -0.75 * r], hp + [0.95 * r, -0.75 * r], C_("#c0303a"), max(1, 0.22 * r))
+        apron = [P(sh + rot((-13, 8))), P(sh + rot((13, 8))), P(hip + rot((16, 36))), P(hip + rot((-16, 36)))]
+        poly(img, apron, C_("#fff2f6" if job == "candy" else "#fffaf2"))
+        line(img, apron[0], apron[1], C_("#c0303a" if job == "soda" else "#a0426a"), max(1, 2 * s))
+    else:   # factory: flat caps + leather aprons; clock room: yellow hard hats
+        if job == "clock":
+            cv2.ellipse(img, _pt(hp + [0, -0.35 * r]), (int(1.05 * r * 16), int(1.0 * r * 16)), 0, 180, 360, C_("#f2c230"), -1, cv2.LINE_AA, shift=4)
+            poly(img, [hp + [-1.4 * r, -0.3 * r], hp + [1.4 * r, -0.3 * r], hp + [1.3 * r, -0.48 * r], hp + [-1.3 * r, -0.48 * r]], C_("#d9a520"))
+        else:
+            poly(img, [hp + [-1.05 * r, -0.4 * r], hp + [1.6 * r, -0.4 * r], hp + [1.0 * r, -1.0 * r], hp + [-0.9 * r, -1.0 * r]], C_("#6a5a48"))
+            apron = [P(sh + rot((-12, 10))), P(sh + rot((12, 10))), P(hip + rot((15, 40))), P(hip + rot((-15, 40)))]
+            poly(img, apron, C_("#7a5236"))
+
 def draw_puppet(img, cam, slot, t, mode, room_lit=1.0, cold=0.0, out_strings=None):
     """a wooden marionette: world anchor = slot x / floor y. All geometry in world units then projected."""
     s = cam[2]
@@ -371,22 +471,33 @@ def draw_puppet(img, cam, slot, t, mode, room_lit=1.0, cold=0.0, out_strings=Non
     lift = 0.0; sway = 6 * math.sin(t * 1.3 + ph); tilt = 0.0; head_roll = 0.0
     aL = 0.25 + 0.15 * math.sin(t * 2 + ph); aR = -0.25 - 0.15 * math.sin(t * 2.3 + ph)  # arm angles from down
     eL = 0.2; eR = -0.2; legL = 0.05; legR = -0.05; slackk = 0.0
+    job = HS.ROOMS[slot["room"]]["name"]
     if mode == "work":
         sw = math.sin((bk + bp) * math.pi + ph)
-        aL = 0.6 + 0.7 * max(0, sw); aR = -0.4 - 0.5 * max(0, -sw); eL = 0.9 * max(0, sw); lift = 4 * abs(sw)
+        if job in ("insure", "count"):          # typing / counting: fast small hands at the desk
+            q = math.sin(t * 19 + ph)
+            aL = 0.9 + 0.12 * q; aR = -0.9 + 0.12 * q; eL = 1.2; eR = -1.2; lift = 0
+        elif job in ("crew", "rail", "factory"):  # hammer / lever: one big overhead swing per beat
+            aR = -0.3 - 2.4 * max(0, sw); eR = -0.4 * max(0, sw); aL = 0.3; lift = 3 * abs(sw); tilt = 0.08 * sw
+        elif job == "board":                    # chairmen: slow pointing at the floor below
+            aR = -1.2 - 0.2 * math.sin(t * 1.1 + ph); eR = 0.0; aL = 0.2; tilt = -0.05
+        else:
+            aL = 0.6 + 0.7 * max(0, sw); aR = -0.4 - 0.5 * max(0, -sw); eL = 0.9 * max(0, sw); lift = 4 * abs(sw)
         legL = 0.15 * sw; legR = -0.15 * sw
     elif mode == "shiver":
-        j = math.sin(t * 47 + ph) * 0.06
-        aL = 0.15 + j; aR = -0.15 - j; sway = 3 * math.sin(t * 40 + ph); tilt = 0.05 * math.sin(t * 31 + ph)
-        eL = 1.9; eR = -1.9   # hugging themselves
+        j = math.sin(t * 47 + ph) * 0.18
+        aL = 0.35 + j; aR = -0.35 - j; sway = 7 * math.sin(t * 43 + ph); tilt = 0.12 * math.sin(t * 31 + ph)
+        eL = 2.3; eR = -2.3; lift = 3 * abs(math.sin(t * 37 + ph))   # hugging themselves, teeth chattering
     elif mode == "blame":
-        side = 1 if (i % 2) else -1
-        aR = -1.55 if side > 0 else -0.3; aL = 1.55 if side < 0 else 0.3; eL = eR = 0.0
-        tilt = 0.08 * side; lift = 3
-    elif mode == "thrash":
-        aL = 1.2 + 1.2 * math.sin(t * 11 + ph); aR = -1.2 - 1.2 * math.sin(t * 9 + ph * 1.3)
+        side = 1 if (slot["k"] % 2 == 0) else -1          # first in the room points right, next points left
+        jab = 0.12 * math.sin(t * 14 + ph)
+        aR = -1.62 - jab if side > 0 else -0.3; aL = 1.62 + jab if side < 0 else 0.3; eL = eR = 0.0
+        tilt = 0.12 * side; lift = 3
+    elif mode == "thrash":   # yanked off their feet on every hit; some strings snap and they drop
+        yk = hit(t, 0.22, 0.3)
+        aL = 1.2 + 1.5 * math.sin(t * 11 + ph) + 1.2 * yk; aR = -1.2 - 1.5 * math.sin(t * 9 + ph * 1.3) - 1.2 * yk
         eL = 0.8 * math.sin(t * 13); eR = -0.8 * math.sin(t * 12 + 1)
-        lift = 18 * abs(math.sin(t * 6 + ph)); sway = 14 * math.sin(t * 5 + ph); tilt = 0.15 * math.sin(t * 7 + ph)
+        lift = 30 * abs(math.sin(t * 6 + ph)) + 95 * yk * (0.6 + 0.4 * math.sin(ph * 3)); sway = 26 * math.sin(t * 5 + ph); tilt = 0.4 * math.sin(t * 7 + ph)
         legL = 0.5 * math.sin(t * 9 + ph); legR = -0.5 * math.sin(t * 9 + ph)
     elif mode == "dance":
         sw = math.sin((bk + bp) * math.pi + ph * 0.3)
@@ -394,12 +505,15 @@ def draw_puppet(img, cam, slot, t, mode, room_lit=1.0, cold=0.0, out_strings=Non
         aL = 1.3 + 1.4 * sw; aR = -1.3 - 1.4 * sw2; eL = 0.6 * sw2; eR = -0.6 * sw
         lift = 10 + 26 * abs(sw) + 20 * hit(t, 0.15); sway = 18 * sw2; tilt = 0.2 * sw
         legL = 0.7 * sw; legR = -0.7 * sw2
-    elif mode in ("slack", "hang", "collapse", "rise", "sink"):
+    snapped = mode == "thrash" and i % 3 == 0 and t > L["passed"] + 1.2 + (i % 7) * 0.9
+    if snapped: mode = "snapped"
+    if mode in ("slack", "hang", "collapse", "rise", "sink", "snapped"):
         k = 1.0
         if mode == "rise": k = 1 - ss(L["sink2"] + 2.6, L["sink2"] + 3.3, t)
         if mode == "hang": k = 0.35 + 0.65 * ss(L["trough"], L["trough"] + 6, t)
         if mode == "collapse": k = ss(L["P"], L["P"] + 0.25, t)
         if mode == "sink": k = 1.0
+        if mode == "snapped": k = 1.0
         slackk = k
         aL = lerp(aL, 0.05, k); aR = lerp(aR, -0.05, k); eL = lerp(eL, 0.1, k); eR = lerp(eR, -0.1, k)
         tilt = lerp(tilt, 0.5 * (1 if i % 2 else -1), k * 0.6); head_roll = 0.7 * k * (1 if i % 3 else -1)
@@ -424,7 +538,8 @@ def draw_puppet(img, cam, slot, t, mode, room_lit=1.0, cold=0.0, out_strings=Non
     P = lambda q: HS.w2s(cam, [q])[0]
     suit = np.array(rgbf(slot["suit"])); trou = suit * 0.7
     skin = np.array(rgbf("#f3d2b0")); wood = np.array(rgbf("#b98552"))
-    shade = room_lit * (1 - 0.35 * cold)
+    lt_ = room_lit
+    shade = np.array([0.25 + 0.75 * lt_, 0.25 + 0.75 * lt_, 0.4 + 0.6 * lt_]) * (1 - 0.35 * cold)   # same night-blue as the room
     tint = lambda c: tuple(float(v) for v in (np.array(c) * shade * (1 - 0.3 * cold) + np.array([0.0, 0.05, 0.12]) * cold))
     w_ = lambda u: max(1.0, u * s)
     for a, b, c in ((hL, knL, trou), (knL, ftL, trou), (hR, knR, trou), (knR, ftR, trou)):
@@ -436,38 +551,78 @@ def draw_puppet(img, cam, slot, t, mode, room_lit=1.0, cold=0.0, out_strings=Non
     for a, b in ((shL, elL), (elL, haL), (shR, elR), (elR, haR)):
         line(img, P(a), P(b), tint(suit * 0.92), w_(8))
     for q in (haL, haR): circ(img, P(q), 5 * s, tint(skin))
+    if mode == "blame":   # the accusing finger
+        for e_, h_ in ((elL, haL), (elR, haR)):
+            d_ = h_ - e_; n_ = np.linalg.norm(d_)
+            if n_ > 1 and abs(d_[0]) > abs(d_[1]): line(img, P(h_), P(h_ + d_ / n_ * 12), tint(skin), w_(3.5))
     for q in (elL, elR, knL, knR): circ(img, P(q), 3.2 * s, tint(wood))
     hp = P(head); r = 17 * s
     circ(img, hp, r, tint(skin))
-    if s > 0.35:
-        er = max(1.0, 2.2 * s)
+    fear = puppet_fear(t, mode)
+    ink = (0.15, 0.12, 0.1)
+    if s > 0.3:
+        er = max(1.0, (2.2 + 1.6 * fear) * s)
         dx = 6 * s
         if slackk > 0.6 or mode == "sink":
-            line(img, hp + [-dx - 2 * s, -2 * s], hp + [-dx + 2 * s, -2 * s], (0.2, 0.15, 0.12), max(1, s * 1.5))
-            line(img, hp + [dx - 2 * s, -2 * s], hp + [dx + 2 * s, -2 * s], (0.2, 0.15, 0.12), max(1, s * 1.5))
+            for sx_ in (-1, 1): line(img, hp + [sx_ * dx - 2 * s, -2 * s], hp + [sx_ * dx + 2 * s, -2 * s], ink, max(1, s * 1.5))
         else:
-            circ(img, hp + [-dx, -2 * s], er, (0.15, 0.12, 0.1)); circ(img, hp + [dx, -2 * s], er, (0.15, 0.12, 0.1))
-        circ(img, hp + [-10 * s, 5 * s], 3 * s, tint(np.array(rgbf("#f08a9a"))))
-        circ(img, hp + [10 * s, 5 * s], 3 * s, tint(np.array(rgbf("#f08a9a"))))
-        cv2.ellipse(img, _pt(hp + [0, 4 * s]), (int(7 * s * 16), int(4 * s * 16)), 0, 15, 165, (0.35, 0.12, 0.12), max(1, int(1.6 * s)), cv2.LINE_AA, shift=4)
-    # hat / hair by floor
-    hcol = tint(np.array(rgbf("#4a3a30")))
-    poly(img, [hp + [-r, -0.2 * r], hp + [r, -0.2 * r], hp + [0.8 * r, -0.9 * r], hp + [-0.8 * r, -0.9 * r]], hcol)
+            for sx_ in (-1, 1):
+                circ(img, hp + [sx_ * dx, -2 * s], max(1.0, (2.2 - 0.8 * fear) * s), ink)
+                # brows: level -> slanted up in the middle (worry)
+                line(img, hp + [sx_ * (dx + 4 * s), (-8 - 1 * fear) * s], hp + [sx_ * (dx - 4 * s), (-8 - 5 * fear) * s], ink, max(1, 1.4 * s))
+        if fear < 0.3:
+            circ(img, hp + [-10 * s, 5 * s], 3 * s, tint(np.array(rgbf("#f08a9a"))))
+            circ(img, hp + [10 * s, 5 * s], 3 * s, tint(np.array(rgbf("#f08a9a"))))
+            cv2.ellipse(img, _pt(hp + [0, 4 * s]), (int(7 * s * 16), int(4 * s * 16)), 0, 15, 165, (0.35, 0.12, 0.12), max(1, int(1.6 * s)), cv2.LINE_AA, shift=4)
+        elif fear < 0.65:   # blank, flat mouth
+            line(img, hp + [-5 * s, 7 * s], hp + [5 * s, 7 * s], (0.35, 0.12, 0.12), max(1, 1.6 * s))
+        else:               # frightened: a downturned frown (painted line, never a gaping mouth)
+            cv2.ellipse(img, _pt(hp + [0, 11 * s]), (int(6 * s * 16), int(3.5 * s * 16)), 0, 200, 340, (0.35, 0.12, 0.12), max(1, int(1.6 * s)), cv2.LINE_AA, shift=4)
+    costume(img, slot, hp, r, s, tint, sh, hip, rot, P, P(sh), torso)
     # strings (collected, drawn later): head, both hands
     if out_strings is not None:
         for q in (head + np.array([0, -17]), haL, haR):
-            out_strings.append((q, slackk))
+            out_strings.append((q, -1.0 if snapped else slackk))
 
-def draw_buck(img, cam, p, ang, alpha=1.0):
+def draw_buck(img, cam, p, ang, alpha=1.0, glow=0.0):
+    """the BUCK: a greenback -- green bill, cream border, dark-green oval with a big '$'.
+    Never smaller than ~34 px on screen so the passing reads in the wides."""
     s = cam[2]
     c = HS.w2s(cam, [p])[0]
-    w, h = 24 * s, 13 * s
+    w = max(34 * s, 17.0); h = w * 0.46
+    ang = 0.35 * math.sin(ang)          # flutter, never upside-down
     ca, sa = math.cos(ang), math.sin(ang)
-    pts = np.array([[-w, -h], [w, -h], [w, h], [-w, h]]) @ np.array([[ca, sa], [-sa, ca]]) + c
-    poly(img, pts, (0.86 * alpha, 0.1 * alpha, 0.16 * alpha))
-    band = np.array([[-w * 0.3, -h], [w * 0.3, -h], [w * 0.3, h], [-w * 0.3, h]]) @ np.array([[ca, sa], [-sa, ca]]) + c
-    poly(img, band, (1.0, 0.92, 0.92))
-    circ(img, c, 3.5 * s, (0.86, 0.1, 0.16))
+    Rm = np.array([[ca, sa], [-sa, ca]])
+    def box(kx, ky): return np.array([[-kx, -ky], [kx, -ky], [kx, ky], [-kx, ky]]) @ Rm + c
+    if glow > 0.01: soft_disc(img, c, w * 1.6, (1.0, 1.0, 0.7), 0.55 * glow)
+    poly(img, box(w + max(1.5, 2 * s), h + max(1.5, 2 * s)), (0.08, 0.22, 0.12))
+    poly(img, box(w, h), (0.93, 0.95, 0.80))
+    poly(img, box(w * 0.88, h * 0.78), (0.36 * alpha + 0.2, 0.66, 0.40))
+    cv2.ellipse(img, _pt(c), (int(w * 0.42 * 16), int(h * 0.66 * 16)), -math.degrees(ang), 0, 360, (0.12, 0.34, 0.18), -1, cv2.LINE_AA, shift=4)
+    # the '$': an S of two arcs and a bar through it
+    sw_ = max(1.0, h * 0.13); rr = h * 0.24; cream = (0.95, 0.97, 0.82)
+    S_ = [np.array([rr * math.cos(a), -rr + rr * math.sin(a)]) for a in np.linspace(-0.25 * math.pi, -1.5 * math.pi, 10)]
+    S_ += [np.array([rr * math.cos(a), rr + rr * math.sin(a)]) for a in np.linspace(-0.5 * math.pi, 0.75 * math.pi, 10)]
+    pline(img, [Rm.T @ q + c for q in S_], cream, sw_)
+    line(img, Rm.T @ np.array([0, -2.35 * rr]) + c, Rm.T @ np.array([0, 2.35 * rr]) + c, cream, max(1.0, sw_ * 0.7))
+    for sx in (-1, 1):
+        circ(img, c + Rm.T @ np.array([sx * w * 0.72, 0]) * np.array([1, 1]), h * 0.22, (0.93, 0.95, 0.80))
+
+def soft_disc(img, c, r, col, a):
+    """additive-ish soft glow disc (gaussian falloff) in a local ROI."""
+    x0, y0 = int(max(0, c[0] - r)), int(max(0, c[1] - r)); x1, y1 = int(min(W, c[0] + r)), int(min(H, c[1] + r))
+    if x1 <= x0 or y1 <= y0: return
+    Y, X = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+    g = np.exp(-(((X - c[0]) ** 2 + (Y - c[1]) ** 2) / (0.35 * r * r)))[..., None] * a
+    img[y0:y1, x0:x1] = img[y0:y1, x0:x1] * (1 - g) + np.array(col, np.float32) * g
+
+def draw_buck_trail(img, cam, pts):
+    """a bright motion trail behind a moving buck (screen-space polyline of its last positions)."""
+    if len(pts) < 2: return
+    sp = HS.w2s(cam, pts)
+    for k in range(len(sp) - 1):
+        a = (k + 1) / len(sp)
+        line(img, sp[k], sp[k + 1], (0.75 + 0.25 * a, 1.0, 0.6 + 0.3 * a), max(2, 10 * cam[2] * a + 3 * a))
 
 def draw_coin(img, c, r, k=1.0):
     circ(img, c, r, (0.95 * k, 0.75 * k, 0.25 * k)); circ(img, c - [r * 0.3, r * 0.3], r * 0.35, (1.0, 0.95, 0.7))
@@ -500,7 +655,9 @@ def draw_house(t, cam, sk="day", opts=None):
     if sh:
         cam = (cam[0] + sh * math.sin(t * 53) / cam[2] * 1.0, cam[1] + sh * math.cos(t * 47) / cam[2], cam[2], cam[3])
     if "bg" in opts and opts["bg"] is not None: img = opts["bg"].copy()
-    else: img = sky(sk).copy()
+    else:
+        img = sky(sk).copy()
+        if sk == "storm": storm_sky(img, t)
     # oracle shadow on the sky/roof (drawn under the house)
     sl = HS.warp_layer(st, cam)
     img = img * (1 - sl[..., 3:4]) + sl[..., :3]
@@ -592,7 +749,8 @@ def draw_house(t, cam, sk="day", opts=None):
         top = [(x, wl + 6 * math.sin(x / 60 + t * 3) + 3 * math.sin(x / 23 - t * 5)) for x in xs]
         ptsw = HS.w2s(cam, top + [(HS.HX1 - HS.WT, HS.BY1), (HS.HX0 + HS.WT, HS.BY1)])
         layer = dyn.copy(); poly(layer, ptsw, (0.45, 0.82, 0.86))
-        dyn[:] = dyn * 0.55 + layer * 0.45
+        wa = opts.get("water_a", 0.24)
+        dyn[:] = dyn * (1 - wa) + layer * wa
         pline(dyn, HS.w2s(cam, top), (0.9, 0.98, 1.0), max(1, 3 * s))
     # --- coins up the riser and the cup
     fl = riser_flow(t)
@@ -612,9 +770,11 @@ def draw_house(t, cam, sk="day", opts=None):
                 if -20 < c[0] < W + 20 and -20 < c[1] < H + 20: draw_coin(dyn, c, 7 * s)
     draw_cup(dyn, cam, t)
     # --- bucks
-    for p, ang, al in bucks_at(t):
+    for p, ang, al, tr in bucks_at(t, trails=True):
         c = HS.w2s(cam, [p])[0]
-        if -40 < c[0] < W + 40 and -40 < c[1] < H + 40: draw_buck(dyn, cam, p, ang, al)
+        if -60 < c[0] < W + 60 and -60 < c[1] < H + 60:
+            if tr: draw_buck_trail(dyn, cam, tr)
+            draw_buck(dyn, cam, p, ang, al, glow=1.0 if tr else 0.0)
     # --- facade (hinged on the left edge)
     fo = opts.get("facade", facade_open(t))
     if fo < 0.999:
@@ -628,7 +788,10 @@ def draw_house(t, cam, sk="day", opts=None):
         for q, sk_ in strings:
             a = HS.w2s(cam, [q])[0]
             ex = bar + [(q[0] - HS.CX) * 0.05 * s, 0]
-            if sk_ > 0.05:   # slack: sagging curve
+            if sk_ < 0:      # snapped: a dangling end from the bar, a curl on the puppet
+                pline(lay, [ex, ex + (a - ex) * 0.35 + [6 * s * math.sin(t * 5 + q[0]), 0]], (1, 1, 1), 1)
+                pline(lay, [a, a + [10 * s, -40 * s], a + [22 * s, -30 * s]], (1, 1, 1), 1)
+            elif sk_ > 0.05:   # slack: sagging curve
                 mid = (a + ex) / 2 + [30 * s * sk_, 260 * s * sk_]
                 pts = [(1 - u) ** 2 * a + 2 * (1 - u) * u * mid + u * u * ex for u in np.linspace(0, 1, 24)]
                 pline(lay, pts, (1, 1, 1), 1)

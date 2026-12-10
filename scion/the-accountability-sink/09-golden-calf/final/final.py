@@ -841,7 +841,8 @@ def cast_scene(t, sp, u, ts):
             CA.render(c, ps, 'silhouette', view, t=t, pal={'ink': '#000000'}, opts={'rim_light': 0.0})
             return 1 - np.clip(c.rgb.mean(2), 0, 1)
         m = mask_of(allp)
-        lit = mask_of([p for p in parts if p.name.startswith(('fly', 'crownw', 'strand', 'arm'))])
+        lit = mask_of([p for p in parts if p.name.startswith(('crownw', 'strand'))])          # the white wisps on the crown
+        ears = mask_of([p for p in parts if p.name.startswith(('ear-', 'ear1', 'puff'))])
         frames = mask_of([p for p in parts if p.name.startswith('frame')])
         canm = mask_of(can)
         glow = 0.6 + 0.9 * accent(t, 0.3)
@@ -850,6 +851,7 @@ def cast_scene(t, sp, u, ts):
         img = sc * (1 - m[..., None])
         img += cv2.GaussianBlur(rim, (0, 0), 1.2)[..., None] * col * 0.9 * glow
         img += lit[..., None] * np.array([1.0, 0.86, 0.62], np.float32) * 0.75 * glow           # white wisps + arms catch it
+        img += np.clip(ears - np.roll(ears, 5, axis=1), 0, 1)[..., None] * col * 0.7 * glow              # ears + fringe rim
         fe = np.clip(frames - cv2.erode(frames, np.ones((5, 5), np.uint8)), 0, 1)
         img += fe[..., None] * col * 0.45 * glow                                                   # lens rims
         ce = np.clip(canm - np.roll(canm, 6, axis=1), 0, 1)
@@ -1161,7 +1163,7 @@ SCENES = [
     (246.6, DUR, [CAST('chair', rock=1.0),
                   HERO(at=247.9, c=cam((1.2, 1.0), (0.12, 0.2), (4.0, 3.6), ((0.15, 0.5, 0.3), (0.15, 0.4, 0.35)))),
                   HERO(at=250.1, c=cam((0.6, 0.8), (0.95, 1.1), (4.2, 3.4), ((0.15, 0.2, 0.35), (0.15, 0.05, 0.35)))),
-                  HERO(at=252.4, c=cam((0.8, 1.0), (1.15, 1.3), (3.4, 2.2), ((0.15, 0.0, 0.35), (0.15, -0.1, 0.35))), fall='gone', embers=0.8,
+                  HERO(at=252.4, c=cam((0.8, 1.0), (1.15, 1.3), (2.3, 1.25), ((0.15, 0.0, 0.35), (0.15, -0.1, 0.35))), fall='gone', embers=0.8,
                        drain_glow=1.4)]),
 ]
 

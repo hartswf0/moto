@@ -3,31 +3,6 @@
  "note": "every archival clip used in final/out/final.mp4; in/out are seconds in the parent film (source_page); used[].film_in/out are seconds in this film",
  "clips": [
   {
-   "id": "000f3579-caa8-55a9-b464-552e9a2a7b48",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/7d7a4c15-0e80-5f45-b477-e2f874a70e09/v4-conditional-luna-1/clips/000f3579-caa8-55a9-b464-552e9a2a7b48.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/it-takes-everybody-to-build-this-land-7d7a4c15",
-   "title": "It Takes Everybody to Build This Land",
-   "year": 1951,
-   "in": 55.25,
-   "out": 61.45,
-   "resolution": "320x240",
-   "origin": "library/library.json",
-   "tags": [
-    "coins",
-    "hands"
-   ],
-   "caricature_checked": "1 fps over the WHOLE archive shot (t=0,1,2,... plus the last frame), i.e. including the first and last frame of the usable window; every frame viewed on library/dense/dense-<motif>-*.jpg on 2026-12-10. No racist caricature inside in/out.",
-   "rights": "unverified - public-domain-leaning archive; clear per use",
-   "used": [
-    {
-     "film_in": 151.081,
-     "film_out": 152.323,
-     "kind": "arc",
-     "window_offset_s": 0.0
-    }
-   ]
-  },
-  {
    "id": "0407058f-2ba4-5fce-87c3-422df1259347",
    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/971c70e1-be49-5fbf-80d5-4dafdd53e4f3/v5-windowed-clip-split-1/clips/0407058f-2ba4-5fce-87c3-422df1259347.mp4",
    "source_page": "https://www.movingimagearchive.com/sources/this-is-coffee",
@@ -60,6 +35,31 @@
    ]
   },
   {
+   "id": "0451f1e7-9929-5db6-b514-4503b93b64c3",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/c289eece-ae06-5b77-a6f2-d530f30b1df3/v4-conditional-luna-1/clips/0451f1e7-9929-5db6-b514-4503b93b64c3.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/copper-mining-and-smelting-c289eece",
+   "title": "Copper Mining and Smelting",
+   "year": null,
+   "in": 587.35,
+   "out": 593.16,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "ingot",
+    "workers"
+   ],
+   "caricature_checked": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 100.926,
+     "film_out": 102.133,
+     "kind": "dip",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
    "id": "0519fdee-38d6-5e75-8eb6-4024ec7681dd",
    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/55d2e672-342b-50ad-9645-e257bcdccb47/v4-conditional-luna-1/clips/0519fdee-38d6-5e75-8eb6-4024ec7681dd.mp4",
    "source_page": "https://www.movingimagearchive.com/sources/belmont-historical-society-presents-roger-hagopian-55d2e672",
@@ -77,7 +77,7 @@
    "used": [
     {
      "film_in": 37.454,
-     "film_out": 39.544,
+     "film_out": 38.58,
      "kind": "arc",
      "window_offset_s": 0.0
     }
@@ -108,8 +108,14 @@
     },
     {
      "film_in": 119.827,
-     "film_out": 122.323,
+     "film_out": 120.918,
      "kind": "wall",
+     "window_offset_s": 0.0
+    },
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
      "window_offset_s": 0.0
     }
    ]
@@ -133,7 +139,88 @@
    "used": [
     {
      "film_in": 51.827,
-     "film_out": 53.905,
+     "film_out": 52.791,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    },
+    {
+     "film_in": 120.918,
+     "film_out": 122.323,
+     "kind": "wall",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "1454135c-b10f-5e7c-bd7c-9d4a5f35150e",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/e46f38e8-233b-5516-9db2-04d9ef9af8f1/v4-conditional-luna-1/clips/1454135c-b10f-5e7c-bd7c-9d4a5f35150e.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/spring-comes-to-a-pond-e46f38e8",
+   "title": "Spring Comes to a Pond",
+   "year": 1952,
+   "in": 425.43,
+   "out": 433.01,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "frog",
+    "hands"
+   ],
+   "caricature_checked": "1 fps over the WHOLE archive shot (t=0,1,2,... plus the last frame), i.e. including the first and last frame of the usable window; every frame viewed on library/dense/dense-<motif>-*.jpg on 2026-12-10. No racist caricature inside in/out.",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 144.045,
+     "film_out": 144.823,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "15241122-fd42-5b9e-bcb3-a9b8bf70446e",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/55d2e672-342b-50ad-9645-e257bcdccb47/v4-conditional-luna-1/clips/15241122-fd42-5b9e-bcb3-a9b8bf70446e.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/belmont-historical-society-presents-roger-hagopian-55d2e672",
+   "title": "Belmont Historical Society Presents Roger Hagopian",
+   "year": 2019,
+   "in": 597.66,
+   "out": 606.34,
+   "resolution": "640x480",
+   "origin": "library/library.json",
+   "tags": [
+    "workers",
+    "line"
+   ],
+   "caricature_checked": "1 fps over the WHOLE archive shot (t=0,1,2,... plus the last frame), i.e. including the first and last frame of the usable window; every frame viewed on library/dense/dense-<motif>-*.jpg on 2026-12-10. No racist caricature inside in/out.",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 66.084,
+     "film_out": 66.839,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "165014b7-6718-5733-a420-67e23b858494",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/telephone-and-telegraph/clips/0000080247-0000084551.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/telephone-and-telegraph",
+   "title": "Telephone and Telegraph",
+   "year": 1946,
+   "in": 80.25,
+   "out": 84.55,
+   "resolution": "640x480",
+   "origin": "library/library.json",
+   "tags": [
+    "ticker",
+    "exchange"
+   ],
+   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 35.596,
+     "film_out": 36.827,
      "kind": "arc",
      "window_offset_s": 0.0
     }
@@ -158,7 +245,7 @@
    "used": [
     {
      "film_in": 87.458,
-     "film_out": 89.374,
+     "film_out": 88.422,
      "kind": "dip",
      "window_offset_s": 0.0
     }
@@ -186,6 +273,37 @@
      "film_in": 108.565,
      "film_out": 109.203,
      "kind": "arc",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "1dccd3c3-d89e-5245-93c5-9cc9926ee391",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/dordrecht/clips/0000133320-0000140280.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/dordrecht",
+   "title": "Dordrecht",
+   "year": 1926,
+   "in": 133.32,
+   "out": 140.28,
+   "resolution": "1440x1080",
+   "origin": "library/library.json",
+   "tags": [
+    "safe",
+    "vault"
+   ],
+   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 12.121,
+     "film_out": 12.806,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    },
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
      "window_offset_s": 0.0
     }
    ]
@@ -278,7 +396,7 @@
    "used": [
     {
      "film_in": 209.189,
-     "film_out": 210.756,
+     "film_out": 209.943,
      "kind": "arc",
      "window_offset_s": 0.0
     }
@@ -303,7 +421,7 @@
    "used": [
     {
      "film_in": 76.545,
-     "film_out": 77.775,
+     "film_out": 77.86,
      "kind": "dip",
      "window_offset_s": 0.0
     }
@@ -361,6 +479,37 @@
    ]
   },
   {
+   "id": "2293f718-a174-525d-b557-01d970cd2038",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/190a13f2-ffa7-5d9f-8834-4a600171b286/v3-ffmpeg-openclip-1/clips/2293f718-a174-525d-b557-01d970cd2038.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/story-of-television-the-190a13f2",
+   "title": "Story of Television, The",
+   "year": 1956,
+   "in": 798.06,
+   "out": 806.26,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "workers",
+    "line"
+   ],
+   "caricature_checked": "1 fps over the WHOLE archive shot (t=0,1,2,... plus the last frame), i.e. including the first and last frame of the usable window; every frame viewed on library/dense/dense-<motif>-*.jpg on 2026-12-10. No racist caricature inside in/out.",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 52.791,
+     "film_out": 53.905,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    },
+    {
+     "film_in": 120.918,
+     "film_out": 122.323,
+     "kind": "wall",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
    "id": "2343b254-3fb9-5855-8cde-fa07b3a53c3d",
    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/onthulling-van-de-gijselaarsbank/clips/0000039320-0000063720.mp4",
    "source_page": "https://www.movingimagearchive.com/sources/onthulling-van-de-gijselaarsbank",
@@ -381,7 +530,7 @@
    "used": [
     {
      "film_in": 141.073,
-     "film_out": 142.791,
+     "film_out": 141.839,
      "kind": "arc",
      "window_offset_s": 0.0
     }
@@ -404,15 +553,9 @@
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "used": [
     {
-     "film_in": 46.823,
-     "film_out": 49.052,
-     "kind": "eye",
-     "window_offset_s": 0.0
-    },
-    {
-     "film_in": 49.052,
-     "film_out": 49.958,
-     "kind": "eye",
+     "film_in": 7.14,
+     "film_out": 7.779,
+     "kind": "arc",
      "window_offset_s": 0.0
     }
    ]
@@ -470,8 +613,34 @@
     },
     {
      "film_in": 174.939,
-     "film_out": 176.808,
+     "film_out": 176.205,
      "kind": "wall",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "2b7dc36c-a848-5e8e-8e18-b13f6be9e6ae",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/061890c6-2a80-5f9d-aa23-5a1208411763/v4-conditional-luna-1/clips/2b7dc36c-a848-5e8e-8e18-b13f6be9e6ae.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/kentucky-pioneers-061890c6",
+   "title": "Kentucky Pioneers",
+   "year": 1941,
+   "in": 271.54,
+   "out": 277.65,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "frog",
+    "pot",
+    "water"
+   ],
+   "caricature_checked": "1 fps over the WHOLE archive shot (t=0,1,2,... plus the last frame), i.e. including the first and last frame of the usable window; every frame viewed on library/dense/dense-<motif>-*.jpg on 2026-12-10. No racist caricature inside in/out.",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 132.458,
+     "film_out": 133.573,
+     "kind": "arc",
      "window_offset_s": 0.0
     }
    ]
@@ -522,6 +691,12 @@
      "film_out": 124.981,
      "kind": "wall",
      "window_offset_s": 0.0
+    },
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
+     "window_offset_s": 0.0
     }
    ]
   },
@@ -551,8 +726,59 @@
     },
     {
      "film_in": 174.939,
-     "film_out": 176.808,
+     "film_out": 176.205,
      "kind": "wall",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "33e35faa-55d2-53e3-bbd8-2a78364ddf37",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/9eb528d5-f4a5-53fe-b9f0-a72959d839d1/v4-conditional-luna-1/clips/33e35faa-55d2-53e3-bbd8-2a78364ddf37.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/berlin-symphony-of-a-great-city-9eb528d5",
+   "title": "Berlin: Symphony of a Great City",
+   "year": null,
+   "in": 3665.7,
+   "out": 3669.65,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "banquet",
+    "gilded",
+    "casino"
+   ],
+   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 174.034,
+     "film_out": 174.939,
+     "kind": "arc",
+     "window_offset_s": 3.1
+    }
+   ]
+  },
+  {
+   "id": "35524093-a584-53c3-b759-6d8d4808359a",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/dcd9fd10-8196-5f4b-acd6-2050942b4e7b/v4-conditional-luna-1/clips/35524093-a584-53c3-b759-6d8d4808359a.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/safety-harm-hides-at-home-dcd9fd10",
+   "title": "Safety: Harm Hides at Home",
+   "year": null,
+   "in": 453.89,
+   "out": 456.46,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "frog",
+    "pot"
+   ],
+   "caricature_checked": "1 fps over the WHOLE archive shot (t=0,1,2,... plus the last frame), i.e. including the first and last frame of the usable window; every frame viewed on library/dense/dense-<motif>-*.jpg on 2026-12-10. No racist caricature inside in/out.",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 206.541,
+     "film_out": 207.784,
+     "kind": "arc",
      "window_offset_s": 0.0
     }
    ]
@@ -611,6 +837,57 @@
      "film_in": 122.323,
      "film_out": 123.716,
      "kind": "wall",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "3b9d2889-affc-5d87-96b9-1576ceebdf94",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/cad20f0f-109e-53e8-8207-1e5d084df9f6/v4-conditional-luna-1/clips/3b9d2889-affc-5d87-96b9-1576ceebdf94.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/two-pay-days-part-i-cad20f0f",
+   "title": "Two Pay Days (Part I)",
+   "year": 1927,
+   "in": 187.32,
+   "out": 198.7,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "boardroom",
+    "counting",
+    "payday",
+    "miser"
+   ],
+   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 94.041,
+     "film_out": 94.958,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "3be7470b-31b0-56a4-8b50-316ae69ad05f",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/onthulling-van-de-gijselaarsbank/clips/0000094600-0000101840.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/onthulling-van-de-gijselaarsbank",
+   "title": "Onthulling van de Gijselaarsbank",
+   "year": 1923,
+   "in": 94.6,
+   "out": 101.84,
+   "resolution": "1440x1080",
+   "origin": "library/library.json",
+   "tags": [
+    "gilded"
+   ],
+   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 83.267,
+     "film_out": 84.335,
+     "kind": "arc",
      "window_offset_s": 0.0
     }
    ]
@@ -729,31 +1006,6 @@
    ]
   },
   {
-   "id": "48cf5a50-2ba6-5e61-b4ce-5ad87b7e44ed",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/more-dangerous-than-dynamite/clips/0000032766-0000059960.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/more-dangerous-than-dynamite",
-   "title": "More Dangerous Than Dynamite",
-   "year": null,
-   "in": 40.92,
-   "out": 51.8,
-   "resolution": "640x480",
-   "origin": "library/library.json",
-   "tags": [
-    "insurance",
-    "card"
-   ],
-   "caricature_checked": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
-   "rights": "unverified - public-domain-leaning archive; clear per use",
-   "used": [
-    {
-     "film_in": 176.808,
-     "film_out": 177.784,
-     "kind": "arc",
-     "window_offset_s": 0.0
-    }
-   ]
-  },
-  {
    "id": "4ac66a9f-e598-505a-bc03-a268649b7102",
    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5b892d7d-b03e-58e2-93e7-9d66c71e2a58/v4-conditional-luna-1/clips/4ac66a9f-e598-505a-bc03-a268649b7102.mp4",
    "source_page": "https://www.movingimagearchive.com/sources/inside-the-fed-5b892d7d",
@@ -803,7 +1055,7 @@
    "used": [
     {
      "film_in": 167.776,
-     "film_out": 170.109,
+     "film_out": 169.181,
      "kind": "arc",
      "window_offset_s": 0.0
     }
@@ -827,7 +1079,7 @@
    "used": [
     {
      "film_in": 201.201,
-     "film_out": 202.455,
+     "film_out": 201.816,
      "kind": "arc",
      "window_offset_s": 0.0
     }
@@ -886,6 +1138,56 @@
    ]
   },
   {
+   "id": "5470d346-4c18-5987-9f5c-f2bcf017662e",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/telephone-and-telegraph/clips/0000152419-0000154588.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/telephone-and-telegraph",
+   "title": "Telephone and Telegraph",
+   "year": 1946,
+   "in": 152.42,
+   "out": 154.62,
+   "resolution": "640x480",
+   "origin": "library/library.json",
+   "tags": [
+    "workers",
+    "hands",
+    "typing"
+   ],
+   "caricature_checked": "1 fps over the WHOLE archive shot (t=0,1,2,... plus the last frame), i.e. including the first and last frame of the usable window; every frame viewed on library/dense/dense-<motif>-*.jpg on 2026-12-10. No racist caricature inside in/out.",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 40.577,
+     "film_out": 42.005,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "577575d3-b30f-5a06-8940-9b6ae54eaae8",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/970b7d57-8a99-5842-b390-2b6ac1f3f004/v4-conditional-luna-1/clips/577575d3-b30f-5a06-8940-9b6ae54eaae8.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/dusk-to-dawn-970b7d57",
+   "title": "Dusk to Dawn",
+   "year": 1971,
+   "in": 748.68,
+   "out": 764.2,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "jet"
+   ],
+   "caricature_checked": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 100.926,
+     "film_out": 102.133,
+     "kind": "dip",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
    "id": "5a8ed43b-abdc-5798-afa5-181a28e22814",
    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/cad20f0f-109e-53e8-8207-1e5d084df9f6/v4-conditional-luna-1/clips/5a8ed43b-abdc-5798-afa5-181a28e22814.mp4",
    "source_page": "https://www.movingimagearchive.com/sources/two-pay-days-part-i-cad20f0f",
@@ -905,13 +1207,13 @@
    "used": [
     {
      "film_in": 62.787,
-     "film_out": 64.958,
+     "film_out": 63.716,
      "kind": "arc",
      "window_offset_s": 0.0
     },
     {
      "film_in": 119.827,
-     "film_out": 122.323,
+     "film_out": 120.918,
      "kind": "wall",
      "window_offset_s": 0.0
     },
@@ -919,6 +1221,12 @@
      "film_in": 213.252,
      "film_out": 214.808,
      "kind": "wall",
+     "window_offset_s": 0.0
+    },
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
      "window_offset_s": 0.0
     }
    ]
@@ -942,8 +1250,33 @@
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "used": [
     {
-     "film_in": 159.208,
-     "film_out": 159.962,
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "5d3164d0-0196-5d3c-864f-9368a7a09b53",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/82014bf3-d98a-51d7-ad00-88618760cd57/v4-conditional-luna-1/clips/5d3164d0-0196-5d3c-864f-9368a7a09b53.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/the-money-story-82014bf3",
+   "title": "The Money Story",
+   "year": 2000,
+   "in": 972.79,
+   "out": 974.71,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "mint",
+    "coins"
+   ],
+   "caricature_checked": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 156.537,
+     "film_out": 157.78,
      "kind": "arc",
      "window_offset_s": 0.0
     }
@@ -974,6 +1307,31 @@
    ]
   },
   {
+   "id": "64da8189-0526-51cb-a051-e25ea6d42174",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/brandkastenfabriek-de-haas/clips/0000098440-0000136427.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/brandkastenfabriek-de-haas",
+   "title": "Brandkastenfabriek De Haas",
+   "year": 1926,
+   "in": 128.07,
+   "out": 136.43,
+   "resolution": "1920x1080",
+   "origin": "library/library.json",
+   "tags": [
+    "safe",
+    "vault"
+   ],
+   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 166.557,
+     "film_out": 167.776,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
    "id": "65cc3803-7cbe-5d09-8fa5-c51a22fac275",
    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/82014bf3-d98a-51d7-ad00-88618760cd57/v4-conditional-luna-1/clips/65cc3803-7cbe-5d09-8fa5-c51a22fac275.mp4",
    "source_page": "https://www.movingimagearchive.com/sources/the-money-story-82014bf3",
@@ -992,7 +1350,7 @@
    "used": [
     {
      "film_in": 148.573,
-     "film_out": 150.291,
+     "film_out": 149.2,
      "kind": "arc",
      "window_offset_s": 0.0
     }
@@ -1016,8 +1374,8 @@
    "used": [
     {
      "film_in": 46.823,
-     "film_out": 49.052,
-     "kind": "eye",
+     "film_out": 47.798,
+     "kind": "arc",
      "window_offset_s": 0.0
     },
     {
@@ -1025,6 +1383,12 @@
      "film_out": 193.074,
      "kind": "eye",
      "window_offset_s": 4.0
+    },
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
+     "window_offset_s": 0.0
     }
    ]
   },
@@ -1055,38 +1419,6 @@
    ]
   },
   {
-   "id": "684c2166-2453-58ba-a43f-5991a88dba23",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/bigtrain1955/clips/0000686653-0000697030.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/bigtrain1955",
-   "title": "Big Trains Rolling",
-   "year": 1955,
-   "in": 686.65,
-   "out": 697.03,
-   "resolution": "640x480",
-   "origin": "library/library.json",
-   "tags": [
-    "railcar",
-    "banquet",
-    "dining"
-   ],
-   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
-   "rights": "unverified - public-domain-leaning archive; clear per use",
-   "used": [
-    {
-     "film_in": 123.716,
-     "film_out": 124.981,
-     "kind": "wall",
-     "window_offset_s": 0.0
-    },
-    {
-     "film_in": 174.939,
-     "film_out": 176.808,
-     "kind": "wall",
-     "window_offset_s": 0.0
-    }
-   ]
-  },
-  {
    "id": "693dc5be-2f34-5edc-ba21-54f1de4b096e",
    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/8ce0c21f-93aa-5c89-b2d3-76a2c56de9f3/v3-ffmpeg-openclip-1/clips/693dc5be-2f34-5edc-ba21-54f1de4b096e.mp4",
    "source_page": "https://www.movingimagearchive.com/sources/speeding-speech-8ce0c21f",
@@ -1105,7 +1437,7 @@
    "used": [
     {
      "film_in": 119.827,
-     "film_out": 122.323,
+     "film_out": 120.918,
      "kind": "wall",
      "window_offset_s": 0.0
     }
@@ -1161,9 +1493,15 @@
      "window_offset_s": 0.0
     },
     {
-     "film_in": 206.541,
-     "film_out": 207.784,
-     "kind": "arc",
+     "film_in": 205.578,
+     "film_out": 206.541,
+     "kind": "super",
+     "window_offset_s": 0.0
+    },
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
      "window_offset_s": 0.0
     }
    ]
@@ -1225,9 +1563,73 @@
     },
     {
      "film_in": 135.593,
-     "film_out": 137.323,
+     "film_out": 136.533,
      "kind": "arc",
      "window_offset_s": 0.0
+    },
+    {
+     "film_in": 136.533,
+     "film_out": 137.323,
+     "kind": "arc",
+     "window_offset_s": 3.0
+    },
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "70ca4d78-43da-52d5-8078-ec9110b24384",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/55c3ecf9-06b7-54bf-ac0b-85fe4de14279/v4-conditional-luna-1/clips/70ca4d78-43da-52d5-8078-ec9110b24384.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/along-the-way-55c3ecf9",
+   "title": "Along the Way",
+   "year": 1968,
+   "in": 337.34,
+   "out": 340.14,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "railcar",
+    "chair",
+    "emptychair"
+   ],
+   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 209.943,
+     "film_out": 210.756,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "715d2a98-3406-5908-937e-292abab18b42",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/82014bf3-d98a-51d7-ad00-88618760cd57/v4-conditional-luna-1/clips/715d2a98-3406-5908-937e-292abab18b42.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/the-money-story-82014bf3",
+   "title": "The Money Story",
+   "year": 2000,
+   "in": 609.12,
+   "out": 611.0,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "gold",
+    "coins",
+    "mint"
+   ],
+   "caricature_checked": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 149.2,
+     "film_out": 150.291,
+     "kind": "arc",
+     "window_offset_s": 0.9
     }
    ]
   },
@@ -1266,6 +1668,12 @@
      "film_out": 124.981,
      "kind": "wall",
      "window_offset_s": 0.0
+    },
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
+     "window_offset_s": 0.0
     }
    ]
   },
@@ -1288,8 +1696,8 @@
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "used": [
     {
-     "film_in": 13.282,
-     "film_out": 14.965,
+     "film_in": 12.806,
+     "film_out": 13.282,
      "kind": "arc",
      "window_offset_s": 0.0
     },
@@ -1303,6 +1711,12 @@
      "film_in": 213.252,
      "film_out": 214.808,
      "kind": "wall",
+     "window_offset_s": 0.0
+    },
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
      "window_offset_s": 0.0
     }
    ]
@@ -1429,7 +1843,7 @@
    "used": [
     {
      "film_in": 87.458,
-     "film_out": 89.374,
+     "film_out": 88.422,
      "kind": "dip",
      "window_offset_s": 4.0
     },
@@ -1437,6 +1851,31 @@
      "film_in": 123.716,
      "film_out": 124.981,
      "kind": "wall",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "7a6ff37f-4c18-57eb-bf86-ce9e2601c989",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/door-to-heaven-the/clips/0000286987-0000292559.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/door-to-heaven-the",
+   "title": "Door to Heaven, The",
+   "year": 1941,
+   "in": 286.99,
+   "out": 292.56,
+   "resolution": "640x480",
+   "origin": "library/library.json",
+   "tags": [
+    "coins",
+    "jewel"
+   ],
+   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 151.081,
+     "film_out": 152.323,
+     "kind": "arc",
      "window_offset_s": 0.0
     }
    ]
@@ -1459,7 +1898,7 @@
    "used": [
     {
      "film_in": 89.374,
-     "film_out": 91.545,
+     "film_out": 90.302,
      "kind": "arc",
      "window_offset_s": 0.0
     }
@@ -1491,7 +1930,57 @@
     },
     {
      "film_in": 132.017,
-     "film_out": 133.573,
+     "film_out": 132.458,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "7daac9f1-df2b-5a55-8ce6-eafacb4229df",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/fec81b4d-a88d-5299-a962-5841163bb7b3/v4-conditional-luna-1/clips/7daac9f1-df2b-5a55-8ce6-eafacb4229df.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/pennsylvania-fish-commission-fec81b4d",
+   "title": "Pennsylvania Fish Commission",
+   "year": 1953,
+   "in": 151.6,
+   "out": 158.6,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "frog",
+    "workers"
+   ],
+   "caricature_checked": "1 fps over the WHOLE archive shot (t=0,1,2,... plus the last frame), i.e. including the first and last frame of the usable window; every frame viewed on library/dense/dense-<motif>-*.jpg on 2026-12-10. No racist caricature inside in/out.",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 163.422,
+     "film_out": 164.618,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "7eab61be-378c-54e1-b19b-892d95de2ac3",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/56d0bfe7-c67c-5d89-95d2-fda2f1757455/v3-ffmpeg-openclip-1/clips/7eab61be-378c-54e1-b19b-892d95de2ac3.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/wheels-of-progress-56d0bfe7",
+   "title": "Wheels of Progress",
+   "year": 1950,
+   "in": 908.31,
+   "out": 914.41,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "freight",
+    "brand-bnsf"
+   ],
+   "caricature_checked": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 161.239,
+     "film_out": 162.133,
      "kind": "arc",
      "window_offset_s": 0.0
     }
@@ -1515,8 +2004,8 @@
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "used": [
     {
-     "film_in": 177.784,
-     "film_out": 179.943,
+     "film_in": 177.145,
+     "film_out": 177.784,
      "kind": "arc",
      "window_offset_s": 0.0
     }
@@ -1540,8 +2029,58 @@
    "used": [
     {
      "film_in": 27.458,
+     "film_out": 28.572,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "812ea34b-c008-59f8-b90c-cd41ae274431",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/51e93696-46aa-56cf-8e55-eb019a6ad607/v4-conditional-luna-1/clips/812ea34b-c008-59f8-b90c-cd41ae274431.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/pocosin-lakes-national-wildlife-refuge-51e93696",
+   "title": "Pocosin Lakes National Wildlife Refuge",
+   "year": 2005,
+   "in": 501.74,
+   "out": 505.11,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "frog",
+    "coins",
+    "hands"
+   ],
+   "caricature_checked": "1 fps over the WHOLE archive shot (t=0,1,2,... plus the last frame), i.e. including the first and last frame of the usable window; every frame viewed on library/dense/dense-<motif>-*.jpg on 2026-12-10. No racist caricature inside in/out.",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 197.312,
+     "film_out": 198.554,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "81b94314-4bee-56b5-b758-697aa00402ba",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/eca4afbe-dd5d-5902-b5d5-6c351964055d/v5-windowed-clip-split-1/clips/81b94314-4bee-56b5-b758-697aa00402ba.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/oil-across-arabia-eca4afbe",
+   "title": "Oil Across Arabia",
+   "year": 1950,
+   "in": 81,
+   "out": 85.3,
+   "resolution": "640x480",
+   "origin": "library/library.json",
+   "tags": [
+    "camel"
+   ],
+   "caricature_checked": "1 fps over the WHOLE archive shot (t=0,1,2,... plus the last frame), i.e. including the first and last frame of the usable window; every frame viewed on library/dense/dense-<motif>-*.jpg on 2026-12-10. No racist caricature inside in/out.",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 28.572,
      "film_out": 29.362,
-     "kind": "eye",
+     "kind": "arc",
      "window_offset_s": 0.0
     }
    ]
@@ -1594,6 +2133,56 @@
    ]
   },
   {
+   "id": "84eeef5e-4e4d-5dc1-88d2-c973120f024c",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5c65e8a3-2840-5ca8-8026-76270d59a89f/v4-conditional-luna-1/clips/84eeef5e-4e4d-5dc1-88d2-c973120f024c.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/money-connection-5c65e8a3",
+   "title": "Money Connection",
+   "year": 1997,
+   "in": 777.41,
+   "out": 781.75,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "counting",
+    "currency",
+    "machine"
+   ],
+   "caricature_checked": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 176.205,
+     "film_out": 177.145,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "8654fdf2-0dd5-55aa-9ecb-c9b81191dac9",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/herinnering-uit-het-leven-van-onzen-grootsten-toneelspeler/clips/0000385280-0000390680.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/herinnering-uit-het-leven-van-onzen-grootsten-toneelspeler",
+   "title": "Herinnering uit het leven van onzen grootsten toneelspeler",
+   "year": 1919,
+   "in": 385.28,
+   "out": 390.68,
+   "resolution": "1440x1080",
+   "origin": "library/library.json",
+   "tags": [
+    "banquet"
+   ],
+   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 174.939,
+     "film_out": 176.205,
+     "kind": "wall",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
    "id": "86990282-3a90-5d0c-824b-c549ac846c06",
    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/e1214fe3-44a9-5a3c-874f-8a8fb0a9913a/v4-conditional-luna-1/clips/86990282-3a90-5d0c-824b-c549ac846c06.mp4",
    "source_page": "https://www.movingimagearchive.com/sources/years-of-grandeur-alexander-hamilton-u-s-custom-house-new-york-ny-e1214fe3",
@@ -1641,39 +2230,49 @@
    "used": [
     {
      "film_in": 39.544,
-     "film_out": 42.005,
+     "film_out": 40.577,
      "kind": "arc",
      "window_offset_s": 0.0
     },
     {
      "film_in": 119.827,
-     "film_out": 122.323,
+     "film_out": 120.918,
      "kind": "wall",
+     "window_offset_s": 0.0
+    },
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
      "window_offset_s": 0.0
     }
    ]
   },
   {
-   "id": "8a16625d-b2ec-554c-9078-29d42547989a",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/b252b336-f305-521b-8d4a-4a75460009db/v5-windowed-clip-split-1/clips/8a16625d-b2ec-554c-9078-29d42547989a.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/this-is-my-railroad-part-ii-b252b336",
-   "title": "This Is My Railroad (Part II)",
-   "year": 1940,
-   "in": 187.43,
-   "out": 194.26,
-   "resolution": "320x240",
+   "id": "8b94b9e1-7d4b-53aa-a52f-dd574df4b318",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/uitstapje-naar-de-kager-plassen/clips/0000329840-0000334520.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/uitstapje-naar-de-kager-plassen",
+   "title": "Uitstapje naar de Kager-plassen",
+   "year": 1922,
+   "in": 329.84,
+   "out": 334.52,
+   "resolution": "1440x1080",
    "origin": "library/library.json",
    "tags": [
-    "railcar",
-    "banquet",
-    "dining"
+    "banquet"
    ],
-   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
+   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "used": [
     {
+     "film_in": 123.716,
+     "film_out": 124.981,
+     "kind": "wall",
+     "window_offset_s": 0.0
+    },
+    {
      "film_in": 174.939,
-     "film_out": 176.808,
+     "film_out": 176.205,
      "kind": "wall",
      "window_offset_s": 0.0
     }
@@ -1701,12 +2300,6 @@
      "film_in": 152.323,
      "film_out": 154.331,
      "kind": "wall",
-     "window_offset_s": 0.0
-    },
-    {
-     "film_in": 156.537,
-     "film_out": 157.78,
-     "kind": "arc",
      "window_offset_s": 0.0
     }
    ]
@@ -1736,9 +2329,9 @@
     },
     {
      "film_in": 25.577,
-     "film_out": 27.458,
-     "kind": "eye",
-     "window_offset_s": 10.4
+     "film_out": 26.54,
+     "kind": "arc",
+     "window_offset_s": 11.0
     },
     {
      "film_in": 189.939,
@@ -1750,6 +2343,12 @@
      "film_in": 213.252,
      "film_out": 214.808,
      "kind": "wall",
+     "window_offset_s": 0.0
+    },
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
      "window_offset_s": 0.0
     }
    ]
@@ -1802,7 +2401,7 @@
     },
     {
      "film_in": 174.939,
-     "film_out": 176.808,
+     "film_out": 176.205,
      "kind": "wall",
      "window_offset_s": 0.0
     }
@@ -1828,7 +2427,7 @@
    "used": [
     {
      "film_in": 14.965,
-     "film_out": 16.567,
+     "film_out": 15.79,
      "kind": "arc",
      "window_offset_s": 0.0
     },
@@ -1840,7 +2439,7 @@
     },
     {
      "film_in": 174.939,
-     "film_out": 176.808,
+     "film_out": 176.205,
      "kind": "wall",
      "window_offset_s": 0.0
     }
@@ -1872,6 +2471,62 @@
    ]
   },
   {
+   "id": "91eea98b-fe85-5806-96d4-eb07a812682e",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/f9fc6af6-d0f2-52be-a167-aa5fb0429486/v3-ffmpeg-openclip-1/clips/91eea98b-fe85-5806-96d4-eb07a812682e.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/golden-gate-city-f9fc6af6",
+   "title": "Golden Gate City",
+   "year": null,
+   "in": 263.26,
+   "out": 267.67,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "mint",
+    "gold",
+    "molten",
+    "sink",
+    "frog",
+    "pot",
+    "water"
+   ],
+   "caricature_checked": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "9259a269-831b-5f04-8f96-0187a93b4e9c",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5c65e8a3-2840-5ca8-8026-76270d59a89f/v4-conditional-luna-1/clips/9259a269-831b-5f04-8f96-0187a93b4e9c.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/money-connection-5c65e8a3",
+   "title": "Money Connection",
+   "year": 1997,
+   "in": 119.09,
+   "out": 122.59,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "bank",
+    "gilded",
+    "facade"
+   ],
+   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 84.962,
+     "film_out": 86.216,
+     "kind": "dip",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
    "id": "925ae363-027e-5371-840b-6145447638c7",
    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/1112adf6-2051-5aa8-9e3c-a7a2f3a965a3/v4-conditional-luna-1/clips/925ae363-027e-5371-840b-6145447638c7.mp4",
    "source_page": "https://www.movingimagearchive.com/sources/fundo-in-chile-1112adf6",
@@ -1890,8 +2545,14 @@
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "used": [
     {
+     "film_in": 15.79,
+     "film_out": 16.567,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    },
+    {
      "film_in": 174.939,
-     "film_out": 176.808,
+     "film_out": 176.205,
      "kind": "wall",
      "window_offset_s": 0.0
     }
@@ -1917,9 +2578,15 @@
    "used": [
     {
      "film_in": 21.211,
-     "film_out": 23.092,
+     "film_out": 22.175,
      "kind": "arc",
      "window_offset_s": 0.0
+    },
+    {
+     "film_in": 22.175,
+     "film_out": 23.092,
+     "kind": "arc",
+     "window_offset_s": 2.5
     }
    ]
   },
@@ -1993,8 +2660,44 @@
    "used": [
     {
      "film_in": 99.95,
-     "film_out": 102.133,
+     "film_out": 100.926,
      "kind": "dip",
+     "window_offset_s": 0.0
+    },
+    {
+     "film_in": 120.918,
+     "film_out": 122.323,
+     "kind": "wall",
+     "window_offset_s": 0.0
+    },
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "988e2d32-0fa2-576b-a7ec-cbcab06cdfef",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/4d26a238-09a1-5733-94b6-8bd560a49cec/v5-windowed-clip-split-1/clips/988e2d32-0fa2-576b-a7ec-cbcab06cdfef.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/looking-ahead-through-plexiglas-a-4d26a238",
+   "title": "Looking Ahead Through Plexiglas A",
+   "year": null,
+   "in": 507.09,
+   "out": 516.13,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "vault"
+   ],
+   "caricature_checked": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 169.181,
+     "film_out": 170.109,
+     "kind": "arc",
      "window_offset_s": 0.0
     }
    ]
@@ -2019,7 +2722,7 @@
    "used": [
     {
      "film_in": 82.315,
-     "film_out": 84.335,
+     "film_out": 83.267,
      "kind": "arc",
      "window_offset_s": 3.0
     }
@@ -2052,6 +2755,12 @@
      "film_in": 123.716,
      "film_out": 124.981,
      "kind": "wall",
+     "window_offset_s": 0.0
+    },
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
      "window_offset_s": 0.0
     }
    ]
@@ -2103,8 +2812,66 @@
    "used": [
     {
      "film_in": 84.335,
-     "film_out": 86.216,
+     "film_out": 84.962,
      "kind": "dip",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a71b33dd-f4f6-523e-aff3-4d62bd690820",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/fb66b945-41f9-539e-ac4a-ff05bfd826e3/v3-ffmpeg-openclip-1/clips/a71b33dd-f4f6-523e-aff3-4d62bd690820.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/flying-businessman-fb66b945",
+   "title": "Flying Businessman",
+   "year": 1953,
+   "in": 178.11,
+   "out": 180.3,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "jet",
+    "brand-netjets",
+    "office"
+   ],
+   "caricature_checked": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 201.816,
+     "film_out": 202.455,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a725e070-1d62-5783-b26a-dc17a458436f",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/e8e589c3-0d4d-5642-a989-6882c5ff7459/v4-conditional-luna-1/clips/a725e070-1d62-5783-b26a-dc17a458436f.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/adelante-cubanos-part-i-e8e589c3",
+   "title": "Adelante Cubanos (Part I)",
+   "year": 1959,
+   "in": 451.25,
+   "out": 464.6,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "gold",
+    "foundry",
+    "molten"
+   ],
+   "caricature_checked": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 159.208,
+     "film_out": 159.962,
+     "kind": "arc",
+     "window_offset_s": 2.0
+    },
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
      "window_offset_s": 0.0
     }
    ]
@@ -2129,7 +2896,7 @@
    "used": [
     {
      "film_in": 93.089,
-     "film_out": 94.958,
+     "film_out": 94.041,
      "kind": "arc",
      "window_offset_s": 0.0
     }
@@ -2156,6 +2923,31 @@
      "film_in": 61.498,
      "film_out": 62.787,
      "kind": "arc",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "ac88f584-92f4-5562-98f1-b7a4a6adbd21",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/190a13f2-ffa7-5d9f-8834-4a600171b286/v3-ffmpeg-openclip-1/clips/ac88f584-92f4-5562-98f1-b7a4a6adbd21.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/story-of-television-the-190a13f2",
+   "title": "Story of Television, The",
+   "year": 1956,
+   "in": 806.27,
+   "out": 810.27,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "workers",
+    "line"
+   ],
+   "caricature_checked": "1 fps over the WHOLE archive shot (t=0,1,2,... plus the last frame), i.e. including the first and last frame of the usable window; every frame viewed on library/dense/dense-<motif>-*.jpg on 2026-12-10. No racist caricature inside in/out.",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 84.962,
+     "film_out": 86.216,
+     "kind": "dip",
      "window_offset_s": 0.0
     }
    ]
@@ -2240,6 +3032,32 @@
    ]
   },
   {
+   "id": "b291dfb5-d719-5771-90f8-847c6a04f313",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5b892d7d-b03e-58e2-93e7-9d66c71e2a58/v4-conditional-luna-1/clips/b291dfb5-d719-5771-90f8-847c6a04f313.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/inside-the-fed-5b892d7d",
+   "title": "Inside the Fed",
+   "year": 1994,
+   "in": 1240.61,
+   "out": 1244.64,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "counting",
+    "bank",
+    "hands"
+   ],
+   "caricature_checked": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 177.784,
+     "film_out": 179.188,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
    "id": "b3794af0-20a2-5d22-ba80-f9432ba913df",
    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/ed70195b-2d86-5d03-9527-51a791cff1e6/v4-conditional-luna-1/clips/b3794af0-20a2-5d22-ba80-f9432ba913df.mp4",
    "source_page": "https://www.movingimagearchive.com/sources/frigidaire-finale-1957-ed70195b",
@@ -2262,6 +3080,32 @@
      "film_out": 23.708,
      "kind": "arc",
      "window_offset_s": 20.0
+    }
+   ]
+  },
+  {
+   "id": "b3f98e03-b0cc-5d74-8904-a58cf79f2835",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/82014bf3-d98a-51d7-ad00-88618760cd57/v4-conditional-luna-1/clips/b3f98e03-b0cc-5d74-8904-a58cf79f2835.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/the-money-story-82014bf3",
+   "title": "The Money Story",
+   "year": 2000,
+   "in": 1108.42,
+   "out": 1118.08,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "mint",
+    "coins",
+    "molten"
+   ],
+   "caricature_checked": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 179.943,
+     "film_out": 180.918,
+     "kind": "arc",
+     "window_offset_s": 5.5
     }
    ]
   },
@@ -2318,6 +3162,30 @@
    ]
   },
   {
+   "id": "b6ba55d2-5115-5b20-b908-2423ce15d9c6",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/8405e0d1-5631-51a2-b669-29016c141011/v4-conditional-luna-1/clips/b6ba55d2-5115-5b20-b908-2423ce15d9c6.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/national-wildlife-refuge-system-8405e0d1",
+   "title": "National Wildlife Refuge System",
+   "year": 2005,
+   "in": 58.73,
+   "out": 61.5,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "frog"
+   ],
+   "caricature_checked": "1 fps over the WHOLE archive shot (t=0,1,2,... plus the last frame), i.e. including the first and last frame of the usable window; every frame viewed on library/dense/dense-<motif>-*.jpg on 2026-12-10. No racist caricature inside in/out.",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 205.578,
+     "film_out": 206.541,
+     "kind": "super",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
    "id": "b7c2d9ea-db65-53fd-a229-4b9d742b5c4f",
    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/f9fc6af6-d0f2-52be-a167-aa5fb0429486/v3-ffmpeg-openclip-1/clips/b7c2d9ea-db65-53fd-a229-4b9d742b5c4f.mp4",
    "source_page": "https://www.movingimagearchive.com/sources/golden-gate-city-f9fc6af6",
@@ -2338,7 +3206,7 @@
    "used": [
     {
      "film_in": 76.545,
-     "film_out": 77.775,
+     "film_out": 77.86,
      "kind": "dip",
      "window_offset_s": 0.0
     },
@@ -2351,6 +3219,64 @@
     {
      "film_in": 203.697,
      "film_out": 204.812,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    },
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "be4773ce-285a-5ae4-ac88-d2e00d414c36",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/0b0df04b-fa22-5894-9f40-0d047c8801f0/v4-conditional-luna-1/clips/be4773ce-285a-5ae4-ac88-d2e00d414c36.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/where-the-sun-reigns-0b0df04b",
+   "title": "Where the Sun Reigns",
+   "year": 1955,
+   "in": 541.86,
+   "out": 554.35,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "mansion",
+    "gilded",
+    "aerial"
+   ],
+   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 88.422,
+     "film_out": 89.374,
+     "kind": "dip",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "bedd3205-38c6-5907-92ac-540aaed9afc7",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/eca4afbe-dd5d-5902-b5d5-6c351964055d/v3-ffmpeg-openclip-1/clips/bedd3205-38c6-5907-92ac-540aaed9afc7.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/oil-across-arabia-eca4afbe",
+   "title": "Oil Across Arabia",
+   "year": 1950,
+   "in": 2037.83,
+   "out": 2043.23,
+   "resolution": "640x480",
+   "origin": "library/library.json",
+   "tags": [
+    "camel",
+    "sink",
+    "water"
+   ],
+   "caricature_checked": "1 fps over the WHOLE archive shot (t=0,1,2,... plus the last frame), i.e. including the first and last frame of the usable window; every frame viewed on library/dense/dense-<motif>-*.jpg on 2026-12-10. No racist caricature inside in/out.",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 49.052,
+     "film_out": 49.958,
      "kind": "arc",
      "window_offset_s": 0.0
     }
@@ -2375,7 +3301,7 @@
    "used": [
     {
      "film_in": 84.335,
-     "film_out": 86.216,
+     "film_out": 84.962,
      "kind": "dip",
      "window_offset_s": 0.0
     },
@@ -2383,6 +3309,12 @@
      "film_in": 152.323,
      "film_out": 154.331,
      "kind": "wall",
+     "window_offset_s": 0.0
+    },
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
      "window_offset_s": 0.0
     }
    ]
@@ -2406,9 +3338,79 @@
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "used": [
     {
+     "film_in": 64.958,
+     "film_out": 66.084,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    },
+    {
+     "film_in": 120.918,
+     "film_out": 122.323,
+     "kind": "wall",
+     "window_offset_s": 0.0
+    },
+    {
      "film_in": 213.252,
      "film_out": 214.808,
      "kind": "wall",
+     "window_offset_s": 0.0
+    },
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "c33d39ad-836b-52cf-b434-5d5677d4217e",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/what-is-money/clips/0000189256-0000193427.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/what-is-money",
+   "title": "What Is Money?",
+   "year": 1947,
+   "in": 189.26,
+   "out": 193.43,
+   "resolution": "640x480",
+   "origin": "library/library.json",
+   "tags": [
+    "currency",
+    "counting",
+    "hands"
+   ],
+   "caricature_checked": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 196.197,
+     "film_out": 197.312,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "c3be0375-f29e-5378-9aec-dc268887b115",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5c65e8a3-2840-5ca8-8026-76270d59a89f/v4-conditional-luna-1/clips/c3be0375-f29e-5378-9aec-dc268887b115.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/money-connection-5c65e8a3",
+   "title": "Money Connection",
+   "year": 1997,
+   "in": 124.21,
+   "out": 128.0,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "bank",
+    "crash",
+    "workers"
+   ],
+   "caricature_checked": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 88.422,
+     "film_out": 89.374,
+     "kind": "dip",
      "window_offset_s": 0.0
     }
    ]
@@ -2456,7 +3458,7 @@
    "used": [
     {
      "film_in": 159.962,
-     "film_out": 162.133,
+     "film_out": 161.239,
      "kind": "arc",
      "window_offset_s": 0.0
     }
@@ -2491,6 +3493,12 @@
      "film_out": 201.201,
      "kind": "arc",
      "window_offset_s": 0.0
+    },
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
+     "window_offset_s": 0.0
     }
    ]
   },
@@ -2517,12 +3525,6 @@
      "film_out": 68.418,
      "kind": "arc",
      "window_offset_s": 0.0
-    },
-    {
-     "film_in": 179.943,
-     "film_out": 182.311,
-     "kind": "arc",
-     "window_offset_s": 3.0
     }
    ]
   },
@@ -2578,6 +3580,38 @@
    ]
   },
   {
+   "id": "d1a53bd9-0034-513b-8b1c-26eaf69abc22",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/telephone-and-telegraph/clips/0000327060-0000330797.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/telephone-and-telegraph",
+   "title": "Telephone and Telegraph",
+   "year": 1946,
+   "in": 327.06,
+   "out": 330.8,
+   "resolution": "640x480",
+   "origin": "library/library.json",
+   "tags": [
+    "workers",
+    "line",
+    "typing"
+   ],
+   "caricature_checked": "1 fps over the WHOLE archive shot (t=0,1,2,... plus the last frame), i.e. including the first and last frame of the usable window; every frame viewed on library/dense/dense-<motif>-*.jpg on 2026-12-10. No racist caricature inside in/out.",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 38.58,
+     "film_out": 39.544,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    },
+    {
+     "film_in": 120.918,
+     "film_out": 122.323,
+     "kind": "wall",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
    "id": "d2ed8576-825b-5268-b68f-df604d74fbad",
    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/8ea27ccd-4b2d-5dfd-8323-01c004a2976b/v4-conditional-luna-1/clips/d2ed8576-825b-5268-b68f-df604d74fbad.mp4",
    "source_page": "https://www.movingimagearchive.com/sources/look-to-lockheed-for-leadership-part-i-8ea27ccd",
@@ -2596,14 +3630,8 @@
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "used": [
     {
-     "film_in": 64.958,
-     "film_out": 66.839,
-     "kind": "arc",
-     "window_offset_s": 0.0
-    },
-    {
      "film_in": 119.827,
-     "film_out": 122.323,
+     "film_out": 120.918,
      "kind": "wall",
      "window_offset_s": 0.0
     },
@@ -2611,6 +3639,12 @@
      "film_in": 213.252,
      "film_out": 214.808,
      "kind": "wall",
+     "window_offset_s": 0.0
+    },
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
      "window_offset_s": 0.0
     }
    ]
@@ -2734,22 +3768,10 @@
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "used": [
     {
-     "film_in": 12.121,
-     "film_out": 13.282,
-     "kind": "arc",
-     "window_offset_s": 6.0
-    },
-    {
      "film_in": 122.323,
      "film_out": 123.716,
      "kind": "wall",
      "window_offset_s": 0.0
-    },
-    {
-     "film_in": 166.557,
-     "film_out": 167.776,
-     "kind": "arc",
-     "window_offset_s": 14.0
     },
     {
      "film_in": 213.252,
@@ -2786,6 +3808,30 @@
    ]
   },
   {
+   "id": "e2feb513-4d40-5e2b-819c-a03fe8a9aa83",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/kinderen-naar-buiten/clips/0000317240-0000325840.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/kinderen-naar-buiten",
+   "title": "Kinderen naar buiten",
+   "year": 1935,
+   "in": 317.24,
+   "out": 325.84,
+   "resolution": "1440x1080",
+   "origin": "library/library.json",
+   "tags": [
+    "limousine"
+   ],
+   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 180.918,
+     "film_out": 182.311,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
    "id": "e5836bb8-7520-512e-b073-7f7395b7b3bc",
    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/82014bf3-d98a-51d7-ad00-88618760cd57/v4-conditional-luna-1/clips/e5836bb8-7520-512e-b073-7f7395b7b3bc.mp4",
    "source_page": "https://www.movingimagearchive.com/sources/the-money-story-82014bf3",
@@ -2811,6 +3857,38 @@
    ]
   },
   {
+   "id": "e60ea75b-4f9f-58a0-9d24-7b7427b21de9",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/8aae7e31-e540-54db-81ed-65d4a092fbf8/v3-ffmpeg-openclip-1/clips/e60ea75b-4f9f-58a0-9d24-7b7427b21de9.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/twenty-four-hours-of-progress-part-ii-8aae7e31",
+   "title": "Twenty-Four Hours of Progress (Part II)",
+   "year": 1950,
+   "in": 667.67,
+   "out": 669.23,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "gilded",
+    "ballroom",
+    "chandelier"
+   ],
+   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 173.267,
+     "film_out": 174.034,
+     "kind": "arc",
+     "window_offset_s": 0.6
+    },
+    {
+     "film_in": 174.939,
+     "film_out": 176.205,
+     "kind": "wall",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
    "id": "e6f21a58-27a2-5ea0-bbe3-f3956f0c0bfe",
    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/797827f5-f791-567a-aadd-ef2ef32b5676/v4-conditional-luna-1/clips/e6f21a58-27a2-5ea0-bbe3-f3956f0c0bfe.mp4",
    "source_page": "https://www.movingimagearchive.com/sources/st-john-virgin-islands-national-park-797827f5",
@@ -2830,6 +3908,32 @@
     {
      "film_in": 107.148,
      "film_out": 107.799,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "e8288b13-9756-5568-b69b-b3652538cb16",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/71c83c4f-d171-5844-9724-c224d5dff6de/v4-conditional-luna-1/clips/e8288b13-9756-5568-b69b-b3652538cb16.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/banks-and-credits-71c83c4f",
+   "title": "Banks And Credits",
+   "year": 1948,
+   "in": 466.07,
+   "out": 477.38,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "bank",
+    "counting",
+    "currency"
+   ],
+   "caricature_checked": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 179.188,
+     "film_out": 179.943,
      "kind": "arc",
      "window_offset_s": 0.0
     }
@@ -2887,13 +3991,7 @@
     },
     {
      "film_in": 174.939,
-     "film_out": 176.808,
-     "kind": "wall",
-     "window_offset_s": 0.0
-    },
-    {
-     "film_in": 174.939,
-     "film_out": 176.808,
+     "film_out": 176.205,
      "kind": "wall",
      "window_offset_s": 0.0
     }
@@ -2919,8 +4017,32 @@
    "used": [
     {
      "film_in": 99.95,
-     "film_out": 102.133,
+     "film_out": 100.926,
      "kind": "dip",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "ea60da45-04ff-56a8-8dc2-5cc1ac069913",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/954f92ec-6990-53ae-89de-bf1e021b17a7/v4-conditional-luna-1/clips/ea60da45-04ff-56a8-8dc2-5cc1ac069913.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/broadway-limited-954f92ec",
+   "title": "Broadway Limited",
+   "year": 1941,
+   "in": 1509.63,
+   "out": 1512.3,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "railcar"
+   ],
+   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 90.302,
+     "film_out": 91.545,
+     "kind": "arc",
      "window_offset_s": 0.0
     }
    ]
@@ -2945,6 +4067,32 @@
      "film_in": 152.323,
      "film_out": 154.331,
      "kind": "wall",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
+   "id": "eb89b8cc-d672-5bc7-acdf-4f447f0766be",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/aa2b8710-dffc-5129-b88c-162175ef2561/v4-conditional-luna-1/clips/eb89b8cc-d672-5bc7-acdf-4f447f0766be.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/what-s-it-to-you-part-ii-aa2b8710",
+   "title": "What's It to You? (Part II)",
+   "year": 1955,
+   "in": 406.27,
+   "out": 418.79,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "coins",
+    "boardroom",
+    "hands"
+   ],
+   "caricature_checked": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 141.839,
+     "film_out": 142.791,
+     "kind": "arc",
      "window_offset_s": 0.0
     }
    ]
@@ -3044,7 +4192,7 @@
    "used": [
     {
      "film_in": 34.331,
-     "film_out": 36.827,
+     "film_out": 35.596,
      "kind": "arc",
      "window_offset_s": 0.0
     }
@@ -3086,6 +4234,12 @@
      "film_out": 214.808,
      "kind": "wall",
      "window_offset_s": 0.0
+    },
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
+     "window_offset_s": 0.0
     }
    ]
   },
@@ -3107,9 +4261,21 @@
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "used": [
     {
+     "film_in": 13.282,
+     "film_out": 14.965,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    },
+    {
      "film_in": 152.323,
      "film_out": 154.331,
      "kind": "wall",
+     "window_offset_s": 0.0
+    },
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
      "window_offset_s": 0.0
     }
    ]
@@ -3141,6 +4307,39 @@
    ]
   },
   {
+   "id": "f5f048cf-2f9b-54bd-a329-b15ff7739f1d",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/09e45519-41a1-5e96-84b2-a30277b559fe/v3-ffmpeg-openclip-1/clips/f5f048cf-2f9b-54bd-a329-b15ff7739f1d.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/long-distance-09e45519",
+   "title": "Long Distance",
+   "year": 1941,
+   "in": 79.81,
+   "out": 82.51,
+   "resolution": "320x240",
+   "origin": "library/library.json",
+   "tags": [
+    "workers",
+    "clock",
+    "hands",
+    "timeclock"
+   ],
+   "caricature_checked": "1 fps over the WHOLE archive shot (t=0,1,2,... plus the last frame), i.e. including the first and last frame of the usable window; every frame viewed on library/dense/dense-<motif>-*.jpg on 2026-12-10. No racist caricature inside in/out.",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "used": [
+    {
+     "film_in": 63.716,
+     "film_out": 64.958,
+     "kind": "arc",
+     "window_offset_s": 0.0
+    },
+    {
+     "film_in": 120.918,
+     "film_out": 122.323,
+     "kind": "wall",
+     "window_offset_s": 0.0
+    }
+   ]
+  },
+  {
    "id": "f6433334-9df7-5414-abd5-9c510357dbd0",
    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/c3331401-3dbd-5094-99e7-ed5f53bca3e7/v4-conditional-luna-1/clips/f6433334-9df7-5414-abd5-9c510357dbd0.mp4",
    "source_page": "https://www.movingimagearchive.com/sources/story-of-television-c3331401",
@@ -3166,7 +4365,7 @@
     },
     {
      "film_in": 119.827,
-     "film_out": 122.323,
+     "film_out": 120.918,
      "kind": "wall",
      "window_offset_s": 0.0
     }
@@ -3221,6 +4420,12 @@
      "film_in": 213.252,
      "film_out": 214.808,
      "kind": "wall",
+     "window_offset_s": 0.0
+    },
+    {
+     "film_in": 214.808,
+     "film_out": 228.902,
+     "kind": "crt",
      "window_offset_s": 0.0
     }
    ]

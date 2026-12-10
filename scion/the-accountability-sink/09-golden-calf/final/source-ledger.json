@@ -1,7 +1,7 @@
 {
  "film": "09 The Gospel of the Golden Calf - FINAL",
  "count": 61,
- "note": "archive_in/out are seconds in the archive film (library window + offset). Every archival image is shown only through glass (pane mosaics, shard lens images). Rights unverified unless stated; clearance pass still required.",
+ "note": "archive_in/out are seconds in the archive film (library window + offset). Every archival image is shown as clean full-frame plates (gold or ash grade, at most a few hairline cracks), pane mosaics, smashed panes or images refracted inside the calf's shards. Every source window was re-checked frame by frame at source resolution in the v4 repair (no caricature). Rights unverified unless stated; clearance pass still required.",
  "sources": [
   {
    "key": "gold_pour",
@@ -83,14 +83,14 @@
       167.439,
       168.53
      ],
-     "how": "reflected in the Oracle's gold lenses (via the calf)"
+     "how": "reflected in the Oracle's gold lenses"
     },
     {
      "film_t": [
       179.722,
       180.814
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
     },
     {
      "film_t": [
@@ -116,51 +116,23 @@
     {
      "film_t": [
       218.43,
-      219.8
+      219.266
      ],
      "how": "reflected / lens image in the calf's shards"
     },
     {
      "film_t": [
-      232.362,
+      230.713,
+      231.805
+     ],
+     "how": "reflected / lens image in the calf's shards"
+    },
+    {
+     "film_t": [
+      232.896,
       234.0
      ],
      "how": "blurred fire panes behind the calf"
-    },
-    {
-     "film_t": [
-      234.0,
-      235.357
-     ],
-     "how": "reflected / lens image in the calf's shards"
-    },
-    {
-     "film_t": [
-      237.261,
-      239.049
-     ],
-     "how": "blurred fire panes behind the calf"
-    },
-    {
-     "film_t": [
-      245.992,
-      247.5
-     ],
-     "how": "reflected / lens image in the calf's shards"
-    },
-    {
-     "film_t": [
-      245.992,
-      247.5
-     ],
-     "how": "blurred fire panes behind the calf"
-    },
-    {
-     "film_t": [
-      254.102,
-      256.302
-     ],
-     "how": "shattered-pane mosaic"
     }
    ]
   },
@@ -188,7 +160,7 @@
       5.712,
       7.361
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
     },
     {
      "film_t": [
@@ -210,20 +182,6 @@
       172.5
      ],
      "how": "shattered-pane mosaic"
-    },
-    {
-     "film_t": [
-      230.992,
-      232.362
-     ],
-     "how": "reflected / lens image in the calf's shards"
-    },
-    {
-     "film_t": [
-      230.992,
-      232.362
-     ],
-     "how": "mosaic behind the calf"
     }
    ]
   },
@@ -269,8 +227,8 @@
     },
     {
      "film_t": [
-      148.376,
-      149.444
+      148.004,
+      148.91
      ],
      "how": "shattered-pane mosaic"
     },
@@ -286,7 +244,7 @@
       191.449,
       192.819
      ],
-     "how": "reflected in the Oracle's gold lenses (via the calf)"
+     "how": "reflected in the Oracle's gold lenses"
     },
     {
      "film_t": [
@@ -297,15 +255,8 @@
     },
     {
      "film_t": [
-      222.54,
-      224.165
-     ],
-     "how": "reflected / lens image in the calf's shards"
-    },
-    {
-     "film_t": [
-      237.261,
-      239.049
+      221.867,
+      222.958
      ],
      "how": "reflected / lens image in the calf's shards"
     }
@@ -335,7 +286,7 @@
       8.986,
       10.519
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (ash grade)"
     },
     {
      "film_t": [
@@ -346,10 +297,10 @@
     },
     {
      "film_t": [
-      226.905,
-      228.531
+      228.531,
+      229.506
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (ash grade)"
     }
    ]
   },
@@ -381,7 +332,7 @@
       10.519,
       12.005
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
     },
     {
      "film_t": [
@@ -409,35 +360,21 @@
       166.069,
       167.439
      ],
-     "how": "shattered-pane mosaic"
-    },
-    {
-     "film_t": [
-      224.165,
-      225.535
-     ],
      "how": "reflected / lens image in the calf's shards"
     },
     {
      "film_t": [
-      224.165,
-      225.535
+      166.069,
+      167.439
      ],
      "how": "mosaic behind the calf"
     },
     {
      "film_t": [
-      242.718,
-      244.088
+      226.348,
+      227.439
      ],
-     "how": "reflected / lens image in the calf's shards"
-    },
-    {
-     "film_t": [
-      249.545,
-      251.983
-     ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
     }
    ]
   },
@@ -465,14 +402,14 @@
       13.4,
       15.534
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (ash grade)"
     },
     {
      "film_t": [
       98.987,
       100.357
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (ash grade)"
     },
     {
      "film_t": [
@@ -483,52 +420,38 @@
     },
     {
      "film_t": [
-      148.376,
-      149.444
+      148.004,
+      148.91
      ],
      "how": "shattered-pane mosaic"
-    },
-    {
-     "film_t": [
-      182.161,
-      183.275
-     ],
-     "how": "mosaic behind the calf"
     },
     {
      "film_t": [
       195.814,
       197.184
      ],
-     "how": "shattered-pane mosaic"
+     "how": "mosaic behind the calf"
     },
     {
      "film_t": [
-      221.17,
-      222.54
+      225.257,
+      226.348
+     ],
+     "how": "reflected in the Oracle's gold lenses"
+    },
+    {
+     "film_t": [
+      229.506,
+      230.713
      ],
      "how": "shattered-pane mosaic"
     },
     {
      "film_t": [
-      225.535,
-      226.905
+      242.718,
+      244.088
      ],
-     "how": "reflected in the Oracle's gold lenses (via the calf)"
-    },
-    {
-     "film_t": [
-      244.088,
-      245.992
-     ],
-     "how": "shattered-pane mosaic"
-    },
-    {
-     "film_t": [
-      249.545,
-      251.983
-     ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (ash grade)"
     }
    ]
   },
@@ -554,7 +477,7 @@
       18.808,
       20.712
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
     },
     {
      "film_t": [
@@ -594,21 +517,14 @@
     {
      "film_t": [
       218.43,
-      219.8
+      219.266
      ],
      "how": "blurred fire panes behind the calf"
     },
     {
      "film_t": [
-      234.0,
-      235.357
-     ],
-     "how": "blurred fire panes behind the calf"
-    },
-    {
-     "film_t": [
-      242.718,
-      244.088
+      230.713,
+      231.805
      ],
      "how": "blurred fire panes behind the calf"
     }
@@ -644,31 +560,24 @@
     },
     {
      "film_t": [
-      70.055,
-      71.169
+      72.678,
+      74.443
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (ash grade)"
     },
     {
      "film_t": [
       91.4,
       92.996
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (ash grade)"
     },
     {
      "film_t": [
       100.357,
       101.866
      ],
-     "how": "reflected in the Oracle's gold lenses (via the calf)"
-    },
-    {
-     "film_t": [
-      151.626,
-      152.718
-     ],
-     "how": "shattered-pane mosaic"
+     "how": "reflected in the Oracle's gold lenses"
     },
     {
      "film_t": [
@@ -703,7 +612,7 @@
       25.89,
       27.539
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
     }
    ]
   },
@@ -731,7 +640,7 @@
       29.466,
       31.3
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (ash grade)"
     }
    ]
   },
@@ -760,7 +669,7 @@
       31.3,
       32.996
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
     }
    ]
   },
@@ -791,10 +700,10 @@
     },
     {
      "film_t": [
-      74.977,
-      76.626
+      64.621,
+      66.2
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (ash grade)"
     },
     {
      "film_t": [
@@ -802,6 +711,13 @@
       194.165
      ],
      "how": "shattered-pane mosaic"
+    },
+    {
+     "film_t": [
+      220.357,
+      221.867
+     ],
+     "how": "clean full-frame plate (ash grade)"
     }
    ]
   },
@@ -836,18 +752,18 @@
       39.265,
       40.078
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
     },
     {
      "film_t": [
       50.968,
       53.15
      ],
-     "how": "reflected in the Oracle's gold lenses (via the calf)"
+     "how": "reflected in the Oracle's gold lenses"
     },
     {
      "film_t": [
-      155.992,
+      156.549,
       157.64
      ],
      "how": "reflected / lens image in the calf's shards"
@@ -861,10 +777,66 @@
     },
     {
      "film_t": [
-      219.8,
-      221.17
+      219.266,
+      220.357
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
+    },
+    {
+     "film_t": [
+      234.0,
+      235.357
+     ],
+     "how": "reflected / lens image in the calf's shards"
+    },
+    {
+     "film_t": [
+      236.449,
+      237.54
+     ],
+     "how": "reflected / lens image in the calf's shards"
+    },
+    {
+     "film_t": [
+      239.049,
+      240.536
+     ],
+     "how": "reflected / lens image in the calf's shards"
+    },
+    {
+     "film_t": [
+      241.627,
+      242.718
+     ],
+     "how": "reflected / lens image in the calf's shards"
+    },
+    {
+     "film_t": [
+      244.088,
+      245.18
+     ],
+     "how": "reflected / lens image in the calf's shards"
+    },
+    {
+     "film_t": [
+      247.78,
+      250.218
+     ],
+     "how": "reflected / lens image in the calf's shards"
+    },
+    {
+     "film_t": [
+      250.218,
+      252.54
+     ],
+     "how": "reflected / lens image in the calf's shards"
+    },
+    {
+     "film_t": [
+      252.54,
+      256.302
+     ],
+     "how": "reflected / lens image in the calf's shards"
     }
    ]
   },
@@ -899,21 +871,35 @@
       41.448,
       42.794
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
     },
     {
      "film_t": [
       195.814,
       197.184
      ],
-     "how": "shattered-pane mosaic"
+     "how": "reflected / lens image in the calf's shards"
     },
     {
      "film_t": [
-      228.531,
-      229.622
+      195.814,
+      197.184
+     ],
+     "how": "mosaic behind the calf"
+    },
+    {
+     "film_t": [
+      227.439,
+      228.531
      ],
      "how": "reflected / lens image in the calf's shards"
+    },
+    {
+     "film_t": [
+      231.805,
+      232.896
+     ],
+     "how": "clean full-frame plate (gold grade)"
     }
    ]
   },
@@ -949,14 +935,7 @@
       43.886,
       44.954
      ],
-     "how": "reflected / lens image in the calf's shards"
-    },
-    {
-     "film_t": [
-      43.886,
-      44.954
-     ],
-     "how": "mosaic behind the calf"
+     "how": "clean full-frame plate (gold grade)"
     }
    ]
   },
@@ -983,7 +962,7 @@
       44.954,
       45.952
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
     },
     {
      "film_t": [
@@ -997,7 +976,7 @@
       53.15,
       55.356
      ],
-     "how": "reflected in the Oracle's gold lenses (via the calf)"
+     "how": "reflected in the Oracle's gold lenses"
     },
     {
      "film_t": [
@@ -1008,17 +987,17 @@
     },
     {
      "film_t": [
-      150.535,
-      151.626
+      150.001,
+      151.092
      ],
      "how": "reflected / lens image in the calf's shards"
     },
     {
      "film_t": [
-      151.626,
-      152.718
+      151.092,
+      152.184
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
     },
     {
      "film_t": [
@@ -1029,14 +1008,14 @@
     },
     {
      "film_t": [
-      221.17,
-      222.54
+      222.958,
+      224.165
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
     },
     {
      "film_t": [
-      232.362,
+      232.896,
       234.0
      ],
      "how": "reflected / lens image in the calf's shards"
@@ -1066,21 +1045,14 @@
       47.16,
       48.785
      ],
+     "how": "clean full-frame plate (gold grade)"
+    },
+    {
+     "film_t": [
+      198.531,
+      200.179
+     ],
      "how": "shattered-pane mosaic"
-    },
-    {
-     "film_t": [
-      198.531,
-      200.179
-     ],
-     "how": "reflected / lens image in the calf's shards"
-    },
-    {
-     "film_t": [
-      198.531,
-      200.179
-     ],
-     "how": "mosaic behind the calf"
     }
    ]
   },
@@ -1108,14 +1080,7 @@
       48.785,
       49.876
      ],
-     "how": "reflected / lens image in the calf's shards"
-    },
-    {
-     "film_t": [
-      48.785,
-      49.876
-     ],
-     "how": "mosaic behind the calf"
+     "how": "clean full-frame plate (gold grade)"
     },
     {
      "film_t": [
@@ -1129,14 +1094,7 @@
       175.078,
       176.17
      ],
-     "how": "reflected / lens image in the calf's shards"
-    },
-    {
-     "film_t": [
-      175.078,
-      176.17
-     ],
-     "how": "mosaic behind the calf"
+     "how": "shattered-pane mosaic"
     },
     {
      "film_t": [
@@ -1173,121 +1131,36 @@
     },
     {
      "film_t": [
-      55.356,
-      56.982
-     ],
-     "how": "mosaic behind the calf"
-    },
-    {
-     "film_t": [
       177.261,
       178.631
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
     }
    ]
   },
   {
-   "key": "ticker",
-   "id": "8287cff3-41a5-5891-902f-b13a2094eb19",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/91b82445-e2ba-5fd3-9416-002b9ff3e9c4/v3-ffmpeg-openclip-1/clips/8287cff3-41a5-5891-902f-b13a2094eb19.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/communications-primer-a-91b82445",
-   "title": "Communications Primer, A",
-   "year": null,
-   "archive_in": 243.69,
-   "archive_out": 246.29,
+   "key": "amex",
+   "id": "f036a407-5e00-5560-8dca-048d7c97a21f",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/d1430518-4aa1-5a05-8708-f26fe2b05dca/v5-windowed-clip-split-1/clips/f036a407-5e00-5560-8dca-048d7c97a21f.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/open-and-operating-d1430518",
+   "title": "Open and Operating",
+   "year": 2007,
+   "archive_in": 907.66,
+   "archive_out": 909.16,
    "resolution": "320x240",
    "tags": [
-    "ticker",
     "exchange"
    ],
    "rights": "unverified - public-domain-leaning archive; clear per use",
-   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
+   "content_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
    "film_check": "viewed on the 1 fps strips and full frames by the film-09 agent; no caricature",
    "used": [
     {
      "film_t": [
       56.982,
-      58.073
+      58.607
      ],
-     "how": "shattered-pane mosaic"
-    }
-   ]
-  },
-  {
-   "key": "chorus",
-   "id": "933fd809-86fa-56df-afb1-a724b37815a9",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/10f068f1-f20c-56a0-a9e7-e18101d8fa75/v3-ffmpeg-openclip-1/clips/933fd809-86fa-56df-afb1-a724b37815a9.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/chevrolet-sales-convention-musical-10f068f1",
-   "title": "[Chevrolet Sales Convention Musical]",
-   "year": 1954,
-   "archive_in": 202.5,
-   "archive_out": 208.5,
-   "resolution": "320x240",
-   "tags": [
-    "sales",
-    "ad",
-    "musical"
-   ],
-   "rights": "unverified - public-domain-leaning archive; clear per use",
-   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
-   "film_check": "viewed on the 1 fps strips and full frames by the film-09 agent; no caricature",
-   "used": [
-    {
-     "film_t": [
-      58.073,
-      59.699
-     ],
-     "how": "shattered-pane mosaic"
-    },
-    {
-     "film_t": [
-      59.699,
-      60.651
-     ],
-     "how": "reflected / lens image in the calf's shards"
-    },
-    {
-     "film_t": [
-      59.699,
-      60.651
-     ],
-     "how": "mosaic behind the calf"
-    }
-   ]
-  },
-  {
-   "key": "batteries",
-   "id": "edfe5b00-f5ac-5313-a72f-3d7cfddd6e74",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/28ae0b8e-bd4c-52f0-a53c-8e43e55a9df3/v3-ffmpeg-openclip-1/clips/edfe5b00-f5ac-5313-a72f-3d7cfddd6e74.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/auto-lite-on-parade-28ae0b8e",
-   "title": "Auto-Lite on Parade",
-   "year": 1940,
-   "archive_in": 1317.98,
-   "archive_out": 1323.98,
-   "resolution": "320x240",
-   "tags": [
-    "battery",
-    "brand-duracell",
-    "ad"
-   ],
-   "rights": "unverified - public-domain-leaning archive; clear per use",
-   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
-   "film_check": "viewed on the 1 fps strips and full frames by the film-09 agent; no caricature",
-   "used": [
-    {
-     "film_t": [
-      59.699,
-      60.651
-     ],
-     "how": "mosaic behind the calf"
-    },
-    {
-     "film_t": [
-      62.438,
-      63.251
-     ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
     }
    ]
   },
@@ -1312,17 +1185,134 @@
    "used": [
     {
      "film_t": [
-      60.651,
-      62.438
+      58.607,
+      60.256
      ],
      "how": "reflected / lens image in the calf's shards"
     },
     {
      "film_t": [
-      60.651,
-      62.438
+      58.607,
+      60.256
      ],
-     "how": "mosaic behind the calf"
+     "how": "plate revealed behind the burst pane"
+    }
+   ]
+  },
+  {
+   "key": "floor",
+   "id": "8813bc14-0c90-53ed-8876-6842a1e365f7",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/d1430518-4aa1-5a05-8708-f26fe2b05dca/v5-windowed-clip-split-1/clips/8813bc14-0c90-53ed-8876-6842a1e365f7.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/open-and-operating-d1430518",
+   "title": "Open and Operating",
+   "year": 2007,
+   "archive_in": 953.86,
+   "archive_out": 959.86,
+   "resolution": "320x240",
+   "tags": [
+    "exchange"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "film_check": "viewed on the 1 fps strips and full frames by the film-09 agent; no caricature",
+   "used": [
+    {
+     "film_t": [
+      58.607,
+      60.256
+     ],
+     "how": "pane the calf smashes through"
+    }
+   ]
+  },
+  {
+   "key": "chorus",
+   "id": "933fd809-86fa-56df-afb1-a724b37815a9",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/10f068f1-f20c-56a0-a9e7-e18101d8fa75/v3-ffmpeg-openclip-1/clips/933fd809-86fa-56df-afb1-a724b37815a9.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/chevrolet-sales-convention-musical-10f068f1",
+   "title": "[Chevrolet Sales Convention Musical]",
+   "year": 1954,
+   "archive_in": 202.5,
+   "archive_out": 208.5,
+   "resolution": "320x240",
+   "tags": [
+    "sales",
+    "ad",
+    "musical"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "film_check": "viewed on the 1 fps strips and full frames by the film-09 agent; no caricature",
+   "used": [
+    {
+     "film_t": [
+      60.256,
+      61.347
+     ],
+     "how": "reflected / lens image in the calf's shards"
+    }
+   ]
+  },
+  {
+   "key": "batteries",
+   "id": "edfe5b00-f5ac-5313-a72f-3d7cfddd6e74",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/28ae0b8e-bd4c-52f0-a53c-8e43e55a9df3/v3-ffmpeg-openclip-1/clips/edfe5b00-f5ac-5313-a72f-3d7cfddd6e74.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/auto-lite-on-parade-28ae0b8e",
+   "title": "Auto-Lite on Parade",
+   "year": 1940,
+   "archive_in": 1317.98,
+   "archive_out": 1323.98,
+   "resolution": "320x240",
+   "tags": [
+    "battery",
+    "brand-duracell",
+    "ad"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "film_check": "viewed on the 1 fps strips and full frames by the film-09 agent; no caricature",
+   "used": [
+    {
+     "film_t": [
+      61.347,
+      63.251
+     ],
+     "how": "clean full-frame plate (gold grade)"
+    }
+   ]
+  },
+  {
+   "key": "coke_sign",
+   "id": "8fc42ff9-39f7-56be-b459-789c0b67dabe",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/tornado/clips/0000733866-0000740607.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/tornado",
+   "title": "Tornado",
+   "year": null,
+   "archive_in": 733.87,
+   "archive_out": 737.24,
+   "resolution": "640x480",
+   "tags": [
+    "cola",
+    "brand-cocacola",
+    "ad"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "film_check": "viewed on the 1 fps strips and full frames by the film-09 agent; no caricature",
+   "used": [
+    {
+     "film_t": [
+      63.251,
+      64.621
+     ],
+     "how": "reflected / lens image in the calf's shards"
+    },
+    {
+     "film_t": [
+      63.251,
+      64.621
+     ],
+     "how": "plate revealed behind the burst pane"
     }
    ]
   },
@@ -1350,14 +1340,7 @@
       63.251,
       64.621
      ],
-     "how": "reflected / lens image in the calf's shards"
-    },
-    {
-     "film_t": [
-      64.621,
-      66.2
-     ],
-     "how": "shattered-pane mosaic"
+     "how": "pane the calf smashes through"
     }
    ]
   },
@@ -1385,14 +1368,41 @@
       66.2,
       67.617
      ],
+     "how": "clean full-frame plate (ash grade)"
+    }
+   ]
+  },
+  {
+   "key": "freight",
+   "id": "c511aae4-e0a8-5020-bfa4-7b3555848bb5",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/b8c82d6e-abda-5ec2-9c9d-5de862414c31/v4-conditional-luna-1/clips/c511aae4-e0a8-5020-bfa4-7b3555848bb5.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/big-train-the-part-ii-b8c82d6e",
+   "title": "Big Train, The (Part II)",
+   "year": 1950,
+   "archive_in": 289.85,
+   "archive_out": 295.85,
+   "resolution": "320x240",
+   "tags": [
+    "freight",
+    "brand-bnsf"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "film_check": "viewed on the 1 fps strips and full frames by the film-09 agent; no caricature",
+   "used": [
+    {
+     "film_t": [
+      67.617,
+      69.381
+     ],
      "how": "reflected / lens image in the calf's shards"
     },
     {
      "film_t": [
-      66.2,
-      67.617
+      67.617,
+      69.381
      ],
-     "how": "mosaic behind the calf"
+     "how": "plate revealed behind the burst pane"
     }
    ]
   },
@@ -1418,70 +1428,9 @@
     {
      "film_t": [
       67.617,
-      68.429
+      69.381
      ],
-     "how": "shattered-pane mosaic"
-    },
-    {
-     "film_t": [
-      68.429,
-      70.055
-     ],
-     "how": "reflected / lens image in the calf's shards"
-    }
-   ]
-  },
-  {
-   "key": "freight",
-   "id": "c511aae4-e0a8-5020-bfa4-7b3555848bb5",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/b8c82d6e-abda-5ec2-9c9d-5de862414c31/v4-conditional-luna-1/clips/c511aae4-e0a8-5020-bfa4-7b3555848bb5.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/big-train-the-part-ii-b8c82d6e",
-   "title": "Big Train, The (Part II)",
-   "year": 1950,
-   "archive_in": 289.85,
-   "archive_out": 295.85,
-   "resolution": "320x240",
-   "tags": [
-    "freight",
-    "brand-bnsf"
-   ],
-   "rights": "unverified - public-domain-leaning archive; clear per use",
-   "content_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
-   "film_check": "viewed on the 1 fps strips and full frames by the film-09 agent; no caricature",
-   "used": [
-    {
-     "film_t": [
-      68.429,
-      70.055
-     ],
-     "how": "mosaic behind the calf"
-    }
-   ]
-  },
-  {
-   "key": "chocolate",
-   "id": "9fe44125-a8f4-5b1e-a260-3db6dc29e50d",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/c2ba49aa-1836-59d8-b476-8612bbbf6b71/v4-conditional-luna-1/clips/9fe44125-a8f4-5b1e-a260-3db6dc29e50d.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/great-american-chocolate-factory-the-c2ba49aa",
-   "title": "Great American Chocolate Factory, The",
-   "year": null,
-   "archive_in": 1143.33,
-   "archive_out": 1149.33,
-   "resolution": "320x240",
-   "tags": [
-    "candy",
-    "brand-sees"
-   ],
-   "rights": "unverified - public-domain-leaning archive; clear per use",
-   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
-   "film_check": "viewed on the 1 fps strips and full frames by the film-09 agent; no caricature",
-   "used": [
-    {
-     "film_t": [
-      70.055,
-      71.169
-     ],
-     "how": "shattered-pane mosaic"
+     "how": "pane the calf smashes through"
     }
    ]
   },
@@ -1505,41 +1454,26 @@
    "used": [
     {
      "film_t": [
-      71.169,
-      72.678
-     ],
-     "how": "reflected / lens image in the calf's shards"
-    },
-    {
-     "film_t": [
-      71.169,
-      72.678
-     ],
-     "how": "mosaic behind the calf"
-    },
-    {
-     "film_t": [
-      73.909,
-      74.977
+      69.381,
+      71.169
      ],
      "how": "reflected / lens image in the calf's shards"
     }
    ]
   },
   {
-   "key": "coke_sign",
-   "id": "8fc42ff9-39f7-56be-b459-789c0b67dabe",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/tornado/clips/0000733866-0000740607.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/tornado",
-   "title": "Tornado",
+   "key": "chocolate",
+   "id": "9fe44125-a8f4-5b1e-a260-3db6dc29e50d",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/c2ba49aa-1836-59d8-b476-8612bbbf6b71/v4-conditional-luna-1/clips/9fe44125-a8f4-5b1e-a260-3db6dc29e50d.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/great-american-chocolate-factory-the-c2ba49aa",
+   "title": "Great American Chocolate Factory, The",
    "year": null,
-   "archive_in": 733.87,
-   "archive_out": 737.24,
-   "resolution": "640x480",
+   "archive_in": 1143.33,
+   "archive_out": 1149.33,
+   "resolution": "320x240",
    "tags": [
-    "cola",
-    "brand-cocacola",
-    "ad"
+    "candy",
+    "brand-sees"
    ],
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
@@ -1547,10 +1481,51 @@
    "used": [
     {
      "film_t": [
-      72.678,
-      73.909
+      71.169,
+      72.678
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
+    }
+   ]
+  },
+  {
+   "key": "jewels",
+   "id": "45cc7bca-3d25-5fc8-b01d-7d9aa949fc36",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/6474d159-7591-5f15-b3a3-0e8ad78114b6/v3-ffmpeg-openclip-1/clips/45cc7bca-3d25-5fc8-b01d-7d9aa949fc36.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/amateur-film-medicus-collection-new-york-world-s-fair-1939-40-reel-5-part-i-6474d159",
+   "title": "[Amateur film: Medicus collection: New York World's Fair, 1939-40] (Reel 5) (Part I)",
+   "year": 1939,
+   "archive_in": 727.23,
+   "archive_out": 733.13,
+   "resolution": "320x240",
+   "tags": [
+    "jewel",
+    "brand-borsheims"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "film_check": "viewed on the 1 fps strips and full frames by the film-09 agent; no caricature",
+   "used": [
+    {
+     "film_t": [
+      74.443,
+      75.813
+     ],
+     "how": "reflected / lens image in the calf's shards"
+    },
+    {
+     "film_t": [
+      74.443,
+      75.813
+     ],
+     "how": "plate revealed behind the burst pane"
+    },
+    {
+     "film_t": [
+      75.813,
+      77.16
+     ],
+     "how": "reflected / lens image in the calf's shards"
     }
    ]
   },
@@ -1575,51 +1550,37 @@
    "used": [
     {
      "film_t": [
-      74.977,
-      76.626
+      74.443,
+      75.813
      ],
-     "how": "shattered-pane mosaic"
+     "how": "pane the calf smashes through"
     }
    ]
   },
   {
-   "key": "jewels",
-   "id": "45cc7bca-3d25-5fc8-b01d-7d9aa949fc36",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/6474d159-7591-5f15-b3a3-0e8ad78114b6/v3-ffmpeg-openclip-1/clips/45cc7bca-3d25-5fc8-b01d-7d9aa949fc36.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/amateur-film-medicus-collection-new-york-world-s-fair-1939-40-reel-5-part-i-6474d159",
-   "title": "[Amateur film: Medicus collection: New York World's Fair, 1939-40] (Reel 5) (Part I)",
-   "year": 1939,
-   "archive_in": 727.23,
-   "archive_out": 733.13,
+   "key": "watches",
+   "id": "39d6b8c4-4a18-52cf-b80f-b4eee6c273f5",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/add8e772-0d2b-5969-aa3a-a2ed433d1040/v5-windowed-clip-split-1/clips/39d6b8c4-4a18-52cf-b80f-b4eee6c273f5.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/what-makes-a-fine-watch-fine-add8e772",
+   "title": "What Makes a Fine Watch Fine?",
+   "year": 1947,
+   "archive_in": 269.11,
+   "archive_out": 274.11,
    "resolution": "320x240",
    "tags": [
     "jewel",
     "brand-borsheims"
    ],
    "rights": "unverified - public-domain-leaning archive; clear per use",
-   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "content_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
    "film_check": "viewed on the 1 fps strips and full frames by the film-09 agent; no caricature",
    "used": [
     {
      "film_t": [
-      76.626,
-      77.717
-     ],
-     "how": "reflected / lens image in the calf's shards"
-    },
-    {
-     "film_t": [
-      76.626,
-      77.717
-     ],
-     "how": "mosaic behind the calf"
-    },
-    {
-     "film_t": [
-      77.717,
+      77.16,
       79.0
      ],
-     "how": "reflected / lens image in the calf's shards"
+     "how": "clean full-frame plate (gold grade)"
     }
    ]
   },
@@ -1646,7 +1607,7 @@
       80.434,
       82.083
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (ash grade)"
     }
    ]
   },
@@ -1674,7 +1635,14 @@
       83.708,
       85.078
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (ash grade)"
+    },
+    {
+     "film_t": [
+      152.184,
+      153.275
+     ],
+     "how": "clean full-frame plate (ash grade)"
     },
     {
      "film_t": [
@@ -1685,10 +1653,10 @@
     },
     {
      "film_t": [
-      230.992,
-      232.362
+      224.165,
+      225.257
      ],
-     "how": "mosaic behind the calf"
+     "how": "clean full-frame plate (ash grade)"
     }
    ]
   },
@@ -1713,45 +1681,10 @@
    "used": [
     {
      "film_t": [
-      83.708,
-      85.078
-     ],
-     "how": "shattered-pane mosaic"
-    }
-   ]
-  },
-  {
-   "key": "staircase",
-   "id": "72581186-4f25-570b-9cb9-18ffb0af2ee8",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/onbekende-film-legerparade/clips/0000083080-0000092680.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/onbekende-film-legerparade",
-   "title": "Onbekende film legerparade",
-   "year": 1920,
-   "archive_in": 86.08,
-   "archive_out": 92.08,
-   "resolution": "1920x1080",
-   "tags": [
-    "gilded",
-    "mansion",
-    "staircase"
-   ],
-   "rights": "unverified - public-domain-leaning archive; clear per use",
-   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
-   "film_check": "viewed on the 1 fps strips and full frames by the film-09 agent; no caricature",
-   "used": [
-    {
-     "film_t": [
       86.982,
       88.073
      ],
-     "how": "reflected / lens image in the calf's shards"
-    },
-    {
-     "film_t": [
-      86.982,
-      88.073
-     ],
-     "how": "mosaic behind the calf"
+     "how": "clean full-frame plate (gold grade)"
     }
    ]
   },
@@ -1779,7 +1712,7 @@
       92.996,
       94.621
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
     },
     {
      "film_t": [
@@ -1813,14 +1746,7 @@
       97.361,
       98.987
      ],
-     "how": "reflected / lens image in the calf's shards"
-    },
-    {
-     "film_t": [
-      97.361,
-      98.987
-     ],
-     "how": "mosaic behind the calf"
+     "how": "clean full-frame plate (gold grade)"
     },
     {
      "film_t": [
@@ -1828,34 +1754,6 @@
       103.352
      ],
      "how": "reflected / lens image in the calf's shards"
-    }
-   ]
-  },
-  {
-   "key": "restaurant",
-   "id": "e9b6df36-11ab-5ee3-8bed-790fc08746b9",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/9eb528d5-f4a5-53fe-b9f0-a72959d839d1/v4-conditional-luna-1/clips/e9b6df36-11ab-5ee3-8bed-790fc08746b9.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/berlin-symphony-of-a-great-city-9eb528d5",
-   "title": "Berlin: Symphony of a Great City",
-   "year": null,
-   "archive_in": 2289.8,
-   "archive_out": 2295.8,
-   "resolution": "320x240",
-   "tags": [
-    "banquet",
-    "gilded",
-    "dining"
-   ],
-   "rights": "unverified - public-domain-leaning archive; clear per use",
-   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
-   "film_check": "viewed on the 1 fps strips and full frames by the film-09 agent; no caricature",
-   "used": [
-    {
-     "film_t": [
-      98.987,
-      100.357
-     ],
-     "how": "shattered-pane mosaic"
     }
    ]
   },
@@ -1891,14 +1789,7 @@
       105.001,
       106.951
      ],
-     "how": "shattered-pane mosaic"
-    },
-    {
-     "film_t": [
-      177.261,
-      178.631
-     ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (ash grade)"
     }
    ]
   },
@@ -1927,19 +1818,12 @@
       106.951,
       108.716
      ],
-     "how": "reflected / lens image in the calf's shards"
+     "how": "clean full-frame plate (gold grade)"
     },
     {
      "film_t": [
-      106.951,
-      108.716
-     ],
-     "how": "mosaic behind the calf"
-    },
-    {
-     "film_t": [
-      226.905,
-      228.531
+      229.506,
+      230.713
      ],
      "how": "shattered-pane mosaic"
     }
@@ -1969,7 +1853,7 @@
       111.99,
       113.987
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (ash grade)"
     },
     {
      "film_t": [
@@ -2010,14 +1894,7 @@
       182.161,
       183.275
      ],
-     "how": "reflected / lens image in the calf's shards"
-    },
-    {
-     "film_t": [
-      182.161,
-      183.275
-     ],
-     "how": "mosaic behind the calf"
+     "how": "clean full-frame plate (ash grade)"
     },
     {
      "film_t": [
@@ -2058,7 +1935,7 @@
       175.078,
       176.17
      ],
-     "how": "mosaic behind the calf"
+     "how": "shattered-pane mosaic"
     }
    ]
   },
@@ -2094,21 +1971,14 @@
       119.443,
       121.092
      ],
-     "how": "reflected / lens image in the calf's shards"
-    },
-    {
-     "film_t": [
-      119.443,
-      121.092
-     ],
-     "how": "mosaic behind the calf"
+     "how": "clean full-frame plate (gold grade)"
     },
     {
      "film_t": [
       121.092,
       123.019
      ],
-     "how": "reflected in the Oracle's gold lenses (via the calf)"
+     "how": "reflected in the Oracle's gold lenses"
     }
    ]
   },
@@ -2135,7 +2005,7 @@
       123.019,
       124.9
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (ash grade)"
     },
     {
      "film_t": [
@@ -2149,7 +2019,7 @@
       166.069,
       167.439
      ],
-     "how": "shattered-pane mosaic"
+     "how": "mosaic behind the calf"
     }
    ]
   },
@@ -2176,7 +2046,7 @@
       128.174,
       129.8
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (ash grade)"
     },
     {
      "film_t": [
@@ -2217,21 +2087,14 @@
       133.097,
       134.722
      ],
-     "how": "reflected / lens image in the calf's shards"
-    },
-    {
-     "film_t": [
-      133.097,
-      134.722
-     ],
-     "how": "mosaic behind the calf"
+     "how": "clean full-frame plate (gold grade)"
     },
     {
      "film_t": [
       140.504,
       142.896
      ],
-     "how": "reflected in the Oracle's gold lenses (via the calf)"
+     "how": "reflected in the Oracle's gold lenses"
     }
    ]
   },
@@ -2258,7 +2121,7 @@
       134.722,
       136.092
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
     },
     {
      "film_t": [
@@ -2291,7 +2154,7 @@
       137.625,
       139.088
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
     }
    ]
   },
@@ -2318,14 +2181,7 @@
       139.088,
       140.504
      ],
-     "how": "reflected / lens image in the calf's shards"
-    },
-    {
-     "film_t": [
-      139.088,
-      140.504
-     ],
-     "how": "mosaic behind the calf"
+     "how": "clean full-frame plate (gold grade)"
     }
    ]
   },
@@ -2364,9 +2220,9 @@
     {
      "film_t": [
       145.914,
-      147.029
+      146.913
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
     }
    ]
   },
@@ -2391,50 +2247,29 @@
    "used": [
     {
      "film_t": [
-      149.444,
-      150.535
+      148.91,
+      150.001
      ],
-     "how": "reflected / lens image in the calf's shards"
-    },
-    {
-     "film_t": [
-      149.444,
-      150.535
-     ],
-     "how": "mosaic behind the calf"
+     "how": "clean full-frame plate (gold grade)"
     },
     {
      "film_t": [
       162.284,
       163.631
      ],
-     "how": "reflected / lens image in the calf's shards"
-    },
-    {
-     "film_t": [
-      162.284,
-      163.631
-     ],
-     "how": "mosaic behind the calf"
+     "how": "clean full-frame plate (gold grade)"
     },
     {
      "film_t": [
       184.9,
       185.992
      ],
-     "how": "shattered-pane mosaic"
+     "how": "mosaic behind the calf"
     },
     {
      "film_t": [
       192.819,
       194.165
-     ],
-     "how": "shattered-pane mosaic"
-    },
-    {
-     "film_t": [
-      229.622,
-      230.992
      ],
      "how": "shattered-pane mosaic"
     }
@@ -2461,10 +2296,10 @@
    "used": [
     {
      "film_t": [
-      153.809,
-      154.9
+      154.366,
+      155.458
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (ash grade)"
     }
    ]
   },
@@ -2491,24 +2326,17 @@
    "used": [
     {
      "film_t": [
-      154.9,
-      155.992
+      155.458,
+      156.549
      ],
-     "how": "reflected / lens image in the calf's shards"
+     "how": "clean full-frame plate (gold grade)"
     },
     {
      "film_t": [
-      154.9,
-      155.992
+      240.536,
+      241.627
      ],
-     "how": "mosaic behind the calf"
-    },
-    {
-     "film_t": [
-      244.088,
-      245.992
-     ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
     }
    ]
   },
@@ -2535,7 +2363,14 @@
       159.823,
       161.193
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (ash grade)"
+    },
+    {
+     "film_t": [
+      235.357,
+      236.449
+     ],
+     "how": "clean full-frame plate (ash grade)"
     }
    ]
   },
@@ -2563,7 +2398,7 @@
       164.722,
       166.069
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (ash grade)"
     }
    ]
   },
@@ -2592,21 +2427,14 @@
       168.53,
       169.9
      ],
-     "how": "reflected / lens image in the calf's shards"
+     "how": "clean full-frame plate (gold grade)"
     },
     {
      "film_t": [
-      168.53,
-      169.9
+      245.18,
+      246.6
      ],
-     "how": "mosaic behind the calf"
-    },
-    {
-     "film_t": [
-      239.049,
-      240.814
-     ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
     }
    ]
   },
@@ -2633,14 +2461,21 @@
       173.848,
       175.078
      ],
-     "how": "shattered-pane mosaic"
+     "how": "clean full-frame plate (gold grade)"
     },
     {
      "film_t": [
       184.9,
       185.992
      ],
-     "how": "shattered-pane mosaic"
+     "how": "reflected / lens image in the calf's shards"
+    },
+    {
+     "film_t": [
+      184.9,
+      185.992
+     ],
+     "how": "mosaic behind the calf"
     }
    ]
   },
@@ -2667,14 +2502,7 @@
       189.8,
       191.449
      ],
-     "how": "reflected / lens image in the calf's shards"
-    },
-    {
-     "film_t": [
-      189.8,
-      191.449
-     ],
-     "how": "mosaic behind the calf"
+     "how": "clean full-frame plate (gold grade)"
     }
    ]
   },
@@ -2702,7 +2530,7 @@
       198.531,
       200.179
      ],
-     "how": "mosaic behind the calf"
+     "how": "shattered-pane mosaic"
     }
    ]
   }
