@@ -203,7 +203,7 @@ def partial(polys, f):
         if tot <= 0: break
         if tot >= l: out.append(p); tot -= l; continue
         seg = np.linalg.norm(np.diff(p, axis=0), axis=1); c = np.r_[0, np.cumsum(seg)]
-        j = np.searchsorted(c, tot); a = (tot - c[j - 1]) / max(seg[j - 1], 1e-6)
+        j = int(np.clip(np.searchsorted(c, tot), 1, len(seg))); a = (tot - c[j - 1]) / max(seg[j - 1], 1e-6)
         out.append(np.vstack([p[:j], p[j - 1] + (p[j] - p[j - 1]) * a])); break
     return out, (out[-1][-1] if out else None)
 
@@ -831,10 +831,10 @@ RAW = [
  (129.67, 'cast', dict(f='frog', h0=.30, h1=.48)),
  (130.76, *A_('3f52e211', G_, z=(1.2, 1.5))),
  (131.80, *A_('7d284657', G_, z=(1.2, 1.4))),
- (132.70, *A_('ffa9938b', G_, z=(1.1, 1.3))),
+ (132.70, *A_('2b7dc36c', S_, z=(1.1, 1.3))),            # kettle boiling over (sharp; replaces the fog)
  (133.57, 'cast', dict(f='stroke_lid')),
  (135.59, *A_('704b05e2', S_, z=(1.2, 1.45))),
- (136.50, *A_('2b7dc36c', S_, z=(1.15, 1.35))),
+ (136.50, *A_('704b05e2', S_, z=(1.6, 1.8), off=3.0)),     # punch-in on the burner
  (137.32, *A_('32d6cbbc', S_, z=(1.1, 1.3))),
  (138.50, *A_('2afc78a1', S_, z=(1.2, 1.4), off=6.0)),
  (139.60, *A_('8fa2b113', S_, z=(1.1, 1.3))),

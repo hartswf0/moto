@@ -33,7 +33,7 @@ cv2.setNumThreads(1)
 W, H, FPS = 1280, 720, 24
 DUR = 256.302
 MASTER = os.path.join(ROOT, '.masters', '09.ogg')
-VERSION = 'v3'
+VERSION = 'v4'
 for d in ('cache', 'chunks', 'stills'):
     os.makedirs(os.path.join(OUT, d), exist_ok=True)
 
@@ -113,7 +113,7 @@ SRC = {
     'ingot_racks': ('47af3fa7', 0.0, 5.0), 'conveyor': ('f221f77a', 0.0, 6.0), 'shovel': ('c20c3729', 0.0, 4.9),
     'counting': ('43c87583', 0.0, 6.0), 'safe': ('1dccd3c3', 0.0, 7.0), 'hatch': ('4c951b23', 2.0, 6.0),
     'staircase': ('72581186', 3.0, 6.0), 'banquet_table': ('8ffeee5d', 2.0, 6.0), 'banquet_hall': ('32d6cbbc', 2.0, 6.0),
-    'restaurant': ('e9b6df36', 8.0, 6.0), 'nyse': ('f036a407', 2.0, 6.0), 'floor': ('8813bc14', 2.0, 6.0),
+    'restaurant': ('e9b6df36', 8.0, 6.0), 'nyse': ('f036a407', 2.0, 6.0), 'amex': ('f036a407', 3.7, 1.5), 'floor': ('8813bc14', 2.0, 6.0),
     'brokerage': ('9af58e95', 2.0, 6.0), 'ticker': ('8287cff3', 0.0, 2.6), 'digits': ('221ee09a', 0.0, 6.0),
     'yacht': ('325aa49a', 1.0, 5.0), 'limo': ('99084d6e', 2.0, 6.0), 'jet': ('577575d3', 3.0, 5.0),
     'liner': ('919c8ebd', 0.0, 2.8), 'watches': ('39d6b8c4', 2.0, 5.0), 'jewels': ('45cc7bca', 0.0, 5.9),
@@ -266,8 +266,8 @@ def mosaic(t, sp, u, ts):
         sel = (which[lab] == k)
         out[sel] = im[sel]
     # pane brightness + a specular sweep (each pane tilted differently; the sweep runs on onsets)
-    gain = 0.6 + 0.55 * rnd[:, 6]
-    gain = np.where(rnd[:, 5] < sp.get('dark', 0.14), 0.18, gain)          # black-glass panes: only a glint
+    gain = 0.82 + 0.35 * rnd[:, 6]
+    gain = np.where(rnd[:, 5] < sp.get('dark', 0.08), 0.3, gain)          # black-glass panes: only a glint
     pos = (t * 0.35 + rnd[:, 7]) % 1.0
     band = np.exp(-(((XX + YY * 0.6) / (W + H * 0.6) - pos[lab]) / 0.06) ** 2) * (0.25 + 0.9 * accent(t, 0.2))
     out = out * gain[lab][..., None] + band[..., None] * np.array([1.0, 0.85, 0.55], np.float32) * 0.35
@@ -275,12 +275,115 @@ def mosaic(t, sp, u, ts):
         a, b = sp['crack']
         arr = a + (b - a) * rnd[:, 1]
         arr = np.array([snap(x, 0.2) for x in arr])
+        arr = np.maximum(arr, t - ts); arr[np.argmin(arr)] = t - ts - 1.0     # one pane is there at the cut
         vis = np.clip((t - arr) / 0.12, 0, 1)
         out *= vis[lab][..., None]
         out += (1 - vis[lab][..., None]) * 0.02
-    out[Lo['e']] *= 0.04
-    out[Lo['bev']] = out[Lo['bev']] * 1.25 + np.array([0.06, 0.035, 0.01], np.float32)
+    out[Lo['e']] *= 0.12
+    out[Lo['bev']] = out[Lo['bev']] * 1.2 + np.array([0.03, 0.018, 0.005], np.float32) * (out[Lo['bev']].mean(1, keepdims=True) > 0.05)
     return out
+
+
+# =============================================================================================== clean plates (v4 repair)
+# Money and workers are no longer buried under the pane mosaic: full frame, sharpened, one thin crack at most.
+# Money in bright gold; workers in ASH (black -> umber -> bone: the same palette with the gold drained out),
+# so a cut from bullion to clerks reads as a hard contrast.
+ASH_X = np.array([0.0, 0.12, 0.4, 0.7, 1.0])
+ASH_C = np.array([[0.0, 0.0, 0.0], [0.03, 0.02, 0.012], [0.22, 0.16, 0.10], [0.55, 0.46, 0.34], [0.93, 0.88, 0.78]], np.float32)
+ASH_LUT = np.stack([np.interp(np.linspace(0, 1, 256), ASH_X, ASH_C[:, c]) for c in range(3)], 1).astype(np.float32)
+
+
+def ash(img, contrast=1.25):
+    f = img.astype(np.float32) / 255.0 if img.dtype == np.uint8 else img
+    l = f @ np.array([0.3, 0.59, 0.11], np.float32)
+    lo, hi = np.percentile(l[::4, ::4], (2, 98))
+    l = np.clip((np.clip((l - lo) / max(0.12, hi - lo), 0, 1) - 0.5) * contrast + 0.5, 0, 1)
+    return ASH_LUT[(l * 255).astype(np.uint8)]
+
+
+def cover(fr, zoom=1.0, pan=(0.0, 0.0), rot=0.0):
+    """scale a source frame to cover 1280x720 (zoom >= 1 pushes in), pan in fractions of the overflow."""
+    sh, sw = fr.shape[:2]
+    s = max(W / sw, H / sh) * zoom
+    ang = math.degrees(rot)
+    M = cv2.getRotationMatrix2D((sw / 2, sh / 2), ang, s)
+    M[0, 2] += W / 2 - sw / 2 + pan[0] * max(0.0, sw * s - W) / 2
+    M[1, 2] += H / 2 - sh / 2 + pan[1] * max(0.0, sh * s - H) / 2
+    return cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+
+
+def sharpen(img, k=0.8, sig=1.6):
+    return np.clip(img + k * (img - cv2.GaussianBlur(img, (0, 0), sig)), 0, None)
+
+
+def plate_img(key, ct, tone='gold', zoom=1.0, pan=(0, 0), keep=0.3, lift=0.04, rot=0.0):
+    fr = sframe(key, ct)
+    big = cover(fr, zoom, pan, rot)
+    if tone == 'ash':
+        g = ash(big)
+    else:   # deeper gold than the mosaic grade: mids sink to amber, only the real highlights go pale
+        g = gold(big, keep, 1.38, lift=lift - 0.05, auto=True)
+        g = g * np.array([1.0, 0.93, 0.8], np.float32)
+    return sharpen(g, 0.7)
+
+
+def plate(t, sp, u, ts):
+    """sp: src (key), tone gold|ash, push, pan ((x0,y0),(x1,y1)), crack (n thin glass cracks), keep, lift."""
+    pan0, pan1 = sp.get('pan', ((0, 0), (0, 0)))
+    zoom = sp.get('zoom', 1.04) * (1 + sp.get('push', 0.07) * ease(u)) + 0.02 * accent(t, 0.12)
+    img = plate_img(sp['src'], sp.get('ct', 0.0) + ts * sp.get('sp', 1.0), sp.get('tone', 'gold'), zoom,
+                    lerp(pan0, pan1, ease(u)), sp.get('keep', 0.3), sp.get('lift', 0.04), sp.get('rot', 0.0) * (u - 0.5))
+    nc = sp.get('crack', 0)
+    if nc:   # a few thin cracks of the glass the idol is made of: hairlines, never a mosaic
+        Lo = layout(nc, sp.get('seed', 1) + 500)
+        e = Lo['e'].astype(np.float32)
+        img = img * (1 - 0.55 * e[..., None]) + e[..., None] * np.array([1.0, 0.8, 0.45], np.float32) * (0.10 + 0.5 * accent(t, 0.15))
+    # one soft specular sweep on the onsets
+    band = np.exp(-(((XX + YY * 0.6) / (W + H * 0.6) - (t * 0.3) % 1.4 + 0.2) / 0.08) ** 2) * accent(t, 0.25) * 0.25
+    return img + band[..., None] * np.array([1.0, 0.85, 0.55], np.float32)
+
+
+def smash_bg(t, sp, u, ts):
+    """plate A cracks and bursts (panes fly toward the camera and fall) on a measured onset, revealing plate B."""
+    t0 = t - ts
+    tb = sp.get('_tb')
+    a = dict(src=sp['a'], tone=sp.get('tone_a', 'gold'), push=0.05, keep=0.35, ct=sp.get('ct', 0.0))
+    b = dict(src=sp['b'], tone=sp.get('tone_b', 'gold'), push=0.08, keep=0.35, ct=sp.get('ct', 0.0))
+    if t < tb:
+        img = plate(t, a, u, ts)
+        Lo = layout(sp.get('n', 22), sp.get('seed', 3))
+        k = np.clip((t - (tb - 0.45)) / 0.45, 0, 1)
+        if k > 0:
+            e = Lo['e'].astype(np.float32) * (Lo['rnd'][Lo['lab'], 0] < k)
+            img = img * (1 - 0.7 * e[..., None]) + e[..., None] * np.array([1.0, 0.85, 0.5], np.float32) * 0.6
+        return img
+    img = plate(t, b, u, ts)
+    A = plate(tb, a, (tb - t0) / max(1e-3, sp['_te'] - t0), tb - t0)
+    Lo = layout(sp.get('n', 22), sp.get('seed', 3))
+    lab, rnd = Lo['lab'], Lo['rnd']
+    age = t - tb
+    cx0, cy0 = sp.get('burst', (W * 0.5, H * 0.55))
+    for i in range(Lo['n']):
+        ys, xs = np.nonzero(lab[::4, ::4] == i)
+        if len(xs) == 0: continue
+        x0, x1, y0, y1 = xs.min() * 4, min(W, xs.max() * 4 + 4), ys.min() * 4, min(H, ys.max() * 4 + 4)
+        fade = np.clip(1 - age / (0.5 + 0.6 * rnd[i, 2]), 0, 1)
+        if fade <= 0: continue
+        cx, cy = Lo['cx'][i], Lo['cy'][i]
+        sc = 1 + age * (1.0 + 1.6 * rnd[i, 3])
+        vx, vy = (cx - cx0) * (1.4 + rnd[i, 4]), (cy - cy0) * (1.4 + rnd[i, 4]) - 200
+        dx, dy = vx * age, vy * age + 1400 * age * age
+        ang = (rnd[i, 5] - 0.5) * 300 * age
+        crop = A[y0:y1, x0:x1]
+        m = (lab[y0:y1, x0:x1] == i).astype(np.float32)
+        M = cv2.getRotationMatrix2D((float(cx - x0), float(cy - y0)), ang, sc)
+        M[0, 2] += x0 + dx; M[1, 2] += y0 + dy
+        pc = cv2.warpAffine(crop, M, (W, H), borderMode=cv2.BORDER_CONSTANT)
+        pm = (cv2.warpAffine(m, M, (W, H), borderMode=cv2.BORDER_CONSTANT) * np.float32(fade))[..., None]
+        edge = np.clip(cv2.Laplacian(pm[..., 0], cv2.CV_32F), 0, 1)[..., None]
+        img = img * (1 - pm) + (pc * 1.15 + 0.06) * pm + edge * np.array([1.0, 0.85, 0.5], np.float32) * 0.8 * fade
+    flash = np.exp(-age / 0.12) * 0.5
+    return img * (1 + flash)
 
 
 TAU_ = 2 * math.pi
@@ -300,6 +403,75 @@ LEAVE = np.full(NS, 1e9)
 _ord_leave = np.argsort(-(MODEL.rest_cen[:, 1] + 0.4 * MODEL.rnd[:, 1]))
 for r, i in enumerate(_ord_leave):
     LEAVE[i] = _dep_on[int(r / NS * len(_dep_on))]
+
+
+# v4: the RECKONING hero -- per onset a batch of shards peels off and falls INTO A DRAIN in the floor under the idol;
+# top first, so the bodiless legs stand last.
+DRAIN = np.array([0.15, -0.6, 0.35])          # local target (below the floor: they go through the drain mouth)
+DRAIN_MOUTH = np.array([0.15, 0.0, 0.35])
+_fall_on = [t for t, s in zip(ON_T, ON_S) if 234.0 <= t <= 251.5 and s >= 0.40]
+FALL = np.full(NS, 1e9)
+for r, i in enumerate(_ord_leave):
+    FALL[i] = _fall_on[int(r / NS * len(_fall_on))]
+FALL_T = 0.75 + 0.5 * MODEL.rnd[:, 2]
+
+
+def fall_state(t):
+    a = t - FALL
+    act = a > 0
+    off = np.zeros((NS, 3)); spin = np.zeros(NS); hide = np.zeros(NS, bool)
+    if not act.any(): return off, spin, hide
+    c = MODEL.rest_cen
+    peel = MODEL.dirs * 0.22 * np.clip(a / 0.2, 0, 1)[:, None] + np.array([0, 0.12, 0]) * np.clip(a / 0.2, 0, 1)[:, None]
+    f = np.clip((a - 0.15) / FALL_T, 0, 1)
+    f2 = f * f
+    sw = 0.25 * (1 - f) * f * 4
+    swirl = np.stack([np.cos(a * 9 + MODEL.rnd[:, 0] * 6), np.zeros(NS), np.sin(a * 9 + MODEL.rnd[:, 0] * 6)], 1) * sw[:, None]
+    pos = (c + peel) * (1 - f2[:, None]) + DRAIN * f2[:, None] + swirl
+    off = np.where(act[:, None], pos - c, 0.0)
+    spin = np.where(act, a * (4 + 6 * MODEL.rnd[:, 3]), 0.0)
+    hide = act & ((pos[:, 1] < -0.02) | (f >= 1))
+    return off, spin, hide
+
+
+def project(cam, P, fl):
+    Rm, eye = cam
+    Vc = (np.atleast_2d(P) - eye) @ Rm.T
+    z = np.maximum(Vc[:, 2], 1e-3)
+    return np.stack([W / 2 + fl * H * Vc[:, 0] / z, H / 2 - fl * H * Vc[:, 1] / z], 1), Vc[:, 2]
+
+
+def draw_drain(img, cam, fl, centre, t, r=0.38, glow=1.0):
+    th = np.linspace(0, 2 * math.pi, 96)
+    ring = np.stack([centre[0] + r * np.cos(th), np.zeros_like(th), centre[2] + r * np.sin(th)], 1)
+    p, z = project(cam, ring, fl)
+    if (z <= 0.05).any(): return img
+    m = np.zeros((H, W), np.uint8)
+    cv2.fillPoly(m, [np.round(p * 4).astype(np.int32)], 255, lineType=cv2.LINE_AA, shift=2)
+    mf = m.astype(np.float32)[..., None] / 255
+    rim = np.zeros((H, W), np.uint8)
+    cv2.polylines(rim, [np.round(p * 4).astype(np.int32)], True, 255, 2, lineType=cv2.LINE_AA, shift=2)
+    rimf = cv2.GaussianBlur(rim.astype(np.float32) / 255, (0, 0), 1.2)[..., None]
+    # the grate: spokes turning slowly, catching the light
+    sp_ = np.zeros((H, W), np.uint8)
+    c0, _ = project(cam, centre, fl)
+    for k in range(8):
+        a = t * 0.6 + k * math.pi / 4
+        q, _ = project(cam, np.array([centre[0] + 0.85 * r * math.cos(a), 0, centre[2] + 0.85 * r * math.sin(a)]), fl)
+        cv2.line(sp_, tuple(np.round(c0[0] * 4).astype(int)), tuple(np.round(q[0] * 4).astype(int)), 255, 1, cv2.LINE_AA, shift=2)
+    spf = sp_.astype(np.float32)[..., None] / 255
+    (ex, ey), (ea, eb), eang = cv2.fitEllipse(p.astype(np.float32))
+    ca, sa = math.cos(math.radians(eang)), math.sin(math.radians(eang))
+    dx, dy = XX - ex, YY - ey
+    xr = (dx * ca + dy * sa) / (ea / 2 + 1e-3); yr = (-dx * sa + dy * ca) / (eb / 2 + 1e-3)
+    rr = np.sqrt(xr * xr + yr * yr); th_ = np.arctan2(yr, xr)
+    swirl = (0.5 + 0.5 * np.cos(3 * th_ + 9 * rr - t * 5.0)) ** 2
+    molten = (np.clip(1 - rr, 0, 1) ** 1.2 * (0.35 + 0.65 * swirl))[..., None] * np.array([1.0, 0.55, 0.12], np.float32) * 1.3
+    img = img * (1 - mf * 0.97) + mf * (molten * glow + spf * np.array([0.25, 0.14, 0.04], np.float32))
+    # its light spills on the glossy floor around the mouth
+    halo = np.exp(-np.clip(rr - 1, 0, None) / 0.5) * (rr > 1)
+    img = img + halo[..., None] * np.array([0.35, 0.16, 0.03], np.float32) * glow
+    return img + rimf * np.array([1.0, 0.7, 0.3], np.float32) * 0.9 * glow
 
 
 def present_at(t):
@@ -407,13 +579,17 @@ def calf_scene(t, sp, u, ts):
                                          dict(pose, walk=phase + r.uniform(0, 1)), heat=heat, flash=flash))
                 k += 1
     else:
+        off = spin = hide = None
+        if sp.get('fall'):
+            off, spin, hide = fall_state(t)
+            if sp.get('fall') == 'gone': hide = np.ones(NS, bool)
         insts.append(C3.Instance(base, head, sp.get('scale', 1.0), pose, explode=explode, present=present,
-                                 heat=heat, flash=flash))
+                                 heat=heat, flash=flash, offset=off, spin=spin, hide=hide))
     # environment (what the shards reflect)
     env = None
     if sp.get('env'):
         e = sframe(sp['env'], sp.get('env_ct', 0.0) + ts)
-        env = cv2.resize(gold(e, 0.3, auto=True), (320, 180))
+        env = cv2.resize(sharpen(gold(e, sp.get('env_keep', 0.3), auto=True), 0.6), sp.get('env_res', (320, 180)))
     houses = HOUSES if sp.get('houses') else ()
     L = sp.get('light', (0.4, -0.8, 0.6))
     rgb, a, _ = C3.render(MODEL, insts, cam, W, H, env=env, light=L, f=fl, houses=houses,
@@ -423,6 +599,10 @@ def calf_scene(t, sp, u, ts):
     bgk = sp.get('bg', 'void')
     if bgk == 'mosaic':
         bg = mosaic(t, sp['bgsp'], u, ts) * sp.get('bg_gain', 0.4)
+    elif bgk == 'plate':
+        bg = plate(t, sp['bgsp'], u, ts) * sp.get('bg_gain', 0.8)
+    elif bgk == 'smash':
+        bg = smash_bg(t, dict(sp['bgsp'], _tb=sp['_tb'], _te=sp['te']), u, ts) * sp.get('bg_gain', 0.9)
     elif bgk == 'fire':
         bg = mosaic(t, dict(src=sp.get('bgsrc', 'gold_pour'), n=9, seed=4, refr=24, keep=0.4), u, ts)
         bg = cv2.GaussianBlur(bg, (0, 0), 3) * sp.get('bg_gain', 0.45)
@@ -432,7 +612,9 @@ def calf_scene(t, sp, u, ts):
     hz = sp.get('floor', 0.62)
     glow = np.exp(-((YY - H * hz) / (H * 0.22)) ** 2)[..., None] * np.array([0.10, 0.04, 0.008], np.float32)
     bg = bg + glow * sp.get('glow', 1.0)
-    if sp.get('reflect', True) and bgk != 'mosaic':
+    if sp.get('drain'):
+        bg = draw_drain(bg, cam, fl, base + DRAIN_MOUTH, t, glow=sp.get('drain_glow', 1.0))
+    if sp.get('reflect', True) and bgk not in ('mosaic', 'plate', 'smash'):
         fr, fa = C3.floor_reflection(MODEL, insts, cam, W, H, env=env, light=L, f=fl, houses=houses)
         bg = bg * (1 - 0.6 * fa[..., None]) + fr * 0.33
     if sp.get('embers', 0):
@@ -497,38 +679,89 @@ def lens_content(t, kind, env, u, ts):
     return calf_thumb(t, 0.9 + 0.5 * math.sin(t * 0.7), 5.4, 0.25, env)
 
 
+# ----------------------------------------------------------------------------------------------- the Oracle, staged (v4)
+LENS_GOLD = np.array([0.62, 0.36, 0.06], np.float32)
+STAGES = {
+    # push: the one push-in (bridge, 51 s): from below, into the lenses
+    'push': dict(low=1.0, yaw=(0.3, 0.12), roll=0.05, brow=22, lean=0.0, view=((1.0, 0.0, 0.42), (1.75, 0.0, 0.30)), key=0.22,
+                 keystone=0.08),
+    # worm: a true worm's-eye -- chin and the underside of the glasses fill the top of the frame, the body a wall below
+    'worm': dict(low=1.0, yaw=(0.22, 0.32), roll=0.12, brow=30, lean=0.3, view=((1.55, 0.0, 0.1), (1.68, 0.02, 0.08)), key=0.08,
+                 keystone=0.45),
+    # under: hard underlight, the face mostly black: only the grin, the chin and the lens glint read
+    'under': dict(low=0.8, yaw=(0.38, 0.30), roll=-0.08, brow=26, lean=0.2, view=((1.25, 0.06, 0.2), (1.35, 0.06, 0.18)), key=0.03,
+                  keystone=0.12),
+    # tilt: 3/4, head tilted, one eyebrow cocked, leaning in from the edge of frame
+    'tilt': dict(low=0.6, yaw=(0.45, 0.42), roll=0.22, brow=38, lean=0.45, view=((1.2, 0.13, 0.26), (1.3, 0.11, 0.24)), key=0.12,
+                 keystone=0.1),
+}
+
+
+def oracle_shot(t, sp, u, ts):
+    st = dict(STAGES[sp.get('stage', 'worm')]); st.update(sp.get('over', {}))
+    side = sp.get('side', 1)
+    acc = accent(t, 0.22)
+    fl = min(1.0, 1.4 * acc)
+    yawv = side * lerp(*st['yaw'], ease(u))
+    parts = CA.oracle(t, 'watch', lens='gold', menace=1.0, low=st['low'], brow_up=st['brow'], yaw=yawv, roll=side * st['roll'],
+                      flare=0.0, lean=st['lean'])
+    # view: (scale, x shift as a fraction of W, y so that the lens line sits at that fraction of H)
+    (s0, x0, y0), (s1, x1, y1) = st['view']
+    ue = ease(u) if sp.get('stage') == 'push' else u
+    sc_, xs_, ys_ = lerp(s0, s1, ue), side * lerp(x0, x1, ue), lerp(y0, y1, ue)
+    sc = sc_ * H / 720 * 0.85
+    view = (sc, W * (0.5 + xs_) - sc * 590, H * ys_ - sc * 470)
+    cv = _cv(np.zeros((H, W, 3), np.float32))
+    CA.render(cv, parts, 'cutout', view, t=t)
+    base = gold(np.clip(cv.rgb, 0, 1) * 0.8, 0.04, 1.35)
+    lms = lens_masks(parts, view)
+    # hard underlight: a pool from below on the chin and the grin; everything above the mouth drops to black
+    mo = [p for p in parts if p.name in ('mouth', 'chin')]
+    pts = np.concatenate([np.concatenate([np.asarray(q).reshape(-1, 2) for q in CA._px(p.geom, view)]) for p in mo])
+    mx, my = pts[:, 0].mean(), pts[:, 1].max()
+    rad = 0.55 * sc * 260
+    d = YY - my
+    band = np.where(d < 0, np.exp(-(d / (0.9 * rad)) ** 2), np.exp(-(d / (1.6 * rad)) ** 2))
+    light = st['key'] + 1.05 * band * np.exp(-((XX - mx) / (rad * 1.6)) ** 2)
+    img = base * light[..., None]
+    # rim of cold gold along the jaw/ear edge (the calf's light from the side)
+    alpha = np.clip(cv.rgb.max(2) * 4, 0, 1)
+    rim = np.clip(alpha - np.roll(alpha, -side * 7, axis=1), 0, 1)
+    img += cv2.GaussianBlur(rim, (0, 0), 1.5)[..., None] * np.array([1.0, 0.62, 0.2], np.float32) * 0.45
+    if lms:   # opaque GOLD lenses: a gold mirror holding the scene; they blow to white on the downbeat
+        th = lens_content(t, sp.get('lens', 'calf'), sp.get('env', 'gold_pour'), u, ts)
+        white = float(np.clip(acc * sp.get('flare_k', 1.0) * 1.5 - 0.35, 0, 1))
+        for lm in lms:
+            ys, xs = np.nonzero(lm > 0.5)
+            if len(xs) == 0: continue
+            lx0, lx1, ly0, ly1 = xs.min(), xs.max(), ys.min(), ys.max()
+            k = (lx1 - lx0) / (W * 0.55)
+            M = np.float32([[k, 0, (lx0 + lx1) / 2 - k * W / 2], [0, k, (ly0 + ly1) / 2 - k * H / 2 + 0.05 * (ly1 - ly0)]])
+            tw = cv2.warpAffine(th, M, (W, H))
+            twl = tw.mean(2, keepdims=True)
+            streak = np.clip(1 - np.abs((XX - lx0) / max(1, lx1 - lx0) - 0.3 - 0.4 * (YY - ly0) / max(1, ly1 - ly0)) * 8, 0, 1)
+            lens = LENS_GOLD * (0.55 + 1.6 * twl) + tw * 0.9 + streak[..., None] * np.array([1.0, 0.85, 0.5], np.float32) * 0.45
+            lens = lens * (1 - white) + white * np.array([1.6, 1.5, 1.3], np.float32)
+            img = img * (1 - lm[..., None]) + lens * lm[..., None]
+        if white > 0:   # the flare spills past the frames
+            allm = np.clip(sum(lms), 0, 1)
+            sm = cv2.GaussianBlur(cv2.resize(allm, (W // 8, H // 8)), (0, 0), 4)
+            img += cv2.resize(sm, (W, H))[..., None] * np.array([1.0, 0.85, 0.55], np.float32) * 1.4 * white
+    # worm's-eye keystone: the bottom of frame is nearer the lens than the top
+    ks = st.get('keystone', 0.0)
+    if ks > 0:
+        src = np.float32([[0, 0], [W, 0], [W, H], [0, H]])
+        dst = np.float32([[W * ks * 0.5, -H * 0.02], [W * (1 - ks * 0.5), -H * 0.02], [W * (1 + ks * 0.35), H * 1.04], [-W * ks * 0.35, H * 1.04]])
+        img = cv2.warpPerspective(img, cv2.getPerspectiveTransform(src, dst), (W, H), flags=cv2.INTER_LINEAR)
+    return img
+
+
 def cast_scene(t, sp, u, ts):
     fn = sp['fn']
     keep = sp.get('keep', 0.3)
     glow_bg = CA.bg_glow(W, H, inner=sp.get('inner', '#5a2606'), outer='#040201', cx=sp.get('gx', 0.5), cy=sp.get('gy', 0.75), r=0.85)
     if fn == 'oracle':
-        # the man under the mask: from below, underlit, opaque gold lenses holding the calf's reflection
-        fl = min(1.0, 1.4 * accent(t, 0.22)) if sp.get('flare', True) else 0.0
-        yawv = lerp(*sp.get('yaw', (0.3, 0.12)), ease(u))
-        parts = CA.oracle(t, 'watch', lens='gold', menace=1.0, low=sp.get('low', 1.0), brow_up=sp.get('brow', 18),
-                          yaw=yawv, roll=0.05, flare=fl, lean=sp.get('lean', 0.0))
-        box0, box1 = sp.get('box', ((200, 250, 800, 1150), (230, 250, 770, 600)))
-        bx = lerp(box0, box1, ease(u))
-        view = CA.fit(bx, W, H, 0.0)
-        cv = _cv(CA.bg_glow(W, H, inner='#3a1404', outer='#020101', cx=0.5, cy=1.0, r=0.9))
-        CA.render(cv, parts, 'cutout', view, t=t)
-        img = gold(np.clip(cv.rgb, 0, 1), 0.15, 1.35)
-        lms = lens_masks(parts, view)
-        if lms:   # the idol stands in each lens: a dark bronze mirror holding its reflection
-            th = lens_content(t, sp.get('lens', 'calf'), sp.get('env', 'gold_pour'), u, ts)
-            for lm in lms:
-                ys, xs = np.nonzero(lm > 0.5)
-                x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
-                sc = (x1 - x0) / (W * 0.55)
-                M = np.float32([[sc, 0, (x0 + x1) / 2 - sc * W / 2], [0, sc, (y0 + y1) / 2 - sc * H / 2 + 0.05 * (y1 - y0)]])
-                tw = cv2.warpAffine(th, M, (W, H))
-                streak = np.clip(1 - np.abs((XX - x0) / max(1, x1 - x0) - 0.35 - 0.35 * (YY - y0) / max(1, y1 - y0)) * 9, 0, 1)
-                lens = np.array([0.16, 0.07, 0.015], np.float32) + tw * 1.7 + streak[..., None] * np.array([1.0, 0.8, 0.45]) * 0.35
-                img = img * (1 - lm[..., None]) + lens * lm[..., None]
-                img += lm[..., None] * fl * 0.55 * sp.get('flare_k', 1.0) * np.clip(1.2 - (YY - y0) / max(1, y1 - y0), 0, 1)[..., None]
-        # hard underlight wash from below
-        img *= (0.22 + 1.0 * (YY / H) ** 1.8)[..., None]
-        return img
+        return oracle_shot(t, sp, u, ts)
     if fn == 'burner':
         turn = notch(t, sp['a'], sp['b'], *sp.get('notch', (0.3, 0.8)))
         cv = _cv(glow_bg)
@@ -547,46 +780,111 @@ def cast_scene(t, sp, u, ts):
         return gold(np.clip(cv.rgb, 0, 1), 0.45, 1.2)
     if fn == 'wall':
         cv = _cv(np.zeros((H, W, 3), np.float32))
-        CA.render_shadow_wall(cv, t, grow=lerp(*sp.get('grow', (0.2, 0.8)), ease(u)), glint=min(1.0, 1.3 * accent(t, 0.25)))
+        nw = 6
+        if sp.get('fold'):
+            m = (ON_T >= sp['ts'] + 0.2) & (ON_T <= t) & (ON_S >= 0.35)
+            nw = max(0, int(round(6 * (1 - ease(u)))) - int(m.sum()))
+        CA.render_shadow_wall(cv, t, grow=lerp(*sp.get('grow', (0.2, 0.8)), ease(u)), glint=min(1.0, 1.3 * accent(t, 0.25)), workers=nw)
+        if sp.get('fold'):   # the newspaper's shadow, held up in his shadow-hands, folds shut
+            f = ease(u)
+            pw = lerp(980, 260, f)
+            npp = CA.newspaper(1150 - 0.5 * pw * 0, 520, pw, 520, rot=-0.08 - 0.2 * f, folded=True, name='snp')
+            CA.cast_shadow(cv, npp, CA.fit(CA.SHADOW_BOX, W, H, 0.0), k=0.8, blur=3.0, t=t)
         img = gold(np.clip(cv.rgb, 0, 1), 0.12, 1.3)
         # the calf's light from off-frame left
         img *= (0.5 + 0.7 * np.exp(-((XX - 0) / (W * 0.7)) ** 2))[..., None]
         return img
     if fn == 'desk':
-        # his back at the window: the idol stands huge outside, over the town
+        # his back at the window, off-centre left; the blazing idol fills the right half of the glass
+        parts = CA.oracle_desk(t, pose=sp.get('pose', 'coke'), turn=sp.get('turn', 0.0))
+        man_names = ('m_', 'chair', 'tuft', 'arm', 'cuff', 'hcan', 'cfist', 'np', 'fist')
+        dxm = sp.get('dx', -300)
+        for p in parts:
+            if p.name.startswith(man_names) and p.geom is not None:
+                p.geom = [CA.T(g, dxm, 0) for g in p.geom] if isinstance(p.geom, list) else CA.T(p.geom, dxm, 0)
+        view = CA.fit(lerp((420, 60, 1500, 660), (520, 110, 1400, 605), ease(u)), W, H, 0.0)
         cv = _cv(CA.bg_glow(W, H, inner='#ffffff', outer='#ffffff'))
-        CA.render(cv, CA.oracle_desk(t, pose=sp.get('pose', 'coke'), turn=sp.get('turn', 0.0)), 'silhouette',
-                  CA.fit(lerp((470, 60, 1430, 600), (560, 110, 1360, 560), ease(u)), W, H, 0.0), t=t,
-                  opts={'rim_light': 0.0})
+        CA.render(cv, parts, 'silhouette', view, t=t, opts={'rim_light': 0.0})
         lum = np.clip(cv.rgb.mean(2), 0, 1)
         win = np.clip((lum - 0.35) / 0.5, 0, 1)
-        sc, _ = calf_scene(t, dict(cam=dict(yaw=(1.25, 0.95), dist=(4.6, 4.2), pitch=(-0.08, -0.04), f=1.15, tgt=((0.2, 1.4, 0), (0.2, 1.4, 0))),
-                                   env=sp.get('env', 'gold_pour'), bg='fire', bgsrc='foundry', bg_gain=0.5,
-                                   walk=0.0, embers=0.6), u, ts)
-        sc = cv2.warpAffine(sc, np.float32([[1.15, 0, 0.27 * W - 0.075 * W], [0, 1.15, -0.04 * H]]), (W, H))
+        man = _cv(np.ones((H, W, 3), np.float32))
+        CA.render(man, [p for p in parts if p.name.startswith(man_names)], 'silhouette', view, t=t, pal={'ink': '#000000'},
+                  opts={'rim_light': 0.0})
+        mm = 1 - np.clip(man.rgb.mean(2), 0, 1)
+        sc, _ = calf_scene(t, dict(cam=dict(yaw=(1.25, 0.95), dist=(4.0, 3.7), pitch=(-0.1, -0.06), f=1.15,
+                                            tgt=((-0.9, 1.35, 0), (-0.9, 1.4, 0))),
+                                   env=sp.get('env', 'gold_pour'), bg='fire', bgsrc='foundry', bg_gain=0.6,
+                                   walk=0.0, embers=0.7, heat=sp.get('heat', 0.0)), u, ts)
         spill = cv2.GaussianBlur(cv2.resize(sc, (W // 8, H // 8)), (0, 0), 6)
-        img = sc * win[..., None] + cv2.resize(spill, (W, H)) * 0.15 * (1 - win[..., None])
-        # glint of the glasses arm on the beat
+        img = sc * win[..., None] + cv2.resize(spill, (W, H)) * 0.22 * (1 - win[..., None])
+        # rim light from the window on his head, ear, glasses arm, shoulder (the side toward the idol)
+        rim = np.clip(mm - np.roll(mm, 6, axis=1), 0, 1) + 0.6 * np.clip(mm - np.roll(mm, 4, axis=0), 0, 1)
+        rim = cv2.GaussianBlur(rim, (0, 0), 1.3) * (0.7 + 0.8 * accent(t, 0.25))
+        img = img * (1 - 0.92 * mm[..., None]) + rim[..., None] * np.array([1.0, 0.72, 0.32], np.float32) * 1.3
         return img
     if fn == 'back':
-        # the back-of-head silhouette, huge in the foreground; the idol tiny and far, cooling
+        # the back of HIS head, huge in the foreground: glasses arms and lens rims catching the idol's glow, white
+        # wisps rim-lit, a Cherry Coke can raised in his fist; the idol tiny and far away, cooling
         sc, _ = calf_scene(t, sp['calf'], u, ts)
-        cv = _cv(np.ones((H, W, 3), np.float32))
-        bx = lerp((-200, 150, 1300, 1300), (-120, 220, 1180, 1250), ease(u))
-        CA.render(cv, CA.oracle_back(t, turn=0.15 * math.sin(t * 0.4)), 'silhouette', CA.fit(bx, W, H, 0.0, (0.15, 0.5)),
-                  t=t, pal={'ink': '#000000'}, opts={'rim_light': 0.0})
-        m = 1 - np.clip(cv.rgb.mean(2), 0, 1)
-        rim = np.clip(cv2.GaussianBlur(m, (0, 0), 3) - m, 0, 1) * 3
-        img = sc * (1 - m[..., None]) + rim[..., None] * np.array([1.0, 0.55, 0.15]) * (0.3 + accent(t, 0.3))
+        parts = CA.oracle_back(t, turn=0.15 * math.sin(t * 0.4))
+        hx, hy = sp.get('can_at', (870, 500))
+        cs = 0.5; rot = -0.3 - 0.12 * math.sin(t * 0.8)
+        sc = cv2.warpAffine(sc, np.float32([[1, 0, sp.get('calf_dx', 0.2) * W], [0, 1, 0]]), (W, H))
+        can = CA.cherry_can(hx, hy - 30, cs, rot=rot, name='bcan', drops=False)
+        arm = [CA.S('barm', np.array([(680, 900), (740, 800), (hx + 20, hy + 150), (hx + 10, hy + 70)]), 'suit', (80, 72, 64, 56))]
+        fist = CA._fist(hx + 4, hy + 30, 1.0, 1, name='bfist', over_edge=False, rot=rot - 1.5708)
+        allp = parts + arm + can + fist
+        b0, b1 = sp.get('box', ((140, 100, 1060, 620), (210, 130, 1090, 625)))
+        view = CA.fit(lerp(b0, b1, ease(u)), W, H, 0.0)
+        def mask_of(ps):
+            c = _cv(np.ones((H, W, 3), np.float32))
+            CA.render(c, ps, 'silhouette', view, t=t, pal={'ink': '#000000'}, opts={'rim_light': 0.0})
+            return 1 - np.clip(c.rgb.mean(2), 0, 1)
+        m = mask_of(allp)
+        lit = mask_of([p for p in parts if p.name.startswith(('fly', 'crownw', 'strand', 'arm'))])
+        frames = mask_of([p for p in parts if p.name.startswith('frame')])
+        canm = mask_of(can)
+        glow = 0.6 + 0.9 * accent(t, 0.3)
+        col = np.array([1.0, 0.62, 0.2], np.float32)
+        rim = np.clip(m - np.roll(m, 5, axis=1), 0, 1) + 0.5 * np.clip(m - np.roll(m, 4, axis=0), 0, 1)
+        img = sc * (1 - m[..., None])
+        img += cv2.GaussianBlur(rim, (0, 0), 1.2)[..., None] * col * 0.9 * glow
+        img += lit[..., None] * np.array([1.0, 0.86, 0.62], np.float32) * 0.75 * glow           # white wisps + arms catch it
+        fe = np.clip(frames - cv2.erode(frames, np.ones((5, 5), np.uint8)), 0, 1)
+        img += fe[..., None] * col * 0.45 * glow                                                   # lens rims
+        ce = np.clip(canm - np.roll(canm, 6, axis=1), 0, 1)
+        img += cv2.GaussianBlur(ce, (0, 0), 1.0)[..., None] * np.array([1.0, 0.35, 0.18], np.float32) * 1.2 * glow   # the can's red edge
         return img
     if fn == 'can':
         cv = _cv(glow_bg)
         lift = 0.5 + 0.5 * math.sin(ts * 1.8 - 1.2)
+        crush = sp.get('crush')
+        if crush:   # the second time: the fist closes and the can buckles, a dent per onset
+            m = (ON_T >= sp['ts']) & (ON_T <= t) & (ON_S >= 0.3)
+            k = min(1.0, 0.15 + 0.22 * m.sum() + 0.3 * u)
+            parts = CA.oracle_hand_can(t, lift=0.0, tilt=0.3, squeeze=1.0)
+            for p in parts:
+                if p.name.startswith('can') and p.geom is not None:
+                    def pinch(g, k=k):
+                        g = np.asarray(g, float).copy()
+                        wy = np.exp(-((g[:, 1] - 520) / 120) ** 2)
+                        g[:, 0] = 520 + (g[:, 0] - 520) * (1 - 0.6 * k * wy) + 40 * k * np.sin(g[:, 1] / 37.0) * wy
+                        g[:, 1] = 540 + (g[:, 1] - 540) * (1 - 0.18 * k)
+                        return g
+                    p.geom = [pinch(g) for g in p.geom] if isinstance(p.geom, list) else pinch(p.geom)
+            bx = lerp((60, 60, 1260, 980), (160, 120, 1160, 920), ease(u))
+            CA.render(cv, parts, 'cutout', CA.fit(bx, W, H), t=t)
+            img = gold(np.clip(cv.rgb, 0, 1), 0.5, 1.3)
+            return img * (0.35 + 0.9 * np.exp(-((YY - H) / (H * 0.7)) ** 2))[..., None]
         CA.render(cv, CA.oracle_hand_can(t, lift=lift, squeeze=min(1, accent(t, 0.3))), 'cutout',
                   CA.fit(lerp(CA.HAND_BOX, (380, 300, 980, 700), ease(u)), W, H), t=t)
         return gold(np.clip(cv.rgb, 0, 1), 0.5, 1.2)
     if fn == 'palm':
         cv = _cv(glow_bg)
+        if sp.get('drain'):
+            CA.render(cv, CA.sink(t, swirl=2.5 + 2 * u, level=lerp(0.6, 0.0, u), things=('coin', 'coin', 'frog'), speed=3.0),
+                      'cutout', CA.fit(CA.SINK_BOX, W, H, 0.0), t=t)
+            cv.rgb *= 0.55
         CA.render(cv, CA.coins_to_palm(t, k=lerp(*sp.get('kk', (0.1, 1.0)), u), close=lerp(*sp.get('close', (0, 0.9)), ease(u))),
                   'cutout', CA.fit(CA.PALM_BOX, W, H), t=t)
         return gold(np.clip(cv.rgb, 0, 1), 0.4, 1.2)
@@ -623,215 +921,248 @@ B = dict(build=True, embers=0.8, glow=1.2)          # act I build state
 SIDE = 1.5708
 # ------------------------------------------------------------------------------ the film
 # scenes: (t0, t1, [shots]) -- inside a scene the cuts sit on the strongest onsets nearest equal divisions.
+def PL(src, tone='gold', **kw): return dict(k='plate', src=src, tone=tone, **kw)
+def ASHP(src, **kw): return dict(k='plate', src=src, tone='ash', **kw)
+
+
+def INSIDE(env, **kw):
+    """the brand / market plate refracted INSIDE the idol's shards (not behind it): big calf on black."""
+    d = dict(env=env, env_gain=1.9, base=0.45, env_res=(640, 360), env_keep=0.45, spec=0.7, glow=0.6, reflect=True)
+    d.update(kw)
+    return CALF(**d)
+
+
+def SMASH(a, b, cam_=None, **kw):
+    """the idol charges through a pane of plate a: it bursts on the onset and plate b is behind it."""
+    d = dict(cam=cam_ or cam((0.0, 0.0), (0.02, 0.0), (6.5, 3.4), ((0, 1.0, 0), (0, 1.1, 0))), walk=2.4, gait=1.4, dip=0.5,
+             heading=-SIDE, env=b, bg='smash', bgsp=dict(a=a, b=b), bg_gain=0.85, lines=0.7, kick=0.15, spec=1.3)
+    d.update(kw)
+    return CALF(**d)
+
+
+def HERO(c=None, **kw):
+    """THE RECKONING: the idol lit clean against black, shards peeling off on the onsets and falling into the drain."""
+    d = dict(cam=c, fall=True, drain=True, env='bars', bg='void', glow=0.7, base=1.6, spec=1.7, embers=0.5, heat=0.3,
+             light=(0.35, 0.75, 0.55), kick=0.06, ease=True, env_gain=0.8)
+    d.update(kw)
+    return CALF(**d)
+
+
 SCENES = [
     # ====== ACT I  THE OFFERING (0 - 37.9): the people's gold goes into the fire; the idol assembles from the hooves up
     (0.0, 4.35, [CALF(cam=cam((0.9, 1.25), (0.02, 0.06), (2.4, 2.1), ((0.5, 0.35, 0), (0.5, 0.5, 0))), env='gold_pour', **B),
                  MOS(['gold_pour'], n=9, seed=3, refr=10, push=0.1, crack=(2.3, 3.6))]),
     (4.35, 13.4, [CAST('widow', offer=(0.0, 0.7)),
-                  MOS(['coin_hand'], n=12, seed=5, refr=12),
+                  PL('coin_hand', push=0.1),
                   CALF(cam=cam((2.2, 1.7), (0.15, 0.05), (3.6, 3.2), ((0.0, 0.5, 0), (0.0, 0.6, 0))), env='coin_fall', **B),
-                  MOS(['timeclock'], n=10, seed=7, refr=10, push=0.08),
-                  MOS(['silver_pour'], n=14, seed=8, refr=14, eye=0.2),
+                  ASHP('timeclock', push=0.08),
+                  PL('silver_pour', push=0.08, crack=4),
                   CALF(cam=cam((0.4, 0.9), (-0.05, 0.02), (3.4, 3.0), ((-0.4, 0.6, 0), (0.2, 0.8, 0))), env='silver_pour', **B)]),
-    (13.4, 24.3, [MOS(['gate'], n=16, seed=9, refr=12, drift=30),
-                  MOS(['coin_fall'], n=18, seed=11, refr=16, eye=0.3),
+    (13.4, 24.3, [ASHP('gate', push=0.06, pan=((-0.5, 0), (0.5, 0))),
+                  MOS(['coin_fall'], n=14, seed=11, refr=12, eye=0.3, dark=0.04),
                   CALF(cam=cam((SIDE, SIDE - 0.4), (0.1, 0.12), (4.4, 4.0)), env='gold_pour', **B),
-                  MOS(['foundry'], n=8, seed=12, refr=10, push=0.12),
-                  MOS(['desks', 'coin_hand'], n=20, seed=13, refr=14),
+                  PL('foundry', push=0.12),
+                  MOS(['desks', 'coin_hand'], n=16, seed=13, refr=12, dark=0.04),
                   CALF(cam=cam((3.6, 3.1), (0.2, 0.12), (4.2, 3.8)), env='coin_fall', **B)]),
     (24.3, 31.3, [CAST('frog', heat=(0.08, 0.12), box=((90, 140, 910, 960), (200, 160, 800, 760))),
-                  MOS(['saucepan'], n=10, seed=14, refr=10),
+                  PL('saucepan', push=0.08),
                   CALF(cam=cam((0.2, 0.7), (0.3, 0.18), (4.6, 4.2)), env='silver_pour', **B),
-                  MOS(['driver'], n=12, seed=15, refr=8, push=0.1)]),
-    (31.3, 37.895, [MOS(['burner_knob'], n=8, seed=16, refr=8, push=0.12, keep=0.3),
+                  ASHP('driver', push=0.1)]),
+    (31.3, 37.895, [PL('burner_knob', push=0.14, keep=0.35),
                     CALF(cam=cam((2.6, 2.0), (0.0, 0.1), (3.8, 4.4)), env='gold_pour', **B),
-                    MOS(['gold_pour', 'line'], n=22, seed=17, refr=14),
+                    MOS(['gold_pour', 'line'], n=16, seed=17, refr=12, dark=0.04),
                     CALF(cam=cam((1.2, 0.9), (-0.06, 0.02), (4.8, 4.0), ((0.2, 1.0, 0), (0.6, 1.3, 0))), env='gold_pour', **B)]),
-    # ====== ACT II  THE IDOL TURNS (37.9 - 55.4): complete; it turns on its plinth; it reflects the money
+    # ====== ACT II  THE IDOL TURNS (37.9 - 55.4): complete; it turns on its plinth; the money, clean and full frame
     (37.895, 50.968, [CALF(cam=cam((0.0, 1.6), (0.25, 0.08), (6.0, 4.8)), env='bars', bg='fire', bgsrc='gold_pour', ignite=False,
                            heat=(0.9, 0.0), embers=0.6, spec=1.4),
-                      MOS(['bars'], n=12, seed=21, refr=12, eye=0.15),
+                      PL('bars', push=0.1, lift=0.08, keep=0.2),
                       CALF(cam=cam((1.6, 3.0), (0.05, 0.12), (4.6, 4.2)), env='vault', spec=1.3, embers=0.4),
-                      MOS(['vault'], n=10, seed=22, refr=10, push=0.1),
+                      PL('vault', push=0.08, lift=0.06),
                       CALF(cam=cam((3.0, 4.4), (0.18, 0.04), (4.2, 3.6), ((0.6, 1.4, 0), (1.0, 1.6, 0))), env='bar_cart', spec=1.5),
-                      MOS(['bar_cart'], n=14, seed=23, refr=12),
-                      MOS(['hundreds'], n=18, seed=24, refr=14, eye=0.35),
+                      PL('bar_cart', push=0.08, lift=0.06),
+                      PL('hundreds', push=0.12, lift=0.08, keep=0.2),
                       CALF(cam=cam((4.4, 5.6), (-0.08, 0.1), (5.0, 4.4)), env='hundreds', spec=1.4, bg='fire', bgsrc='silver_pour'),
-                      MOS(['silver_bin'], n=12, seed=25, refr=12),
-                      MOS(['ingot_chest'], n=9, seed=26, refr=8, keep=0.4),
+                      PL('silver_bin', push=0.08, lift=0.04),
+                      PL('ingot_chest', push=0.1, keep=0.45),
                       CALF(cam=cam((5.6, 6.6), (0.02, 0.14), (3.4, 3.0), ((1.1, 1.6, 0), (1.25, 1.7, 0))), env='ingot_chest', spec=1.6)]),
-    (50.968, 55.356, [CAST('oracle', box=((200, 250, 800, 1150), (230, 280, 770, 640)), yaw=(0.35, 0.15), env='bars'),
-                      CAST('oracle', box=((230, 300, 770, 600), (300, 330, 700, 540)), yaw=(0.1, 0.0), env='hundreds')]),
-    # ====== ACT III  THE MARKET DANCES (55.4 - 79): the idol walks; ads, brands, the floor, the ticker
-    (55.356, 66.2, [CALF(cam=cam((0.0, 0.0), (0.05, 0.05), (5.6, 5.6), ((0.2, 1.0, 0), (0.2, 1.0, 0))), walk=1.1, bg='mosaic',
-                         bgsp=dict(src=['nyse'], n=16, seed=31, refr=12, drift=80, pan=(-0.15, 0)), bg_gain=0.45, env='nyse', lines=0.5),
-                    MOS(['ticker'], n=10, seed=32, refr=10, push=0.15),
-                    MOS(['chorus'], n=14, seed=33, refr=12, keep=0.38),
-                    CALF(cam=cam((0.5, 0.2), (0.0, 0.05), (4.4, 4.6)), walk=1.1, env='chorus', bg='mosaic',
-                         bgsp=dict(src=['chorus', 'batteries'], n=24, seed=34, refr=14, drift=60), bg_gain=0.4),
-                    MOS(['dq'], n=10, seed=35, refr=10, keep=0.3),
-                    MOS(['batteries'], n=16, seed=36, refr=12),
-                    CALF(cam=cam((-0.6, -0.3), (0.06, 0.03), (4.2, 4.6)), walk=1.2, env='coke_bill', lines=0.6, embers=0.3),
-                    MOS(['coke_bill'], n=12, seed=37, refr=10, keep=0.4)]),
-    (66.2, 79.0, [MOS(['brokerage'], n=14, seed=38, refr=12, push=0.1),
-                  MOS(['streamliner'], n=10, seed=39, refr=10, keep=0.35),
-                  CALF(cam=cam((0.0, 0.0), (0.04, 0.04), (5.4, 5.4)), walk=1.3, gait=1.1, env='streamliner', bg='mosaic',
-                       bgsp=dict(src=['freight'], n=18, seed=40, refr=12, drift=90, pan=(-0.2, 0)), bg_gain=0.45, lines=0.8),
-                  MOS(['chocolate', 'desks'], n=22, seed=41, refr=12),
-                  MOS(['digits'], n=10, seed=42, refr=10),
-                  MOS(['coke_sign'], n=9, seed=43, refr=10, keep=0.35),
-                  CALF(cam=cam((1.0, 0.6), (0.3, 0.2), (4.8, 4.4)), walk=1.2, env='digits', lines=0.5, embers=0.3),
-                  MOS(['burger', 'line'], n=18, seed=44, refr=14),
-                  MOS(['jewels'], n=12, seed=45, refr=10, eye=0.25, keep=0.35),
-                  CALF(cam=cam((-0.2, 0.3), (0.02, 0.1), (4.0, 3.6), ((0.8, 1.4, 0), (1.0, 1.6, 0))), walk=1.0, env='jewels', spec=1.5)]),
+    (50.968, 55.356, [CAST('oracle', stage='push', env='bars', lens='calf'),
+                      CAST('oracle', stage='worm', env='hundreds', lens='calf')]),
+    # ====== ACT III  THE MARKET DANCES (55.4 - 79): the idol WALKS -- the market inside its shards; it smashes through
+    # the ads; each brand plate is clean and full frame; the floor gives way to the line
+    (55.356, 66.2, [INSIDE('nyse', cam=cam((0.25, 0.0), (0.04, 0.06), (3.3, 3.0), ((0.4, 1.1, 0), (0.4, 1.1, 0))), walk=1.1, lines=0.4),
+                    PL('amex', push=0.12, lift=0.05),
+                    SMASH('floor', 'dq', ct=2.4),
+                    INSIDE('chorus', cam=cam((SIDE - 0.2, SIDE - 0.05), (0.02, 0.05), (3.4, 3.1), ((0.3, 1.0, 0), (0.5, 1.0, 0))), walk=1.0),
+                    PL('batteries', push=0.1, lift=0.04),
+                    SMASH('coke_bill', 'coke_sign', cam_=cam((0.35, 0.2), (0.04, 0.0), (6.0, 3.6), ((0, 1.0, 0), (0, 1.1, 0))), ct=1.5),
+                    ASHP('line', push=0.08)]),
+    (66.2, 79.0, [PL('brokerage', push=0.1, tone='ash'),
+                  SMASH('streamliner', 'freight'),
+                  INSIDE('digits', cam=cam((-0.5, -0.2), (0.1, 0.04), (3.0, 2.8), ((0.4, 1.2, 0), (0.5, 1.2, 0))), walk=1.2, env_keep=0.6),
+                  PL('chocolate', push=0.12, keep=0.45),
+                  ASHP('desks', push=0.06, pan=((0.5, 0), (-0.5, 0))),
+                  SMASH('burger', 'jewels', cam_=cam((-0.3, -0.1), (0.03, 0.0), (6.0, 3.4), ((0, 1.0, 0), (0, 1.1, 0)))),
+                  INSIDE('jewels', cam=cam((0.0, 0.0), (0.06, 0.02), (4.4, 3.4), ((0, 1.1, 0), (0, 1.2, 0))), walk=1.4, heading=-SIDE, dip=0.3,
+                         lines=0.6),
+                  PL('watches', push=0.12, lift=0.05)]),
     # ====== ACT III-b  THE WATCHER (79 - 103.4): POV turns to his room: shadow, window, can, burner, palm
     (79.0, 91.4, [CAST('wall', grow=(0.1, 0.7)),
-                  MOS(['bank_walk'], n=10, seed=51, refr=8),
+                  ASHP('bank_walk', push=0.06),
                   CAST('desk', pose='coke', env='hundreds'),
-                  MOS(['clerks', 'banquet_hall'], n=18, seed=52, refr=12),
+                  ASHP('clerks', push=0.08),
                   CAST('can'),
-                  MOS(['staircase'], n=8, seed=53, refr=8, push=0.12),
+                  PL('banquet_hall', push=0.1, lift=0.06),
                   CAST('burner', a=86.0, b=91.4, notch=(0.25, 0.45)),
                   CAST('frog', box=((150, 160, 850, 900), (220, 220, 780, 640)))]),
-    (91.4, 103.352, [MOS(['desks'], n=16, seed=54, refr=12, drift=30),
-                     MOS(['banquet_table'], n=12, seed=55, refr=10, keep=0.4),
+    (91.4, 103.352, [ASHP('desks', push=0.08, zoom=1.2, pan=((-0.6, 0.3), (0.6, 0.3))),
+                     PL('banquet_table', push=0.1, keep=0.45),
                      CALF(cam=cam((0.9, 1.3), (0.1, 0.05), (5.0, 4.4)), walk=0.9, env='banquet_table', bg='fire', bgsrc='foundry'),
                      CAST('palm', kk=(0.05, 1.0), close=(0.0, 0.7)),
-                     MOS(['rotary'], n=14, seed=56, refr=12),
-                     MOS(['gate', 'restaurant'], n=20, seed=57, refr=12),
-                     CAST('oracle', box=((180, 220, 820, 1200), (200, 250, 800, 1100)), yaw=(-0.3, 0.2), env='desks', lens='mos'),
+                     PL('rotary', push=0.1, keep=0.4, lift=0.05),
+                     ASHP('gate', push=0.08, zoom=1.15),
+                     CAST('oracle', stage='tilt', env='desks', lens='mos'),
                      CALF(cam=cam((2.4, 1.8), (0.05, 0.25), (4.6, 5.6)), walk=1.0, env='rotary', embers=0.5)]),
     # ====== ACT IV  THE GIANT (103.4 - 131.8): MIDPOINT -- the scale breaks: the idol towers over the little houses
     (103.352, 117.6, [CALF(cam=cam((0.25, 0.45), (-0.02, 0.05), (2.4, 2.1), ((-1.4, 0.3, 1.6), (-1.0, 0.45, 1.2)), f=0.85), walk=0.6,
                            houses=True, env='flood_boat', embers=0.5, kick=0.12, glow=1.4),
-                      MOS(['flood_boat'], n=14, seed=61, refr=12),
-                      MOS(['conveyor'], n=12, seed=62, refr=12),
+                      ASHP('flood_boat', push=0.08),
+                      PL('conveyor', push=0.1, lift=0.05),
                       CALF(cam=cam((-0.9, -0.7), (-0.06, -0.02), (1.9, 1.7), ((1.6, 0.25, 0.8), (1.9, 0.3, 0.6)), f=0.8), walk=0.6,
                            houses=True, env='gate', kick=0.15),
                       CAST('stroke'),
-                      MOS(['counting'], n=16, seed=63, refr=12),
+                      ASHP('counting', push=0.08),
                       CALF(cam=cam((1.6, 1.2), (0.55, 0.45), (5.5, 5.0), ((0, 0.2, 0), (0.6, 0.3, 0)), f=1.0), walk=0.7,
                            houses=True, env='counting', embers=0.4),
-                      MOS(['shovel', 'rail_gang'], n=20, seed=64, refr=14)]),
+                      MOS(['shovel', 'rail_gang'], n=14, seed=64, refr=12, dark=0.04)]),
     (117.6, 131.773, [CALF(cam=cam((0.0, 0.0), (-0.1, -0.08), (1.6, 1.3), ((2.0, 0.2, 0), (2.4, 0.22, 0)), f=0.75), walk=0.9,
                            heading=0.0, houses=True, env='ingot_racks', kick=0.2, track=False, pos=(-1.5, 0, 0)),
-                      MOS(['ingot_racks'], n=12, seed=65, refr=10),
-                      CAST('oracle', box=((150, 200, 850, 1250), (250, 300, 750, 600)), yaw=(0.4, -0.1), low=1.0, env='ingot_racks', lens='houses'),
-                      MOS(['machines'], n=14, seed=66, refr=12),
+                      PL('ingot_racks', push=0.1, lift=0.05),
+                      CAST('oracle', stage='worm', env='ingot_racks', lens='houses', side=-1),
+                      ASHP('machines', push=0.1),
                       CALF(cam=cam((2.8, 3.4), (0.05, -0.04), (2.3, 2.0), ((-0.5, 0.4, -0.6), (0.2, 0.6, -0.4)), f=0.85), walk=0.8,
                            houses=True, env='machines', kick=0.15),
                       CAST('frog', box=((120, 140, 880, 940), (260, 220, 740, 620))),
-                      MOS(['safe'], n=8, seed=67, refr=8, push=0.12),
+                      PL('safe', push=0.12, tone='ash'),
                       CALF(cam=cam((0.6, 0.9), (0.2, 0.35), (3.0, 4.2), ((0, 0.8, 0), (0, 1.1, 0)), f=0.9), walk=0.6, houses=True,
                            env='safe', embers=0.8, lines=0.4)]),
-    # ====== ACT V-a  THE HERD (131.8 - 144.8): the idol multiplies (the subsidiaries); luxury flashes; the lens flare
+    # ====== ACT V-a  THE HERD (131.8 - 144.8): the idol multiplies (the subsidiaries); luxury, lit; the lens flare
     (131.773, 140.504, [CALF(cam=cam((0.6, 0.4), (0.02, 0.06), (6.0, 5.0), ((0, 1.0, 0), (0, 1.0, 0))), walk=2.2, gait=1.4, heading=-0.6,
                              herd=3, herd_n=7, env='yacht', lines=0.9, embers=0.4, kick=0.08),
-                        MOS(['yacht'], n=12, seed=71, refr=12, keep=0.3),
-                        MOS(['limo'], n=10, seed=72, refr=10),
+                        PL('yacht', push=0.1, lift=0.12, keep=0.3),
+                        PL('limo', push=0.1, lift=0.14, zoom=1.15),
                         CALF(cam=cam((0.0, 0.0), (0.0, 0.03), (5.2, 4.6)), walk=2.6, gait=1.5, dip=0.5, heading=-SIDE, herd=3, herd_n=8,
                              env='limo', lines=1.0, kick=0.1),
-                        MOS(['jet'], n=12, seed=73, refr=12),
-                        MOS(['liner'], n=8, seed=74, refr=8, push=0.12)]),
-    (140.504, 144.846, [CAST('oracle', box=((260, 300, 740, 580), (320, 340, 680, 520)), yaw=(0.0, 0.05), env='yacht', lens='herd'),
+                        PL('jet', push=0.1, lift=0.12),
+                        PL('liner', push=0.12, lift=0.1)]),
+    (140.504, 144.846, [CAST('oracle', stage='under', env='yacht', lens='herd'),
                         CALF(cam=cam((SIDE, SIDE), (0.02, 0.02), (6.5, 5.5)), walk=2.8, gait=1.6, dip=0.5, herd=3, herd_n=9,
                              env='gold_coins', lines=1.2, kick=0.1)]),
     # ====== ACT V  THE BOIL (144.8 - 201.7): everything at once, faster; the frog at full boil; the idol rears
     (144.846, 158.5, [CALF(cam=cam((0.0, 0.0), (0.02, -0.02), (5.0, 3.2), ((0, 1.0, 0), (0, 1.1, 0))), walk=2.6, gait=1.5, dip=0.6,
                            heading=-SIDE, env='gold_coins', lines=1.2, embers=0.6, kick=0.12),
-                      MOS(['gold_coins'], n=12, seed=81, refr=14),
+                      PL('gold_coins', push=0.12, ct=1.2, lift=0.05),
                       CAST('burner', a=144.8, b=158.5, notch=(0.45, 0.7), box0=(280, 760, 1120, 1260), box1=(40, 120, 1160, 1260)),
-                      MOS(['coin_fall', 'gate'], n=24, seed=82, refr=16),
-                      MOS(['boil_top'], n=12, seed=83, refr=12),
+                      MOS(['coin_fall', 'gate'], n=18, seed=82, refr=14, dark=0.04),
+                      PL('boil_top', push=0.1),
                       CALF(cam=cam((1.0, 1.4), (0.1, 0.05), (3.8, 3.4)), walk=2.4, gait=1.4, dip=0.4, herd=2, herd_n=4,
                            env='hundreds', lines=1.0, kick=0.1),
-                      MOS(['hundreds', 'desks'], n=26, seed=84, refr=16, eye=0.2),
+                      PL('hundreds', push=0.14, lift=0.08),
+                      ASHP('clerks', push=0.1, zoom=1.2),
                       CAST('frog', box=((100, 120, 900, 940), (250, 220, 750, 640))),
-                      MOS(['vault_walk'], n=10, seed=85, refr=10),
-                      MOS(['outflow'], n=12, seed=86, refr=12),
+                      ASHP('vault_walk', push=0.08),
+                      PL('outflow', push=0.1),
                       CALF(cam=cam((-0.5, -0.9), (0.0, 0.08), (3.6, 3.2)), walk=2.4, gait=1.5, dip=0.5, heading=-0.2,
                            env='bars', lines=1.1, kick=0.12),
-                      MOS(['bars', 'clerks'], n=24, seed=87, refr=14)]),
-    (158.5, 172.5, [CAST('wall', grow=(0.7, 1.0)),
-                    MOS(['drain'], n=10, seed=88, refr=10),
+                      MOS(['bars', 'clerks'], n=18, seed=87, refr=12, dark=0.04)]),
+    (158.5, 172.5, [CAST('wall', grow=(0.7, 1.0), fold=True),
+                    PL('drain', push=0.14, tone='ash'),
                     CAST('sink', things=('coin', 'coin', 'coin', 'frog'), level=(1.0, 0.4)),
-                    MOS(['boil_top'], n=14, seed=89, refr=14),
+                    PL('boil_top', push=0.12, ct=2.0),
                     CALF(cam=cam((0.3, 0.0), (-0.1, -0.05), (3.4, 2.8)), walk=0.0, rear=(0.0, 1.0), env='gold_pour', bg='fire',
                          bgsrc='foundry', lines=0.7, kick=0.14, heat=(0.0, 0.5)),
-                    MOS(['flood'], n=12, seed=90, refr=12),
-                    MOS(['silver_pour', 'machines'], n=22, seed=91, refr=16),
-                    CAST('oracle', box=((230, 260, 770, 620), (280, 330, 720, 540)), yaw=(-0.2, -0.05), env='gold_pour', lens='frog'),
-                    MOS(['penstock'], n=10, seed=92, refr=10, push=0.15),
+                    ASHP('flood', push=0.1),
+                    MOS(['silver_pour', 'machines'], n=18, seed=91, refr=14, dark=0.04),
+                    CAST('oracle', stage='tilt', side=-1, env='gold_pour', lens='frog'),
+                    PL('penstock', push=0.16),
                     CALF(cam=cam((2.2, 2.6), (0.1, 0.0), (5.0, 4.0)), walk=2.6, gait=1.5, herd=3, herd_n=9, heading=-0.4,
                          env='coin_hand', lines=1.2, kick=0.12),
-                    MOS(['coin_hand', 'timeclock'], n=24, seed=93, refr=16)]),
+                    MOS(['coin_hand', 'timeclock'], n=18, seed=93, refr=14, dark=0.04)]),
     (172.5, 187.0, [CAST('frog', heat=(0.92, 1.0), box=((200, 160, 800, 780), (300, 240, 700, 560))),
-                    MOS(['pan_fire'], n=10, seed=94, refr=12),
-                    MOS(['ingot_chest', 'rail_gang'], n=22, seed=95, refr=16),
+                    PL('pan_fire', push=0.12),
+                    MOS(['ingot_chest', 'rail_gang'], n=18, seed=95, refr=14, dark=0.04),
                     CALF(cam=cam((0.0, 0.0), (0.0, 0.0), (6.0, 2.6), ((0, 1.0, 0), (0, 1.2, 0))), walk=3.0, gait=1.6, dip=0.7,
                          heading=-SIDE, env='ingot_chest', lines=1.4, kick=0.15),
-                    MOS(['nyse', 'flood_boat'], n=24, seed=96, refr=16),
-                    CAST('can'),
-                    MOS(['gold_pour'], n=14, seed=97, refr=14, eye=0.3),
+                    PL('nyse', push=0.12, ct=4.2),
+                    CAST('can', crush=True),
+                    PL('gold_pour', push=0.14),
                     CAST('burner', a=172.5, b=187.0, notch=(0.7, 1.0), box0=(280, 760, 1120, 1260), box1=(380, 860, 1020, 1200)),
-                    MOS(['shovel', 'gate'], n=24, seed=98, refr=16),
+                    ASHP('shovel', push=0.1),
                     CALF(cam=cam((1.3, 0.9), (0.3, 0.15), (7.5, 6.0), ((0, 1.0, 0), (0, 1.0, 0))), walk=2.8, gait=1.5, herd=4, herd_n=12,
                          heading=-0.3, env='shovel', lines=1.2, kick=0.12),
-                    MOS(['pan_fire', 'boil_top'], n=16, seed=99, refr=16),
-                    CAST('palm', kk=(0.3, 1.0), close=(0.2, 1.0))]),
-    (187.0, 201.665, [MOS(['coin_fall', 'desks'], n=28, seed=101, refr=18, eye=0.25),
+                    MOS(['pan_fire', 'boil_top'], n=14, seed=99, refr=14, dark=0.04),
+                    CAST('palm', kk=(0.55, 1.0), close=(0.3, 1.0), drain=True)]),
+    (187.0, 201.665, [MOS(['coin_fall', 'desks'], n=20, seed=101, refr=16, eye=0.25, dark=0.04),
                       CALF(cam=cam((0.2, -0.2), (-0.12, -0.06), (3.0, 2.6)), rear=(0.0, 1.0), env='gold_pour', bg='fire', bgsrc='gold_pour',
                            lines=1.0, kick=0.18, heat=(0.2, 0.8)),
-                      MOS(['hatch'], n=10, seed=102, refr=10, push=0.15),
-                      CAST('oracle', box=((300, 330, 700, 540), (360, 360, 640, 500)), yaw=(0.0, 0.0), env='coin_fall', lens='calf', flare_k=2.2),
-                      MOS(['boil_top', 'line'], n=26, seed=103, refr=18),
+                      PL('hatch', push=0.15),
+                      CAST('oracle', stage='under', side=-1, env='coin_fall', lens='calf', flare_k=2.2),
+                      MOS(['boil_top', 'line'], n=18, seed=103, refr=16, dark=0.04),
                       CALF(cam=cam((0.0, 0.0), (0.0, 0.0), (4.0, 2.2), ((0, 1.2, 0), (0, 1.5, 0))), walk=3.0, gait=1.6, dip=0.8, heading=-SIDE,
                            env='hundreds', lines=1.5, kick=0.2),
-                      MOS(['vault', 'gate'], n=26, seed=104, refr=18),
-                      CAST('desk', pose='paper', env='coin_fall'),
-                      MOS(['silver_bin', 'boil'], n=24, seed=105, refr=18),
+                      MOS(['vault', 'gate'], n=18, seed=104, refr=16, dark=0.04),
+                      CAST('desk', pose='paper', env='coin_fall', heat=0.6, dx=-330),
+                      MOS(['silver_bin', 'boil'], n=18, seed=105, refr=16, dark=0.04),
                       CALF(cam=cam((0.4, 0.2), (-0.15, -0.1), (2.8, 2.4)), rear=(0.3, 1.0), env='gold_pour', bg='fire', bgsrc='foundry',
                            lines=1.2, kick=0.2, heat=(0.5, 1.1))]),
     # ====== ACT VI  LIT BY NOTHING (201.7 - 218.4): the quiet; the idol alone, cooling; every note a ripple
-    (201.665, 205.9, [CALF(cam=cam((0.4, 1.0), (0.12, 0.05), (5.4, 4.6)), cool=True, flash=1.0, flash_lo=0.15, embers=1.2, glow=1.6, ease=False)]),
+    (201.665, 205.9, [CALF(cam=cam((0.4, 0.75), (0.12, 0.08), (5.4, 4.9)), cool=True, flash=1.0, flash_lo=0.15, embers=1.2, glow=1.6, ease=False),
+                      CALF(cam=cam((1.9, 1.6), (0.02, 0.05), (3.2, 2.9), ((0.4, 0.9, 0), (0.5, 1.0, 0))), cool=True, flash=1.0, flash_lo=0.15,
+                           embers=1.0, glow=1.5, ease=False)]),
     (205.9, 209.9, [CALF(cam=cam((5.6, 5.0), (-0.02, 0.0), (3.6, 3.3), ((-0.2, 0.25, 0), (0.3, 0.3, 0))), cool=True, flash=1.0, flash_lo=0.15,
                          embers=0.8, glow=1.6, ease=False),
                     CALF(cam=cam((2.2, 1.6), (-0.08, -0.02), (3.0, 2.6), ((0.9, 1.5, 0), (1.2, 1.7, 0))), cool=True, flash=1.0, flash_lo=0.15,
                          embers=1.0, glow=1.4, ease=False)]),
     (209.9, 214.2, [CAST('back', calf=dict(cam=cam((1.3, 1.0), (0.06, 0.04), (14.0, 12.5), ((0.6, 1.0, 0), (0.6, 1.1, 0))), cool=True,
-                                             flash=1.2, flash_lo=0.15, embers=0.8, glow=1.6, ease=False))]),
+                                             flash=1.2, flash_lo=0.15, embers=0.8, glow=1.6, ease=False)),
+                    CALF(cam=cam((0.6, 0.45), (0.02, 0.06), (2.0, 1.8), ((1.2, 1.7, 0), (1.3, 1.75, 0))), cool=True, flash=1.3,
+                         flash_lo=0.15, embers=0.8, glow=1.4, ease=False)]),
     (214.2, IGN, [CALF(cam=cam((0.15, 0.35), (0.0, 0.03), (2.3, 2.1), ((1.3, 1.85, 0), (1.45, 1.95, 0))), cool=True, flash=1.3,
                        flash_lo=0.15, embers=0.6, glow=1.4, ease=False),
                   CALF(cam=cam((4.4, 3.6), (0.3, 0.1), (6.2, 4.2)), cool=True, flash=1.2, flash_lo=0.15, embers=1.0, glow=1.6, ease=False)]),
-    # ====== ACT VII  THE RECKONING (218.4 - 256.3): ignition; the blaze; the idol leaves shard by shard; the drain; the chair
+    # ====== ACT VII  THE RECKONING (218.4 - 256.3): ignition; the blaze (cuts ~1.1 s); the idol peels apart into the drain
     (IGN, 234.0, [CALF(cam=cam((0.9, 1.3), (0.05, 0.08), (4.4, 4.8)), ignite=True, env='gold_pour', bg='fire', bgsrc='foundry', lines=1.2,
                        embers=1.0, spec=1.6, kick=0.15),
-                  MOS(['bars'], n=14, seed=111, refr=16),
-                  MOS(['gate', 'hundreds'], n=26, seed=112, refr=18),
-                  CALF(cam=cam((2.6, 2.1), (0.15, 0.05), (3.6, 3.2)), env='coin_fall', lines=1.2, spec=1.6, kick=0.15, walk=1.0),
-                  MOS(['silver_pour'], n=14, seed=113, refr=16),
-                  CAST('oracle', box=((230, 280, 770, 620), (300, 330, 700, 540)), yaw=(0.25, 0.05), env='gate', lens='mos'),
-                  MOS(['conveyor', 'timeclock'], n=24, seed=114, refr=18),
-                  CALF(cam=cam((0.0, 0.0), (0.0, 0.0), (5.0, 2.8)), walk=3.0, gait=1.6, dip=0.7, heading=-SIDE, env='vault',
-                       lines=1.5, kick=0.18),
-                  MOS(['boil_top'], n=14, seed=115, refr=16),
-                  MOS(['coin_hand', 'clerks'], n=24, seed=116, refr=18),
+                  PL('bars', push=0.16, lift=0.1, keep=0.2),
+                  ASHP('line', push=0.12),
+                  CALF(cam=cam((2.6, 2.1), (0.15, 0.05), (3.6, 3.2)), env='coin_fall', lines=1.2, spec=1.6, kick=0.15, walk=1.0, heat=0.5),
+                  PL('hundreds', push=0.16, lift=0.1, ct=2.0),
+                  ASHP('clerks', push=0.12, zoom=1.15),
+                  CAST('oracle', stage='worm', env='gate', lens='mos', side=1, flare_k=1.6),
+                  PL('silver_pour', push=0.14),
+                  CALF(cam=cam((0.0, 0.0), (0.0, 0.0), (5.0, 2.8)), walk=3.0, gait=1.6, dip=0.7, heading=-SIDE, env='vault', herd=3, herd_n=7,
+                       lines=1.5, kick=0.18, heat=0.6),
+                  ASHP('timeclock', push=0.12),
+                  MOS(['conveyor', 'gate'], n=16, seed=114, refr=14, dark=0.04),
+                  CALF(cam=cam((0.3, 0.1), (-0.15, -0.1), (2.9, 2.5)), rear=(0.2, 1.0), env='gold_pour', bg='fire', bgsrc='foundry',
+                       lines=1.0, kick=0.2, heat=(0.8, 1.2)),
+                  PL('vault', push=0.14, lift=0.06),
                   CALF(cam=cam((3.8, 3.3), (0.1, 0.2), (4.6, 4.0)), env='hundreds', bg='fire', bgsrc='gold_pour', lines=1.0,
-                       spec=1.7, kick=0.15)]),
-    (234.0, 247.5, [CALF(cam=cam((0.8, 1.2), (0.08, 0.12), (4.8, 5.4)), leave=True, env='gold_pour', bg='fire', bgsrc='foundry', bg_gain=0.7,
-                         embers=1.2, lines=0.8, kick=0.12),
+                       spec=1.7, kick=0.15, heat=1.0)]),
+    (234.0, 246.6, [HERO(cam((0.9, 1.1), (0.18, 0.22), (5.4, 4.9), ((0.2, 0.85, 0), (0.2, 0.8, 0)))),
+                    PL('drain', push=0.16, tone='ash'),
+                    HERO(cam((SIDE + 0.15, SIDE - 0.1), (0.04, 0.08), (4.2, 3.8), ((0.2, 0.75, 0.2), (0.2, 0.7, 0.2)))),
                     CAST('sink', things=('coin', 'coin', 'frog', 'coin'), level=(0.9, 0.2), speed=2.5),
-                    CALF(cam=cam((2.4, 2.0), (0.25, 0.1), (5.0, 4.4)), leave=True, env='coin_fall', bg='fire', bgsrc='gold_pour', bg_gain=0.7, embers=1.2),
-                    MOS(['penstock'], n=12, seed=121, refr=14),
-                    CAST('frog', heat=(1.0, 1.0), box=((250, 200, 750, 700), (320, 260, 680, 560))),
-                    CALF(cam=cam((4.0, 3.6), (0.0, 0.18), (4.0, 5.6)), leave=True, env='silver_pour', bg='fire', bgsrc='foundry', bg_gain=0.7, embers=1.4,
-                         lines=0.6),
-                    MOS(['outflow', 'gate'], n=20, seed=122, refr=16),
-                    CALF(cam=cam((1.0, 1.4), (0.1, 0.3), (5.2, 6.8)), leave=True, env='gold_pour', bg='fire', bgsrc='gold_pour', bg_gain=0.75, embers=1.6)]),
-    (247.5, DUR, [CAST('chair', rock=1.0),
-                  MOS(['silver_pour', 'gate'], n=20, seed=132, refr=14),
-                  CAST('frog', heat=(1.0, 1.0), box=((300, 240, 700, 580), (340, 270, 660, 520))),
-                  MOS(['gold_pour'], n=9, seed=131, refr=10, push=0.15, sp=0.8)]),
+                    HERO(cam((3.6, 3.3), (0.2, 0.26), (4.2, 3.8), ((0.2, 0.8, 0.2), (0.2, 0.75, 0.2)))),
+                    PL('outflow', push=0.14),
+                    HERO(cam((0.4, 0.6), (0.55, 0.7), (4.2, 3.8), ((0.15, 0.6, 0.3), (0.15, 0.5, 0.35)))),
+                    ASHP('gate', push=0.12, zoom=1.15),
+                    HERO(cam((2.2, 2.0), (0.06, 0.1), (3.6, 3.3), ((0.2, 0.55, 0.2), (0.2, 0.5, 0.25)))),
+                    PL('penstock', push=0.16)]),
+    (246.6, DUR, [CAST('chair', rock=1.0),
+                  HERO(at=247.9, c=cam((1.2, 1.0), (0.12, 0.2), (4.0, 3.6), ((0.15, 0.5, 0.3), (0.15, 0.4, 0.35)))),
+                  HERO(at=250.1, c=cam((0.6, 0.8), (0.95, 1.1), (4.2, 3.4), ((0.15, 0.2, 0.35), (0.15, 0.05, 0.35)))),
+                  HERO(at=252.4, c=cam((0.8, 1.0), (1.15, 1.3), (3.4, 2.2), ((0.15, 0.0, 0.35), (0.15, -0.1, 0.35))), fall='gone', embers=0.8,
+                       drain_glow=1.4)]),
 ]
 
 ACTS = [
@@ -874,7 +1205,7 @@ def build_shots():
     shots = []
     j = 0
     for (a, b, lst) in SCENES:
-        if 37.8 <= a < 234.0:
+        if 144.8 <= a < 201.7:      # act V only: some pane mosaics carry the charging idol in front of them
             nl = []
             for sp in lst:
                 if sp['k'] == 'mos':
@@ -885,10 +1216,14 @@ def build_shots():
         n = len(lst)
         cuts = [a]
         for k in range(1, n):
-            cuts.append(snap(a + (b - a) * k / n, win=min(0.35, (b - a) / n * 0.3)))
+            if 'at' in lst[k]: cuts.append(snap(lst[k]['at'], 0.2))
+            else: cuts.append(snap(a + (b - a) * k / n, win=min(0.35, (b - a) / n * 0.3)))
         cuts.append(b)
         for k, sp in enumerate(lst):
             s = dict(sp); s['ts'], s['te'] = round(cuts[k], 3), round(cuts[k + 1], 3)
+            s.pop('at', None)
+            if s.get('bg') == 'smash':
+                s['_tb'] = snap(s['ts'] + 0.42 * (s['te'] - s['ts']), 0.25)
             shots.append(s)
     return shots
 
@@ -924,13 +1259,19 @@ def render_frame(i):
     elif k == 'mos':
         img = mosaic(t, sp, u, ts)
         img = bloom(img, 0.35, 0.8)
+    elif k == 'plate':
+        img = plate(t, sp, u, ts)
+        img = bloom(img, 0.3, 0.82)
     else:
         img = cast_scene(t, sp, u, ts)
         img = bloom(img, 0.35, 0.85)
-    # cut accent: 2 frames of over-exposure on each cut, scaled by the onset there (more in the second half)
+    # cut accent (v4): a gold additive FLARE on the first 2 frames of a cut -- a gain on what is already lit plus a
+    # gold bloom from the highlights; black stays black (no milky lift)
     since = t - sp['ts']
     if since < 2.0 / FPS and sp['ts'] > 0:
-        img = img + (0.18 + (0.25 if t > 103 else 0.0)) * (1 - since * FPS / 2)
+        k_ = (0.35 + (0.35 if t > 103 else 0.0)) * (1 - since * FPS / 2)
+        hi = cv2.GaussianBlur(cv2.resize(np.clip(img - 0.45, 0, None), (W // 8, H // 8)), (0, 0), 3)
+        img = img * (1 + k_) + cv2.resize(hi, (W, H)) * np.array([1.0, 0.78, 0.4], np.float32) * 2.0 * k_
     if t < 1.2:
         img *= ease(t / 1.2)
     if t > 253.3:
@@ -1017,12 +1358,15 @@ def ledger():
     for s in SHOTS:
         keys = []
         if s['k'] == 'mos': keys = [(k, 'shattered-pane mosaic') for k in (s['src'] if isinstance(s['src'], list) else [s['src']])]
+        if s['k'] == 'plate': keys = [(s['src'], 'clean full-frame plate (%s grade)' % s.get('tone', 'gold'))]
         if s['k'] == 'calf':
             if s.get('env'): keys.append((s['env'], 'reflected / lens image in the calf\'s shards'))
             if s.get('bg') == 'mosaic': keys += [(k, 'mosaic behind the calf') for k in s['bgsp']['src']]
             if s.get('bg') == 'fire': keys.append((s.get('bgsrc', 'gold_pour'), 'blurred fire panes behind the calf'))
+            if s.get('bg') == 'plate': keys.append((s['bgsp']['src'], 'clean plate behind the calf'))
+            if s.get('bg') == 'smash': keys += [(s['bgsp']['a'], 'pane the calf smashes through'), (s['bgsp']['b'], 'plate revealed behind the burst pane')]
         if s['k'] == 'cast':
-            if s['fn'] in ('oracle',): keys.append((s.get('env', 'gold_pour'), 'reflected in the Oracle\'s gold lenses (via the calf)'))
+            if s['fn'] in ('oracle',): keys.append((s.get('env', 'gold_pour'), 'reflected in the Oracle\'s gold lenses'))
             if s['fn'] == 'desk': keys += [(s.get('env', 'gold_pour'), 'calf reflection outside his window'), ('foundry', 'fire behind the calf in his window')]
             if s['fn'] == 'back': keys += [(s['calf'].get('env'), 'calf env')] if s['calf'].get('env') else []
         for k, how in keys:
@@ -1039,7 +1383,9 @@ def ledger():
                         used=us))
     json.dump(dict(film='09 The Gospel of the Golden Calf - FINAL', count=len(out),
                    note='archive_in/out are seconds in the archive film (library window + offset). Every archival image is '
-                        'shown only through glass (pane mosaics, shard lens images). Rights unverified unless stated; '
+                        'shown as clean full-frame plates (gold or ash grade, at most a few hairline cracks), pane mosaics, smashed panes or '
+                        'images refracted inside the calf\'s shards. Every source window was re-checked frame by frame at source '
+                        'resolution in the v4 repair (no caricature). Rights unverified unless stated; '
                         'clearance pass still required.', sources=out),
               open(os.path.join(HERE, 'source-ledger.json'), 'w'), indent=1)
     print(len(out), 'sources')
