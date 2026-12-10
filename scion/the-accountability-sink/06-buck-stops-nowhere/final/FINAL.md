@@ -249,6 +249,8 @@ Every must_fix, content flag and dead spot was fixed at the root in `final.py`. 
 
 **Hold check (`python3 final.py cuts`).** The longest shot with music under it is 2.35 s (the chart, 26.91), the cold-open basin is 2.28 s at RMS 0.001, and the only shot over 2.5 s is the black after the last audible sample.
 
+**Late fix (after re-watching the strip).** The marching-batteries shot (81.43) ran out of batteries and left about 0.6 s of empty floor, which was a dead spot. It now plays from 0.3 s at 0.7x, so the column fills the frame until the burner cut.
+
 **Ledger.** `source-ledger.json` is rebuilt from the shot list:
 - 8287cff3, e9eae2e7 and 96beebf8 move to `removed_in_repair`, with reasons.
 - 165014b7 and b58f0372 are added. Both were checked frame by frame for caricature and are clear.

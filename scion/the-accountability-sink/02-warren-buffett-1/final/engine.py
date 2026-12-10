@@ -79,6 +79,9 @@ OTHER_REEL = {"coffee": ("ee6406de", 0.0, 14.0, "Time For Coffee", None),
 
 
 FORCE_COLOUR = set()
+# repair content check: rex_red / rex_crowd carry hanging jester street-decorations in their top third whose faces
+# cannot be read at 320x240 -- cropped away at decode, so they never reach any frame, fill or matte.
+REX_CROP = {"rex_red": 0.36, "rex_crowd": 0.36}
 
 
 def src_info(name):
@@ -134,6 +137,8 @@ def dec(name):
     l0, r0 = edge(cols, w // 4), edge(cols[::-1], w // 4)
     t0 += 2 if t0 else 0; b0 += 2 if b0 else 0; l0 += 2 if l0 else 0; r0 += 2 if r0 else 0
     a = a[:, t0:h - b0, l0:w - r0]
+    if name in REX_CROP:   # repair: drop the street-decoration band (hanging jester figures, faces unreadable)
+        a = a[:, int(a.shape[1] * REX_CROP[name]):]
     smp = a[len(a) // 2].astype(np.int16)
     chroma = float((smp.max(2) - smp.min(2)).mean())
     mono = chroma < 14 and not (name in REX or name in OTHER_REEL or name in FORCE_COLOUR)
