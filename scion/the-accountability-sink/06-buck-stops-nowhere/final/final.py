@@ -270,7 +270,7 @@ A('db558592', 1.6, 134.490, -0.9, (1.10, 1.0), g='r')                           
 A('a64ab8d2', 5.3, 136.139, -1.0, (1.12, 1.02))                                          # the bills go back in the wallet
 K('shadow', 138.240, grow=(1.0, 0.0), glint_at=(139.99,), vanish=True)                   # he folds back into the wall; the workers vanish
 A('f2894ed0', 9.4, 140.481, -0.8, (1.14, 1.0), (.5, .55), lit=[(140.48, .30, .80), (141.07, .52, .70)], dim=0.6, out_at=143.33)
-A('aebd6237', 6.5, 141.490, -1.0, (1.12, 1.0))                                           # the swirl unwinds
+A('aebd6237', 6.4, 141.490, -1.0, (1.12, 1.0))                                           # the swirl unwinds
 A('d5b6b1dd', 4.0, 142.600, -0.8, (1.32, 1.18), (.5, .55), fadeout=(143.33, END_AUDIBLE))   # back to the basin -> black
 K('black', END_AUDIBLE)
 

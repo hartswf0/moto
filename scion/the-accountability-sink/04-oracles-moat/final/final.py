@@ -20,7 +20,9 @@ Run:  python3 final.py            render everything missing, concat, mux master 
       python3 final.py ledger       source-ledger.json
 """
 from __future__ import annotations
-import os, sys, json, math, hashlib, subprocess, functools
+import os
+os.environ.setdefault('OMP_NUM_THREADS', '1'); os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
+import sys, json, math, hashlib, subprocess, functools
 import numpy as np
 import cv2
 from PIL import Image, ImageDraw, ImageFont
@@ -828,7 +830,7 @@ def _job(i):
 
 
 def main():
-    from multiprocessing import Pool
+    import multiprocessing as mp
     audio(); lamp_curve()
     cf = cut_frames()
     ids = sorted({p['id'] for _, k, p in SHOTS if k == 'arc'})
@@ -841,7 +843,7 @@ def main():
     todo.sort(key=lambda i: -(cf[i + 1] - cf[i]) * (3 if SHOTS[i][1] == 'win' else 1))
     print(f'{len(SHOTS)} shots, {len(todo)} to render', flush=True)
     errs = []
-    with Pool(4, maxtasksperchild=6) as pool:
+    with mp.get_context('spawn').Pool(4, maxtasksperchild=8) as pool:
         for j, (i, p, err) in enumerate(pool.imap_unordered(_job, todo)):
             print(f'[{j + 1}/{len(todo)}] shot {i} {SHOTS[i][1]} {"ERR" if err else "ok"}', flush=True)
             if err:
