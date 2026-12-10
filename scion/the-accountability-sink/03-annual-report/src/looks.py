@@ -443,7 +443,9 @@ def measure():
                             share_1_frame_before_hits=[round(float(share[h - 1]), 3) for h in HITF],
                             share_at_hits_plus_2=[round(float(share[h + 2]), 3) if h + 2 < NFR else None for h in HITF],
                             share_rest_min=round(float(share[r0:r1].min()), 3), share_last_frame=round(float(share[-1]), 3),
-                            share_at_moments={m['key']: round(float(share[int(round(m['t'] * FPS))]), 3) for m in MOMENTS})
+                            share_at_moments={m['key']: round(float(share[int(round(m['t'] * FPS))]), 3) for m in MOMENTS},
+                            max_rise_per_frame_on_cut_frames=round(float(max(share[c] - share[c - 1] for c in HITF)), 3),
+                            max_rise_per_frame_elsewhere=round(float(max(share[f] - share[f - 1] for f in range(LAMPF + 2, NFR) if f not in HITF)), 4))
     # C: paid columns vs worked columns
     cols, worked = c_columns()
     pc = sum(1 for x in range(C_XW) if paid(col_frame(x + C_X0)))
@@ -463,4 +465,5 @@ if __name__ == '__main__':
     sheet()
     print(json.dumps(measure(), indent=1))
     if '--sheet' not in sys.argv:
-        motion_test()
+        motion_test()                                            # the pick: B, Stillness Rent
+        motion_test('A', name='motion-test-A.mp4')               # extra: the plain archive diptych, for comparison

@@ -1,0 +1,178 @@
+[
+ {
+  "id": "PAE:016",
+  "title": "JibJab — Recastable Performance Studio",
+  "family": "Studios & Software",
+  "says": "One directed performance accepts multiple cast identities without reshooting; face slot, neck matte, occlusion order are typed primitives.",
+  "mechanism_on_song": "The marionette body plate is fixed; its head slot is recast with the song's three rejected epitaphs (190.9 s line), then left empty at t_def with the crown (hat) crossing in front. The machine is recastable: the body never changes (body Δ checked = 0).",
+  "measured_inputs": "plate(marionette puppet show #3); lyric 190.86-197.60 s (cast order); t_def from measured P",
+  "t": 224.39,
+  "strength": 2,
+  "why": "Recasting IS the song's claim (the performance survives any name); refuses real likeness by casting titles not faces. Cast times inside the line are split evenly (structural)."
+ },
+ {
+  "id": "PAE:004",
+  "title": "Frank Mouris — Autobiographical Image Torrent",
+  "family": "Artists & Directors",
+  "says": "Archive as a temporal vocabulary: rapid images aligned to words, a word pivoting between three meanings, held images for legibility.",
+  "mechanism_on_song": "\"Passed\" pivots three ways in 165.5-174.6 s (away / the blame / the cash); each meaning owns an image cluster in Frank-Film rings, one tile per measured onset peak inside its clause; one rubber-stamp \"PASSED\" hold at centre.",
+  "measured_inputs": "onset peaks 165.48-174.56 s; lyric of record; plates (coffin, rubber stamp, ticker)",
+  "t": 224.39,
+  "strength": 3,
+  "why": "The word-pivot proof scene exists verbatim in this lyric; tile counts and sizes are measured. Clause split by character position is structural."
+ },
+ {
+  "id": "ALL:089",
+  "title": "Wes Anderson / Robert Yeoman — Geometry That Times an Encounter",
+  "family": "Framing, gesture and city rhythms",
+  "says": "Symmetric frame as a schedule that characters follow then disrupt; one pin, a lateral move reveals a blocked second board.",
+  "mechanism_on_song": "The noticeboard proof transposed: three epitaph-bearers (Investor/Innovator/Allocator) arrive at measured H1/H2/H3; one pin; at P the large \"HERE LIES\" sheet covers both notices, the pan reveals a RESPONSIBILITY board blocked by a cash trolley; axis broken.",
+  "measured_inputs": "H1-H3, P (LOOKS.md measured, low confidence); t_def; lyric 190.86 s cast",
+  "t": 224.39,
+  "strength": 3,
+  "why": "The source proof scene maps almost one-to-one onto the epitaph passage; the camera move adds the needed spatial fact (blocked responsibility). Figures are faceless blocks."
+ },
+ {
+  "id": "PAE:031",
+  "title": "Alpha Matting — Hair, Lace and Smoke Swarm",
+  "family": "Algorithms & Techniques",
+  "says": "Fractional alpha, trimaps, decontaminated premultiplied edges so fine strands survive compositing.",
+  "mechanism_on_song": "A computed trimap and projected alpha on the puppet-stage plate; the unknown band (strings, fringe) is composited premultiplied over paper and over the archival drain. The stat: share of the unknown band that is partial coverage = responsibility nobody wholly owns.",
+  "measured_inputs": "plate(marionette #3), plate(sink drain #3); border-median background; alpha computed",
+  "t": 224.39,
+  "strength": 2,
+  "why": "Real matting operation, not a filter; the song reading (partial ownership) is a gloss on a correct technique. Plate edges are coarse at 240 px."
+ },
+ {
+  "id": "VID:INTERFACE_THINKING_MACHINE",
+  "title": "Interface Thinking Machine",
+  "family": "Playable cinema / interface",
+  "says": "Interface principles as measurable invariants; esp. legible causality: every score change has a visible cause on screen.",
+  "mechanism_on_song": "Audits the song as a scoreboard: each timed line crediting up adds to the cup, each blaming down adds to the sink; a change is legible only if the line names an agent. Credit is legible, blame is \"— nobody named\". Chrome measured as share of screen.",
+  "measured_inputs": "cues.json timed lines ≤ t_def; keyword classes (declared regex); chrome area",
+  "t": 224.39,
+  "strength": 2,
+  "why": "Principle 5 turns into the song's thesis as a measured audit; keyword classification is crude (declared) and nobody operates it."
+ },
+ {
+  "id": "IOW:S022",
+  "title": "Return to Square (a)",
+  "family": "cinema",
+  "says": "A family of transitions between geometric and figurative outlines with explicit correspondence and inspectable intermediates.",
+  "mechanism_on_song": "The spreadsheet square plotted step by step into a headstone, one state per measured beat from H1 to P; correspondence anchored, every intermediate checked for self-intersection; plotter line, not lithograph.",
+  "measured_inputs": "beat grid between H1 and P (step count); polygon correspondence; self-intersection test",
+  "t": 224.39,
+  "strength": 2,
+  "why": "Morph family is genuine and the endpoints are the song's (\"spreadsheet is healthy\" -> \"Here lies\"); figurative end is an object, not a face, which weakens the CTG figure/geometry tension."
+ },
+ {
+  "id": "ALL:079",
+  "title": "The Qatsi Trilogy — Three Regimes of Technological Time",
+  "family": "Observational and collective documentaries",
+  "says": "Three regimes of technological time: accelerated infrastructure, embodied work at its own duration, mediated image — kept explicit.",
+  "mechanism_on_song": "Three bands: a 24-instant slit-scan of the rail-yard plate (declared compression), one 1:1 factory-hands frame the beat does not cut, and the rail frame cropped/duplicated as a labelled screen derivative; real beats tick regular in band 1, absent in 2, fragmented in 3.",
+  "measured_inputs": "plate(freight #7) at 24 times; plate(factory hands #4); beats ±2 s of t_def",
+  "t": 224.39,
+  "strength": 2,
+  "why": "Mode separation is structural and measured; the railroad/worker split is in the lyric (62.8 / 67.8 s) but t_def is the epitaph, so the cell argues the song not the moment."
+ },
+ {
+  "id": "IOW:S024",
+  "title": "M3x3",
+  "family": "cinema",
+  "says": "Movement compiled from a formal score with separate score, body and camera layers; interpretation must survive the matrix.",
+  "mechanism_on_song": "Three marionette-performers on a Cordeiro 3x3 floor; the score moves them per measured beat; after P their strings go slack and bodies drift off score cells (red ticks); camera pose chosen by measured section.",
+  "measured_inputs": "beat_index, section, t-P slack (LOOKS.md 0.375 s/beat rule)",
+  "t": 224.39,
+  "strength": 2,
+  "why": "Score/body/camera separation is honest and the slack is the song's puppet-show turn; the matrix rule is invented (declared), not Cordeiro's."
+ },
+ {
+  "id": "ALL:062",
+  "title": "Colors — Chromatic Chapters",
+  "family": "Conceptual microfilms",
+  "says": "A recurring hue carries attention across unrelated settings and accumulates meaning; never recolour to fake a match.",
+  "mechanism_on_song": "A GOLD chapter (\"only Omaha gets the cup\") built from untouched archival frames; gold regions measured by an HSV candidate filter and outlined with area %; ends on a frame whose gold is almost hidden.",
+  "measured_inputs": "plates (golden statue, gilded frame, coffin, empty throne); HSV area per frame",
+  "t": 224.39,
+  "strength": 1,
+  "why": "Mechanism is honest but a still sheet cannot perform chapter accumulation over time; reads closer to analysis than film."
+ },
+ {
+  "id": "IOW:S066",
+  "title": "HPSCHD",
+  "family": "physical",
+  "says": "Multichannel composition whose listening depends on a moving listener's position; preserve conflicting counts (51 vs 52).",
+  "mechanism_on_song": "The unaltered master split for the eye into 51 log-band tapes + 7 octave harpsichords round an Assembly-Hall plan; a listener on a route (u = t/duration) gets a 1/d² local mix at t_def; slot 52 drawn empty.",
+  "measured_inputs": "master STFT 0.5 s at t_def; song duration; route position",
+  "t": 224.39,
+  "strength": 2,
+  "why": "Real measured spectrum and spatial mix; the song is not altered so the mix is visual only — HPSCHD's point (audible locality) is half-kept."
+ },
+ {
+  "id": "IOW:S096",
+  "title": "Exercises in Style",
+  "family": "cinema",
+  "says": "One incident realized through different procedures, tracking retained invariants and meaningful deviations.",
+  "mechanism_on_song": "The incident is \"an inscription whose name stays empty\"; six realizations (card, pipe, retrograde, measured rms with names boxed out, ledger, pictogram), each declaring invariant ✓ and its deviation.",
+  "measured_inputs": "rms curve 214-226 s; H1-H3; lyric",
+  "t": 224.39,
+  "strength": 2,
+  "why": "Structure is Queneau's; the empty-slot invariant is the film's refusal of likeness. Panels are small and diagrammatic."
+ },
+ {
+  "id": "IOW:S064",
+  "title": "Cent mille milliards de poèmes",
+  "family": "world",
+  "says": "A combinatorial poem instrument preserving line-slot constraints; count exactly, distinguish cardinality from experienced diversity.",
+  "mechanism_on_song": "The song's own parallel stanzas (king/throne/crown; railroad/workers/stock/system) cut into strips; rhyme slot (-ation) checked; 27 × 16 = 432 exact; the measured beat picks a never-sung combination at t_def.",
+  "measured_inputs": "lyric of record (two stanzas); beat_index; rhyme regex",
+  "t": 224.39,
+  "strength": 3,
+  "why": "The lyric is already written as interchangeable strips sharing one rhyme; recombination proves \"the machine remained the same\". Exact count, honest about untested diversity."
+ },
+ {
+  "id": "ALL:105",
+  "title": "Cowbird — Authored Stories in a Relational Commons",
+  "family": "Interactive and database media",
+  "says": "Authored stories kept whole and attributed, linked to an event with competing accounts; typed connections, no ranking.",
+  "mechanism_on_song": "An event page for \"Here lies —\" holding the song's voices as whole cards: narrator, scratch chorus, quoted public statements (source line kept); author-declared vs editor-suggested links; refuses ranking.",
+  "measured_inputs": "cues.json lines (counts, timed/untimed, quotation marks)",
+  "t": 224.39,
+  "strength": 1,
+  "why": "A participatory system with no contributors: the song has one author. Weak translation; useful only as an attribution layer for the quoted statements."
+ },
+ {
+  "id": "IOW:S071",
+  "title": "GameNGen",
+  "family": "world",
+  "says": "Audit a learned action-conditioned simulator: perceptual error and rule failure reported separately over long horizons.",
+  "mechanism_on_song": "Reference engine = the film's conservation rule (cash up = blame down = flush count k). A fitted autoregressive rollout (stand-in, not a neural net) looks fine on the short clip but breaks the rule by t_def; PSNR curve and rule check reported separately.",
+  "measured_inputs": "flush times from beatgrid (16-beat rule), t_def; computed PSNR",
+  "t": 224.39,
+  "strength": 2,
+  "why": "\"The machine remained the same\" vs a machine that only imitates its own frames: the audit form fits. The predictor is a declared stand-in, so the model claim is structural."
+ },
+ {
+  "id": "ALL:108",
+  "title": "The Johnny Cash Project — Collective Frame Performance",
+  "family": "Interactive and database media",
+  "says": "Preserve a performance while changing the hand: 48 slots at i/6 s, held 4 frames at 24 fps, editions comparable slot by slot.",
+  "mechanism_on_song": "The 8 s ending at t_def (\"Here lies\" ×3 → puppet show) mapped to 48 slots of an archival marionette clip; three code hands labelled as one maker's studies; decisive slots at measured H1/H2/H3/P carry variants; slot 47 shown in two editions.",
+  "measured_inputs": "downloaded 8 s of plate(marionette #3) → 48 frames; H, P; t_def",
+  "t": 224.39,
+  "strength": 2,
+  "why": "Slot arithmetic exact; \"different hands\" cannot honestly be many contributors here, and the code hands say so."
+ },
+ {
+  "id": "IOW:S172",
+  "title": "DreamFusion",
+  "family": "engineering",
+  "says": "A 2D image prior proposes 3D structure; inspect from unspecified views; never claim hidden geometry is correct.",
+  "mechanism_on_song": "An archival apartment façade (the maquette's source class) extruded by luminance into a proposed volume, rendered at an unspecified 35° yaw; disoccluded interiors hatched UNOBSERVED — \"responsibility required another internal investigation\".",
+  "measured_inputs": "plate(cutaway apartment #6); luminance heightfield; computed disocclusion %",
+  "t": 224.39,
+  "strength": 1,
+  "why": "Honest about unseen geometry, but luminance-depth is not a learned prior, so the mechanism is half-performed."
+ }
+]

@@ -1,0 +1,221 @@
+[
+ {
+  "id": "IOW:S173",
+  "title": "Zero-1-to-3",
+  "family": "engineering",
+  "says": "Novel views of an occluded object are competing hypotheses; mark them synthetic, test geometric closure, never treat as evidence.",
+  "mechanism_on_song": "The one measured view of an empty plate (archive, When You Grow Up) is the input; the occluded surface is filled by N synthetic views at relative cameras, each proposing a different content (cattle, cut, dinner, diners) from the workers' archive; a disc-aspect closure test rejects views inconsistent with one flat disc. The full plate exists only as a labelled synthesis.",
+  "measured_inputs": [
+   "plate 18 thresholded ellipse b/a",
+   "rms at t -> hypothesis budget",
+   "lyric at t (cues.json)"
+  ],
+  "t": 77.14,
+  "strength": 2,
+  "why": "Mechanism is literal (multi-hypothesis view + closure check) and it says the song's thing: a full plate for the owner is a generated view, not evidence. Weak point: closure drift is a deterministic stand-in, not a real reconstruction."
+ },
+ {
+  "id": "IOW:S050",
+  "title": "Dickson Experimental Sound Film",
+  "family": "archive",
+  "says": "Image and sound are separate historical clocks; fit competing sync offsets with uncertainty, never rewrite either track.",
+  "mechanism_on_song": "Image clock = archival chef clip sampled at its own times with frame-difference events; sound clock = master onset/rms around t. The largest image event is aligned to the top-3 onset peaks as three offset hypotheses each +/- one frame; none promoted, both tracks shown unaltered.",
+  "measured_inputs": [
+   "plate 12 frames at 7 clip times",
+   "frame-difference curve",
+   "onset_curve, rms_curve t+/-2s",
+   "beat-free (onset peaks)"
+  ],
+  "t": 77.14,
+  "strength": 2,
+  "why": "Real sync workbench on the actual archive and master. Song-specific only in that the chef (the hand that prepared the dinner) is the clip being synced to the empty-plate line; the mechanism says little about extraction by itself, a strong DRIVE donor (offset -> who is in sync) for ensembles."
+ },
+ {
+  "id": "IOW:S245",
+  "title": "Into the Universe of Technical Images",
+  "family": "creative",
+  "says": "Image production must expose who sets the program and who controls circulation; permissions and decisions are inspectable and contestable.",
+  "mechanism_on_song": "Each hand's archival frame is produced under a visible permission row; workers hold 'produce' with scope local (circulation revoked), the owner holds 'circulate' scope GLOBAL; the owner's empty-plate image is copied once per beat elapsed in the current line into the circulation field; an unticked contest panel exposes the legacy default (invisible program).",
+  "measured_inputs": [
+   "beats elapsed in line at t (beat_times)",
+   "plates 2/6/12/18",
+   "lyric at t (cues.json)"
+  ],
+  "t": 77.14,
+  "strength": 2,
+  "why": "Turns 'Warren owned the hut' into a circulation right rather than an object; copies accumulate on beats. Governance table is authored, not measured, which keeps it at 2."
+ },
+ {
+  "id": "IOW:S097",
+  "title": "Builders' language-game",
+  "family": "world",
+  "says": "Identical words mean through coordinated action; a command that no role can execute is rejected and cannot change state.",
+  "mechanism_on_song": "Two microworlds receive the same four calls (Cattle! Cut! Dinner! Plate!). World A has assistants with action contracts: each call brings an archival object (state delta). World B: the owner calls the same words, no assistant role exists, every call REJECTED, state delta = empty. Current call = beats since 67.00 s mod 4.",
+  "measured_inputs": [
+   "beat count since line 67.00 s",
+   "plates 2/6/12/16"
+  ],
+  "t": 77.14,
+  "strength": 3,
+  "why": "The empty plate becomes a grammatical fact: the owner's words have no use, so they mean nothing on the table. Could not belong to any other lineage (PI §2 call-and-fetch structure)."
+ },
+ {
+  "id": "IOW:S179",
+  "title": "OpenUSD",
+  "family": "engineering",
+  "says": "Scenes compose from versioned layers; the strongest layer opinion wins per attribute under explicit composition rules.",
+  "mechanism_on_song": "/Dinner/Plate is composed from four sublayers; farmer/butcher/chef layers author contents at their measured clause times (time samples), owner.usda is the strongest layer and authors an over with contents=[] and owner='W.'. Composition resolves to an owned, empty plate; round-trip shows farmer layer alone still holds cattle.",
+  "measured_inputs": [
+   "clause onset times (cues char-fraction)",
+   "rms at each clause",
+   "plates 2/6/12"
+  ],
+  "t": 77.14,
+  "strength": 3,
+  "why": "Exact translation: ownership is layer strength, not labour. The muted weaker opinions are kept in the stack (nothing lost, only overridden) - that is the extraction regime in USD's own semantics."
+ },
+ {
+  "id": "IOW:S144",
+  "title": "Second Life Linden Scripting Language",
+  "family": "world",
+  "says": "Persistent in-world objects keep owner, creator and permissions; scripted events; no modification of others' objects without consent.",
+  "mechanism_on_song": "The archival empty plate is selected as an in-world prim with hovertext; the Edit>General panel shows Creator: chef and Owner: W. as separate fields, next-owner perms; an event log times touch_start for each hand and changed(CHANGED_OWNER) at the measured clause onsets; perm check refuses the chef's modify.",
+  "measured_inputs": [
+   "clause onsets",
+   "plate 18 ellipse (thresholded)",
+   "t"
+  ],
+  "t": 77.14,
+  "strength": 3,
+  "why": "LSL's Creator/Owner split is precisely the song's grievance; the event log is timed to the lyric. One of the strongest single cells."
+ },
+ {
+  "id": "IOW:S241",
+  "title": "The Imagetext",
+  "family": "cinema",
+  "says": "Text and image keep different relations (gap, composite, relation) instead of collapsing into caption; record what each loses.",
+  "mechanism_on_song": "Three relations on the same lyric: image/text (diners frame, slash, words so far), imagetext (EMPTY PLATE matted from the farm frame - text owns alpha), image-text ('empty' laid over the butcher's full cut, contradiction). Loss list states what neither modality can carry; focus word = character position of t in the line.",
+  "measured_inputs": [
+   "word index at t from line t0/t1",
+   "lyric at t (cues.json)",
+   "plates 1/2/6/16"
+  ],
+  "t": 77.14,
+  "strength": 2,
+  "why": "Does the three-way Mitchell split; the 'empty' over full meat is a real relation. Risk: reads as a typographic exercise unless paced on the line's words."
+ },
+ {
+  "id": "OUL:ouinpo",
+  "title": "Ou'inpo",
+  "family": "Potential media",
+  "says": "Code with two readers: six top-level functions run the behaviour while their initials spell a word; AST checks form and behaviour separately.",
+  "mechanism_on_song": "sweep/11/ouinpo_owners.py: obtain_line, weigh_hands, note_receipts, empty_plate, render_source, seal_frame -> OWNERS; each runs on the entry path and computes the cell (measured clause RMS -> receipt chain -> plate rim wedges with an empty centre). The frame prints its own declarations and the AST verdict: form PASS, behaviour PASS (owner's receipt carries zero material).",
+  "measured_inputs": [
+   "ast of ouinpo_owners.py",
+   "rms over first beat of each clause",
+   "clause onsets"
+  ],
+  "t": 77.14,
+  "strength": 3,
+  "why": "The proof is real (AST extraction, independent behaviour check) and the acrostic is the accusation: the code that draws the empty plate is signed OWNERS. Swap two defs -> form fails alone."
+ },
+ {
+  "id": "IOW:S193",
+  "title": "N64Recomp",
+  "family": "engineering",
+  "says": "Translate legacy machine code into host code and verify register-level semantic equivalence; compilation is not fidelity.",
+  "mechanism_on_song": "The dinner routine as MIPS-style asm and its recompiled C, both executed on one RDRAM; loads are the measured clause RMS x1000; trace compares registers per instruction; PC = beats since 69.98 s. The sum is stored to TABLE.PLATE, but $v0 loads OWNER.PLATE, never written: returns 0 in both - equivalence PASS.",
+  "measured_inputs": [
+   "rms at clauses",
+   "beats since 69.98 s"
+  ],
+  "t": 77.14,
+  "strength": 2,
+  "why": "Clean and true to mechanism (the zero is a semantic fact, not a drawing). Visually a code listing; needs an ensemble partner to become images."
+ },
+ {
+  "id": "IOW:S153",
+  "title": "Versu",
+  "family": "world",
+  "says": "Agents enact social practices; joint actions need participants and preconditions; refusal and conflict are retained, not scripted away.",
+  "mechanism_on_song": "Practice DINNER binds farmer/butcher/chef/owner roles; each action shows its precondition and completes at its measured clause onset; the owner has no hand and only 'claim'. Joint action 'eat' requires a plate brought by a contributor with contents not empty - it fails; the chef's refusal option and the conflict are kept.",
+  "measured_inputs": [
+   "clause onsets vs t",
+   "plates 2/6/12"
+  ],
+  "t": 77.14,
+  "strength": 2,
+  "why": "Honest but diagrammatic; Versu's distinctive refusal rule is shown, not exercised by an agent. Strong in a SUCCESSION/RELAY ensemble."
+ },
+ {
+  "id": "IOW:S160",
+  "title": "Conway's Game of Life",
+  "family": "world",
+  "says": "Execute exact local rules on a seed with labelled boundaries; verify known small patterns before claiming emergence.",
+  "mechanism_on_song": "Seed = edges of the farmer/butcher/chef archive frames as three bands plus two 'pond' still lifes (ring, empty centre) for the plate; B3/S23 on a 96x54 torus run for 192 generations (beat index at t). The workers' bands churn, breed, die; the ponds verify unchanged with zero centre births.",
+  "measured_inputs": [
+   "beat_index at t = generations",
+   "plates 2/6/12 edge maps"
+  ],
+  "t": 77.14,
+  "strength": 2,
+  "why": "The pond is a true Life fact that fits the song (stable because nothing is born inside it). The labour bands are generic Life soup though."
+ },
+ {
+  "id": "IOW:S274",
+  "title": "SCION operator library",
+  "family": "engineering",
+  "says": "No prompt is a validated instrument without operational proof; promote only on proof artifacts and verdicts.",
+  "mechanism_on_song": "The registry of this very film's lineages is checked on disk at render: layer-1 leads promoted on their artifacts; this half's lineages show PENDING critic (cell exists, no VERDICT.json); ensemble promoted only if its mp4 exists. Unproven entries are plates with nothing on them; anchored to 'another annual report about why the annual report was great'.",
+  "measured_inputs": [
+   "os.path.exists on proof artifacts",
+   "VERDICT.json if present",
+   "cells_b.py source"
+  ],
+  "t": 77.14,
+  "strength": 1,
+  "why": "Mechanism is real and self-applied, but it is about the production, not the song's image; reads as a status board. Becomes useful as the 'audit' channel of an ensemble."
+ },
+ {
+  "id": "IOW:S232",
+  "title": "Deep Time of the Media",
+  "family": "archive",
+  "says": "Recover bounded historical variants of an apparatus without a progress narrative; mark evidence, conjecture and absence.",
+  "mechanism_on_song": "Four archive frames where the plate operates differently (value-bearer in POTTERY ca. 1926 whose title card reads 'value, and not the material'; place-setting 1973; served portion 1951; basket without plate, undated) laid as unordered strata; dates come only from archive records, absences marked, the basket flagged CONJECTURE, no influence claimed.",
+  "measured_inputs": [
+   "archive record year/title",
+   "plates 21/18/20/23"
+  ],
+  "t": 77.14,
+  "strength": 2,
+  "why": "The POTTERY title card is found evidence that literally states the song's thesis. Layout is a catalogue; strength depends on that one archival frame."
+ },
+ {
+  "id": "IOW:S228",
+  "title": "Cybertext: Perspectives on Ergodic Literature",
+  "family": "world",
+  "says": "A text's manifestations depend on explicit traversal functions and access conditions (textons vs scriptons).",
+  "mechanism_on_song": "Clauses of 67.0-81.2 s are textons on a graph; a traversal head advances one edge per beat since 67.0 s; access is role-conditioned: the chef-reader can reach all labour textons, the owner-reader reaches only 'owned the hut', 'a hand', 'great', 'empty plate'. Aarseth's typology vector printed.",
+  "measured_inputs": [
+   "beats since 67.0 s",
+   "lyric clauses from cues.json"
+  ],
+  "t": 77.14,
+  "strength": 1,
+  "why": "Access control maps well to the owner's reading of the song, but the cell is a graph diagram; the traversal is visible only as a head ring."
+ },
+ {
+  "id": "IOW:S264",
+  "title": "Contaminant Cineosis taxonomy",
+  "family": "world",
+  "says": "Separate body parameters from the named mechanic; a label or tint cannot stand for a mechanic; keep counterexamples.",
+  "mechanism_on_song": "Four role-creatures get body params measured from the master at their clauses (rms -> reach, onset peak -> speed; arms 2, owner 0 with a paper reach) and a mechanic contract (raise/cut/prepare/claim); a matched-body test between chef and owner finds |Δbody| small while mechanics differ -> counterexample retained; 'everybody had a hand' named as a tint.",
+  "measured_inputs": [
+   "rms, onset at each clause onset",
+   "clause onsets"
+  ],
+  "t": 77.14,
+  "strength": 2,
+  "why": "Matched-body counterexample is the lineage's core test and it lands on the lyric 'everybody had a hand'. Creatures are crude glyphs."
+ }
+]

@@ -1,0 +1,235 @@
+[
+ {
+  "id": "ALL:055",
+  "title": "Words — Polysemic Relay",
+  "family": "Conceptual microfilms",
+  "says": "A word's senses discovered through successive visible actions; an ambiguity pivot turns the emotion; the word itself never shown.",
+  "mechanism_on_song": "'plate' (never written) relays through 5 archival actions: dish set down -> beef plate cut -> silver tray -> engraved money die -> press forme that prints paper. Each edge has a stated reason; the pivot e4 turns the meal-sense into the paper-sense ('thinking the paper made the dinner'). On-air sense = beats since line onset mod 5.",
+  "measured_inputs": [
+   "beat_index",
+   "line t0 (cues)",
+   "plates 18,8 + searches 'church offering collection plate', 'silver plating...', 'printing press plate'"
+  ],
+  "t": 77.14,
+  "strength": 2,
+  "why": "The pun chain is genuinely this lineage (polysemic relay with explicit edges, word withheld) and lands the song's steak/stake logic; a still can only show the graph, not the cut on the moving hand."
+ },
+ {
+  "id": "ALL:083",
+  "title": "Berlin: Symphony of a Great City — Civic Rhythm with Unequal Pulses",
+  "family": "Framing, gesture and city rhythms",
+  "says": "A place as interacting rhythms that never fully coordinate; one slower activity must resist the dominant beat; no fake single day.",
+  "mechanism_on_song": "Four workplaces each pulse on their own measured subdivision of the 150 bpm grid (farmer 1/16, butcher every beat, chef 1/2); raster of the last 12 s over the onset curve. The table/owner row is the protected slow activity: a flat line - it is the one that does not keep the beat. Each panel keeps its own source/date.",
+  "measured_inputs": [
+   "beat_times",
+   "onset_curve",
+   "beat_period",
+   "plates 2,8,12,18"
+  ],
+  "t": 77.14,
+  "strength": 2,
+  "why": "Unequal pulses are measured and legible; the twist that the 'resisting' rhythm is the owner's idleness is specific to this song. Brightness-on-pulse is thin as a still."
+ },
+ {
+  "id": "IOW:S016",
+  "title": "Generative Art I",
+  "family": "creative",
+  "says": "A generative system that exposes its production rule; changing the rule must change the distribution, not just one picked image.",
+  "mechanism_on_song": "Nake-style plotter plates, 6 seeds per rule: rule A takes cut=rms(t) of every worker stroke onto the owner's (red) plate; counter-rule B leaves strokes with whoever drew them. Histograms over 400 seeds: A's owner share equals cut for EVERY seed - the rule, not chance, decides.",
+  "measured_inputs": [
+   "rms(t)",
+   "seeds 0-399"
+  ],
+  "t": 77.14,
+  "strength": 2,
+  "why": "Rule-vs-counterrule distribution is the lineage's proof; on-song it says extraction is not luck. Hatching is only loosely Nake."
+ },
+ {
+  "id": "ALL:097",
+  "title": "Welcome to Pine Point — Remembered Place Scrapbook",
+  "family": "Interactive and database media",
+  "says": "A finite, authored scrapbook of a changed place; lifting a paper layer reveals a date/annotation that complicates the first impression; no reconstruction stands in for missing testimony.",
+  "mechanism_on_song": "Scrapbook chapter 2 'the hut': taped archive photos whose paper flaps lift by beat phase / rms to reveal the source date underneath - 'Uruguay, 1949 - not Nebraska': the cattle of the farmer line were never near Omaha. Missing recollection is stated as missing, not invented.",
+  "measured_inputs": [
+   "beat_phase",
+   "rms",
+   "plates 18,2 (titles/years from archive metadata)"
+  ],
+  "t": 77.14,
+  "strength": 2,
+  "why": "The lift-to-complicate gesture is native and the provenance reveal is real; without first-person recollections the lineage runs at half strength."
+ },
+ {
+  "id": "ALL:094",
+  "title": "Chuck Jones: The Evolution of an Artist — A Constraint That Changes the Performance",
+  "family": "Montage and video essays",
+  "says": "An explicit character rule turns a busy gag into a legible decision; compare variants with the same setup and timing in frames.",
+  "mechanism_on_song": "Same plate, same pose, three variants: busy fidget (accent every 3 fr), reduced (hold = 2 measured beats = 19 fr, one move), rule 'the owner never touches food' -> the one legible decision is to push the empty plate forward with a finger for others to fill.",
+  "measured_inputs": [
+   "beat_period (9.5 fr @24fps)",
+   "beat_phase"
+  ],
+  "t": 77.14,
+  "strength": 1,
+  "why": "The three-variant comparison and the rule are the lineage's; drawn emblem hands are stiff and the cell reads as a diagram more than a performance."
+ },
+ {
+  "id": "OUL:renzo-e-luciana",
+  "title": "Renzo e Luciana",
+  "family": "Potential media",
+  "says": "A relationship visible in the time/space two people can steal from an institution; meeting window = time n place n access n unobserved.",
+  "mechanism_on_song": "Floor plan of 'the hut': butcher and chef shifts are their measured lyric lines (+4 beats); the owner's sightline opens at 76.24 s (his line). Safe window computed 70.0-71.6 s; at t_def the cone covers the pass door, the window is closed and the two workers stand apart, working.",
+  "measured_inputs": [
+   "cue t0/t1 of butcher, chef, owner lines",
+   "beat_period",
+   "t"
+  ],
+  "t": 77.14,
+  "strength": 2,
+  "why": "Meeting-window arithmetic is computed from measured cues and the institutional rule is legible without exposition; as a still it is a plan, not a performance."
+ },
+ {
+  "id": "PAE:013",
+  "title": "Nora Willett — Secondary Motion Swarm",
+  "family": "Research Pioneers",
+  "says": "Secondary dynamics (follow-through, lag, settle) reveal material and intention; compare none / generic oscillation / tuned material.",
+  "mechanism_on_song": "The empty plate is carried bar-by-bar on the measured beat grid (gain = rms curve). A paper receipt hangs from its rim: A none, B generic sine wobble, C Verlet spring-damper paper. The plate weighs nothing; only the workers' receipt shows acceleration and stopping.",
+  "measured_inputs": [
+   "beat_times (bar targets)",
+   "rms_curve",
+   "t"
+  ],
+  "t": 77.14,
+  "strength": 1,
+  "why": "A real simulation and the 3-way comparison are present, but at 480x270 the lag is subtle; it needs motion to prove itself."
+ },
+ {
+  "id": "OUL:monsieur-ripois",
+  "title": "Monsieur Ripois",
+  "family": "Potential media",
+  "says": "A confession acting in the present; event ledger independent of each telling; flashbacks are perspective unless traced; listener can infer differently.",
+  "mechanism_on_song": "Left: the telling - a sepia, dashed-frame 'recollection' (marked unsupported) under claim c7 'I brought the plate'. Right: the event ledger of traced archive intervals (cattle, cut, cooking) and e4 'plate brought: trace = empty plate'. The listener box shows the different inference: the claim is true and therefore damning.",
+  "measured_inputs": [
+   "lyric at t",
+   "archive intervals (in/out) of plates 2,8,12,20"
+  ],
+  "t": 77.14,
+  "strength": 2,
+  "why": "Telling vs ledger vs listener state is the lineage's structure, and the song's own line becomes the confession; text-heavy."
+ },
+ {
+  "id": "ALL:081",
+  "title": "Human — Testimony That Survives Its Counterpoint",
+  "family": "Observational and collective documentaries",
+  "says": "Two complete, conflicting first-person accounts remain audible while an unrelated wide interval changes the scale of attention.",
+  "mechanism_on_song": "The workers' account (the five measured lines, complete, unshortened) beside a wide unrelated Uruguay plain held 12 s (=30 beats), and the counter-account 'the paper made the dinner' - which the song only names; nobody speaks it in first person, and the cell refuses to invent it.",
+  "measured_inputs": [
+   "cue lines 64-81 s",
+   "beat_period",
+   "plate 3"
+  ],
+  "t": 77.14,
+  "strength": 1,
+  "why": "The corpus has no testimony; the lineage's core (real first-person speakers) cannot be honoured, only its interval structure."
+ },
+ {
+  "id": "IOW:S119",
+  "title": "The Library of Babel",
+  "family": "creative",
+  "says": "Navigate a formally specified text space by address without pretending enumeration produces meaning; state bijection and search cost.",
+  "mechanism_on_song": "The lyric at t is given its exact base-29 address (94 digits, L=64, bijective, asserted by round-trip). Its neighbours (+-1, +29^20) are coincidence, not meaning; random traversal hits it with p=10^-94. Book #0 - every symbol blank - is the empty plate: the richest book in the library.",
+  "measured_inputs": [
+   "lyric at t (cues)"
+  ],
+  "t": 77.14,
+  "strength": 3,
+  "why": "Exact address arithmetic, verified bijection and the address-0 'empty plate' joke could not come from any other lineage."
+ },
+ {
+  "id": "OUL:moins-dun-quart-de-seconde-pour-vivre",
+  "title": "Moins d’un quart de seconde pour vivre",
+  "family": "Potential media",
+  "says": "One stationary drawing repeated; only the balloons change, and the last balloon changes how the unchanged expression reads.",
+  "mechanism_on_song": "One archival frame (table being laid) repeated four times with byte-identical art (sha1 printed, equal: True). Panel 1 wordless, then farmer line, 'Everybody had a hand', and the lyric of record at t as the final balloon - which turns the hands laying the table into hands that served someone else.",
+  "measured_inputs": [
+   "lyric at t",
+   "cue lines",
+   "plate 18 (sha1 of art raster)"
+  ],
+  "t": 77.14,
+  "strength": 3,
+  "why": "The strict invariant (identical raster) is enforced and measured; the meaning change is carried entirely by the balloons, as the lineage demands."
+ },
+ {
+  "id": "IOW:S036",
+  "title": "VideoRAG and LongerVideos",
+  "family": "archive",
+  "says": "Make a long video corpus addressable by time and entities; every answer cites intervals; quantify false links and missed evidence.",
+  "mechanism_on_song": "The lyric at t becomes the query 'who brought an empty plate'. The archive's six retrieved intervals are cited with in/out and score and judged per entity: 2/6 false joins (rail yard, derrick); plate found, man missing - 0 intervals show the one who brought the plate.",
+  "measured_inputs": [
+   "lyric at t",
+   "shortlist scores and in/out intervals"
+  ],
+  "t": 77.14,
+  "strength": 2,
+  "why": "Citation + false-link accounting is native; the absent owner as 'missed evidence' is an on-song finding. Judgements are hand-made from viewing."
+ },
+ {
+  "id": "PAE:027",
+  "title": "Remotion — Declarative Film Compiler",
+  "family": "Studios & Software",
+  "says": "Film as a reproducible function of scene data, time and seed; exact frames across renders and aspect ratios; cuts on specified frames.",
+  "mechanism_on_song": "Composition(scene, frame=round(t*24)=1851, seed=27) rendered landscape twice (sha1 match) and portrait; the manifest declares crumbs: 0, so the empty plate is a deterministic constant - no seed can put food on it. Cuts listed at measured line-onset frames.",
+  "measured_inputs": [
+   "t -> frame",
+   "cue t0 -> cut frames",
+   "lyric at t"
+  ],
+  "t": 77.14,
+  "strength": 1,
+  "why": "Determinism is shown honestly, but this lineage is infrastructure; the image is generic and the satire lives in a manifest field."
+ },
+ {
+  "id": "IOW:S043",
+  "title": "Seeing Double: Emulation in Theory and Practice",
+  "family": "archive",
+  "says": "Show original and reconstruction side by side under separate, non-aggregated standards of equivalence, keeping each failure case.",
+  "mechanism_on_song": "Original butcher frame vs an emulation 'the paper made the dinner' rebuilt only from printed $/5/1 characters by block luminance. Equivalences kept apart: perceptual corr 0.87 (measured), runtime 'feeds a person': original yes / emulation no, provenance butcher/printer, visitor verdict not collected.",
+  "measured_inputs": [
+   "plate 8 luminance",
+   "blurred correlation (computed)"
+  ],
+  "t": 77.14,
+  "strength": 2,
+  "why": "Non-aggregated equivalence is exactly the lineage, and it formalises the song's 'paper made the dinner' as a failed emulation; the money texture is crude."
+ },
+ {
+  "id": "IOW:S072",
+  "title": "SceneScript",
+  "family": "world",
+  "says": "Turn spatial data into an inspectable architectural command sequence; inferred rooms stay hypotheses.",
+  "mechanism_on_song": "From the chef's kitchen frame: gradient pixels as a pseudo point cloud (no depth, labelled), projection peaks -> make_wall/make_edge commands and a plan. The language can rebuild the hut the chef works in, but 'make_owner(...)' has no command: 'Warren owned the hut' has no geometry.",
+  "measured_inputs": [
+   "plate 14 gradients",
+   "projection peaks"
+  ],
+  "t": 77.14,
+  "strength": 2,
+  "why": "Command-language reconstruction with a refused primitive is specific; the geometry is 2D and crude (honestly flagged as hypothesis)."
+ },
+ {
+  "id": "ALL:109",
+  "title": "The Global Remake — Distributed Shot Score",
+  "family": "Interactive and database media",
+  "says": "A shot score hospitable to different contributors; interpretations of an essential action; editions under a recorded selection rule.",
+  "mechanism_on_song": "Four-shot score (approach / alter / prepare / present), two archival interpretations each from different films; the edition is chosen by a recorded rule - parity of the beat index at each measured line onset. Every edition ends on a plate nobody in the score brought.",
+  "measured_inputs": [
+   "beat_times",
+   "cue t0 per line",
+   "plates 2,5,8,11,12,15,18,23"
+  ],
+  "t": 77.14,
+  "strength": 2,
+  "why": "Score + alternates + recorded selection rule are native; the payload (the presenting hand is never in the score) is on-song but quiet."
+ }
+]

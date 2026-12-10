@@ -1,0 +1,223 @@
+[
+ {
+  "id": "IOW:S049",
+  "title": "Lumiere Cinematographe serial no. 8 (REVERSIBLE CINEMA APPARATUS)",
+  "family": "archive",
+  "says": "Camera, printer, projector are three modes of one apparatus on one film substrate; mode changes must keep transport compatible.",
+  "mechanism_on_song": "One strip runs through three gates at one perforation pitch: the puppet plate at H1,H2,H3,P is captured as negative, contact-printed, projected. Active gate = measured section mod 3; crank = beat phase.",
+  "measured_inputs": [
+   "section index",
+   "beat_index/beat_phase",
+   "H1-H3,P (LOOKS.md)",
+   "plate: marionette puppet show #2"
+  ],
+  "t": 224.39,
+  "strength": 2,
+  "why": "Structurally the lineage (shared substrate, mode switch, invariant pitch) and archival; but the song-side meaning (record/print/project the puppet show) is thin, and only one mode is live per section."
+ },
+ {
+  "id": "IOW:S076",
+  "title": "AlayaRenderer-Flash (LIVE NEURAL RENDER BRIDGE)",
+  "family": "world",
+  "says": "Authoritative state buffers drive generated appearance; keep tick order, log drops, degrade to native buffer past latency budget.",
+  "mechanism_on_song": "The 36-room segmentation buffer is authoritative; archival texture is the \"generated\" appearance. Any beat whose onset exceeds the budget (song onset p95) drops that room to its flat native segment colour, logged by time.",
+  "measured_inputs": [
+   "onset curve at last 32 beats",
+   "beat_times",
+   "onset p95 budget",
+   "6 archival plates"
+  ],
+  "t": 224.39,
+  "strength": 2,
+  "why": "Drop/fallback logic is the lineage and is measured, and the scratch storm literally strips the render to the bare buffer; no real neural model, so \"generation\" is a texture stand-in (stated)."
+ },
+ {
+  "id": "IOW:S202",
+  "title": "The Oregon Experiment (INCREMENTAL PARTICIPATORY DESIGN)",
+  "family": "physical",
+  "says": "Design as a revisable decision graph tracking participation and dissent; silence is never consent.",
+  "mechanism_on_song": "The candidate inscriptions (190.86 s) and \"Here lies\" x3 are proposals; 8 stakeholders are checked against every timed line up to t: all are spoken ABOUT, none ever speaks, so their silence cannot authorise anything. The singer's \"No.\" is the only recorded dissent. Inscription NOT AUTHORISED.",
+  "measured_inputs": [
+   "cues.json timed lines <= t (first-mention times)",
+   "untimed \"No.\" line"
+  ],
+  "t": 224.39,
+  "strength": 3,
+  "why": "The lineage's core rule (silence != consent) is exactly the song's accusation; the graph is computed from the lyric record, and it could not belong to another lineage."
+ },
+ {
+  "id": "IOW:S254",
+  "title": "BigGAN latent interpolation (LATENT TRANSITION ATLAS)",
+  "family": "creative",
+  "says": "Walk a learned latent space; truncation trades fidelity for diversity; linear distance != meaning; keep failures.",
+  "mechanism_on_song": "A pinned PCA latent learned from 12 archival frames (6 sink, 6 puppet) walked SINK -> PUPPET SHOW in 8 steps; truncation psi = 1 - rms(t); the largest step-to-step jump is flagged and kept.",
+  "measured_inputs": [
+   "rms at t",
+   "12 plates (sink, marionette)"
+  ],
+  "t": 224.39,
+  "strength": 1,
+  "why": "Mechanism is honest (learned basis, truncation, retained discontinuity) but PCA on 12 frames is a weak stand-in for a GAN, and the image reads as a crossfade."
+ },
+ {
+  "id": "IOW:S068",
+  "title": "Sallie Gardner at a Gallop (CHRONOPHOTOGRAPHIC MOTION SURVEY)",
+  "family": "archive",
+  "says": "Make sequential photographs measurable: frame intervals, landmarks, trajectory; no invented shutter timing, report error bounds.",
+  "mechanism_on_song": "A twelve-frame card of the marionette plate spanning H1..t_def; each slot carries its song time with an error bar from the ASR confidence; a brightest-region landmark is measured per frame and its trajectory traced over a numbered backdrop; intervals timed from p<0.5 words are hatched.",
+  "measured_inputs": [
+   "H1-H3,P + ASR probs 0.18/0.13/0.84",
+   "plate marionette #3 at 12 positions",
+   "pixel landmark centroid"
+  ],
+  "t": 224.39,
+  "strength": 3,
+  "why": "The card makes the film's weakest measurement (the untimed \"Here lies\") visible as uncertainty instead of hiding it; it is the Muybridge operation, not a filter."
+ },
+ {
+  "id": "OUL:oucuipo",
+  "title": "Oucuipo: a palindromic tasting menu",
+  "family": "oulipo/cuisine",
+  "says": "Five courses roast/steam/poach/steam/roast; course i mirrors 6-i; one ingredient family excluded through every sub-recipe; centre is the hinge.",
+  "mechanism_on_song": "Courses are timed lyric lines mirrored about the song centre (139.1 s): course 5 = puppet show at P, course 1 = the line at duration - t (A throne without a throne's complications). The hinge falls on \"the buck gets passed, but the bucks get stuck\" - the line where direction reverses. Excluded family = responsibility/blame/grievance; courses that contain it are rejected.",
+  "measured_inputs": [
+   "duration",
+   "t",
+   "cues.json t0/t1",
+   "P"
+  ],
+  "t": 224.39,
+  "strength": 2,
+  "why": "The measured palindrome hinge landing on the reversal line is a real find; but the exclusion ledger rejects nothing at t_def (the mirrored lines happen to be clean), so the test is shown passing, not biting."
+ },
+ {
+  "id": "IOW:S187",
+  "title": "Playwright MCP (BROWSER STATE OPERATOR)",
+  "family": "engineering",
+  "says": "Pixels and the accessibility tree are two worlds; typed actions; assert state beyond visible success; recover from stale locators.",
+  "mechanism_on_song": "Screenshot = archival puppet stage; snapshot = cues.json, untimed lines aria-hidden. getByRole(\"button\",{name:\"responsible\"}) resolves to 0 elements; the harness locator at t returns the ASR line spanning 207.80-227.58 although audio is at P: STALE. Visible \"healthy\" passes, owner==null fails.",
+  "measured_inputs": [
+   "cues.json timed flags",
+   "ctx lyric at t (stale span)",
+   "P",
+   "plate marionette #2"
+  ],
+  "t": 224.39,
+  "strength": 3,
+  "why": "The stale locator is real and measured (the harness really reports the wrong line at t_def); the machine-readable tree literally cannot see \"Here lies\" x3."
+ },
+ {
+  "id": "IOW:S256",
+  "title": "Veo audiovisual generation experiments (JOINT AUDIOVISUAL EVENT LAB)",
+  "family": "cinema",
+  "says": "Check synchrony, source identity, semantic consistency separately; convincing sync is not causation.",
+  "mechanism_on_song": "The puppet plus \"everybody needs a puppet show\": SYNC by xcorr of the measured onset curve (P +/- 1 s) against the plate frame-difference curve; SOURCE fails (turntable scratch, puppet has no mouth); SEMANTIC passes. The puppet is dubbed - the song's own thesis.",
+  "measured_inputs": [
+   "onset curve P-1..P+1",
+   "8 frame differences of marionette plate #3"
+  ],
+  "t": 224.39,
+  "strength": 2,
+  "why": "Three-lane audit is the lineage; but the plate is not the actual picture-track, so the sync number is a demo of the test, not a finding."
+ },
+ {
+  "id": "IOW:S116",
+  "title": "Software, Jewish Museum 1970 (INFORMATION EXHIBIT OPERATIONS)",
+  "family": "archive",
+  "says": "Catalogue each information artwork by behaviour, dependencies and operating log; missing installations stay explicit; staged photos are not uptime.",
+  "mechanism_on_song": "Hall 10 catalogue: No.1 THE MACHINE (archival computer plate labelled \"staged photo, not uptime\"), No.2 OPERATING LOG (onsets > p95 in last 8 s, real), No.3 RESPONSIBLE PARTY: empty plinth, INSTALLATION UNAVAILABLE, no substitute photo.",
+  "measured_inputs": [
+   "onset curve last 8 s, p95",
+   "H1-H3",
+   "plate computer #1"
+  ],
+  "t": 224.39,
+  "strength": 2,
+  "why": "The empty plinth is precise to Burnham's brief and to the song; the cell is mostly typographic, so it rests on captions."
+ },
+ {
+  "id": "OUL:ougrapo",
+  "title": "Ougrapo: five primitives, two poster hierarchies",
+  "family": "oulipo/graphic",
+  "says": "Same locked copy, grid, palette; only circle, rectangle, triangle, line, arc; two layouts give different first reads.",
+  "mechanism_on_song": "Copy = HERE LIES / EVERYBODY NEEDS A PUPPET SHOW / THIS A SINK, all five primitives in both (slab, drain circle, stage triangle, string lines, trap arc). Poster A gives HERE LIES first read; B gives PUPPET SHOW. Live poster switches at measured P.",
+  "measured_inputs": [
+   "t vs P"
+  ],
+  "t": 224.39,
+  "strength": 2,
+  "why": "Constraint fully honoured and the P switch is the defining-passage turn; input is a single threshold, and no timed first-read test was run."
+ },
+ {
+  "id": "IOW:S257",
+  "title": "ImageBind (CROSS MODAL RETRIEVAL TESTBED)",
+  "family": "engineering",
+  "says": "A shared embedding retrieves across modalities but drops modality-specific information; similarity != identity; audit the loss.",
+  "mechanism_on_song": "The lyric at P queried through the archive's own text->video embedding (harness.search); a \"Here lies\" hard negative retrieves intertitles that say \"here\", not a grave; the audit lists what text cannot carry: the stutter, the scratch at P, 154 BPM, the irony.",
+  "measured_inputs": [
+   "harness.plates(query)",
+   "P",
+   "tempo"
+  ],
+  "t": 224.39,
+  "strength": 2,
+  "why": "A real retrieval run with a real hard-negative failure; one hit withheld (private individuals). Weakness: no audio embedding, so the cross-modal loss is asserted, not measured."
+ },
+ {
+  "id": "IOW:S134",
+  "title": "Emulation-as-a-Service (EMULATED ENVIRONMENT REGISTRY)",
+  "family": "archive",
+  "says": "Run software in recoverable historical environments; boot success is not preservation; hash media, label missing parts and rights.",
+  "mechanism_on_song": "The machine as an EaaS session: CRT = archival computer plate, boot log = measured section boundaries and dB, media hash = real md5 of the master, dependency responsibility.lib NOT FOUND; BOOT OK != preservation complete.",
+  "measured_inputs": [
+   "md5 of .masters/10.ogg",
+   "beatgrids sections t0/mean_db",
+   "plate computer #5"
+  ],
+  "t": 224.39,
+  "strength": 2,
+  "why": "Every number is measured and the \"boots fine, missing responsibility\" joke is the lineage's own distinction; visually a UI mock."
+ },
+ {
+  "id": "IOW:S209",
+  "title": "The Perception of the Visual World, Gibson 1950 (PERCEPTUAL CONSTANCY LAB)",
+  "family": "world",
+  "says": "Which relations survive viewpoint change; separate physical invariance from perceived constancy; no perception claim without participants.",
+  "mechanism_on_song": "The 6-storey stack on a texture-gradient ground from three viewpoints (yaw from beat phase): computed ORDER cup-above-sink holds 3/3 (invariant: profit up, blame down survives any view), apparent area of the office window varies; constancy untested.",
+  "measured_inputs": [
+   "beat_phase"
+  ],
+  "t": 224.39,
+  "strength": 1,
+  "why": "Gibson's texture gradient and invariant-vs-view split are there and the order invariant is the song's claim; but the only measured song input is beat phase."
+ },
+ {
+  "id": "IOW:S227",
+  "title": "Simulation versus Narrative, Frasca 2003 (SIMULATION RHETORIC LAB)",
+  "family": "world",
+  "says": "Different rules under the same narrative surface produce different rhetoric; separate simulated assumptions from reality.",
+  "mechanism_on_song": "Identical caption (165.48 s \"the managers passed the blame\") over two simulations of Omaha/6 subs/18 depts for 572 beats, load = rms per beat: Rule A (song) ends blame@Omaha 0% cash 90%; Rule B (buck stops) ends 70%/50%.",
+  "measured_inputs": [
+   "rms at every beat to t",
+   "beat_index",
+   "cues line 165.48"
+  ],
+  "t": 224.39,
+  "strength": 3,
+  "why": "The image is the lineage's argument made literal and fed by the song's own energy; it states the song's accusation as a rule, not a story."
+ },
+ {
+  "id": "IOW:S263",
+  "title": "Contaminant Drifts (CINEMA TO PLAY VARIANT STUDIO)",
+  "family": "world",
+  "says": "Compile cinematic relations into distinct mechanics; test that action/state graphs differ, not one loop reskinned.",
+  "mechanism_on_song": "Three relations of this film (knight-tour cutaway, flush-on-scratch, slack strings) as action/state graphs with a 1-Jaccard distinctness matrix (all 1.00); live level = SLACK STRINGS, inputs cut at P, slack in beats past P.",
+  "measured_inputs": [
+   "t - P",
+   "plate marionette #2"
+  ],
+  "t": 224.39,
+  "strength": 1,
+  "why": "Right mechanism, but the graphs are hand-authored and the distinctness test is trivially passed; needs real playtraces to bite."
+ }
+]

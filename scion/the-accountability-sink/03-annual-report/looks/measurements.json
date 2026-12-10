@@ -83,7 +83,9 @@
    "M1": 0.971,
    "M2": 0.53,
    "M3": 0.977
-  }
+  },
+  "max_rise_per_frame_on_cut_frames": 0.891,
+  "max_rise_per_frame_elsewhere": 0.0256
  },
  "C_roll": {
   "columns": 936,
