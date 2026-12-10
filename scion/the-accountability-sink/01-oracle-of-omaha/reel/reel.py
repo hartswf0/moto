@@ -304,7 +304,7 @@ FIELD = [  # start (measured), n, target, cam, glyph size, power
     (276.881, 100_000, 'city',  (0.5, 0.5, 1.0), 2.0, 2.2),    # onset .67 -> "perpetual"
     (281.281, 640_000, 'grain', (0.5, 0.45, 1.05), 1.0, 1.3),  # onset .81 -> "accumulating ... do-" cut short
 ]
-TRANS = [0.0, 0.9, 1.2, 1.0, 1.6]
+TRANS = [0.0, 0.9, 1.2, 1.0, 0.4]
 
 
 def field_target(k, t):
@@ -366,7 +366,7 @@ def render_field(t):
     flash = pulse(t, [(272.945, .35), (274.977, .35), (276.881, .45), (279.795, .3), (281.281, .5), (283.743, .4)], .3)
     gold = np.array([1.0, 0.72, 0.38], np.float32)
     ground = np.array([0.075, 0.045, 0.035], np.float32) * (0.4 + 0.6 * _VIG[..., None])
-    img = ground + (v * glint * (1 + flash))[..., None] * gold
+    img = ground + (v * glint * (1 + 0.45 * min(flash, 0.6)))[..., None] * gold
     return np.clip(img, 0, 1)
 
 

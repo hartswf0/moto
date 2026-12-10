@@ -68,7 +68,7 @@ shot('6bce1199', 3.2, 1, 93.042, [(93.042, .44, .74), (93.878, .70, .66)], (1.02
 shot('bbccfe44', 1.5, 1, 94.737, [(94.737, .60, .58), (95.202, .40, .86)], (1.02, 1.08), (.5, .5), lit=1, freeze_at=95.89)
 # B  "A moment of silence" -- press flash; the light finally comes to rest, on the coffin
 shot('1919f7f7', 0.6, 0.5, 96.223, [(96.223, .52, .58), (96.897, .50, .62)], (1.0, 1.16), (.5, .52), lit=1, flash=1, rest=1)
-shot('75ea50b8', 0.7, 0.5, 98.917, [(98.917, .50, .45)], (1.04, 1.18), (.5, .45), dx=.02, lit=1, rest=1)
+shot('dc9cd0b7', 2.6, 0.5, 98.917, [(98.917, .42, .62)], (1.04, 1.16), (.5, .55), dx=.02, lit=1, rest=1)
 # C  "Make it quick, make it quick" -- stamps, on every onset
 shot('0c08c64c', 0.0, 1, 101.982, z=(1.14, 1.02), c=(.45, .5))
 shot('33b03161', 0.3, 1, 102.632, z=(1.14, 1.02))
@@ -84,7 +84,7 @@ shot('f221f77a', 0.2, 1, 109.784, z=(1.0, 1.10), c=(.5, .5))
 shot('1273d10a', 3.6, 1, 112.477, z=(1.10, 1.0))
 shot('99c63263', 8.1, 1, 114.173, z=(1.0, 1.08))
 shot('1919f7f7', 9.4, 1, 115.868, z=(1.0, 1.08), c=(.5, .55))
-shot('dc9cd0b7', 0.3, 1, 117.563, z=(1.0, 1.10), c=(.5, .5), dx=.02)
+shot('b7c2d9ea', 0.3, 1, 117.563, z=(1.0, 1.10), c=(.5, .55), dx=.02)
 shot('76552ec7', 13.0, 1, 119.234, z=(1.0, 1.08))
 shot('f2894ed0', 4.0, 1, 120.930, z=(1.12, 1.02))
 shot('0c08c64c', 0.05, 1, 121.998, z=(1.16, 1.04), c=(.45, .5))
@@ -154,7 +154,7 @@ def rng_weave(fi):
 def autolevel(L):
     lo, hi = np.percentile(L[::8, ::8], (1.5, 99.3))
     L = np.clip((L - lo) / max(0.15, hi - lo), 0, 1)
-    return L ** 1.08
+    return L ** 0.92
 
 # ------------------------------------------------------------------ the buck: reflected lamp light
 def spot_pos(s, T):
@@ -193,11 +193,11 @@ def stamp_patch(seed):
 STRIKES = []   # (time, x, y, angle, scale, strength, seed)
 _r = np.random.default_rng(66)
 POS = [(.27, .25), (.73, .76), (.72, .26), (.27, .75), (.50, .50),
-       (.30, .30), (.70, .70), (.66, .32), (.34, .68), (.70, .28), (.50, .52)]
+       (.22, .22), (.78, .80), (.78, .20), (.22, .80), (.50, .16), (.50, .86)]
 for j, t in enumerate(NOWHERE):
     ts = snap(t, 0.12)
     late = t > 125
-    strength = 0.95 if not late else max(0.16, 0.55 - 0.08 * sum(1 for q in NOWHERE if 125 < q < t))
+    strength = 0.95 if not late else max(0.12, 0.42 - 0.06 * sum(1 for q in NOWHERE if 125 < q < t))
     x, y = POS[j % len(POS)]
     x += _r.uniform(-.03, .03); y += _r.uniform(-.03, .03)
     STRIKES.append((ts, x, y, _r.uniform(-14, 14), (1.15 if j == 4 else _r.uniform(0.72, 0.92)), strength, 100 + j))
@@ -245,7 +245,7 @@ def frame(fi):
         on = 1.0
         if s.get('out_at') and T >= s['out_at']:
             on = math.exp(-(T - s['out_at']) / 0.25)
-        dim = 0.42
+        dim = 0.40 if T < 123.3 else 0.52
         light = dim + (1 - dim) * np.maximum(m * on, _burn['m'] * on)
         lum = L * light + 0.30 * m * on * (0.5 + 0.5 * L) + 0.25 * spot_mask(p, rad * 0.25) * on
     # grade: warm silver
@@ -258,8 +258,8 @@ def frame(fi):
         rgb = rgb * (1 - 0.5 * ease((T - s['freeze_at']) / 0.33))
     rgb = rgb * VIG[..., None]
     a = ink[..., None]
-    rgb = rgb * (1 - a) + (INK * (0.55 + 0.45 * rgb.mean(-1, keepdims=True))) * a
-    rgb = rgb + (GRAIN[fi % 12] * 0.045)[..., None]
+    rgb = rgb * (1 - a) + (INK * (0.30 + 0.85 * rgb.mean(-1, keepdims=True))) * a
+    rgb = rgb + (GRAIN[fi % 12] * 0.03)[..., None]
     rgb *= 1 + 0.025 * math.sin(fi * 2.1)                          # projector flicker
     if T > 143.33:                                                 # last word "wrong." -> black at 144.10
         rgb *= max(0.0, 1 - (T - 143.33) / 0.77)

@@ -408,8 +408,23 @@ def main(preview=False):
         for k, f in zip(frames, gen()):
             cv2.imwrite(os.path.join(HERE, 'out', 'preview', f'{k:05d}.jpg'), f[..., ::-1])
         return
-    harness.write_reel(gen(), os.path.join(HERE, 'out', 'reel.mp4'), '07', T0, DUR, fps=FPS, w=W, h=H)
+    full = os.path.join(HERE, 'out', 'reel-crf23.mp4')
+    harness.write_reel(gen(), full, '07', T0, DUR, fps=FPS, w=W, h=H)
+    shrink(full, os.path.join(HERE, 'out', 'reel.mp4'))
+
+
+def shrink(src, dst, kbps=2900):
+    """film grain makes crf23 ~49 MB; two-pass to fit the ~25 MB budget. Audio stream copied untouched."""
+    pl = os.path.join(HERE, 'out', 'x264pass')
+    for p in (1, 2):
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', src, '-c:v', 'libx264', '-preset', 'slow',
+                        '-b:v', f'{kbps}k', '-pass', str(p), '-passlogfile', pl, '-pix_fmt', 'yuv420p']
+                       + (['-an', '-f', 'mp4', os.devnull] if p == 1 else ['-c:a', 'copy', '-movflags', '+faststart', dst]),
+                       check=True)
+    os.remove(src)
 
 
 if __name__ == '__main__':
+    if '--shrink' in sys.argv:
+        shrink(os.path.join(HERE, 'out', 'reel-crf23.mp4'), os.path.join(HERE, 'out', 'reel.mp4')); sys.exit()
     main(preview='--preview' in sys.argv)
