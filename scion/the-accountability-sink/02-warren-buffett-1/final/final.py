@@ -81,7 +81,7 @@ SCENES = [
                           A("221ee09a", 0.5, "full"),
                           A("9af58e95", 3.0, "full", push=0.12)]),
     # repair: the 52-62 s lull is now an accelerating onset-cut run of counting rooms, boards, pours and vaults
-    (S(52.02), S(56.0), [A("054c001e", 1.0, "full", push=0.16),
+    (S(52.02), S(56.0), [A("054c001e", 1.0, "full", push=0.16, duo="force"),
                          A("165014b7", 0.5, "full", push=0.12),
                          A("88b6baf2", 2.0, "full", push=0.2),
                          A("a27c3714", 0.3, "rect", "red", slide="r")]),
@@ -92,7 +92,7 @@ SCENES = [
                         A("97cda27d", 2.0, "full", push=0.18)]),
     (S(59.5), S(62.08), [A("47af3fa7", 0.5, "full", push=0.25, duo="ink"),
                          A("64da8189", 1.5, "full", push=0.22),
-                         A("4c951b23", 2.0, "full", push=0.3)]),
+                         A("4c951b23", 2.0, "full", push=0.3, duo="force")]),
     # repair: the reveal is sinister from frame one (below, 3/4, brow up, underlit, gold lenses); the kind mask
     # flickers in for 6 frames only, then the ticker-lens slip comes at once
     (S(62.08), S(69.24), [K("oracle", expr="gold", view="low", bg="under", flicker=True, yaw=0.42, low=1.0),
@@ -186,11 +186,11 @@ SCENES = [
                             A("dc821998", 4.0, "full")]),
     # repair: the brand parade is broken by full-bleed factory/brand inserts so no composition holds
     (S(172.44), S(178.9), [X("brands", bgsrc="rex_flower", i0=0),
-                           A("683d17db", 2.0, "full", push=0.2),
+                           A("683d17db", 2.0, "full", push=0.2, duo="force"),
                            X("brands", bgsrc="rex_teal", i0=4),
                            A("30f21f82", 0.5, "full", push=0.18),
                            X("brands", bgsrc="rex_palm", i0=8),
-                           A("10c52146", 2.0, "full", push=0.2)]),
+                           A("10c52146", 2.0, "full", push=0.2, duo="force")]),
     (S(178.9), S(183.61), [K("needle_camel", eye=0.05, big=True),
                            A("408b1444", 1.0, "full", push=0.1),
                            K("chair", bg="glow")]),
@@ -1224,6 +1224,7 @@ def render(t, k):
 # pipeline: chunks keyed by the specs they depend on, rendered in parallel, concatenated, master muxed
 # =====================================================================================
 CH = 96
+CRF = 23
 CHUNKS = os.path.join(OUT, "chunks")
 
 
@@ -1232,7 +1233,7 @@ def chunk_key(c):
     deps = [s for s in SHOTS if s["te"] > a - 1e-6 and s["ts"] < b]
     if b > TITHE_A and a < TITHE_B + 1:
         deps += [s for s in SHOTS if s["te"] > TITHE_A and s["ts"] < TITHE_B]
-    return hashlib.md5((VERSION + json.dumps(deps, sort_keys=True, default=str)).encode()).hexdigest()[:12]
+    return hashlib.md5((VERSION + f"crf{CRF}" + json.dumps(deps, sort_keys=True, default=str)).encode()).hexdigest()[:12]
 
 
 def render_chunk(c):
@@ -1244,7 +1245,7 @@ def render_chunk(c):
     k0, k1 = c * CH, min(NF, (c + 1) * CH)
     tmp = p + ".part.mp4"
     pr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "21",
+                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", str(CRF),
                            "-pix_fmt", "yuv420p", "-g", "48", tmp], stdin=subprocess.PIPE)
     for kk in range(k0, k1):
         pr.stdin.write(render(kk / FPS, kk).tobytes())

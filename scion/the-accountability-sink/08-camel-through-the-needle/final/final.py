@@ -262,6 +262,11 @@ def v_needle(t, u, a, d):
     if view == 0:
         f = .35 + .65 * ease(a * 1.15)
         o, e = needle_poly(W * .5, H * .40, 150, 900, tilt=.04 - .08 * a)
+    elif view == 2:                                         # the eye narrows as we push in; a camel tries the gap
+        f = 1.0; z = 1.4 + 1.2 * ease(a)
+        o, e = needle_poly(W * .5, H * .5, 150 * z * 1.6 * (1 - .55 * ease(a * 1.3)), 900 * z, tilt=.05 - .1 * a)
+        cp, _ = camel_polys(0, (t / .62719) / 4 % 1, W * (.05 + .25 * a), H * .5 + 110, 230)
+        for p in cp: B.poly(p, 'green', 3)
     else:
         f = 1.0; z = 1 + 1.8 * ease(a)
         o, e = needle_poly(W * .5, H * .5, 150 * z * 1.6, 900 * z, tilt=-.05 + .1 * a)
@@ -277,7 +282,7 @@ def v_camel(t, u, a, d):
     phase = (t / .62719) / 4 % 1
     if view == 0:   s, cx, gy, ncx, eh = 210, W * .30 + 140 * a, H * .80, W * .78, 120
     elif view == 1: s, cx, gy, ncx, eh = 520, W * .45 + 60 * a, H * 1.25, W * 1.1, 300
-    else:           s, cx, gy, ncx, eh = 380, W * .18 + 90 * a, H * .95, W * .78, 210
+    else:           s, cx, gy, ncx, eh = 380 - 120 * ease(a), W * .14 + 330 * ease(a), H * .95 - 60 * a, W * .78 - 60 * a, 210 * (1 - .4 * ease(a))
     cp, _ = camel_polys(0, phase, cx, gy, s)
     f = 1.0 if view else min(1.0, .25 + a * 1.6)
     ps, head = partial(cp, f)
@@ -296,7 +301,9 @@ def v_text(t, u, a, d):
         cy = H / 2 + (i - (n - 1) / 2) * sc * 42 + sc * 14
         h = text_center(B, s, cy, sc, d.get('col', 'gold'), d.get('th', 4), r)
         if h: head = h
-    if head: B.circle(head, 6, d.get('col', 'gold'), -1)
+    if head:                                                # the writing beam: a tall bar cursor, never a dot
+        hx, hy = head; hh = sc * 30
+        B.poly([(hx + 8, hy + 10 - hh * .5), (hx + 8, hy + 10 + hh * .5)], d.get('col', 'gold'), 4)
     img = B.img()
     if 'under' in d:                                        # a vector figure behind the type
         img = img + d['under'](t, u, a, d) * .35
@@ -419,18 +426,63 @@ def _draw(parts, style, box, t, bg, margin=0.0, view=None, pal=None, opts=None):
     C.finish(cv, style)
     return cv.array()
 
+_LENS = ('lens', 'goldlow', 'goldhi', 'flare', 'frame', 'temple', 'bridge')
+def oracle_wide(t, a, box0, box1, **kw):
+    """the sinister wide (director's note): hooded, tilted, from below; the face sinks into shadow under a hard
+    underlight and only the opaque lenses glow.  Two passes: the whole bust darkened top-down, then the lenses on top."""
+    o = C.oracle(t, kw.pop('expr', 'gold'), **kw)
+    box = lerp_box(box0, box1, a)
+    full = f32(_draw(o, 'cutout', box, t, _bg_under()))
+    ln = f32(_draw([p for p in o if p.name.startswith(_LENS)], 'cutout', box, t, np.zeros((CH, CW, 3), np.float32)))
+    yy = np.linspace(0, 1, CH, dtype=np.float32)[:, None, None]
+    g = np.clip(.03 + 1.1 * np.clip((yy - .15) / .85, 0, 1) ** 2.2, 0, 1)
+    dark = np.clip(full, 0, 1) ** 2.4 * g
+    al = np.clip(ln.max(2, keepdims=True) * 3, 0, 1)
+    return dark * (1 - al) + ln * al * 1.15
+
+def tiny_far(t, u, a, d):
+    """new device: he is tiny and far off, seen from behind in a pool of light; his shadow fills the wall,
+    the lenses burn in it, and the workers walking under it vanish one by one."""
+    cv = C.Canvas(CW, CH, bg=_bg_dark())
+    view = C.fit(C.SHADOW_BOX, CW, CH, 0.0)
+    C.render(cv, C.shadow_wall_bg(t), 'cutout', view, t=t)
+    s0, tx0, ty0 = view
+    k = 2.05 + .25 * ease(a)
+    o = C.oracle(t, 'watch', blink=0.0, low=0.8, glare=0.0, flare=0.0)
+    sv = (s0 * k, tx0 + s0 * (960 - 500 * k), ty0 + s0 * (40 - 300 * k))
+    C.cast_shadow(cv, o, sv, k=0.86, blur=4.0 * s0 * k + 2, t=t)
+    fl = .25 + .5 * kick(t)
+    C.render(cv, [p for p in C.oracle(t, 'watch', blink=0.0, low=0.8, flare=fl) if p.name.startswith('flare')], 'silhouette', sv, t=t)
+    gone = d.get('gone', [])                                 # workers vanish on these shot-local times
+    for i in range(6):
+        if i < len(gone) and u >= gone[i]: continue
+        x = (150 + i * 330 + 70 * t) % 2200 - 150
+        C.render(cv, C.place(C.worker(t, 0.0, phase=i * .37, carry=(i % 3 != 2), name=f'w{i}', tone=i), x, 900, 1.0), 'cutout', view, t=t)
+    img = f32(cv.array())
+    # the pool of light he stands in, far off
+    fx, fy = CW * .5, CH * .93
+    img = img + (np.exp(-(((np.arange(CW)[None, :] - fx) / 120) ** 2 + ((np.arange(CH)[:, None] - fy) / 30) ** 2)) * .55)[..., None] * np.array([1, .85, .55], np.float32)
+    cb = C.Canvas(CW, CH, bg=np.zeros((CH, CW, 3), np.float32))
+    C.render(cb, C.place(C.oracle_back(t), 960 - 500 * .2, 1010 - 1000 * .2, .2), 'cutout', view, t=t)
+    fg = f32(cb.array()); al = np.clip(fg.max(2, keepdims=True) * 4, 0, 1)
+    img = img * (1 - al) + fg * al
+    return (np.clip(img, 0, 1) * 255).astype(np.uint8)
+
 def cast_img(name, t, u, a, d):
     if name == 'lenses':        # "This is a song about Warren Buffett": the lenses fill the frame, numbers in them
         o = C.oracle(t, 'oracle', menace=1.0, low=.5, blink=0)
         return _draw(o, 'cutout', lerp_box((230, 250, 770, 560), (150, 140, 850, 860), a), t, _bg_under())
-    if name == 'oracle_low':    # huge, from below, gold lenses; flare on the measured hit
-        fl = math.exp(-((u - d.get('fl', 1.2)) / .15) ** 2)
-        o = C.oracle(t, 'watch', low=1.0, menace=1.0, lens='gold', flare=fl, blink=0, brow_up=26)
-        return _draw(o, 'cutout', lerp_box((200, 250, 800, 1150), (250, 300, 760, 900), a), t, _bg_under())
-    if name == 'oracle_flare':  # midpoint: white flare decays to gold; the push goes into the lenses
-        fl = math.exp(-u / .35)
-        o = C.oracle(t, 'watch', low=1.0, menace=1.0, lens='white' if u < .5 else 'gold', flare=fl, blink=0, brow_up=26, lean=.6 * a)
-        return _draw(o, 'cutout', lerp_box((120, 60, 880, 1100), (240, 220, 800, 640), a), t, _bg_under())
+    if name == 'oracle_low':    # from below, hooded and tilted, face in shadow, gold lenses; flare on the measured hit
+        fl = max(.2, math.exp(-((u - d.get('fl', 1.2)) / .15) ** 2))
+        return (np.clip(oracle_wide(t, a, (-160, 60, 1100, 1300), (0, 120, 1000, 1180), low=1.0, menace=1.0, lens='gold', flare=fl,
+                                    blink=0, brow_up=30, raise_=-20, tilt=-1.0, grin=.85, roll=.14, yaw=.32), 0, 1) * 255).astype(np.uint8)
+    if name == 'oracle_flare':  # midpoint: white flare decays to gold; he leans in; the push goes into the lenses
+        fl = max(.25, math.exp(-u / .35))
+        return (np.clip(oracle_wide(t, a, (-160, 0, 1160, 1380), (180, 230, 860, 760), low=1.0, menace=1.0,
+                                    lens='white' if u < .5 else 'gold', flare=fl, blink=0, brow_up=30, raise_=-20, tilt=-1.0,
+                                    grin=.85, roll=.14, yaw=.32, lean=.6 * a), 0, 1) * 255).astype(np.uint8)
+    if name == 'tiny_far':
+        return tiny_far(t, u, a, d)
     if name == 'lenses_ticker': # "the most intelligent investor": ticker lenses, tilt, slow lean
         o = C.oracle(t, 'oracle', menace=1.0, low=.7, roll=-.08, lean=.5 * a, blink=0)
         return _draw(o, 'cutout', lerp_box((180, 200, 820, 700), (250, 260, 750, 540), a), t, _bg_under())
@@ -459,12 +511,16 @@ def cast_img(name, t, u, a, d):
         return _draw(C.oracle_burner(t, turn=turn), 'cutout', box, t, _bg_dark())
     if name == 'frog':
         h = d['h0'] + (d['h1'] - d['h0']) * a
-        return _draw(C.frog(t, heat=h, pot=d.get('pot', 'glass')), 'cutout', lerp_box(d.get('b0', C.FROG_BOX), d.get('b1', (200, 160, 800, 700)), a), t, _bg_dark())
+        # the smile flattens as the heat rises (no cute frog): pinpoint pupils, no blush
+        return _draw(C.frog(t, heat=h, pot=d.get('pot', 'glass'), smile=float(np.clip(1.25 - 1.9 * h, -.35, .6)), cheeks=.05), 'cutout', lerp_box(d.get('b0', C.FROG_BOX), d.get('b1', (200, 160, 800, 700)), a), t, _bg_dark())
     if name == 'stroke_lid':
         return _draw(C.oracle_stroke_lid(t, heat=.55, period=2.4), 'cutout', lerp_box(C.STROKE_BOX, (140, 140, 1140, 900), a), t, _bg_dark())
     if name == 'widow':
         offer = ease(u / .7); drop = ease((u - .8) / 1.4)
         return _draw(C.widows_coins(t, offer=offer, drop=drop), 'cutout', lerp_box(C.COINS_BOX, (80, 300, 1040, 880), a), t, _bg_dark())
+    if name == 'widow_close':   # re-framed on the hit: close on the palm as the two coins fall
+        drop = ease((u + d.get('du', 0.0) - .8) / 1.4)
+        return _draw(C.widows_coins(t, offer=1.0, drop=drop), 'cutout', lerp_box((300, 420, 820, 760), (380, 470, 760, 720), a), t, _bg_dark())
     if name == 'palm':
         k = ease(a * 1.25); cl = ease((a - .78) * 5)
         return _draw(C.coins_to_palm(t, k=k, n=9, close=cl), 'cutout', lerp_box(C.PALM_BOX, (200, 160, 1020, 760), a), t, _bg_dark())
@@ -522,6 +578,14 @@ def wall_scene(t, u, a, d, sh):
             img[y0:y0 + chh, x0:x0 + cw] = phos(cell, md, lv)
     return img
 
+def super_scene(t, u, a, d, sh):
+    """double exposure in the tube: source a (pushing in) with source b burning through it more and more."""
+    A = f32(cover(src_frame(d['a'], u, 1.0, d.get('aoff', 0.0), need=2.0), d.get('az', (1.3, 1.9))[0] + (d.get('az', (1.3, 1.9))[1] - d.get('az', (1.3, 1.9))[0]) * ease(a), *d.get('ap', (0, 0))))
+    B = f32(cover(src_frame(d['b'], u, 1.3, d.get('boff', 0.0), need=2.0), 1.2 + .2 * a))
+    k = d.get('k0', .25) + (d.get('k1', .8) - d.get('k0', .25)) * ease(a)
+    img = 1 - (1 - A) * (1 - B * k)
+    return phos(img, d.get('md', 'split'), levels(img[::4, ::4]), warm_k=3.0)
+
 def dip_scene(t, u, a, d, sh):
     L = src_frame(d['l'], u, 1.0, d.get('loff', 0.0), need=2.6); R = src_frame(d['r'], u, 1.0, d.get('roff', 0.0), need=2.6)
     hw = W // 2
@@ -533,8 +597,14 @@ def dip_scene(t, u, a, d, sh):
 # ================================================================ Act VI: the CRT (reel lineage, fixed: camel stays readable; the dot lives to the end)
 T_SLOW, T_FINAL, T_OFF = MU.T_SLOW, MU.T_FINAL, MU.T_FINAL_END     # 220.311 (beatgrid) / 221.46, 222.64 (cues.json)
 T_BLACK = 228.60
+T_SLIDE = 222.46           # measured onset: after the equality is shown, the camel slides through the eye
+T_OFF = 224.62             # measured onset: the beam goes off (was 222.64: the payoff needs ~2 s to be seen)
+FLASH_POOL = ['72f206a1', 'd2ed8576', 'c7589243', '88b6baf2', '91eea98b', 'ffa9938b', '1dccd3c3', 'f221f77a', '72581186',
+              '5a8ed43b', 'a725e070', '6e3fa731', '99084d6e', 'c2a64396', 'f22b6dc8', '8d9a9fc4', 'c20c3729', '0dcb05f1',
+              '325aa49a', '704b05e2', 'b7c2d9ea', '97e9dfbc', '5b5fe38d', '662b7668']
+_FON = [(o, s_) for o, s_ in zip(ON_T, ON_S) if s_ >= .2]
 class CRT:
-    def __init__(self, t0): self.t0 = t0; self.prev = None; self.ghost = None; self.eye_px = (W * .6, H * .5)
+    def __init__(self, t0): self.t0 = t0; self.prev = None; self.ghost = None; self.eye_px = (W * .6, H * .5); self.cam = None
     def draw(self, t):
         tr = MU.trace()
         a = (min(t, T_SLOW) - self.t0) / (T_SLOW - self.t0)
@@ -548,18 +618,23 @@ class CRT:
         phase = 0.0 if frozen else (t / .62719) / 4 % 1
         P, Cc = MU.camel_graph(g, phase); P, _ = MU.solve(P, Cc, 30); P = P / ch
         eye_h = (eh / ch) if not frozen else 1.0 + 1.0 / cam_h       # Sketchpad equality: eye = camel + 1 px
+        if frozen: P = P - np.array([0, P[:, 1].min() - .05])          # the camel stands exactly in the eye's span
         m = 0.0 if frozen else 9.0 * max(MU.growth_rate(G['t']), 0.0) * .5
         nx = 1.30
         P = P + np.array([nx - .30 - P[:, 0].max(), 0])
         nc = np.array([nx, eye_h * .5 + .05])
         s = cam_h; length = (P[:, 0].max() - P[:, 0].min()) + .4
         cx = W * .5 - (nx - length / 2 + .1) * s; gy = H * .84
-        cx += 10 * math.sin(t * .7); gy += 5 * math.sin(t * .53)
+        if not frozen: cx += 10 * math.sin(t * .7); gy += 5 * math.sin(t * .53)
+        else: cx += 10 * math.sin(T_FINAL * .7); gy += 5 * math.sin(T_FINAL * .53)
+        slide = 0.0
+        if t >= T_SLIDE:                                         # ... and it goes through
+            slide = ease((t - T_SLIDE) / (T_OFF - .3 - T_SLIDE)) * (P[:, 0].max() - P[:, 0].min() + .55)
         Lc = np.zeros((H, W), np.uint8); Ln = np.zeros((H, W), np.uint8)
         def poly(L, pts, val, wdt):
             p = np.c_[cx + pts[:, 0] * s, gy - pts[:, 1] * s]
             cv2.polylines(L, [np.round(p * 8).astype(np.int32)], False, val, wdt, cv2.LINE_AA, shift=3)
-        for st in MU.camel_strokes(P):
+        for st in MU.camel_strokes(P + np.array([slide, 0])):
             qq, _ = MU.precompensate(st, nc, m)
             dense = np.vstack([np.linspace(qq[k], qq[k + 1], 14) for k in range(len(qq) - 1)])
             poly(Lc, dense + MU.dipole_deflect(dense, nc, m), 255, 3)
@@ -567,12 +642,29 @@ class CRT:
         poly(Ln, eye, 255, 3); poly(Ln, out, 210, 2)
         poly(Lc, np.array([[-3.0, 0], [4.0, 0]]), 60, 1)
         self.eye_px = (cx + nc[0] * s, gy - nc[1] * s)
+        ex_px = int(cx + nc[0] * s)
+        if frozen:
+            # the equality, shown: two gold rules from the camel's top and foot to the eye's top and foot, a ruler beside
+            k = 1.0 if t < T_SLIDE + .5 else max(0.0, 1 - (t - T_SLIDE - .5) / .8)
+            if k > 0:
+                y0, y1 = .05, .05 + eye_h
+                x0 = P[:, 0].min() + slide - .05
+                for yy in (y0, P[:, 1].max(), y1):
+                    poly(Ln, np.array([[x0, yy], [nc[0] + .55, yy]]), int(150 * k), 1)
+                rx = nc[0] + .45
+                poly(Ln, np.array([[rx, y0], [rx, y1]]), int(255 * k), 3)
+                for j in range(11):
+                    yy = y0 + (y1 - y0) * j / 10; poly(Ln, np.array([[rx, yy], [rx + (.08 if j % 5 == 0 else .04), yy]]), int(255 * k), 2)
+            if slide > 0:                                    # what has passed the eye turns gold
+                past = np.zeros_like(Lc); past[:, ex_px:] = Lc[:, ex_px:]; Lc[:, ex_px:] = 0
+                Ln = np.maximum(Ln, past)
+        self.cam = Lc
         return np.dstack([f32(Lc), f32(Ln)])
 
     def frame(self, t):
         if t < T_OFF:
             L = self.draw(t) * (1.0 + .5 * kick(t))
-            if t >= T_SLOW:                                  # tape slow: the refresh follows the master's measured RMS
+            if T_SLOW <= t < T_FINAL:                        # tape slow: the refresh follows the master's measured RMS
                 ref = db_at(self.t0 + 1.0)
                 fr = float(np.clip(1 - (ref - db_at(t)) / 18, .12, 1))
                 k = int(t * FPS); rows = int(H * fr); ph = int((k * H * fr) % H)
@@ -581,6 +673,19 @@ class CRT:
             base = L if self.prev is None else np.maximum(L, self.prev * .55)   # P31 persistence trails
             self.prev = base
             img = base[..., :1] * GREEN + base[..., 1:] * GOLD
+            # the loudest bars of the song: the archive flashes INSIDE the camel (every motif, cut on measured onsets)
+            fade = 1.0 if t < T_SLOW else max(0.0, 1 - (t - T_SLOW) / .9)
+            if fade > 0 and t >= self.t0:
+                ons = [o for o, _ in _FON if self.t0 <= o <= t]
+                j = len(ons); o0 = ons[-1] if ons else self.t0
+                k_ = FLASH_POOL[j % len(FLASH_POOL)]
+                fr = f32(cover(src_frame(k_, t - o0, 1.0, 0.0, need=1.2), 1.15 + .25 * min(1, (t - o0) / .6)))
+                fl = phos(fr, ('gold', 'green', 'split')[j % 3], levels(fr[::4, ::4]))
+                m = cv2.dilate(((self.cam > 100) * 255).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (45, 45)))
+                m = cv2.GaussianBlur(f32(m), (0, 0), 7)[..., None]
+                img = img + fl * (.20 + .95 * m) * fade * (1 + .4 * kick(t))
+            if T_FINAL <= t < T_FINAL + .5:                  # the equality lands: one flash
+                img = img * (1 + 1.6 * math.exp(-(t - T_FINAL) / .12))
             # within the replay, re-frame on measured hits (no hold > 2.5 s): push to the eye, then back
             z = 1.0
             if snap(216.53) <= t < snap(218.56): z = 1.0 + .35 * ease((t - snap(216.53)) / .4)
@@ -599,13 +704,13 @@ class CRT:
         boost = 1 / max(math.sqrt(sx * sy), .02) ** .5
         line = np.clip(col * boost, 0, 1.4)
         # the dot stays alive at the needle's eye, pulsing on the tail onsets, then slips through the eye and is gone
-        drift = ease((t - 225.8) / 2.6)
+        drift = ease((t - 226.0) / 2.4)
         dx, dy = ex + 26 * drift, ey + 4 * math.sin(dt * 2.1)
         r2 = (XX - dx) ** 2 + (YY - dy) ** 2
         pulse = 1 + 1.2 * kick(t, thr=.25, tau=.3) + .25 * math.sin(dt * 2 * math.pi / .62719) ** 2
         dot = (np.exp(-r2 / (2 * 4.5 ** 2)) + .22 * np.exp(-r2 / (2 * 22.0 ** 2))) * pulse * (dt > .25) * (1 - .55 * drift)
         # a faint afterimage of the needle's eye outline keeps the frame from reading as 'over'
-        ring = self.ghost[..., 1] * .10 * max(0, 1 - dt / 5.5) * (dt > .6)
+        ring = self.ghost[..., 1] * .10 * max(0, 1 - dt / 3.6) * (dt > .6)
         img = line[..., :1] * GREEN + line[..., 1:] * GOLD + dot[..., None] * GREEN * 1.3 + ring[..., None] * GOLD
         return img
 
@@ -760,7 +865,7 @@ RAW = [
  (211.90, *A_('aebd6237', G_, z=(1.2, 1.5), rot=(0, 25))),
  (213.25, 'wall', dict(n=4, srcs=['d2ed8576', '72f206a1', '7346d01a', '8d9a9fc4', '5a8ed43b', 'db558592', 'aebd6237', '1f05d828', 'ffa9938b', 'f221f77a', 'c2a64396', '3f52e211'], modes=[G_, Y_])),
  # ---------------- ACT VI  ONE PIXEL ----------------
- (214.81, 'crt', dict()),
+ (214.81, 'crt', dict(srcs=FLASH_POOL)),
 ]
 ACTS = [('I SIGNAL', 0.0), ('II THE SOLVER', 31.54), ('III THE RULER', 75.28), ('IV THE POT', 115.29),
         ('V THE EYE', 160.06), ('VI ONE PIXEL', 214.81)]
@@ -768,7 +873,7 @@ ACTS = [('I SIGNAL', 0.0), ('II THE SOLVER', 31.54), ('III THE RULER', 75.28), (
 def build_shots():
     S = []
     for t, kind, d in RAW:
-        S.append(dict(t0=snap(t), kind=kind, d=d, design=t))
+        S.append(dict(t0=t if d.get('ns') else snap(t), kind=kind, d=d, design=t))
     for i, s in enumerate(S):
         s['t1'] = S[i + 1]['t0'] if i + 1 < len(S) else DUR
         s['i'] = i
@@ -795,7 +900,9 @@ def render_frame(t):
     elif k == 'cast':
         c = f32(cast_img(d['f'], t, u, a, d))
         c = cv2.resize(c, (W, H), interpolation=cv2.INTER_CUBIC)
-        if d['f'] in ('lenses', 'oracle_low', 'oracle_flare', 'lenses_ticker'):
+        if d.get('push'):                                  # a slow push-in (no static hold)
+            c = f32(cover((np.clip(c, 0, 1) * 255).astype(np.uint8), 1.0 + d['push'] * ease(a), d.get('px', 0.0) * a, d.get('py', 0.0) * a))
+        if d['f'] in ('lenses', 'lenses_ticker'):
             c = np.clip(c, 0, 1) ** 1.7 * np.clip(.45 + .75 * YY / H, 0, 1)[..., None]     # underlight: the brow sinks, the lenses stay lit
         if sh['i'] not in _LV: _LV[sh['i']] = levels(c[::4, ::4])
         img = phos(c, 'split', _LV[sh['i']], warm_k=2.6)
@@ -805,6 +912,8 @@ def render_frame(t):
         img = wall_scene(t, u, a, d, sh)
     elif k == 'dip':
         img = dip_scene(t, u, a, d, sh)
+    elif k == 'super':
+        img = super_scene(t, u, a, d, sh)
     elif k == 'crt':
         c = _CRT.get(sh['i'])
         if c is None or c.last > t:
@@ -858,7 +967,7 @@ def used_sources():
     u = set()
     for s in SHOTS:
         d = s['d']
-        for key in ('src', 'l', 'r', 'bg'):
+        for key in ('src', 'l', 'r', 'bg', 'a', 'b'):
             if key in d: u.add(d[key])
         for k in d.get('srcs', []): u.add(k)
     return u
@@ -881,7 +990,7 @@ def strip():
 def ledger():
     uses = {}
     for s in SHOTS:
-        d = s['d']; ks = [d[k] for k in ('src', 'l', 'r', 'bg') if k in d] + list(d.get('srcs', []))
+        d = s['d']; ks = [d[k] for k in ('src', 'l', 'r', 'bg', 'a', 'b') if k in d and isinstance(d[k], str)] + list(d.get('srcs', []))
         for k in ks:
             uses.setdefault(k, []).append(dict(film_in=s['t0'], film_out=s['t1'], kind=s['kind'],
                                                window_offset_s=d.get('off', d.get('loff', 0.0)) if k == d.get('src', d.get('l')) else 0.0))
