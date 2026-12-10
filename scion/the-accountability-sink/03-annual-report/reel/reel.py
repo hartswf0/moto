@@ -21,7 +21,7 @@ ROOT = os.path.dirname(FILM)
 OUT = os.path.join(HERE, 'out'); CACHE = os.path.join(OUT, 'cache')
 os.makedirs(CACHE, exist_ok=True)
 sys.path.insert(0, os.path.join(FILM, 'src')); sys.path.insert(0, os.path.join(ROOT, 'sweep'))
-import film                      # the pilot's drawn sleeper (hand geometry), unchanged
+import film                      # cues, beat phase, clock origin (the drawn hand is no longer used)
 import harness                   # write_reel: muxes the UNALTERED master
 
 W, H, FPS = 1280, 720, 24
@@ -89,7 +89,7 @@ SRC = {   # key: (file, 16:9 crop y-offset inside the 4:3 picture as a fraction 
     'press':  ('e45bdf96-35aa-5ce1-9673-28df7d6e5e53', 0.25, 'Master Hands: hands feeding a punch press'),
     'liners': ('d74bbb01-9435-54e3-af6c-076e2ac2e115', 0.25, 'Master Hands: hands seating cylinder liners'),
     # Revision 2: hands/metal-only pour shots replace the whole-body silhouettes (crop = x, y, w, h in source px)
-    'ladle':  ('e2da5e75-aac3-567c-84c8-0b7e570ed647', (900, 90, 800, 450), 'Master Hands: the glowing pour spout in smoke (no figure in the crop)'),
+    'ladle':  ('e2da5e75-aac3-567c-84c8-0b7e570ed647', (880, 90, 800, 450), 'Master Hands: the glowing pour spout in smoke (no figure in the crop)'),
     'rod':    ('e2da5e75-aac3-567c-84c8-0b7e570ed647', (640, 0, 1040, 585), 'Master Hands: a hand with a skimming rod over the molten spout (face cropped out)'),
     'cast':   ('98bec736-20c7-5c6b-9d27-29ab8fc40861', (980, 470, 720, 405), 'Master Hands: molten iron into the mould, sparks (machinery only)'),
     'stream': ('55312ab2', (0, 50, 320, 180), 'Master Hands (Part II): the molten stream into the mould, close'),
