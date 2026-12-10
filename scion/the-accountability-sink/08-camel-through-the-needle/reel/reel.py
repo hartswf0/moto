@@ -125,7 +125,7 @@ def grade(img, t, tone=None, sat=1.0, gain=1.0, lift=0.0, gamma=1.0):
         g = img.mean(-1, keepdims=True); img = g + (img - g) * sat
     img = np.clip(img * gain + lift, 0, 1) ** gamma
     img = img * (1 + .22 * kick(t))                        # exposure accent on measured onsets
-    img = img * VIG + _GRAIN[int(t * FPS) % 12][..., None] * .022
+    img = img * VIG + _GRAIN[int(t * FPS) % 12][..., None] * .013
     return img
 
 def ease(x): x = min(max(x, 0.0), 1.0); return x * x * (3 - 2 * x)
@@ -240,7 +240,8 @@ class CRT:
             M = np.float32([[sx, 0, ex - sx * ex], [0, sy, ey - sy * ey]])
             col = cv2.warpAffine(self.ghost, M, (W, H), flags=cv2.INTER_AREA)
             boost = 1 / max(math.sqrt(sx * sy), .02) ** .5
-            dot = np.exp(-(((XX - ex) ** 2 + (YY - ey) ** 2) / (2 * 3.5 ** 2)))
+            r2 = (XX - ex) ** 2 + (YY - ey) ** 2
+            dot = (np.exp(-r2 / (2 * 5.0 ** 2)) + .25 * np.exp(-r2 / (2 * 22.0 ** 2))) * (1 + .8 * kick(t))   # tail onsets 224.946 / 225.283 pulse the dot
             fade = max(0.0, 1 - (t - T_OFF) / (T_LAST - T_OFF)) ** 1.6
             line = np.clip(col * boost, 0, 1.4)
             img = self._bloom(np.maximum(line, dot * (dt > .25) * 1.2) * fade)
@@ -266,7 +267,7 @@ CRTS = CRT()
 WARM = (1.0, .90, .76); COOL = (.86, .93, 1.0)
 def render_frame(t):
     if t < C['library']:      # "Michelangelo gave us the ceiling": tilt across the rotunda murals
-        return shot('ceiling', t, C['ceiling'], C['library'], 1.08, 1.30, (-.03, .06), (.04, -.04), -3, 3, gain=1.08)
+        return shot('ceiling', t, C['ceiling'], C['library'], 1.05, 1.50, (-.05, .08), (.05, -.06), -8, 7, gain=1.08)
     if t < C['coins']:        # "Carnegie gave us libraries": push down the stacks
         return shot('library', t, C['library'], C['coins'], 1.05, 1.35, (0, 0), (.02, .03), tone=WARM, gain=1.1, gamma=1.1)
     if t < C['eye1']:         # "Warren gave us an annual meeting ...": coins, push in
