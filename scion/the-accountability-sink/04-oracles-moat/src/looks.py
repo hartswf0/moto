@@ -74,7 +74,7 @@ def sheet():
     d.text((gap, 10), "THE ACCOUNTABILITY SINK  /  04  The Oracle's Moat  /  look test sheet", font=_font(FONTB, 24), fill=(235, 228, 210))
     d.text((gap, 44), 'Lead MESA:M1 (leaded-light monumental glass)  ·  support PAE:002 (articulated shadow theatre), PAE:005 (atmospheric multiplane)  ·  regime MUTUALISM  ·  apparatus backlit leaded glass & shadow play',
            font=_font(FONT, 13), fill=(190, 184, 170))
-    d.text((gap, 64), 'Rule of every cell: the glass is cut once (414 pieces, src/glass.py) and never moves; only light changes. Puppets are visible only where glass is lit; glass changes only where a puppet stands.',
+    d.text((gap, 64), f'Rule of every cell: the glass is cut once ({G.cut().n} pieces, src/glass.py) and never moves; only light changes. Puppets are visible only where glass is lit; glass changes only where a puppet stands.',
            font=_font(FONT, 13), fill=(190, 184, 170))
     for j, m in enumerate(T.MOMENTS):
         x = left + gap + j * (cw + gap)

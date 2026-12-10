@@ -1,0 +1,81 @@
+{
+ "pieces": 412,
+ "lead_px": 66880,
+ "glass_hash": "f1855b609855295f3fa37e397e1a1fad",
+ "moat_stones": 48,
+ "moat_first": 144.1813996887923,
+ "moat_closed": 145.09877504236778,
+ "asr_moat_word": 145.12,
+ "breaks_max_per_beat": 3,
+ "breaks_total": 364,
+ "icon_breaks_from": 183.136,
+ "last_piece_dark": 204.62800000000001,
+ "last_audible": 204.428,
+ "motion": {
+  "window": [
+   141.3,
+   12.0
+  ],
+  "frames": 288,
+  "hidden_px_total": 100943,
+  "hidden_maxdiff": 0,
+  "visible_px_total": 277779,
+  "visible_meandiff": 138.28062607238877,
+  "lead_maxdiff_vs_frame0": 0,
+  "fixed_point_iterations_max": 5
+ },
+ "sheet_md5": "83c6d1e0e4a33a5bf780f2268d0fa6e6",
+ "cells": {
+  "A  The Mutual Window|M1": {
+   "iterations": 1,
+   "flood": 21,
+   "touch": 41,
+   "vis_px": 4153.2783203125,
+   "hidden_px": 8532.373046875
+  },
+  "A  The Mutual Window|M2": {
+   "iterations": 5,
+   "flood": 28,
+   "touch": 30,
+   "vis_px": 2947.1962890625,
+   "hidden_px": 1938.7451171875
+  },
+  "A  The Mutual Window|M3": {
+   "iterations": 1,
+   "flood": 0,
+   "touch": 0,
+   "vis_px": 0.0,
+   "hidden_px": 0.0
+  },
+  "B  The Nave in Fog|M1": {
+   "iterations": 1,
+   "flood": 15,
+   "focus": 0.16666666666666666
+  },
+  "B  The Nave in Fog|M2": {
+   "iterations": 1,
+   "flood": 2,
+   "focus": 0.1
+  },
+  "B  The Nave in Fog|M3": {
+   "iterations": 1,
+   "flood": 0,
+   "focus": 0.16666666666666666
+  },
+  "C  The Pinhole Window|M1": {
+   "iterations": 1,
+   "flood": 167
+  },
+  "C  The Pinhole Window|M2": {
+   "iterations": 6,
+   "flood": 256
+  },
+  "C  The Pinhole Window|M3": {
+   "iterations": 1,
+   "flood": 38
+  },
+  "D  The Voice-Lit Window|M1": {},
+  "D  The Voice-Lit Window|M2": {},
+  "D  The Voice-Lit Window|M3": {}
+ }
+}
