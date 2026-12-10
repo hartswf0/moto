@@ -49,12 +49,15 @@ ROOMS = {
 }
 ORDER = [(6, "L"), (6, "R"), (5, "L"), (5, "R"), (4, "L"), (4, "R"), (3, "L"), (3, "R"), (2, "L"), (2, "R"), (1, "L"), (1, "R")]
 
+PORT = (1170 + OX, BY0 + 24, 1400 + OX, BY0 + 196)   # basement porthole screen (4:3)
+
 def room_rect(f, s):
     x0 = XL0 if s == "L" else XR0
     y0 = RB + (6 - f) * SH + FS
     return x0, y0, x0 + RW, y0 + RH
 
 def screen_rect(f, s):
+    if f == 0: return PORT
     x0, y0, _, _ = room_rect(f, s); r = ROOMS[(f, s)]["scr"]
     return x0 + r[0], y0 + r[1], x0 + r[0] + r[2], y0 + r[1] + r[3]
 
@@ -273,6 +276,11 @@ def build_static():
     # septic tank
     _rr(d, (1150 + OX, BY1 - 200, 1420 + OX, BY1 - 10), 60, "#9fb8a8", "#6f8f7a", 4)
     for k in range(4): _line(d, [(1150 + OX + 30, BY1 - 170 + k * 40), (1420 + OX - 30, BY1 - 170 + k * 40)], "#7f9f8a", 2)
+    # porthole over the septic tank (archive of drains plays in it)
+    px0, py0, px1, py1 = PORT
+    _rr(d, (px0 - 22, py0 - 22, px1 + 22, py1 + 22), 40, "#b9c1c4", "#7d878b", 5)
+    for bx, by in ((px0 - 10, py0 - 10), (px1 + 10, py0 - 10), (px0 - 10, py1 + 10), (px1 + 10, py1 + 10)):
+        d.ellipse([(bx - 6) * S2, (by - 6) * S2, (bx + 6) * S2, (by + 6) * S2], fill=hexc("#6f7a7e"))
     # stove
     _rr(d, (200 + OX, BY1 - 120, 420 + OX, BY1), 6, "#fffaf2", "#b8a890", 3)
     for k in range(3): d.ellipse([(232 + OX + k * 64) * S2, (BY1 - 60) * S2, (260 + OX + k * 64) * S2, (BY1 - 32) * S2], fill=hexc("#3a3a44"))

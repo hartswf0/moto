@@ -507,28 +507,31 @@ def draw_house(t, cam, sk="day", opts=None):
     s = cam[2]
     # --- screens
     ov = opts.get("tv", None)
-    for room in HS.ORDER:
+    for room in HS.ORDER + [(0, "C")]:
         x0, y0, x1, y1 = HS.screen_rect(*room)
         a = HS.w2s(cam, [(x0, y0), (x1, y1)])
         sx0, sy0 = a[0]; sx1, sy1 = a[1]
         if sx1 < 0 or sy1 < 0 or sx0 > W or sy0 > H or (sx1 - sx0) < 3: continue
-        key = tv_key(room, t, ov)
-        tint = rgbf(HS.ROOMS[room]["accent"])
-        fr = clip_img(key, t + 3.1 * HS.ORDER.index(room), tint)
+        if room == (0, "C"):
+            key = (ov or {}).get(room) or ["drainswirl", "outflow", "drainabyss", "penstock", "faucet", "basin"][int(t / 6.5) % 6]
+            tint = rgbf("#3f8f9a"); ri = 13
+        else:
+            key = tv_key(room, t, ov); tint = rgbf(HS.ROOMS[room]["accent"]); ri = HS.ORDER.index(room)
+        fr = clip_img(key, t + 3.1 * ri, tint)
         wpx, hpx = int(round(sx1 - sx0)), int(round(sy1 - sy0))
         if wpx < 2 or hpx < 2: continue
         fr = cv2.resize(fr, (wpx, hpx), interpolation=cv2.INTER_AREA if wpx < fr.shape[1] else cv2.INTER_LINEAR)
         if wpx > 1.5 * fr.shape[1] or wpx > 500:   # pushed past 1.5x: scanlines + glass glare
             yy = np.arange(hpx)[:, None, None]
             fr = fr * (0.86 + 0.14 * (np.sin(yy * math.pi / max(2.0, hpx / 180)) ** 2))
-        if HS.ROOMS[room]["frame"] == "tv":
+        if room[0] and HS.ROOMS[room]["frame"] == "tv":
             g = np.linspace(1.12, 0.9, hpx, dtype=np.float32)[:, None, None]; fr = np.clip(fr * g, 0, 1)
         X0, Y0 = int(round(sx0)), int(round(sy0))
         cx0, cy0 = max(0, X0), max(0, Y0); cx1, cy1 = min(W, X0 + wpx), min(H, Y0 + hpx)
         if cx1 <= cx0 or cy1 <= cy0: continue
         img[cy0:cy1, cx0:cx1] = fr[cy0 - Y0:cy1 - Y0, cx0 - X0:cx1 - X0]
         if opts.get("static_tv") and (hash((room, int(t * 12))) % 3 == 0):
-            nz = np.random.default_rng(int(t * 24) + HS.ORDER.index(room)).random((cy1 - cy0, cx1 - cx0, 1)).astype(np.float32)
+            nz = np.random.default_rng(int(t * 24) + ri).random((cy1 - cy0, cx1 - cx0, 1)).astype(np.float32)
             img[cy0:cy1, cx0:cx1] = img[cy0:cy1, cx0:cx1] * 0.3 + nz * 0.7
     dyn = img  # draw dynamic overlays straight on
     # --- thermostat needle (office)
@@ -786,6 +789,7 @@ def underlight(img, k=1.0, col=(0.55, 0.95, 0.75), top=0.25, lamp=None):
 def cast_frame(kind, t, lt, p):
     """lt = local time in shot, p = params."""
     bg = p.get("bg")
+    if bg is None and kind in ("chair",): bg = C.bg_glow(W, H, inner="#f7c3d3", outer="#3a2a5a", cy=0.55)
     if bg is None: bg = C.bg_paper(W, H, "cutout", color=p.get("paper", "#f4dbe6"))
     cv = C.Canvas(W, H, bg=bg)
     pal = dict(PASTEL, **p.get("pal", {}))
@@ -879,11 +883,13 @@ def build_shots():
         rm = tour[i]
         if i % 2: H_(a, b, cam_screen(rm, 2.0), cam_screen(rm, 1.7, 30))
         else: H_(a, b, cam_room(rm, 1.0, -60), cam_room(rm, 1.0, 60))
-    H_(L["septic"], L["professor"], (HS.CX, HS.BY0 + 160, 1500), (HS.CX + 250, HS.BY0 + 180, 1100))   # basement, septic tank
+    H_(L["septic"], snap(27.6), (HS.CX + 200, HS.BY0 + 170, 1500), (HS.CX + 400, HS.BY0 + 170, 1150))   # basement, septic tank
+    H_(snap(27.6), L["professor"], cam_screen((0, "C"), 2.0), cam_screen((0, "C"), 1.6), tv={(0, "C"): "outflow"})
     H_(L["professor"], L["flushed"] - 0.2, cam_screen(R(6, "R"), 1.9), cam_screen(R(6, "R"), 1.5, -40))
     # first flush: follow the buck down the stack
     shot(L["flushed"] - 0.2, 35.4, "follow", w0=900, w1=1300, sky="day")
-    H_(35.4, L["deleg"], (HS.CX + 40, HS.BY1 - 120, 700), (HS.CX, HS.BY1 - 120, 420))
+    H_(35.4, snap(36.9), (HS.CX + 40, HS.BY1 - 120, 700), (HS.CX, HS.BY1 - 120, 420))
+    H_(snap(36.9), L["deleg"], cam_screen((0, "C"), 2.0), cam_screen((0, "C"), 1.7), tv={(0, "C"): "drainswirl"})
     # ---------------------------------------------------------------- III. DELEGATION (38.3 - 62.8): his presence
     shot(L["deleg"], L["abdic"], "cast", c="desk", p=dict(pose="coke", zoom=(1.0, 1.08), dur=2.1))
     H_(L["abdic"], L["termin"], (HS.CX, 700, 2100), (HS.CX, 900, 2600), bar=lambda t: -120 * ss(L["abdic"], L["abdic"] + 0.3, t) + 120 * ss(L["abdic"] + 0.5, L["termin"], t),
@@ -891,11 +897,12 @@ def build_shots():
     shot(L["termin"], 44.0, "cast", c="palm", p=dict(zoom=(1.0, 1.1), dur=2.2, under=0.5))
     H_(44.0, snap(45.6), cam_screen(R(5, "L"), 2.0), cam_screen(R(5, "L"), 1.6))
     H_(snap(45.6), L["comp"] + 3.4, (HS.RIS_X1 + 200, 1500, 1500), (HS.RIS_X1 + 400, 700, 1500))   # coins ride the riser up
-    H_(L["comp"] + 3.4, L["king"], (HS.CX, HS.APEX - 60, 700), (HS.CX, HS.APEX - 80, 520))
+    H_(L["comp"] + 3.4, snap(49.2), (HS.CX, HS.APEX - 60, 700), (HS.CX, HS.APEX - 80, 520), sky="dusk")
+    shot(snap(49.2), L["king"], "cast", c="shadow", p=dict(grow=lambda x: 0.2 + 0.4 * x))
     shot(L["king"], L["throne"], "cast", c="oracle", p=dict(expr="watch", o=dict(low=1.0, menace=1.0, lens="gold", brow_up=30), box=(200, 250, 800, 1150), zoom=(1.0, 1.15), dur=2.6, under=0.9, paper="#a0788f"))
     H_(L["throne"], snap(55.0), cam_room(R(6, "L"), 1.6, -90, 30), cam_room(R(6, "L"), 2.2, -90, 30))
     H_(snap(55.0), L["crown"], cam_screen(R(6, "L"), 2.0), cam_screen(R(6, "L"), 1.6), tv={R(6, "L"): "emptychair"})
-    H_(L["crown"], L["crown"] + 1.6, (HS.CX, HS.APEX - 80, 650), (HS.CX, HS.APEX - 80, 420))
+    H_(L["crown"], L["crown"] + 1.6, (HS.CX, HS.APEX - 80, 650), (HS.CX, HS.APEX - 80, 420), sky="dusk")
     shot(L["crown"] + 1.6, L["crown"] + 3.0, "cast", c="oracle", p=dict(expr="flare", box=(230, 250, 770, 560), zoom=(1.0, 1.1), dur=1.4, under=0.8, paper="#a0788f"))
     shot(L["crown"] + 3.0, L["rail"], "follow", w0=1100, w1=1100, sky="day")
     # ---------------------------------------------------------------- IV. RAILROAD / GRIEVANCE / REPUTATION (62.8 - 82.8)
@@ -936,7 +943,8 @@ def build_shots():
             H_(a, b, cam_screen(rm, mag, -20), cam_screen(rm, mag * 0.86, 20), tv={rm: key})
             mi += 1
     # ---------------------------------------------------------------- VI. THERMOSTAT -> THE SCALE REVEAL (113.2 - 137.7)
-    H_(L["metrics"], L["hosp"], (HS.CX, 1750, 3000), (HS.CX, 1700, 2700), sky="cold")
+    H_(L["metrics"], snap(115.0), (HS.CX, 1750, 3000), (HS.CX, 1700, 2700), sky="cold")
+    H_(snap(115.0), L["hosp"], cam_room((3, "R"), 1.1, -30), cam_room((3, "R"), 1.3, 30), sky="cold")
     H_(L["hosp"], snap(119.0), cam_room(R(6, "L"), 3.2, -230, -70), cam_room(R(6, "L"), 4.0, -230, -70), sky="cold")
     H_(snap(119.0), L["colder"], cam_room(R(3, "L"), 1.0), cam_room(R(3, "L"), 1.2, 40), sky="cold")
     cc = [L["colder"], snap(123.6), snap(125.4), L["congrats"]]
@@ -955,7 +963,7 @@ def build_shots():
     H_(snap(140.2), L["down"], (HS.CX, 2500, 1600), (HS.CX, 2900, 1500))
     H_(L["down"], snap(143.6), (HS.CX, 2900, 1500), (HS.CX, 2300, 1500))     # whip down with the bucks
     H_(snap(143.6), L["cup"], (HS.RIS_X1 + 300, 1900, 1400), (HS.RIS_X1 + 400, 700, 1400))  # up with the coins
-    H_(L["cup"], snap(147.0), (HS.CX, HS.APEX - 80, 900), (HS.CX, HS.APEX - 80, 620))
+    H_(L["cup"], snap(147.0), (HS.CX, HS.APEX - 80, 900), (HS.CX, HS.APEX - 80, 620), sky="dusk")
     shot(snap(147.0), L["cup"] + 3.5, "giant", p=dict(expr="gold", o=dict(low=1.0, menace=1.0, flare=lambda t: hit(t, 0.25)), zoom=(1.0, 1.08), dur=1.9),
          a=(HS.CX, 200, 6400), b=(HS.CX, 150, 6600), sky="night")
     shot(L["cup"] + 3.5, L["forever"], "cast", c="burner", p=dict(turn=0.8, zoom=(1.0, 1.08), dur=1.9, under=0.8, lamp=(700, 600, 650)))
@@ -999,7 +1007,7 @@ def build_shots():
     shot(q + 2.6, q + 5.0, "cast", c="desk", p=dict(pose="coke", zoom=(1.0, 1.06), dur=2.4))
     H_(q + 5.0, L["inscr"] - 0.2, (HS.CX, 1400, 1500), (HS.CX, 2300, 1500), sky="night", facade=1.0)   # descend the dark stairwell
     shot(L["inscr"] - 0.2, L["inscr"] + 2.4, "cast", c="chair", p=dict(zoom=(1.0, 1.08), dur=2.6))
-    H_(L["inscr"] + 2.4, L["inscr"] + 4.8, (296 + HS.OX, HS.BY1 - 150, 700), (296 + HS.OX, HS.BY1 - 150, 480), sky="night", facade=1.0)
+    shot(L["inscr"] + 2.4, L["inscr"] + 4.8, "cast", c="stroke", p=dict(zoom=(1.0, 1.08), under=0.8, lamp=(640, 300, 600)))
     shot(L["inscr"] + 4.8, L["H1"], "cast", c="frog", p=dict(zoom=(1.3, 1.5), dur=3.2, under=0.5, heat=0.85))
     # ---------------------------------------------------------------- XI. HERE LIES / THE PUPPET SHOW (215.8 - 254.2)
     H_(L["H1"], L["H2"], (HS.CX, HS.RB - 115, 700), (HS.CX, HS.RB - 115, 660), sky="storm", facade=0.0, flash=L["H1"],
@@ -1035,13 +1043,39 @@ def build_shots():
             else: shot(a, b, "cast", c="burner", p=dict(turn=1.0, zoom=(1.0, 1.08), dur=b - a, under=0.85, lamp=(700, 600, 650)))
     # ---------------------------------------------------------------- XII. DOWN THE DRAIN (254.2 - 278.2)
     e = L["groove_end"]
-    shot(e, e + 5.5, "cast", c="sink", p=dict(level=0.8, zoom=(1.0, 1.25), dur=5.5))
+    shot(e, snap(e + 2.8), "cast", c="sink", p=dict(level=0.8, zoom=(1.0, 1.15), dur=2.8))
+    shot(snap(e + 2.8), e + 5.5, "cast", c="sink", p=dict(level=0.5, zoom=(1.6, 1.9), dur=2.7))
     H_(e + 5.5, e + 10.0, (HS.CX, 1700, 2600), (HS.CX, 1800, 4200), sky="night", facade=1.0, strings=False)
-    shot(e + 10.0, e + 14.0, "cast", c="chair", p=dict(zoom=(1.0, 1.1), dur=4.0))
-    H_(e + 14.0, e + 18.5, (HS.CX, HS.APEX - 80, 900), (HS.CX, HS.APEX - 60, 1500), sky="night", strings=False, hand=False)
+    shot(e + 10.0, e + 12.0, "cast", c="chair", p=dict(zoom=(1.0, 1.1), dur=2.0))
+    H_(e + 12.0, e + 14.0, (HS.CX, 1300, 1400), (HS.CX, 1500, 1400), sky="night", facade=1.0, strings=False, hand=False)
+    H_(e + 14.0, e + 16.2, (HS.CX, HS.APEX - 80, 700), (HS.CX, HS.APEX - 80, 900), sky="night", strings=False, hand=False)
+    shot(e + 16.2, e + 18.5, "cast", c="handcan", p=dict(zoom=(1.0, 1.08), dur=2.3, under=0.8, lamp=(700, 380, 650), paper="#a0788f"))
     H_(e + 18.5, DUR + 1, cam_room((6, "L"), 2.6, -60, 40), cam_room((6, "L"), 3.4, -50, 60), sky="night", strings=False, hand=False, lamp_off=e + 22.6)
 build_shots()
 SHOTS.sort(key=lambda s: s["t0"])
+
+def _split_long():
+    """no hold > ~3 s while the music is up (and none > 4 s anywhere): cut long shots on their
+    strongest middle onset; the second piece re-frames (tighter house / tighter follow)."""
+    out = []
+    for s in SHOTS:
+        d = s["t1"] - s["t0"]
+        db = float(np.mean(DB[int(s["t0"] * FPS):int(min(s["t1"], DUR) * FPS)]))
+        if (d > 3.0 and db > -30) or d > 4.0:
+            cand = [(o, st) for o, st in zip(ON, ONS) if s["t0"] + 0.4 * d < o < s["t0"] + 0.6 * d]
+            m = max(cand, key=lambda x: x[1])[0] if cand else s["t0"] + d / 2
+            a = dict(s); b = dict(s); a["t1"] = m; b["t0"] = m
+            if s["kind"] == "house":
+                mid = ease_cam(s["a"], s["b"], 0.5)
+                a["b"] = mid
+                b["a"] = (mid[0], mid[1], mid[2] * 0.72); b["b"] = (s["b"][0], s["b"][1], s["b"][2] * 0.66)
+            elif s["kind"] == "follow":
+                b["w0"] = s["w0"] * 0.7; b["w1"] = s["w1"] * 0.7; b["start"] = s.get("start", s["t0"] - 1.0)
+            out += [a, b]
+        else:
+            out.append(s)
+    SHOTS[:] = out
+_split_long(); _split_long()
 
 def shot_at(t):
     for s in reversed(SHOTS):
@@ -1172,7 +1206,7 @@ def post(img, t, sh):
     if t > L["buck"]: kick += 0.08 * hit(t, 0.08, 0.5)
     img = img * (1 + kick)
     g = grain_bank()[fi % 6][..., None]
-    img = img * vignette() + g * 0.018
+    img = img * vignette() + g * 0.011
     if L["P"] + 0.6 < t < L["groove_end"] or L["passed"] < t < L["write"]:   # saturate the chaos
         m = img.mean(2, keepdims=True); img = m + (img - m) * 1.18
     return (np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8)
@@ -1197,7 +1231,7 @@ def main():
     import multiprocessing as mp
     vid = a.out.replace(".mp4", ".video.mp4")
     p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-                          "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", vid], stdin=subprocess.PIPE)
+                          "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p", vid], stdin=subprocess.PIPE)
     with mp.get_context("fork").Pool(a.workers) as pool:
         for k, fr in enumerate(pool.imap(_frame, range(f0, f1), chunksize=12)):
             p.stdin.write(fr.tobytes())
