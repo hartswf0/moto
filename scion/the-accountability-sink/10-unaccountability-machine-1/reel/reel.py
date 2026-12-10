@@ -28,7 +28,6 @@ SRC = {  # key: (query already searched via harness.search, index, expected id p
     'garden':  ('cemetery headstones', 0, 'd4d951cf'),            # Het crematorium Westerveld 1925
     'garden2': ('cemetery headstones', 3, '55677429'),            # same
     'ages':    ('marionettes dancing on strings', 2, '6e70452c'),  # Medicus WF 1939 reel 5 "Seven Ages of Man"
-    'tower':   ('cutaway view of an apartment building with many rooms maquette reference', 5, '2544cf7c'),
     'curtain': ('puppet theater stage curtain', 2, '9494a434'),   # Medicus WF 1939 reel 3 pt II
     'stage':   ('puppet theater stage curtain', 4, '3d112400'),   # Medicus WF 1939 reel 5 pt I (Pegasus)
     'stage2':  ('puppet theater stage curtain', 0, '016b2487'),   # Medicus WF 1939 reel 3 pt II

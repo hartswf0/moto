@@ -46,11 +46,11 @@ SRC = {
 }
 
 
-def footage(key, ss, t, w=W, h=H):
+def footage(key, ss, t, w=W, h=H, fit='cover'):
     """Decode [ss, ss+t] of an archive clip, letterbox/pillarbox removed, cover-cropped to w x h, 24 fps."""
     url = SRC[key][0]
     os.makedirs(CACHE, exist_ok=True)
-    k = hashlib.md5(f'{url}{ss}{t}{w}{h}'.encode()).hexdigest()[:12]
+    k = hashlib.md5(f'{url}{ss}{t}{w}{h}{fit}'.encode()).hexdigest()[:12]
     npy = f'{CACHE}/{key}_{k}.npy'
     if not os.path.exists(npy):
         # measure black borders (pillarbox) and crop them off before covering the frame
@@ -58,7 +58,11 @@ def footage(key, ss, t, w=W, h=H):
                              '-f', 'null', '-'], capture_output=True, text=True).stderr
         crops = [l.split('crop=')[-1].strip() for l in cd.splitlines() if 'crop=' in l]
         pre = f'crop={crops[-1]},' if crops else ''
-        vf = f'{pre}fps={FPS},scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h}'
+        if fit == 'cover':
+            vf = f'{pre}fps={FPS},scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h}'
+        else:  # contain on black (used only for the black intertitle card, so the pad is invisible)
+            vf = (f'{pre}fps={FPS},scale={int(w*0.92)}:{int(h*0.92)}:force_original_aspect_ratio=decrease:flags=lanczos,'
+                  f'pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:black')
         raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-ss', str(ss), '-t', str(t), '-i', url, '-vf', vf,
                               '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, timeout=600).stdout
         a = np.frombuffer(raw, np.uint8)
@@ -76,26 +80,27 @@ ACCENTS = [26.749, 27.423, 32.647, 45.674, 57.702, 66.548, 67.849]
 
 # shots: (t_start, t_end, key, clip_in, speed, grade, burn_max, spiral_centre)
 SHOTS = [
-    (23.104, 25.449, 'chairW', 0.3, 1.0, 'silver', 0.80, (0.55, 0.62)),
-    (25.449, 28.050, 'chairB', 0.0, 1.0, 'sepia', 0.85, (0.42, 0.55)),
-    (28.050, 30.650, 'throne', 0.0, 0.8, 'color', 0.80, (0.50, 0.45)),
-    (30.650, 33.274, 'frame', 0.5, 1.0, 'silver', 0.85, (0.60, 0.50)),   # "I saw my frame get refined" (30.48)
-    (33.274, 35.875, 'crem', 4.6, 1.0, 'sepia', 0.85, (0.50, 0.60)),
-    (35.875, 38.475, 'throne', 1.8, 0.8, 'neg', 0.85, (0.47, 0.40)),
-    (38.475, 42.400, 'chairB', 3.0, 0.9, 'gold', 0.95, (0.52, 0.66)),
-    (42.400, 43.700, 'wild', 10.0, 1.0, 'fire', 0.0, (0.5, 0.5)),
-    (43.700, 48.924, 'throne', 0.0, 0.85, 'color', 1.00, (0.50, 0.50)),
+    (23.104, 25.449, 'chairW', 0.3, 1.0, 'silver', 0.42, (0.55, 0.62)),
+    (25.449, 28.050, 'chairB', 0.0, 1.0, 'sepia', 0.45, (0.42, 0.55)),
+    (28.050, 30.650, 'throne', 0.0, 0.8, 'color', 0.40, (0.50, 0.45)),
+    (30.650, 33.274, 'frame', 0.5, 1.0, 'silver', 0.45, (0.60, 0.50)),   # "I saw my frame get refined" (30.48)
+    (33.274, 35.875, 'crem', 6.0, 1.0, 'sepialift', 0.45, (0.50, 0.60)),
+    (35.875, 38.475, 'throne', 1.8, 0.8, 'neg', 0.45, (0.47, 0.40)),
+    (38.475, 42.400, 'chairB', 3.0, 0.9, 'gold', 0.40, (0.52, 0.66)),
+    (42.400, 43.700, 'wild', 5.0, 1.0, 'fire', 0.0, (0.5, 0.5)),
+    (43.700, 48.924, 'throne', 0.0, 0.85, 'color', 0.62, (0.50, 0.50)),
     (48.924, 50.225, 'lava', 0.5, 1.0, 'fire', 0.0, (0.5, 0.5)),
-    (50.225, 51.525, 'chairW', 1.5, 1.0, 'silver', 0.75, (0.45, 0.55)),
+    (50.225, 51.525, 'chairW', 1.5, 1.0, 'silver', 0.35, (0.45, 0.55)),
     (51.525, 52.825, 'forge', 0.3, 1.0, 'fire', 0.0, (0.5, 0.5)),
-    (52.825, 54.149, 'throne', 2.5, 1.0, 'gold', 0.75, (0.55, 0.45)),
+    (52.825, 54.149, 'throne', 2.5, 1.0, 'gold', 0.40, (0.55, 0.45)),
     (54.149, 60.024, 'crem', 0.0, 0.66, 'paper', 1.12, (0.50, 0.52)),     # slow toast; ignites 57.702; gone at 60.024
 ]
 COIL_SHOTS = [  # the eighth frame: no throne, only the coil -- real footage, slowed
-    (60.024, 70.705, 0.2, 4.4),   # (t_start, t_end, clip_in, clip_len) -> speed = clip_len / (t_end - t_start)
-    (70.705, 78.623, 5.1, 4.4),   # 78.623 = master's last audible sound (beatgrids ending.last_audible_s)
+    (60.024, 70.705, 0.2, 4.1),   # (t_start, t_end, clip_in, clip_len) -> speed = clip_len / (t_end - t_start)
+    (70.705, 78.623, 5.5, 4.2),   # 78.623 = master's last audible sound (beatgrids ending.last_audible_s)
 ]
 TAIL_BLACK = 78.623
+GHOSTS = [66.548, 67.849, 70.705, 73.329, 75.952]  # measured onsets in the quiet tail
 
 # ---------------------------------------------------------------- utilities
 rng = np.random.default_rng(7)
@@ -133,8 +138,9 @@ def arrival_map(shot_idx, cx, cy, img_small):
     n = fbm(100 + shot_idx)
     dark = 1 - cv2.GaussianBlur(img_small.mean(2) / 255.0, (0, 0), 3).astype(np.float32)
     A = 0.55 * d + 0.33 * n + 0.12 * (1 - dark)   # ink (dark) burns first
-    A = (A - A.min()) / (A.max() - A.min())
-    return A
+    # rank-normalise so the burn progress p IS the burnt fraction of the print
+    r = np.empty(A.size, np.float32); r[np.argsort(A.ravel())] = np.linspace(0, 1, A.size, dtype=np.float32)
+    return r.reshape(A.shape)
 
 
 def grade(img, mode, t_shot):
@@ -150,6 +156,9 @@ def grade(img, mode, t_shot):
     elif mode == 'neg':
         l2 = 1 - lum
         f = np.stack([l2 * 0.95, l2 * 0.88, l2 * 0.75], 2)
+    elif mode == 'sepialift':
+        l2 = np.clip(lum * 1.7 + 0.04, 0, 1) ** 0.85
+        f = np.stack([l2 * 1.06, l2 * 0.9, l2 * 0.68], 2)
     elif mode == 'paper':
         f = np.stack([lum * 1.05 + 0.03, lum * 0.95 + 0.02, lum * 0.78], 2)
     elif mode == 'fire':
@@ -205,7 +214,7 @@ class Embers:
         if len(s.p) == 0: return img
         buf = np.zeros((H, W), np.float32)
         xi = np.clip(s.p[:, 0].astype(int), 0, W - 1); yi = np.clip(s.p[:, 1].astype(int), 0, H - 1)
-        np.add.at(buf, (yi, xi), s.heat * np.clip(s.life, 0, 1) * 1.6)
+        np.add.at(buf, (yi, xi), s.heat * np.clip(s.life, 0, 1) * 2.4)
         core = cv2.GaussianBlur(buf, (0, 0), 1.0) * 3
         halo = cv2.GaussianBlur(buf, (0, 0), 5.0) * 12
         e = blackbody(np.clip(core * 0.8 + 0.35, 0, 1)) * (core + halo)[..., None]
@@ -245,6 +254,7 @@ def finish(img, i, warm_flicker):
 
 
 COIL_CLIP = None
+GHOST_CLIP = None
 GY, GX = np.mgrid[0:H, 0:W].astype(np.float32)
 _HF = {}
 
@@ -262,10 +272,12 @@ def main(preview=False):
     coil_full = footage('coil', 0.0, 14.6)
     # build slowed, frame-blended coil index for the under-layer
     COIL_CLIP = coil_full[:105]
+    global GHOST_CLIP
+    GHOST_CLIP = footage('throne', 0.0, 4.4)
     clips = {}
     for si, (a, b, key, cin, sp, gmode, bmax, c) in enumerate(SHOTS):
         need = (b - a) * sp + 0.2
-        clips[si] = footage(key, cin, need)
+        clips[si] = footage(key, cin, need, fit='contain' if (key == 'crem' and cin < 4) else 'cover')
     em = Embers()
     frames = range(0, n, 6) if preview else range(n)
     out = []
@@ -298,6 +310,12 @@ def main(preview=False):
                 st = min(1, (t - 60.024) / 0.6)
                 temp = np.clip((lum - 0.22) / 0.7, 0, 1) * glow
                 img = blackbody(temp) * 1.3
+                # (nostalgia) afterimage: on each measured tail accent the burnt throne flashes back inside the glow
+                ghost = sum(np.exp(-max(0, t - g) / 0.35) * (t >= g) for g in GHOSTS)
+                if ghost > 0.02:
+                    gi = int((t - T0) * FPS) % len(GHOST_CLIP)
+                    gl = np.asarray(GHOST_CLIP[gi], np.float32).mean(2) / 255.0
+                    img = img + blackbody(gl * 0.85) * (ghost * 0.85) * (1 - np.clip(temp, 0, 1))[..., None]
                 # the push: slow move into the coil
                 s = 1.0 + 0.10 * (t - a) / (b - a)
                 M = np.float32([[s, 0, (1 - s) * W / 2], [0, s, (1 - s) * H / 2]])
@@ -370,11 +388,15 @@ def main(preview=False):
             img = img * (1 - tt) + (img * brown * 1.4) * tt
             img = img * (1 - charm[..., None]) + charm[..., None] * np.array([0.035, 0.028, 0.024], np.float32)
             under = coil_layer(i * 0.45, 0.9 + 0.3 * acc)
+            if si == len(SHOTS) - 1:
+                # the card is thin: the coil underneath glows through it while it toasts
+                bl = np.clip((t - a) / (57.702 - a), 0, 1) ** 1.5 * 0.22
+                img = img + under * bl * (1 - charm[..., None])
             img = img * (1 - hole[..., None]) + under * hole[..., None]
             img = img + blackbody(np.clip(0.55 + rim * 0.5, 0, 1)) * (rim * 1.6)[..., None]
             # embers off the rim
             rims = cv2.resize(rim, (SW, SH)) > 0.5
-            em.spawn(rims, int(min(90, rims.sum() * 0.08) * (1 + acc)))
+            em.spawn(rims, int(min(160, rims.sum() * 0.15) * (1 + acc)))
             em.step(t)
             img = em.draw(img)
             # firelight flicker on the whole print as it burns

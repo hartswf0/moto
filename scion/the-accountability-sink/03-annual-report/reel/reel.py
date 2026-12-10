@@ -4,12 +4,14 @@
     python3 -I reel.py --procs 1
     python3 -I reel.py --frames 0,100,279    # write out/probe-<n>.jpg stills only
 
-The sleeper ("you") is the pilot's code-drawn hand (src/film.py hand_points / hand_mask), relit as a
-large moonlit figure on a drawn sheet. The workers are archival HANDS only (Master Hands, n.d./1936,
-candidate, rights unchecked). The Tenant Hand idea from looks/LOOKS.md D, made into cinema: the
-sleeper's outline is a window onto the workers' footage, and the sleeper's night tears into shards
-on the slams. Every cut is on a measured onset of the unaltered master (computed below with librosa,
-cached in out/onsets.json, quoted in REEL.md). The only type on screen is diegetic: a time card.
+The sleeper ("you") is PHOTOGRAPHED (revision 2): a 35mm close-up of a hand at rest in the dark
+(Mental Hospital, 1953, candidate, rights unchecked; hand only, no face), keyed into a matte with a
+signed distance field. The workers are archival HANDS only (Master Hands, n.d./1936, candidate,
+rights unchecked). The Tenant Hand idea from looks/LOOKS.md D, made into cinema: the real hand's
+outline is a window onto the workers' footage, and on slams 1 and 4 the night tears open along that
+outline (paper / burning emulsion), not a glass shatter. Every cut is on a measured onset of the
+unaltered master (computed below with librosa, cached in out/onsets.json, quoted in REEL.md). The
+only type on screen is diegetic: a time card.
 """
 import os, sys, math, json, subprocess, argparse
 import numpy as np
@@ -89,9 +91,8 @@ SRC = {   # key: (file, 16:9 crop y-offset inside the 4:3 picture as a fraction 
     'press':  ('e45bdf96-35aa-5ce1-9673-28df7d6e5e53', 0.25, 'Master Hands: hands feeding a punch press'),
     'liners': ('d74bbb01-9435-54e3-af6c-076e2ac2e115', 0.25, 'Master Hands: hands seating cylinder liners'),
     # Revision 2: hands/metal-only pour shots replace the whole-body silhouettes (crop = x, y, w, h in source px)
-    'ladle':  ('e2da5e75-aac3-567c-84c8-0b7e570ed647', (880, 90, 800, 450), 'Master Hands: the glowing pour spout in smoke (no figure in the crop)'),
     'rod':    ('e2da5e75-aac3-567c-84c8-0b7e570ed647', (640, 0, 1040, 585), 'Master Hands: a hand with a skimming rod over the molten spout (face cropped out)'),
-    'cast':   ('98bec736-20c7-5c6b-9d27-29ab8fc40861', (980, 470, 720, 405), 'Master Hands: molten iron into the mould, sparks (machinery only)'),
+    'cast':   ('98bec736-20c7-5c6b-9d27-29ab8fc40861', (900, 440, 720, 405), 'Master Hands: molten iron into the mould, sparks (machinery only)'),
     'stream': ('55312ab2', (0, 50, 320, 180), 'Master Hands (Part II): the molten stream into the mould, close'),
 }
 SW, SH = 1440, 810                              # 16:9 window inside the 1440x1080 4:3 picture (no pillarbox)
@@ -476,8 +477,8 @@ EDL = [   # night cameras are in PLATE pixels (640x480 film frame; z 1 = 600 px 
     (0.0,        'night',  dict(name='N1 you, asleep (the photographed hand)', cam0=dict(z=1.0, cx=320, cy=250), cam1=dict(z=1.22, cx=325, cy=270), gold=(0, 0))),
     (on(2.357),  'night',  dict(name='N2 "masterpiece": the spot comes on', cam0=dict(z=1.45, cx=310, cy=300), cam1=dict(z=1.55, cx=318, cy=300), gold=(1.0, 1.0), snap=True)),
     (on(3.262),  'night',  dict(name='N3 gilt knuckle and nail, ECU',      cam0=dict(z=2.3, cx=420, cy=175, rot=-0.04), cam1=dict(z=2.5, cx=430, cy=180, rot=-0.035), dof=True, focus=(440, 190), gold=(1.15, 1.0))),
-    (T_LAMP,     'foot',   dict(name='F pour: the lamp strikes (spout, no figure)', key='ladle', c0=9.9, z=(1.04, 1.14), p0=(0.2, 0.0), p1=(-0.1, 0.1), lamp=True)),
-    (on(6.188),  'foot',   dict(name='F night casting (metal only)',      key='cast', c0=14.6, z=(1.05, 1.15), p0=(0.3, 0.2), p1=(0.0, 0.1))),
+    (T_LAMP,     'foot',   dict(name='F pour: the lamp strikes (metal only, no figure)', key='cast', c0=14.3, z=(1.04, 1.14), p0=(0.3, 0.2), p1=(0.0, 0.1), lamp=True)),
+    (on(6.188),  'foot',   dict(name='F a hand and a rod over the molten spout', key='rod', c0=11.5, z=(1.05, 1.15), p0=(-0.3, -0.3), p1=(-0.2, -0.2), gain=1.45)),
     (on(7.616),  'tenant', dict(name='T1 your hand, rented',              key='sand', c0=3.0, cam0=dict(z=1.05, cx=320, cy=255), cam1=dict(z=1.22, cx=315, cy=270), fz=(1.05, 1.12))),
     (on(9.044),  'foot',   dict(name='F spring coiling',                  key='spring', c0=1.4, z=(1.12, 1.24), p0=(-0.3, 0.0), p1=(0.2, 0.0))),
     (on(9.996),  'tenant', dict(name='T2 closer',                         key='press', c0=6.0, cam0=dict(z=1.7, cx=320, cy=310, rot=0.03), cam1=dict(z=1.95, cx=315, cy=315, rot=0.02), fz=(1.15, 1.2))),
@@ -486,19 +487,19 @@ EDL = [   # night cameras are in PLATE pixels (640x480 film frame; z 1 = 600 px 
     (SL[0],      'foot',   dict(name='SLAM 1: lathe contact; the outline tears', key='lathe', c0=38.13 + (SL[0] - 11.625), z=(1.1, 1.2), p0=(0, 0), p1=(0.1, -0.1), slam=0, shatter=True, cont=True)),
     (on(12.365), 'foot',   dict(name='F sand moulds',                     key='sand', c0=8.0, z=(1.1, 1.22), p0=(-0.4, 0.2), p1=(0.3, 0.0))),
     (on(14.118), 'foot',   dict(name='F a hand in the mould',             key='slap', c0=1.0, z=(1.2, 1.08), p0=(0.0, -0.3), p1=(0.0, 0.3))),
-    (on(15.720), 'foot',   dict(name='F pour again: a hand and a rod over the spout', key='rod', c0=11.95, z=(1.05, 1.15), p0=(-0.2, -0.2), p1=(0.0, -0.1))),
+    (on(15.720), 'foot',   dict(name='F pour again: the stream, close', key='stream', c0=18.95, z=(1.05, 1.12), p0=(0.0, 0.1), p1=(0.1, 0.0))),
     (on(16.672), 'card',   dict(name='C the time card: OUT stamped on the onset', rows=0, stamp_at=on(17.148), rip=False, cam0=dict(z=1.15, cx=760, cy=760, rot=-0.10, ox=0, oy=0), cam1=dict(z=1.7, cx=1050, cy=720, rot=-0.05, ox=0, oy=0))),
     (on(17.786), 'night',  dict(name='N4 you, still asleep',              cam0=dict(z=1.25, cx=330, cy=265), cam1=dict(z=1.36, cx=330, cy=275), gold=(0.0, 0.25))),
     (SL[1],      'foot',   dict(name='SLAM 2: sparks',                    key='spring', c0=12.19 + (SL[1] - 19.25), z=(1.05, 1.2), p0=(0.2, 0.0), p1=(0.0, 0.2), slam=1)),
     (on(20.968), 'night',  dict(name='D1 you (gilt, still)',              cam0=dict(z=1.4, cx=320, cy=290), cam1=dict(z=1.46, cx=322, cy=292), gold=(0.9, 0.9))),
-    (on(22.384), 'foot',   dict(name='D2 pour (the stream, close)',       key='stream', c0=19.0, z=(1.05, 1.12), p0=(0.0, 0.2), p1=(0.1, 0.0))),
+    (on(22.384), 'foot',   dict(name='D2 pour (metal only)',              key='cast', c0=16.3, z=(1.1, 1.18), p0=(0.2, 0.3), p1=(0.0, 0.2))),
     (on(23.371), 'night',  dict(name='D3 you, ECU',                       cam0=dict(z=2.3, cx=425, cy=178, rot=0.02), cam1=dict(z=2.4, cx=430, cy=182, rot=0.02), dof=True, focus=(440, 190), gold=(0.95, 0.95))),
     (on(24.311), 'foot',   dict(name='D4 press',                          key='press', c0=8.6, z=(1.25, 1.35), p0=(0.0, 0.0), p1=(0.2, 0.1))),
     (on(24.776), 'night',  dict(name='D5 you, wide',                      cam0=dict(z=1.05, cx=320, cy=255), cam1=dict(z=1.09, cx=320, cy=258), gold=(0.85, 0.85))),
     (on(25.252), 'foot',   dict(name='D6 spring',                         key='spring', c0=6.0, z=(1.4, 1.5), p0=(0.0, 0.0), p1=(0.1, 0.0))),
     (on(25.414), 'tenant', dict(name='T4 the push: sparks inside you',     key='spring', c0=16.4, cam0=dict(z=1.2, cx=320, cy=280), cam1=dict(z=2.8, cx=300, cy=330), fz=(1.1, 1.2), gold=(0.6, 0.2), crack=(0.0, 0.9))),
     (SL[2],      'card',   dict(name='SLAM 3: REST IN PEACE stamped',     rows=2, rip=True, cam0=dict(z=1.12, cx=760, cy=1080, rot=0.05, ox=0, oy=0), cam1=dict(z=1.22, cx=760, cy=1070, rot=0.045, ox=0, oy=0), slam=2)),
-    (on(27.620), 'tenant', dict(name='HOLD: voice-free; you sleep, they work', key='liners', c0=0.9, cam0=dict(z=1.05, cx=320, cy=255), cam1=dict(z=1.75, cx=310, cy=330), fz=(1.3, 1.7), fp=(-0.6, 1.0), hold=True)),
+    (on(27.620), 'tenant', dict(name='HOLD: voice-free; you sleep, they work', key='liners', c0=0.9, cam0=dict(z=1.05, cx=320, cy=255), cam1=dict(z=2.2, cx=310, cy=335), fz=(1.3, 1.7), fp=(-0.6, 1.0), hold=True)),
     (SL[3],      'foot',   dict(name='SLAM 4: sand slapped; the outline tears; hard cut', key='slap', c0=8.92 + (SL[3] - 33.083), z=(1.05, 1.16), p0=(0, 0), p1=(0, 0.1), slam=3, shatter=True)),
 ]
 SEGS = []
@@ -586,7 +587,7 @@ def render_tenant(s, t, want_keep=False, extra=(0, 0)):
     c = s['c0'] + (t - s['t0'])
     fp = s.get('fp', (0, 0))
     g = footage(s['key'], c, dict(seg=s['i'], z=fz, px=fp[0], py=fp[1], rot=0, ox=0, oy=0))
-    ten = grade_sodium(g, 1.05)
+    ten = grade_sodium(g, 1.3 if s.get('hold') else 1.05)
     gold = lerp(*s.get('gold', (0, 0)), x)
     tear = 0.0
     if 'crack' in s:                              # the outline frays toward the slam (ragged, fibrous, glowing)
@@ -656,12 +657,12 @@ def render(f):
             gain = 0.25 + 0.75 * sm(dt / 0.5)
             if dt < 0.5:
                 gain *= 0.55 + 0.45 * (math.sin(t * 61) > 0)
-        img = grade_sodium(g, gain * (1 + 0.5 * k))
+        img = grade_sodium(g, gain * s.get('gain', 1.0) * (1 + 0.5 * k))
         if s.get('shatter'):
             dt = t - s['t0']
             rgb, sdo, center = frozen_night(s['i'])
             if dt < 1.6:
-                img = tear(img, rgb, sdo, center, dt, power=1.0 if s['slam'] == 0 else 0.6)
+                img = tear(img, rgb, sdo, center, dt, power=1.0 if s['slam'] == 0 else 0.42)
     if s.get('slam') is not None or s['kind'] == 'card' and s.get('slam') is not None:
         fl = flash(t)
         img = img + fl * np.array([1.0, 0.92, 0.8], np.float32) * 0.9

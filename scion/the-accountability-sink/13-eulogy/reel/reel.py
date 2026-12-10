@@ -71,7 +71,9 @@ assert len(START) == len(RELAY), (len(START), len(RELAY))
 END = START[1:] + [T1]
 PLAY0 = [T0] + [s - COL for s in START[1:]]   # when each holder's footage starts to play (1.0x, once, contiguous)
 
-def src_time(k, t): return RELAY[k][1] + (t - PLAY0[k])
+def src_time(k, t):
+    if k == 0 and t >= HITS[0]: return 9.0 + (t - HITS[0])
+    return RELAY[k][1] + (t - PLAY0[k])
 for k, (cid, s0, _) in enumerate(RELAY):
     need = src_time(k, END[k]); assert need <= media.duration(cid) + 1e-3, (cid, need, media.duration(cid))
 
@@ -82,6 +84,8 @@ def _punch(k):
     if len(c) == 0: return None
     return float(c[np.argmax(c[:, 1]), 0]), float(c[np.argmax(c[:, 1]), 1])
 PUNCH = [_punch(k) for k in range(len(RELAY))]
+PUNCH[0] = None   # the worker's measured hit (HITS[0]) is the rail-yard -> worker cut instead (see source())
+YARD = (0.8, (0.80, 0.88, 1.06))   # What Is Business? src 0.8 s on: night rail yard, steam - plays until HITS[0]
 
 def _target(k):
     """Punch-in centre = measured motion-energy centroid of the holder over its tenure (160x90 field)."""
@@ -124,7 +128,7 @@ def accent(t):
 
 def dawn(t):
     """Global exposure arc: night -> morning; then the last holder's light compounds (Look D's interest)."""
-    base = 0.80 + 0.22 * smoothstep((t - 60.0) / 30.0)
+    base = 0.92 + 0.12 * smoothstep((t - 60.0) / 30.0)
     glow = 0.0
     if t >= START[-1]:
         # compounds per beat (beat ~0.369 s, 4 %/beat) from the last handover, normalised so it ends at 0.55
@@ -137,9 +141,14 @@ _SRCF = {}
 def source(k, t):
     cid = RELAY[k][0]
     ts = min(max(src_time(k, t), 0.0), media.duration(cid) - 0.05)
+    if k == 0:   # opening: rail yard until the strongest measured hit, then the worker from src 9.0 at 1.0x
+        ts = YARD[0] + (t - T0) if t < HITS[0] else 9.0 + (t - HITS[0])
     a = media.frame(cid, ts)
     if cid == '48e57102': a = np.repeat(a.mean(2, keepdims=True), 3, 2)     # true B&W
-    a = crop169(a) * np.array(RELAY[k][2], np.float32)
+    if k == 0 and t >= HITS[0]:   # 4:3 worker: keep his head in the 16:9 frame (crop biased to the top)
+        th = int(round(a.shape[1] * 9 / 16)); y0 = int(0.2 * (a.shape[0] - th)); a = a[y0:y0 + th]
+    else: a = crop169(a)
+    a = a * np.array(RELAY[k][2], np.float32)
     return np.clip(a, 0, 1)
 
 def shot(k, t):
@@ -166,6 +175,20 @@ def matte(k, t, p):
                    .filter(ImageFilter.GaussianBlur(2)), np.float32)[..., None] / 255
     return a
 
+_YY, _XX = np.mgrid[0:H, 0:W]
+_VIG = (1 - 0.18 * (((_XX - W / 2) / (W / 2)) ** 2 + ((_YY - H / 2) / (H / 2)) ** 2))[..., None].astype(np.float32)
+def finish(a, t):
+    """looks.finish (halation, vignette, grain) with coarser, lighter grain so the reel stays under ~25 MB."""
+    hi = np.clip(a - 0.72, 0, 1)
+    small = Image.fromarray((hi * 255).astype(np.uint8)).resize((W // 4, H // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(3))
+    hal = np.asarray(small.resize((W, H), Image.BILINEAR), np.float32) / 255
+    a = (a + hal * np.array([0.35, 0.16, 0.06], np.float32)) * _VIG
+    rng = np.random.default_rng(int(round(t * FPS)) * 7 + 13)
+    g = rng.normal(0, 1, (H // 3, W // 3)).astype(np.float32)
+    g = np.asarray(Image.fromarray(g).resize((W, H), Image.BILINEAR))
+    lum = a.mean(2, keepdims=True)
+    return np.clip(a + g[..., None] * 0.022 * (0.35 + lum * (1 - lum) * 2.2), 0, 1)
+
 def holder_at(t):
     for k in range(len(RELAY)):
         if START[k] <= t < END[k]: return k
@@ -188,7 +211,7 @@ def render(n):
     if glow > 0:
         lum = img.mean(2, keepdims=True)
         img = img + glow * (np.array([1.0, 0.93, 0.78], np.float32) - img) * (0.35 + 0.65 * lum)
-    img = looks.finish(np.clip(img, 0, 1), t, 13)
+    img = finish(np.clip(img, 0, 1), t)
     return (np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8), meta
 
 def edl():
@@ -216,4 +239,10 @@ if __name__ == '__main__':
                 metas.append(m); yield im
         harness.write_reel(gen(), os.path.join(OUT, 'reel.mp4'), '13', T0, T1 - T0)
     json.dump(metas, open(os.path.join(OUT, 'frames.json'), 'w'))
+    # size: re-encode the VIDEO stream only (crf 27, slow); the muxed master excerpt is stream-copied untouched
+    import subprocess
+    raw = os.path.join(OUT, 'reel.mp4'); tmp = os.path.join(OUT, 'reel_crf27.mp4')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-map', '0', '-c:v', 'libx264', '-crf', '27', '-preset', 'slow',
+                    '-pix_fmt', 'yuv420p', '-c:a', 'copy', tmp], check=True)
+    os.replace(tmp, raw)
     print('frames', NF)

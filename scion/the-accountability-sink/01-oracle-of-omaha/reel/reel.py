@@ -37,7 +37,7 @@ SRC = {  # name: (file, start s in file, length s)
     'grain':    (f'{FO}/8070ee80-7f1e-5ad8-8ea6-a3227155a815.mp4', 0.3, 4.7),   # American Frontier (1953)
     'wheat':    (f'{NS}/wheat.mp4', 0.5, 4.5),      # Luther Burbank (ca. 1917)
     'house':    (f'{FO}/2829a4c6-8860-5ed1-8075-cdc45654d31b.mp4', 5.3, 6.5),   # Boulder Dam (1931)
-    'barn':     (f'{FO}/600f0eb3-15ff-5c2b-91d0-a50394708cf4.mp4', 21.4, 7.5),  # (Gilmore Bros reel) barn
+    'barn':     (f'{FO}/600f0eb3-15ff-5c2b-91d0-a50394708cf4.mp4', 12.3, 9.4),  # (Gilmore Bros reel) barn
     'elevator': (f'{FO}/bdcf0d5c-a998-527f-8c63-8a5a1d0cb2bb.mp4', 0.0, 4.9),   # Big Trains Rolling (1955)
     'factory':  (f'{FO}/599b1a2e-2db9-5559-a652-c28e602bb11a.mp4', 0.0, 6.1),   # Cities How They Grow (1952)
     'pylons':   (f'{FO}/c2682a79-b54a-5e92-ac4e-505f18acb538.mp4', 0.0, 3.5),   # Principles of Electricity (1945)
@@ -182,14 +182,24 @@ def overlay_hinged(base, plate, theta, side):
 # deposits land on measured beats in the post-"made." gap (beat_times, src/beatgrids.json);
 # lifts start on the measured onset of each "not" and finish at the ASR end of its noun.
 STACK = [  # name, land, lift_start, lift_end, hinge side, engraving angle, camera(cx,cy,z0,z1)
-    ('house',    244.872, 262.984, None,    'top',    14, (0.5, 0.42, 1.0, 1.25)),
-    ('barn',     250.288, 262.984, 263.38,  'bottom', -22, (0.42, 0.45, 1.05, 1.35)),
+    ('house',    244.872, 262.984, None,    'top',    14, (0.5, 0.5, 1.0, 1.3)),
+    ('barn',     250.288, 262.984, 263.38,  'bottom', -22, (0.42, 0.5, 1.0, 1.7)),
     ('elevator', 250.868, 256.436, 257.08,  'left',   8, (0.45, 0.5, 1.0, 1.2)),
     ('factory',  251.426, 255.681, 256.24,  'right',  -35, (0.5, 0.55, 1.0, 1.15)),
     ('pylons',   251.960, 254.602, 255.36,  'top',    30, (0.5, 0.5, 1.0, 1.2)),
     ('rail',     252.489, 253.835, 254.58,  'left',   -12, (0.5, 0.5, 1.0, 1.25)),
 ]
 FALL = 0.42
+HOUSE_CY = 0.5
+
+
+def house_lt(t):   # after "house" (263.38) the footage runs at 0.6x: a car pulls up, the house waits
+    return 0.6 + max(0.0, t - 263.0) * 0.6
+
+
+def house_z(t):    # slow push on the little house from "house" to "your fortune"
+    return lin(t, 263.38, 272.5, 1.15, 1.75)
+SPEED = {'house': 0.85, 'barn': 0.7, 'elevator': 0.7, 'factory': 1.0, 'pylons': 0.85, 'rail': 1.0}
 
 
 def plate_state(t, land, ls, le):
@@ -220,12 +230,12 @@ def render_stack(t):
         if vis[i][1] <= 4: bi = i
     def draw(s, flash=0.0):
         name, land, ls, le, side, ang, (cx, cy, z0, z1) = s
-        lt = t - (land - FALL)
+        lt = (t - (land - FALL)) * SPEED[name]
         z = lin(t, land - FALL, (le or 272.0), z0, z1)
         if name == 'house':
             k = sum(1 for r in REBITE if t >= r)
             ang = ang + [0, 24, -18, 40, -30][k]
-            lt = (t - 244.872) if t < 252 else 2.0 + (t - 263.0) * 0.25  # slowed when revealed again
+            lt = (t - 244.872) * 0.5 if t < 252 else house_lt(t)  # the car arrives only after 'Just'
         return engraved(name, lt, t, (cx, cy, z), angle=ang, period=6.5, flash=flash,
                         lp=0.15 * np.sin(t * 0.5 + land))
     fl = pulse(t, [(b, 0.25) for b in BEATS_LAND] + [(r, 0.18) for r in REBITE] + [(255.101, 0.22), (259.338, 0.3)], 0.3)
@@ -288,22 +298,27 @@ def density(name, lt, cam, power=1.6, edge=0.0):
 
 
 FIELD = [  # start (measured), n, target, cam, glyph size, power
-    (271.70, 1_000,   'house',  (0.5, 0.42, 1.25), 18, 1.0),   # "Your fortune"  (word end 272.16)
-    (272.945, 10_000, 'street', (0.5, 0.5, 1.05), 7, 1.4),     # onset .32 after "fortune" -> "distributed"
-    (274.977, 100_000, 'yard',  (0.5, 0.5, 1.0), 2.4, 1.6),    # onset .44 -> "capital ... transferred"
-    (276.881, 100_000, 'city',  (0.5, 0.5, 1.0), 2.4, 1.6),    # onset .67 -> "perpetual"
+    (271.70, 1_000,   'house',  (0.5, 0.42, 1.25), 13, 3.0),   # "Your fortune"  (word end 272.16)
+    (272.945, 10_000, 'pylons', (0.5, 0.5, 1.0), 4, 2.0),     # onset .32 after "fortune" -> "distributed"
+    (274.977, 100_000, 'yard',  (0.5, 0.5, 1.0), 2.0, 2.2),    # onset .44 -> "capital ... transferred"
+    (276.881, 100_000, 'city',  (0.5, 0.5, 1.0), 2.0, 2.2),    # onset .67 -> "perpetual"
     (281.281, 640_000, 'grain', (0.5, 0.45, 1.05), 1.0, 1.3),  # onset .81 -> "accumulating ... do-" cut short
 ]
-TRANS = [0.0, 1.25, 1.2, 1.0, 3.5]
+TRANS = [0.0, 0.9, 1.2, 1.0, 1.6]
 
 
 def field_target(k, t):
     st, n, name, cam, gs, pw = FIELD[k]
     if name == 'house':
-        lt = 2.0 + (t - 263.0) * 0.25
-        return sample(density(name, lt, (0.5, 0.42, 1.45), pw, edge=1.5), n)
+        lt = house_lt(t)
+        g = src_gray(name, lt, 0.5, HOUSE_CY, house_z(271.7), ow=320, oh=180)
+        lo, hi = np.percentile(g, 2), np.percentile(g, 98); g = np.clip((g - lo) / max(1e-3, hi - lo), 0, 1)
+        gx = np.abs(np.diff(g, axis=1, prepend=g[:, :1])); gy = np.abs(np.diff(g, axis=0, prepend=g[:1]))
+        return sample((1 - g) ** pw + 2.0 * np.clip((gx + gy) * 5, 0, 1) ** 2, n)
     if name == 'grain': lt = (t - 279.0) * 0.8
     else: lt = (t - st) * 0.9
+    if name == 'pylons':  # the houses hang on the transmission lattice: dark steel against sky
+        return sample((1.0 - density(name, lt, cam, 1.0)) ** 4 + 0.003, n)
     return sample(density(name, lt, cam, pw), n)
 
 
@@ -330,7 +345,7 @@ def render_field(t):
     pos = (pos - [W / 2, H / 2]) * z + [W / 2, H / 2]
     acc = np.zeros((H + 40, W + 40), np.float32)
     s = max(1, int(round(size)))
-    gl = glyph(s) if s >= 3 else None
+    gl = glyph(s) if s >= 3 else (np.ones((2, 2), np.float32) * 0.8 if size >= 1.6 else None)
     xi = np.floor(pos[:, 0]).astype(int) + 20; yi = np.floor(pos[:, 1]).astype(int) + 20
     ok = (xi > 2) & (yi > 2) & (xi < W + 40 - s - 2) & (yi < H + 40 - s - 2)
     xi, yi = xi[ok], yi[ok]
@@ -340,9 +355,12 @@ def render_field(t):
         gain = 1.0
     else:
         np.add.at(acc, (yi, xi), 1.0)
-        gain = min(1.0, (size ** 2) * 0.55) if size < 2 else 0.8
+        gain = min(1.2, 0.3 + size ** 2 * 0.9)
+    # exposure: keep total ink near a constant coverage whatever the count / glyph size (no blow-outs mid-scatter)
+    area = float((gl > 0.05).sum()) if gl is not None else 1.0
+    gain *= float(np.clip(0.42 * W * H / (max(1, len(xi)) * area), 0.12, 1.3))
     acc = acc[20:-20, 20:-20] * gain
-    v = 1 - np.exp(-acc * 1.4)
+    v = 1 - np.exp(-acc * 2.2)
     L = light_field(t, 0.3 * np.sin(t * 0.8))
     glint = 0.75 + 0.6 * L
     flash = pulse(t, [(272.945, .35), (274.977, .35), (276.881, .45), (279.795, .3), (281.281, .5), (283.743, .4)], .3)
@@ -354,8 +372,8 @@ def render_field(t):
 
 # ---------------------------------------------------------------- the opening (footage, engraved)
 OPEN = [  # start (measured onset), name, local start, cam(cx,cy,z0,z1), angle, speed
-    (T0,      'coins',    0.0, (0.5, 0.5, 1.15, 1.3), 20, 1.0),
-    (235.503, 'dishrack', 0.0, (0.42, 0.55, 1.25, 1.6), -16, 1.0),  # "Same empty plate" (onset .61)
+    (T0,      'coins',    0.0, (0.5, 0.5, 1.0, 1.1), 20, 1.0),
+    (235.503, 'dishrack', 0.0, (0.42, 0.55, 1.0, 1.22), -16, 1.0),  # "Same empty plate" (onset .61)
     (237.558, 'vault',    0.0, (0.47, 0.5, 1.25, 1.6), 12, 1.0),   # "Different tax bracket" (onset .46)
     (239.555, 'coins2',   0.0, (0.5, 0.5, 1.0, 1.2), -28, 1.0),    # onset .32
     (241.250, 'grain',    0.0, (0.5, 0.45, 1.25, 1.0), 6, 1.0),    # onset .42
@@ -383,10 +401,10 @@ def render(t):
         img, shake = render_stack(t)
     elif t < 271.70:
         # the little house: copper lines let go of the photograph they were cut from
-        lt = 2.0 + (t - 263.0) * 0.25
-        z = lin(t, 263.38, 272.5, 1.25, 1.45)
+        lt = house_lt(t)
+        z = house_z(t)
         level = lin(t, 267.965, 270.0, 1.0, 0.42)          # "rest in peace" (onset .34 -> .59 at 268.464)
-        cam = (0.5, 0.42, z)
+        cam = (0.5, HOUSE_CY, z)
         m = ease((t - 263.9) / 2.6)
         a = engraved('house', lt, t, cam, angle=14 + 40, level=level) if m < 1 else 0
         b = sepia_photo('house', lt, cam, t, level=level * 0.95) if m > 0 else 0
@@ -396,8 +414,7 @@ def render(t):
         img = render_field(t)
         if t < 272.5:   # the photograph sinks into the plate as the houses rise out of it
             u = ease((t - 271.70) / 0.8)
-            lt = 2.0 + (t - 263.0) * 0.25
-            ph = sepia_photo('house', lt, (0.5, 0.42, lin(t, 263.38, 272.5, 1.25, 1.45)), t, level=0.42)
+            ph = sepia_photo('house', house_lt(t), (0.5, HOUSE_CY, house_z(t)), t, level=0.42)
             img = ph * (1 - u) + img * u
     img = np.clip(img, 0, 1)
     # handheld drift of the rostrum + landing shake
@@ -434,5 +451,11 @@ if __name__ == '__main__':
     from harness import write_reel
     N = int(round(DUR * FPS))
     with Pool(4) as p:
-        write_reel(p.imap(frame_k, range(N), chunksize=4), f'{OUT}/reel.mp4', '01', T0, DUR)
-    print('wrote', N, 'frames')
+        write_reel(p.imap(frame_k, range(N), chunksize=4), f'{OUT}/reel_hq.mp4', '01', T0, DUR)
+    # size pass: two-pass x264 to ~3.3 Mb/s; the muxed master excerpt is stream-copied, untouched
+    hq, fin = f'{OUT}/reel_hq.mp4', f'{OUT}/reel.mp4'
+    base = ['ffmpeg', '-v', 'error', '-y', '-i', hq, '-c:v', 'libx264', '-preset', 'slow', '-b:v', '3300k',
+            '-pix_fmt', 'yuv420p', '-passlogfile', f'{OUT}/x264pass']
+    subprocess.run(base + ['-pass', '1', '-an', '-f', 'mp4', '/dev/null'], check=True)
+    subprocess.run(base + ['-pass', '2', '-c:a', 'copy', '-movflags', '+faststart', fin], check=True)
+    print('wrote', N, 'frames', os.path.getsize(fin) / 1e6, 'MB')
