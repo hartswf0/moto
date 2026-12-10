@@ -573,13 +573,14 @@ def grade_moon(l, gain=1.0):
 
 GOLD = np.array([1.38, 0.98, 0.44], np.float32)
 def grade_gilt(l, gain=1.0):
-    """Money at night: moon-blue shadows, gilt highlights (the gold spot of 'masterpiece', made a grade)."""
+    """Money at night (Repair): COLD night blue all through, gold only in the specular highlights, so
+    money = blue/gold and cuts hard against the workers' sodium amber. A smooth (not posterizing) ramp."""
     l = np.clip((l - 0.03) / 0.92, 0, 1)
-    k = np.clip((l - 0.16) / 0.50, 0, 1); k = k * k * (3 - 2 * k)
-    moon = DEEP + (l ** 1.25)[..., None] * MOON * 0.75
-    gold = (l ** 0.9)[..., None] * GOLD
-    hot = np.clip(l - 0.82, 0, None)[..., None] * np.array([1.2, 1.1, 0.8], np.float32)
-    return (moon * (1 - k[..., None]) + gold * k[..., None] + hot) * gain
+    k = np.clip((l - 0.50) / 0.42, 0, 1); k = k * k * (3 - 2 * k)
+    moon = DEEP + (l ** 1.1)[..., None] * MOON * 1.0
+    gold = (l ** 0.9)[..., None] * GOLD * 1.05
+    hot = np.clip(l - 0.86, 0, None)[..., None] * np.array([1.2, 1.1, 0.8], np.float32)
+    return (moon * (1 - 0.85 * k[..., None]) + gold * 0.85 * k[..., None] + hot) * gain
 
 def grade(rgb, mode, gain=1.0, sat=0.0):
     l = lum(rgb)
@@ -612,7 +613,11 @@ def render_lib(s, t, extra=(0, 0)):
     rot = s.get('rot', 0.0) + 0.004 * math.sin(t * 0.9)
     A = affine(z, px, py, rot, LW, LH, hx + extra[0], hy + extra[1])
     im = Image.fromarray(arr[i]).transform((W, H), Image.AFFINE, A, resample=Image.BICUBIC)
+    if s.get('sharp', 0.6):   # Repair: soft 320x240 upscales get local contrast back (gentle: no macroblock ringing)
+        im = im.filter(ImageFilter.GaussianBlur(0.8)).filter(ImageFilter.UnsharpMask(radius=3.0, percent=int(110 * s.get('sharp', 0.6)), threshold=3))
     rgb = (np.asarray(im, np.float32) / 255) ** lib_gamma(s, arr)
+    if s.get('con'):          # S-curve contrast around mid grey
+        c = s['con']; rgb = np.clip(0.5 + (rgb - 0.5) * (1 + c), 0, 1)
     return grade(rgb, s['grade'], s.get('gain', 1.0), s.get('sat', 0.0))
 
 # =========================================================================== the Oracle and the frog (shared drawn cast)
@@ -725,54 +730,6 @@ def render_frog(s, t):
     img = underlit(rgb, cover, y_light=0.95, strength=0.8 + 0.4 * heat, keep=0.45 + 0.3 * heat)
     return img * cover[..., None] + (1 - cover[..., None]) * bg_night(t) * (1 + heat)
 
-KNOB = (500.0, 860.0)
-def render_burner(s, t):
-    """His hand on the burner knob turns it up a notch on the onset; the flames under the pot jump."""
-    x = (t - s['t0']) / max(1e-6, s['t1'] - s['t0'])
-    turn_at = s['turn_at']
-    a = 0.10 + 0.62 * sm((t - turn_at) / 0.12) if t >= turn_at else 0.10 + 0.04 * x
-    heat = 0.45 + 0.55 * sm((t - turn_at) / 0.2)
-    parts = []
-    pot = [p for p in C.frog(t, heat=heat, pot='enamel') if not p.name.startswith(('frog', 'eye', 'iris', 'pupil'))]
-    parts += C.place(pot, ty=-330, prefix='p_')
-    stove = [C.F('stove', C.rrect(-300, 610, 1300, 1400, 18), '#262c3a'),
-             C.F('stove_lip', C.rrect(-300, 606, 1300, 640, 6), '#8d97a8')]
-    knob = [C.F('knob_ring', C.ellipse(KNOB[0], KNOB[1], 118, 118), '#11151d'),
-            C.F('knob', C.ellipse(KNOB[0], KNOB[1], 96, 96), '#c9ccd2'),
-            C.F('knob_ptr', C.rrect(KNOB[0] - 9, KNOB[1] - 92, KNOB[0] + 9, KNOB[1] - 20, 6), '#7a1020')]
-    for k in range(9):   # the dial marks LOW ... HIGH
-        ang = -1.9 + k * 0.42
-        cx, cy = KNOB[0] + 140 * math.sin(ang), KNOB[1] - 140 * math.cos(ang)
-        stove.append(C.F(f'mark{k}', C.ellipse(cx, cy, 6 + 1.6 * k, 6 + 1.6 * k), '#c0502e' if k > 5 else '#6d7584'))
-    fl = []
-    for k in range(11):   # the gas ring: tongues jump when the knob turns
-        fx = 330 + k * 34
-        hgt = (50 + 190 * (heat - 0.45) / 0.55) * (0.8 + 0.3 * math.sin(t * 23 + k * 1.7))
-        fl.append(C.F(f'fl{k}', C.flame_tongue(fx, 600, 15, hgt, 0.3 * math.sin(t * 9 + k)), '#3d7fff', tags={'flat'}))
-        fl.append(C.F(f'flc{k}', C.flame_tongue(fx, 600, 7, hgt * 0.45, 0.2 * math.sin(t * 11 + k)), '#bfe0ff', tags={'flat'}))
-    for p in fl:
-        p.z = 5000
-    parts += fl + stove + C.place(knob, rot=a, pivot=KNOB)
-    hand = C.oracle_hand_can(t)
-    sleeve = [p for p in hand if p.name in ('sleeve',)]
-    grip = [p for p in hand if not p.name.startswith('can') and p.name != 'sleeve']
-    parts += C.place(sleeve, tx=KNOB[0] - 500, ty=KNOB[1] - 520, prefix='h_')
-    parts += C.place(grip, tx=KNOB[0] - 500, ty=KNOB[1] - 520, rot=a * 0.8, pivot=KNOB, prefix='h_')
-    box = tuple(lerp(a_, b_, 0.3 * x + 0.7 * sm(x)) for a_, b_ in zip(s['box0'], s['box1']))
-    hx, hy = handheld(t, 2.0)
-    view = C.fit(box, W, H, 0.0); view = (view[0], view[1] + hx, view[2] + hy)
-    cv = _canvas()
-    C.render(cv, parts, 'cutout', view, t=t, pal={'pot': '#3a4250', 'pot_shade': '#262c36', 'pot_rim': '#9aa3ad', 'pot_in': '#1a1f27'})
-    rgb = cv.rgb; cover = np.clip(cv.alpha, 0, 1)
-    # light: the gas flames from above (blue), a sodium kitchen light from below on the hand
-    img = underlit(rgb, cover, y_light=1.1, strength=0.9, keep=0.35)
-    yy = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
-    img = img + np.clip(0.45 - yy, 0, None) * np.array([0.25, 0.5, 1.2], np.float32) * (0.4 + heat)
-    blue = ((rgb[..., 2] > 0.85) & (rgb[..., 0] < 0.8)).astype(np.float32) * (yy[..., 0] < 0.45)
-    glow = np.asarray(Image.fromarray((blue * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(22)), np.float32) / 255
-    img = img + (blue * 0.9 + glow * 1.4)[..., None] * np.array([0.35, 0.6, 1.4], np.float32) * (0.5 + heat)
-    return img
-
 def render_sink(s, t):
     """Top-down: the sink. Coins, a frog and a little house circle the drain and go down."""
     x = (t - s['t0']) / max(1e-6, s['t1'] - s['t0'])
@@ -790,29 +747,179 @@ def render_sink(s, t):
     gold = np.clip((rgb[..., 0] - rgb[..., 2]) * 2.5, 0, 1)[..., None]   # the coins and the house glint gold
     return out * (1 - gold) + grade_gilt(l, 1.4) * gold
 
-_shadow = {}
+# =========================================================================== Repair: the Oracle made sinister
+# The critic: the reveal read as a plush grandpa (frontal, centred, soft U smile). Now: the cast's MAN
+# (3/4 yaw, head roll, one brow raised, lop-sided grin, low camera), a strong keystone from below, a
+# hanging sodium lamp and ceiling beams behind him, and a HARD underlight with a black fall-off above
+# the brow: only the lenses (opaque ticker, flaring white on onsets) and the grin read.
+_ceil = {}
+def ceiling_bg(lamp):
+    if lamp not in _ceil:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        vx, vy = W * 0.5, -H * 1.6                                   # beams converge far above: we look up
+        ang = np.arctan2(xx - vx, yy - vy)
+        beams = np.clip((np.cos(ang * 44) - 0.55) / 0.45, 0, 1)
+        base = DARKBG * 0.8 + (beams * np.clip(1.15 - yy / H, 0, 1) * 0.05)[..., None] * MOON
+        lx, ly = lamp
+        r = np.hypot(xx - lx, yy - ly)
+        halo = np.exp(-(r / 26.0) ** 2) * 2.2 + np.exp(-r / 150.0) * 0.55 + np.exp(-r / 520.0) * 0.10
+        cord = np.exp(-((xx - lx) / 1.6) ** 2) * (yy < ly - 20) * 0.35
+        img = base + (halo + cord)[..., None] * SODIUM
+        _ceil[lamp] = (img.astype(np.float32), r)
+    return _ceil[lamp]
+
+def render_reveal(s, t):
+    x = (t - s['t0']) / max(1e-6, s['t1'] - s['t0'])
+    e = 0.4 * x + 0.6 * sm(x)
+    box = tuple(lerp(a, b, e) for a, b in zip(s['box0'], s['box1']))
+    hx, hy = handheld(t, 2.0)
+    sx, sy, _ = shake(t) if s.get('slam') is not None else (0, 0, 0)
+    view = C.fit(box, W, H, 0.0)
+    view = (view[0], view[1] + hx + sx, view[2] + hy + sy)
+    fl = beat_flare(t, s)
+    ov = dict(low=1.0, yaw=s.get('yaw', -0.36), roll=s.get('roll', -0.12), brow_up=46, lop=1.0, grin=1.25,
+              menace=1.0, lens='ticker', lean=lerp(*s.get('lean', (0.0, 0.5)), e))
+    parts = C.oracle(t, 'oracle', blink=0.0, glare=1.0, **ov)
+    cv = C.Canvas(W, H, bg=np.zeros((H, W, 3), np.float32))
+    C.render(cv, parts, 'cutout', view, t=t)
+    rgb = np.clip(cv.rgb, 0, 1.2); cover = np.clip(cv.alpha, 0, 1)
+    sc, ox, oy = view
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    cxs = 500 * sc + ox
+    yr = yy - (xx - cxs) * math.tan(ov['roll'])
+    # brow / chin lines in screen px (after the cast's low-angle squeeze: y' = 430 + (y - 430) * k)
+    brow = (430 + (300 - 430) * 0.6) * sc + oy
+    chin = (430 + (760 - 430) * 1.2) * sc + oy
+    u = np.clip((yr - (brow - 95 * sc)) / max(1.0, chin - brow + 95 * sc), 0, 1)
+    L = 0.015 + 0.985 * (u * u * (3 - 2 * u)) ** 0.85
+    L = np.where(yr > chin, 1 - 0.45 * np.clip((yr - chin) / (H * 0.5), 0, 1), L)
+    l = lum(rgb)
+    # the cast's own paper colours, re-lit: sodium from below (L), a cold blue-black above; contrast kept
+    Lg = L[..., None] ** 1.4
+    face = (rgb ** 1.15) * np.array([1.18, 0.86, 0.58], np.float32) * (0.10 + 1.05 * Lg) + DEEP * (1 - Lg) * 0.8
+    # volume: the paper head turns away from the light at its edges (a thickness map from the cut-out)
+    thick = np.asarray(Image.fromarray((cover * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(38 * sc)), np.float32) / 255
+    face = face * (0.30 + 0.70 * np.clip(thick * 1.7 - 0.45, 0, 1) ** 0.8)[..., None]
+    lamp = s.get('lamp', (W * 0.80, H * 0.10))
+    bg, rl = ceiling_bg(lamp)
+    # the lamp behind him rims the wisps and the skull's edge
+    blur_c = np.asarray(Image.fromarray((cover * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5)), np.float32) / 255
+    rim = np.clip(cover - blur_c, 0, 1) * 2.0 * np.exp(-rl / 420.0)
+    img = face * cover[..., None] + bg * (1 - cover[..., None]) + rim[..., None] * SODIUM * 1.4
+    # the brows (one raised high) catch the underlight on their undersides: a hard amber lip on black
+    bp = [p for p in parts if p.name.startswith(('brow', 'browhair'))]
+    bc = C.Canvas(W, H, bg=np.zeros((H, W, 3), np.float32))
+    C.render(bc, bp, 'cutout', view, t=t)
+    ba = np.clip(bc.alpha, 0, 1)
+    under = np.clip(ba - np.roll(ba, int(5 + 6 * sc), axis=0), 0, 1)
+    img = img * (1 - ba[..., None]) + ba[..., None] * (lum(bc.rgb) ** 1.2)[..., None] * SODIUM * 0.55 + under[..., None] * SODIUM * 1.25
+    lm = lens_mask(parts, view, t)
+    glint = 0.25 + 0.15 * math.sin(t * 5.3) ** 2 + 1.4 * fl
+    lens = (0.10 + 0.85 * l ** 2)[..., None] * np.array([1.15, 0.95, 0.55], np.float32) * (0.75 + 0.5 * fl) \
+        + np.array([1.0, 0.97, 0.9], np.float32) * (fl * 0.9 + s.get('white', 0.0))
+    img = img * (1 - lm[..., None]) + lens * lm[..., None]
+    bl = np.asarray(Image.fromarray((np.clip(lm * glint, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(10 + 30 * fl)), np.float32) / 255
+    img = img + bl[..., None] * np.array([1.0, 0.88, 0.6], np.float32) * (0.2 + 1.1 * fl + s.get('white', 0.0))
+    img = keystone(img, s.get('k', 0.2), fill=tuple(DARKBG * 0.8))
+    if s.get('shatter'):
+        dt = t - s['t0']
+        frgb, sdo, center = frozen_night(s['i'])
+        if dt < 1.6:
+            img = tear(img, frgb, sdo, center, dt, **TEAR[s['slam']])
+    return img
+
+def render_burner(s, t):
+    """(Repair) His hand -- long bony fingers, white cuff, dark sleeve, the cast's oracle_burner -- stays on
+    the knob and turns it up notch by notch on measured onsets; the camera tilts from the knob up to the
+    pot as the gas leaps. The smile never needs to be seen."""
+    turn = s['turn0']; prev = turn
+    for ta, v in s['notches']:
+        if t >= ta:
+            turn = lerp(prev, v, sm((t - ta) / 0.07))
+        prev = v if t >= ta else prev
+    heat = lerp(s['heat'][0], s['heat'][1], (turn - s['turn0']) / max(1e-6, s['notches'][-1][1] - s['turn0']))
+    parts = C.oracle_burner(t, turn=turn, heat=heat)
+    ta = s['tilt_at']
+    y = sm((t - ta) / max(1e-6, s['t1'] - ta)) if t > ta else 0.0
+    x = (t - s['t0']) / max(1e-6, ta - s['t0'])
+    b0 = tuple(lerp(a, b, 0.25 * min(1, x)) for a, b in zip(s['box0'], s['box0b']))
+    box = tuple(lerp(a, b, y) for a, b in zip(b0, s['box1']))
+    hx, hy = handheld(t, 2.0)
+    view = C.fit(box, W, H, 0.0); view = (view[0], view[1] + hx, view[2] + hy)
+    cv = _canvas()
+    C.render(cv, parts, 'cutout', view, t=t)
+    rgb = cv.rgb; cover = np.clip(cv.alpha, 0, 1)
+    img = underlit(rgb, cover, y_light=1.15, strength=0.75, keep=0.6, top_k=0.7) * 1.35
+    img = img * cover[..., None] + (1 - cover[..., None]) * bg_night(t)
+    fla = ((rgb[..., 0] > 0.85) & (rgb[..., 1] < 0.62) & (rgb[..., 2] < 0.35)) | ((rgb[..., 2] > 0.8) & (rgb[..., 0] < 0.6))
+    glow = np.asarray(Image.fromarray((fla * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(26)), np.float32) / 255
+    img = img + glow[..., None] * np.array([1.0, 0.6, 0.3], np.float32) * (0.4 + 1.2 * heat)
+    # the click: a white tick of light on the knob's rim on each notch
+    for ta_, v in s['notches']:
+        if t >= ta_:
+            img = img * (1 + 0.25 * math.exp(-(t - ta_) / 0.06))
+    return img
+
+def shadow_parts(t, sip):
+    """His shadow's caster: the 3/4 head from below (the big glasses read as clear holes, a temple arm over
+    the ear, the wisps and tufts), the suit's shoulders, and the can raised in his fist (from the desk pose)."""
+    keep = ('arm1', 'cuffc', 'hcan', 'cfist')
+    can = [p for p in C.oracle_desk(t, 'coke', sip=sip, lamp=False, skyline=False) if p.name.startswith(keep)]
+    head = C.oracle(t, 'watch', blink=0.0, low=0.8, yaw=0.42, roll=0.08, glare=0.0, flare=0.0, breathe=True)
+    return C.place(head, 680, 236, 0.56, prefix='m_') + can
+
 def render_shadow(s, t):
-    """The workers' gate at the shift change; HIS shadow falls over them, growing. Two lens glints."""
+    """(Repair) HIS shadow, cast hard on the factory wall over the shift gate: the back of his head (bald
+    crown, wisps and fringe, glasses arms, the lenses poking out past the skull as clear holes), the
+    shoulders of the suit and the can raised in his fist. Thrown up the wall from a low light, it keystones
+    (wider and softer at the top). The lenses' two glints are the only highlights."""
     base = render_lib(s, t)
     x = (t - s['t0']) / max(1e-6, s['t1'] - s['t0'])
-    parts = C.oracle_back(t, turn=0.15 * math.sin(t * 0.8))
-    sc = lerp(*s['grow'], x ** 1.3)
-    box = (500 - 520 / sc, 120 - 60 / sc, 500 + 520 / sc, 120 + 1200 / sc)
-    view = C.fit(box, W, H, 0.0, anchor=(0.5, 0.55))
-    view = (view[0], view[1] + 30 * math.sin(t * 0.7), view[2])
-    cv = C.Canvas(W, H, bg=np.zeros((H, W, 3), np.float32))
-    C.render(cv, parts, 'silhouette', view, t=t)
-    m = np.asarray(Image.fromarray((np.clip(cv.alpha, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5)), np.float32) / 255
-    img = base * (1 - 0.86 * m[..., None]) + m[..., None] * DEEP * 0.8
-    # the glasses poke out past the skull: two hard glints, the only highlight in the shadow
+    g = lerp(*s['grow'], x ** 1.2)
+    parts = shadow_parts(t, s.get('sip', 0.35))
+    cxm, cym = 1040.0, 600.0                      # the head and the raised can, big on the wall
+    hw, hh = 270 / g, 270 / g
+    box = (cxm - hw * 1.78, cym - hh * 0.95, cxm + hw * 1.78, cym + hh * 1.05)
+    view = C.fit(box, W, H, 0.0)
+    view = (view[0], view[1] + s.get('dx', 0) * W, view[2])
+    tmp = C.Canvas(W, H, bg=np.ones((H, W, 3), np.float32))
+    C.render(tmp, parts, 'silhouette', view, t=t, pal={'ink': '#000000'}, opts={'rim_light': 0.0})
+    m = np.clip(1.0 - tmp.rgb.mean(axis=2), 0, 1)
+    lp = [p for p in parts if p.name.startswith(('m_lens',))]
+    lc = C.Canvas(W, H, bg=np.zeros((H, W, 3), np.float32))
+    C.render(lc, lp, 'cutout', view, t=t)
+    lm = np.clip(lc.alpha, 0, 1)
+    # thrown up the wall: the top of the shadow spreads (a low light in front of him)
+    k = 0.16
+    co = _persp([(-W * k, 0), (W * (1 + k), 0), (W, H), (0, H)], [(0, 0), (W, 0), (W, H), (0, H)])
+    warp = lambda a, r: np.asarray(Image.fromarray((a * 255).astype(np.uint8)).transform((W, H), Image.PERSPECTIVE, co, resample=Image.BILINEAR)
+                                   .filter(ImageFilter.GaussianBlur(r)), np.float32) / 255
+    ms, msoft = warp(m, 1.0), warp(m, 3.0)
+    yy = np.linspace(0, 1, H, dtype=np.float32)[:, None]
+    soft = np.clip(1.0 - yy * 1.4, 0, 1) ** 1.5
+    mm = ms * (1 - soft) + msoft * soft
+    dens = 0.92 - 0.15 * soft
+    # the low light that throws him up the wall also lights it: a sodium pool round the shadow
+    yy2, xx2 = np.mgrid[0:H, 0:W].astype(np.float32)
+    pool = np.exp(-(((xx2 - W * 0.5) / (W * 0.55)) ** 2 + ((yy2 - H * 0.42) / (H * 0.6)) ** 2))
+    base = base * (0.75 + 1.1 * pool)[..., None]
+    img = base * (1 - (dens * mm)[..., None]) + mm[..., None] * DEEP * 0.6
     fl = beat_flare(t, s)
-    for p in parts:
-        if p.name in ('lens-1', 'lens1'):
-            g = np.asarray(p.geom if not isinstance(p.geom, list) else p.geom[0])
-            cx, cy = g[:, 0].mean() * view[0] + view[1], g[:, 1].mean() * view[0] + view[2]
-            yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-            r = np.hypot(xx - cx, yy - cy)
-            img = img + (np.exp(-(r / (6 + 10 * fl)) ** 2) * 1.6 + np.exp(-r / (40 + 60 * fl)) * (0.25 + 0.9 * fl))[..., None] * np.array([1.0, 0.9, 0.7], np.float32)
+    # the lenses are clear holes in the shadow (the wall shows through, as it would); a hard glint sits on
+    # each lens's upper rim and flares on the onsets -- two points of light, not glowing eyes
+    yy2, xx2 = np.mgrid[0:H, 0:W].astype(np.float32)
+    for lab in ('m_lens-1', 'm_lens1'):
+        q = [p for p in lp if p.name == lab]
+        if not q:
+            continue
+        lc2 = C.Canvas(W, H, bg=np.zeros((H, W, 3), np.float32)); C.render(lc2, q, 'cutout', view, t=t)
+        a2 = warp(np.clip(lc2.alpha, 0, 1), 0.0)
+        if a2.sum() < 5:
+            continue
+        ys, xs = np.nonzero(a2 > 0.5 * a2.max())
+        gx, gy = float(xs.mean() + 0.25 * (xs.max() - xs.mean())), float(ys.min() + 0.25 * (ys.max() - ys.min()))
+        r = np.hypot(xx2 - gx, yy2 - gy)
+        img = img + (np.exp(-(r / (3.5 + 6 * fl)) ** 2) * 1.8 + np.exp(-r / (14 + 40 * fl)) * (0.25 + 0.9 * fl))[..., None] * np.array([1.0, 0.92, 0.75], np.float32)
     return img
 
 # =========================================================================== the edit (all cut times measured)
@@ -834,17 +941,16 @@ EDL = [
     (0.0,        'night',  dict(name='N1 you, at rest (the photographed hand)', cam0=dict(z=1.06, cx=335, cy=245), cam1=dict(z=1.30, cx=362, cy=230), gold=(0, 0.1))),
     (on(0.975),  'lib',    dict(name='M1 the vault door; a man in a suit walks in, back to us (Oracle stand-in)', **L('db558592', 0.6, 'gilt', z=(1.02, 1.16), p0=(-0.2, -0.3), p1=(0.15, -0.2)))),
     (on(2.357),  'night',  dict(name='N2 "masterpiece": the gold spot strikes the hand', cam0=dict(z=1.45, cx=385, cy=220), cam1=dict(z=1.58, cx=390, cy=222), gold=(1.0, 1.0), snap=True)),
-    (on(3.262),  'lib',    dict(name='M2 a hand plunges into a heap of new coins', **L('5b5fe38d', 0.0, 'gilt', z=(1.05, 1.22), p0=(0, 0.2), p1=(0.1, 0.4), gain=1.15))),
+    (on(3.262),  'lib',    dict(name='M2 stamped bullion bars, close (replaces the posterized coin plunge)', **L('72f206a1', 1.0, 'gilt', z=(1.04, 1.16), p0=(0.2, 0.1), p1=(-0.1, 0.2), gain=1.1, sharp=0.8, con=0.15))),
     (on(3.959),  'oracle', dict(name='O1 the lenses, opaque, numbers; a glint (first sight of him)', box0=GLASSES, box1=(300, 360, 700, 540), flares=[on(3.959)], low=False)),
     # ---------------------------------------------------------------- II. THE NIGHT SHIFT (sodium)
     (T_LAMP,     'foot',   dict(name='F1 the sodium lamp strikes: molten iron into the mould', key='cast', c0=14.3, z=(1.04, 1.14), p0=(0.3, 0.2), p1=(0.0, 0.1), lamp=True)),
     (on(5.712),  'lib',    dict(name='W1 the night shift pours through the factory gate', **L('d2ed8576', 0.2, 'sodium', z=(1.05, 1.18), p0=(-0.3, 0), p1=(0.2, 0.1)))),
     (on(6.653),  'foot',   dict(name='F2 a spring coils, red hot', key='spring', c0=1.4, z=(1.12, 1.24), p0=(-0.3, 0.0), p1=(0.2, 0.0))),
-    (on(7.616),  'tenant', dict(name='T1 your hand, rented: sand moulds inside your outline', key='sand', c0=3.0, cam0=dict(z=1.06, cx=335, cy=245), cam1=dict(z=1.22, cx=350, cy=240), fz=(1.05, 1.12))),
+    (on(7.616),  'tenant', dict(name='T1 your hand, rented (mirrored, turned, pulled back): sand moulds inside your outline', key='sand', c0=3.0, cam0=dict(z=1.28, cx=345, cy=240, rot=0.45), cam1=dict(z=1.38, cx=350, cy=240, rot=0.40), fz=(1.05, 1.12), flip=True)),
     (on(9.044),  'lib',    dict(name='K1 a pot on the gas ring, nobody there (the frog\'s pot heats)', **L('704b05e2', 1.0, 'moon', z=(1.1, 1.3), p0=(0.1, 0.3), p1=(0.2, 0.5), gain=1.1, sat=0.25))),
-    (on(9.996),  'tenant', dict(name='T2 closer: punch-press hands inside your outline', key='press', c0=6.0, cam0=dict(z=1.7, cx=395, cy=235, rot=0.03), cam1=dict(z=1.95, cx=400, cy=240, rot=0.02), fz=(1.15, 1.2))),
-    (on(10.948), 'burner', dict(name='H1 his hand turns the burner up a notch (on the onset)', turn_at=on(11.436) - 0.25, box0=(160, 330, 900, 1080), box1=(260, 420, 860, 1020))),
-    (on(11.436), 'tenant', dict(name='T3 ECU, the outline frays', key='lathe', c0=38.13 + (on(11.436) - 11.625), cam0=dict(z=1.5, cx=375, cy=245), cam1=dict(z=1.75, cx=370, cy=250), fz=(1.1, 1.1), crack=(0.4, 1.0), cont=True)),
+    (on(9.996),  'burner', dict(name='H1 HIS hand (cuff, sleeve, long fingers) turns the burner up, notch by notch on the onsets; tilt up to the pot', turn0=0.30, notches=[(on(10.472), 0.52), (on(10.948), 0.82)], heat=(0.3, 0.68), tilt_at=on(10.948) + 0.04, box0=(280, 860, 1120, 1260), box0b=(330, 890, 1070, 1240), box1=(40, 160, 1160, 1260))),
+    (on(11.436), 'tenant', dict(name='T3 ECU on a fingertip, the outline frays', key='lathe', c0=38.13 + (on(11.436) - 11.625), cam0=dict(z=2.3, cx=300, cy=300, rot=-0.25), cam1=dict(z=2.5, cx=300, cy=300, rot=-0.27), fz=(1.1, 1.1), crack=(0.5, 1.0), cont=True)),
     # ---------------------------------------------------------------- III. LOSING SLEEP (crosscut)
     (SL[0],      'foot',   dict(name='SLAM 1: lathe contact; the outline tears', key='lathe', c0=38.13 + (SL[0] - 11.625), z=(1.1, 1.2), p0=(0, 0), p1=(0.1, -0.1), slam=0, shatter=True, cont=True)),
     (on(12.365), 'lib',    dict(name='M3 molten silver poured at the Mint (the same gesture, but it is money)', **L('91eea98b', 0.8, 'gilt', z=(1.04, 1.18), p0=(-0.2, -0.2), p1=(0.0, 0.0), gain=1.1))),
@@ -852,38 +958,38 @@ EDL = [
     (on(14.118), 'lib',    dict(name='M4 a bin brimming with silver dollars', **L('6f4290de', 0.3, 'gilt', z=(1.1, 1.3), p0=(0, 0.2), p1=(0.2, 0.3), gain=1.1))),
     (on(14.756), 'foot',   dict(name='F3 a hand slaps sand into the mould', key='slap', c0=1.0, z=(1.2, 1.08), p0=(0.0, -0.3), p1=(0.0, 0.3))),
     (on(15.418), 'lib',    dict(name='M5 uncut sheets of $100 bills', **L('e5836bb8', 0.5, 'gilt', z=(1.08, 1.3), p0=(-0.3, 0), p1=(0.2, 0.1), gain=1.05))),
-    (on(16.184), 'frog',   dict(name='K2 the frog in the pot: warm now, still smiling', heat=(0.35, 0.5), box0=(150, 200, 850, 900), box1=(230, 260, 770, 780))),
+    (on(16.184), 'frog',   dict(name='K2 the frog in the pot: warm now, still smiling', heat=(0.55, 0.7), box0=(150, 200, 850, 900), box1=(230, 260, 770, 780))),
     (on(16.672), 'card',   dict(name='C1 the time card: OUT stamped on the onset', rows=0, stamp_at=on(17.148), rip=False, cam0=dict(z=1.15, cx=760, cy=760, rot=-0.10, ox=0, oy=0), cam1=dict(z=1.7, cx=1050, cy=720, rot=-0.05, ox=0, oy=0))),
     (on(17.786), 'lib',    dict(name='M6 a hand spins the wheel of a steel safe door', **L('1dccd3c3', 1.0, 'gilt', z=(1.15, 1.3), p0=(0.3, 0.0), p1=(0.4, 0.1), gain=1.1))),
     (on(18.599), 'desk',   dict(name='O2 from behind: he watches the sodium city from his window, can raised', pose='coke', sip=0.6, box0=(200, 60, 1720, 1060), box1=(380, 120, 1540, 900))),
     # ---------------------------------------------------------------- IV. WHICH ONE OF YOU (the Oracle)
     (SL[1],      'foot',   dict(name='SLAM 2: sparks at the grinder', key='spring', c0=12.19 + (SL[1] - 19.25), z=(1.05, 1.2), p0=(0.2, 0.0), p1=(0.0, 0.2), slam=1)),
-    (on(19.876), 'oracle', dict(name='O3 REVEAL: the Oracle from below, underlit; the grin holds, the lenses are numbers', box0=(200, 300, 800, 960), box1=(270, 360, 730, 820), flares=[on(19.876), on(20.016)], k=0.12, over=dict(tilt=-0.9), roll=-0.05)),
+    (on(19.876), 'reveal', dict(name='O3 REVEAL: from below under a hanging lamp, 3/4, head tilted, one brow up, lop-sided grin; black above the brow, lenses opaque and flaring', box0=(-120, 200, 1120, 900), box1=(-40, 240, 1040, 848), flares=[on(19.876), on(20.016), on(20.643), on(20.805)], k=0.2, lean=(0.0, 0.6))),
     (on(20.968), 'foot',   dict(name='W3 hands feeding the punch press', key='press', c0=8.6, z=(1.25, 1.35), p0=(0.0, 0.0), p1=(0.2, 0.1))),
-    (on(21.432), 'lib',    dict(name='M7 the trading floor from above', **L('f036a407', 3.0, 'gilt', z=(1.05, 1.2), p0=(0.2, -0.2), p1=(-0.1, 0.0)))),
+    (on(21.432), 'lib',    dict(name='M7 the trading floor from above', **L('f036a407', 10.0, 'gilt', z=(1.05, 1.2), p0=(0.2, -0.2), p1=(-0.1, 0.0)))),
     (on(21.920), 'lib',    dict(name='W4 the shift, closer: faces in overalls', **L('c2a64396', 4.2, 'sodium', z=(1.3, 1.5), p0=(0.0, 0.0), p1=(0.1, 0.2)))),
-    (on(22.384), 'lib',    dict(name='M8 a counting room heaped with wrapped bricks of cash', **L('43c87583', 3.0, 'gilt', z=(1.1, 1.25), p0=(0, 0.3), p1=(0.2, 0.4), gain=1.1))),
-    (on(22.721), 'oracle', dict(name='O4 the glasses, ECU: flare on the onset', box0=(250, 300, 750, 600), box1=(300, 340, 700, 560), flares=[on(22.721), on(23.081)], low=False, roll=0.04)),
+    (on(22.384), 'lib',    dict(name='M8 a counting room heaped with wrapped bricks of cash', **L('43c87583', 5.6, 'gilt', z=(1.15, 1.3), p0=(0.3, 0.4), p1=(0.4, 0.5), gain=1.25, target=0.36, sharp=0.8, con=0.2))),
+    (on(22.860), 'oracle', dict(name='O4 the glasses, ECU: flare on the onset', box0=(250, 300, 750, 600), box1=(300, 340, 700, 560), flares=[on(22.860), on(23.081)], low=False, roll=0.04)),
     (on(23.359), 'foot',   dict(name='W5 molten iron, close', key='cast', c0=16.3, z=(1.1, 1.18), p0=(0.2, 0.3), p1=(0.0, 0.2))),
-    (on(23.835), 'lib',    dict(name='B1 a Dairy Queen cone floats in a starfield (drive-in ad)', **L('b60d2e57', 5.0, 'gilt', z=(1.15, 1.3), p0=(0, -0.2), p1=(0, -0.1), gain=1.2, sat=0.2))),
+    (on(23.835), 'lib',    dict(name='B1 a Dairy Queen cone floats in a starfield (drive-in ad)', **L('b60d2e57', 5.0, 'gilt', z=(1.1, 1.22), p0=(0, -0.2), p1=(0, -0.1), gain=1.25, sat=0.15, sharp=1.0, con=0.3))),
     (on(24.300), 'lib',    dict(name='B2 DRINK Coca-Cola sign', **L('8fc42ff9', 1.0, 'gilt', z=(1.05, 1.18), p0=(0, 0), p1=(0.1, 0.1), gain=1.1))),
     (on(24.776), 'lib',    dict(name='K3 the pan bursts into flame', **L('35524093', 1.0, 'sodium', z=(1.05, 1.15), p0=(0, 0), p1=(0, 0.1), gain=1.15, sat=0.3))),
-    (on(25.252), 'oracle', dict(name='O5 the grin, closer, lit from below', box0=(260, 380, 740, 820), box1=(280, 420, 720, 800), flares=[on(25.252)], k=0.14)),
-    (on(25.414), 'tenant', dict(name='T4 the push: sparks inside you', key='spring', c0=16.4, cam0=dict(z=1.2, cx=340, cy=240), cam1=dict(z=2.4, cx=400, cy=265), fz=(1.1, 1.2), gold=(0.6, 0.2), crack=(0.0, 0.9))),
+    (on(25.252), 'reveal', dict(name='O5 the grin, closer, the head tilted the other way, lit from below', box0=(40, 330, 960, 848), box1=(90, 360, 910, 821), flares=[on(25.252)], k=0.22, yaw=0.36, roll=0.12, lean=(0.6, 0.8), lamp=(1280 * 0.18, 720 * 0.08))),
+    (on(25.414), 'tenant', dict(name='T4 the push: sparks inside you', key='spring', c0=16.4, cam0=dict(z=1.2, cx=340, cy=240, rot=0.22), cam1=dict(z=2.4, cx=400, cy=265, rot=0.3), fz=(1.1, 1.2), gold=(0.6, 0.2), crack=(0.0, 0.9))),
     # ---------------------------------------------------------------- V. REST IN PEACE (down the drain)
     (SL[2],      'card',   dict(name='SLAM 3: REST IN PEACE stamped', rows=2, rip=True, cam0=dict(z=1.12, cx=760, cy=1080, rot=0.05, ox=0, oy=0), cam1=dict(z=1.22, cx=760, cy=1070, rot=0.045, ox=0, oy=0), slam=2)),
     (on(27.005), 'lib',    dict(name='S1 hands under the tap; the basin drains', **L('7b113361', 1.0, 'moon', z=(1.1, 1.25), p0=(0, 0.3), p1=(0.1, 0.5), gain=1.0))),
     (on(27.376), 'sink',   dict(name='S2 the sink from above: coins, a frog, a little house go down', level=(0.9, 0.6), box0=(80, 20, 920, 780), box1=(250, 160, 750, 640), roll=0.3)),
     (on(27.957), 'lib',    dict(name='S3 the funnel swirl', **L('aebd6237', 1.0, 'moon', z=(1.1, 1.4), p0=(0, 0), p1=(0, 0), gain=1.1, rot=0.0))),
     (on(28.572), 'lib',    dict(name='S4 inside the penstock at Boulder Dam: a man small in the bore', **L('f9d2bac5', 4.0, 'moon', z=(1.05, 1.2), p0=(0, 0), p1=(0.1, 0.1), gain=1.25))),
-    (on(29.025), 'shadow', dict(name='O6 his shadow falls over the gate at the shift change; two lens glints', grow=(1.0, 1.9), flares=[on(29.025), on(29.513)], **L('d2ed8576', 4.0, 'sodium', z=(1.05, 1.12), p0=(0, 0), p1=(0, 0.1)))),
+    (on(29.025), 'shadow', dict(name='O6 HIS shadow (wisps, glasses arms, lenses, can raised) thrown up the factory wall over the shift gate; two lens glints', grow=(1.0, 1.35), sip=0.35, dx=0.0, flares=[on(29.025), on(29.513)], **L('d2ed8576', 4.0, 'sodium', z=(1.05, 1.12), p0=(0, 0), p1=(0, 0.1)))),
     (on(29.989), 'frog',   dict(name='K4 the frog, boiled red, still smiling', heat=(0.85, 1.0), box0=(220, 160, 780, 720), box1=(300, 220, 700, 620))),
-    (on(30.465), 'lib',    dict(name='S5 the flood: a town smashed by the water', **L('713208f9', 3.0, 'moon', z=(1.05, 1.18), p0=(-0.3, 0), p1=(0.2, 0.1), gain=1.1))),
-    (on(30.941), 'tenant', dict(name='T5 liners inside your outline: they work, you rest', key='liners', c0=0.9, cam0=dict(z=1.3, cx=350, cy=260), cam1=dict(z=1.9, cx=380, cy=300), fz=(1.3, 1.6), fp=(-0.6, 1.0))),
-    (on(31.904), 'lib',    dict(name='M9 the $100 note, giant close-up', **L('e5836bb8', 7.0, 'gilt', z=(1.1, 1.35), p0=(-0.2, 0), p1=(0.1, 0.1), gain=1.1))),
-    (on(32.392), 'oracle', dict(name='O7 the lenses flare white', box0=(280, 340, 720, 560), box1=(330, 380, 670, 520), flares=[on(32.392), on(32.856)], low=False)),
-    (on(32.705), 'tenant', dict(name='T6 ECU, the seams give', key='slap', c0=8.92 + (on(32.705) - 33.083) - 0.4, cam0=dict(z=1.6, cx=380, cy=250), cam1=dict(z=2.0, cx=390, cy=255), fz=(1.1, 1.1), crack=(0.5, 1.0))),
-    (SL[3],      'foot',   dict(name='SLAM 4: sand slapped; the outline tears; hard cut', key='slap', c0=8.92 + (SL[3] - 33.083), z=(1.05, 1.16), p0=(0, 0), p1=(0, 0.1), slam=3, shatter=True)),
+    (on(30.465), 'lib',    dict(name='S5 the flood: a town smashed by the water', **L('713208f9', 3.0, 'moon', z=(1.05, 1.18), p0=(-0.3, 0), p1=(0.2, 0.1), gain=1.15, sharp=0.35, con=0.15))),
+    (on(30.941), 'tenant', dict(name='T5 liners inside your outline, the hand across the whole frame, turned', key='liners', c0=0.9, cam0=dict(z=1.25, cx=420, cy=200, rot=-0.62), cam1=dict(z=1.45, cx=420, cy=210, rot=-0.66), fz=(1.3, 1.5), fp=(-0.6, 1.0), flip=True)),
+    (on(31.417), 'lib',    dict(name='M9 the $100 note, giant close-up', **L('e5836bb8', 7.0, 'gilt', z=(1.1, 1.3), p0=(-0.2, 0), p1=(0.1, 0.1), gain=1.15, sharp=0.8))),
+    (on(31.904), 'lib',    dict(name='M10 gold ingots heaped in an iron-bound chest', **L('c7589243', 0.2, 'gilt', z=(1.05, 1.2), p0=(0.1, 0.0), p1=(-0.1, 0.1), gain=1.1, sharp=0.8, sat=0.35))),
+    (on(32.392), 'night',  dict(name='N3 you, still asleep: the gold spot on the hand again', cam0=dict(z=1.12, cx=345, cy=240), cam1=dict(z=1.34, cx=372, cy=228), gold=(0.7, 1.0), snap=True)),
+    (SL[3],      'reveal', dict(name='SLAM 4: the sleeper\'s outline tears open (clean paper rip) onto HIM: the underlit grin, the lenses flaring white; hard cut on the last sample', box0=(-60, 230, 1060, 860), box1=(20, 280, 980, 820), flares=[SL[3], on(33.831), on(34.307)], k=0.2, lean=(0.5, 0.9), slam=3, shatter=True)),
 ]
 SEGS = []
 for i, (t0, kind, spec) in enumerate(EDL):
@@ -923,13 +1029,22 @@ def seg_gamma(s):
         _gam[k] = float(np.clip(math.log(0.26) / math.log(max(m, 1e-3)), 0.62, 1.0))
     return _gam[k]
 
-TEAR = {0: dict(power=1.0, span=0.6), 3: dict(power=0.25, span=1.8)}
+TEAR = {0: dict(power=1.0, span=0.6), 3: dict(power=1.0, span=0.55)}
 
 _frozen = {}
 def frozen_night(si):
     if si in _frozen:
         return _frozen[si]
     s = SEGS[si]; p = SEGS[si - 1]
+    if p['kind'] == 'night':          # Repair: slam 4 tears the sleeper's own resting hand
+        t = s['t0'] - 1e-3
+        x = (t - p['t0']) / max(1e-6, p['t1'] - p['t0'])
+        cam = lerpcam(p['cam0'], p['cam1'], 0.4 * x + 0.6 * sm(x))
+        hx, hy = handheld(t, 1.2); cam['ox'] = hx; cam['oy'] = hy
+        rgb, _, sdo = night(t, cam, gold=lerp(*p['gold'], x), want_sdf=True)
+        (cx, cy), _ = to_screen(cam, *HAND_C)
+        _frozen[si] = (rgb, sdo, (cx, cy))
+        return _frozen[si]
     rgb, sdo, center = render_tenant(p, s['t0'] - 1e-3, want_keep=True)
     _frozen[si] = (rgb, sdo, center)
     return _frozen[si]
@@ -949,6 +1064,8 @@ def render_tenant(s, t, want_keep=False, extra=(0, 0)):
     tear_ = lerp(*s['crack'], x) ** 1.5 if 'crack' in s else 0.0
     img, hole, sdo = night(t, cam, gold=gold, tenant=ten, tear_amt=tear_, want_sdf=True)
     (hx2, hy2), _ = to_screen(cam, *HAND_C)
+    if s.get('flip'):                 # Repair: a mirrored hand breaks the one-diagonal template
+        img = img[:, ::-1]; sdo = sdo[:, ::-1]; hx2 = W - hx2
     if want_keep:
         return img, sdo, (hx2, hy2)
     return img
@@ -1002,7 +1119,7 @@ def render_foot(s, t):
 
 KINDS = dict(night=render_night, tenant=render_tenant, card=render_card, foot=render_foot, lib=render_lib,
              oracle=render_oracle, desk=render_desk, frog=render_frog, burner=render_burner, sink=render_sink,
-             shadow=render_shadow)
+             shadow=render_shadow, reveal=render_reveal)
 
 def render(f):
     t = f / FPS

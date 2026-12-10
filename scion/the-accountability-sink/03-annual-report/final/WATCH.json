@@ -1,0 +1,41 @@
+{
+ "film": "03 The Oracle's Annual Report (final)",
+ "note": "Independent critic's verdict on the previous final render (before the Repair pass). Saved verbatim in substance; the Repair section of FINAL.md answers each item.",
+ "watchable": true,
+ "lost_interest_at_s": 31,
+ "best_moments": [
+  "0.97-2.36 suited man walking into the vault, seen from behind. This is the best Oracle stand-in in the film: still, ominous, and clearly 'him' without a face.",
+  "4.23-5.71 the iron pour strikes on the section boundary. The jump from night blue to sodium amber lands as a real act turn.",
+  "9.04-10.95 the empty archival pot on the gas ring, followed at 10.95 by the burner knob turned up on the onset. That is the right idea: he is never seen doing harm, he just turns it up.",
+  "16.18-17.79 the drawn frog in the pot smiling, then the 03:14:00 / 03:14:11 time card. The card text is crisp, readable and on time.",
+  "18.6-19.23 back-view silhouette at the window against the sodium city, can raised. The quietest and most sinister image of him in the film.",
+  "22.72-23.36 and 32.39-32.70 lens ECU: mirrored ticker text (YOU / BURN / HOUSE / CAMEL / forever) flaring white. Opaque and unreadable eyes, as the brief asks.",
+  "26.41-27.0 REST IN PEACE stamped in red over the time card. The strongest graphic beat, legible at full size.",
+  "27.0-29.02 the water scale ladder (basin, drawn sink swallowing coins/frog/house, funnel, penstock). A real change of scale and palette that makes act V feel new.",
+  "29.99-30.46 the boiled red frog, eyes closed, still smiling, steaming. Dark and funny."
+ ],
+ "dead_spots": [
+  "30.94-34.41: the last 3.5 s are mostly the same brown sand-mould / liner footage (T5 liners 30.94-31.9, then T6 + SLAM 4 sand slap 32.7-34.41, which is 1.71 s of one muddy shot). The film ends on its least legible image, dim brown sand with blotchy speckled 'tear' holes at 33.8. That reads as a posterize/key artifact, not a tear. The climax deflates exactly where it should hit hardest.",
+  "19.88-20.97 the REVEAL plays as a friendly plush grandpa. Round soft face, symmetric U-shaped smile, frontal and centered, a little underlit glow on the chin. The camera is not visibly below him (no keystone, no looming), there is no eyebrow, no tilt, no asymmetry. It is closer to a mascot than to a menace, and it is the film's key turn.",
+  "29.02-29.99 'his shadow over the shift gate' reads as a soft dark-blue round blob with two glowing dots floating IN FRONT of the crowd, like a ghost or alien. No glasses arms, no wisps, no shoulders/suit, and it is not cast on any surface. It does not read as Buffett's shadow.",
+  "3.26-3.96 'hand plunges into gold coins' is posterized mush (blocky macroblocks, coins unreadable). The first money shot does not read as money.",
+  "21.43-21.92 'trading floor from above' is actually a smeared, posterized AMERICAN STOCK EXCHANGE facade/sign. 22.38-22.72 counting room is too dark and mushy to read as bricks of cash in 0.34 s.",
+  "7.62-11.58 three Tenant Hand shots in 4 s (T1 sand, T2 press, T3 lathe) with the same blue-rimmed hand mask and the same diagonal finger layout. At 2 fps they look nearly identical. Then T4 (25.4), T5 (30.9) and T6 (32.7) repeat it again: six uses of one composition template."
+ ],
+ "content_flags": [
+  "No racist caricature found in any sampled frame. I checked archival fills: shift crowds at 5.7-6.6, 13.3-14.1 and 21.9-22.4, the shadow-over-crowd at 29-30, the Dairy Queen starfield ad, the Coca-Cola sign, the flood and the counting room. The 2 fps sampling plus full-size spot checks cannot rule out single-frame inserts inside the 0.3-0.5 s shots, so do one real-time pass of 21-26 s.",
+  "The lens ticker contains the word 'forever' (32.4 s, 25.3 s), echoing the real quote 'Our favorite holding period is forever'. It is mirrored, fragmentary and clearly invented ticker, so it is acceptable, but the bible requires sourcing if the quote is ever shown whole.",
+  "The O6 'shadow' is a dark faceless round figure with glowing white eyes looming among workers. It is not a racial caricature, but it reads as a generic dark monster rather than the Oracle. Making it clearly his silhouette (glasses arms, wisps, can) fixes both the readability and any ambiguity.",
+  "Palette: despite the 'night blue vs sodium amber' plan, roughly 4.2-26.4 s (22 of 34 s) is almost entirely amber/sepia, money included (the 'night-gilt' grade comes out gold-sepia). Only 0-1, 9-10, 27-29.5 and 30.5-31 are blue. This film counts against the album's limit of 4 predominantly sepia films."
+ ],
+ "must_fix": [
+  "Re-stage the REVEAL (19.88-20.97) and O5 (25.25-25.41) so he is actually sinister. Use a real low angle with a keystone (chin and jaw huge at the top, the head receding, a ceiling/lamp behind), a 3/4 head tilt, one raised eyebrow over the lens rims, and an asymmetric grin (one corner higher, tight lips, no friendly U). Use harder underlight with a black falloff above the brow so only the lenses and grin read. The current frontal, centered, soft-faced puppet reads as a cuddly grandpa.",
+  "Rebuild the ending (30.94-34.41). Do not end on the brown sand mould. End on the strongest images: e.g. T5 liners shortened to about 0.5 s, then the $100 note, the lenses flaring white, then a SLAM 4 tear that rips the sleeper's outline open to show the white-flared lenses or the boiled frog, cutting to black on the last sample. Replace the speckled, posterized 'tear' holes (visible at 33.8) with a clean torn-paper edge like slam 1.",
+  "Make O6 (29.02-29.99) read as HIS shadow. Use a hard-edged silhouette with glasses arms over the ears, white wisps and the can, cast ON the factory wall or across the crowd with perspective falloff, not a soft blob in front of them. Keep the two lens glints.",
+  "Replace or fix the mushy money shots. The coin plunge at 3.26-3.96 is macroblock posterization; swap in a sharper source or reduce the posterize/threshold in the 'night-gilt' grade. Replace M7 (21.43-21.92, an unreadable AMEX facade) with an actual trading-floor or ticker crowd shot. Lift M8 counting room (22.38-22.72) so the cash bricks read, or extend it to about 0.5 s.",
+  "Restore the blue/amber opposition in acts II-IV. Grade the money inserts (M3 Mint pour, M4 silver dollars, M5 $100 sheets, M6 safe wheel, M8 counting room, Dairy Queen) cold night-blue with gold highlights only, so that money = blue/gold and workers = sodium amber cut against each other. Right now everything from 4 s to 26 s is one amber-sepia soup.",
+  "Vary the Tenant Hand template. T1/T2/T3 (7.62-11.58) are three near-identical diagonal-hand frames in four seconds. Change the scale and pose per use (a fist, an open palm seen from above, the hand at full-frame width, the hand shrinking in a wide), or cut T2 and give the time to the pot/burner beat.",
+  "Fix the burner hand (10.95-11.44). It is a flat paper mitten with stacked fingers and no cuff. Give it long fingers, a shirt cuff and jacket sleeve, and keep it on the knob, so it unmistakably reads as HIS hand turning it up. Consider holding it about 0.8 s, since it is the film's key gesture.",
+  "Small: the Dairy Queen ad (23.84-24.3) and the flood (30.46-30.94) are soft upscales. Add contrast and sharpen within limits, or swap to sharper copies if the archive.org masters become fetchable. Do one real-time viewing pass of 19-27 s to confirm the 0.3-0.5 s cuts read and that no single-frame archival insert carries objectionable content."
+ ]
+}
