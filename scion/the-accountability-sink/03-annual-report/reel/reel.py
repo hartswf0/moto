@@ -593,7 +593,18 @@ def foot_seg(s, t, extra=(0, 0)):
     hx, hy = handheld(t, 3.0)
     cam = dict(seg=s['i'], z=z, px=px, py=py, rot=0.004 * math.sin(t * 0.9), ox=hx + extra[0], oy=hy + extra[1])
     c = s['c0'] + (t - s['t0'])
-    return footage(s['key'], c, cam)
+    return footage(s['key'], c, cam) ** seg_gamma(s)
+
+_gam = {}
+def seg_gamma(s):
+    """Per-shot exposure (constant over the shot, so no pumping): lift dark night shots toward a mean
+    of 0.26 with a gamma in [0.62, 1], keeping the sparks' highlights where they are."""
+    k = s['key'] + '@' + str(s['i'])
+    if k not in _gam:
+        c0, arr = decode(*_ranges[k])
+        m = float(np.asarray(arr[::4], np.float32).mean() / 255)
+        _gam[k] = float(np.clip(math.log(0.26) / math.log(max(m, 1e-3)), 0.62, 1.0))
+    return _gam[k]
 
 _frozen = {}
 def frozen_night(si):
