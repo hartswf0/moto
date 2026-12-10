@@ -132,9 +132,9 @@ EDL_NOM = [
     (25.68, '5a8ed43b', dict()),                              # "Your workers..." punch the clock
     (27.17, 'd2ed8576', dict()),                              # "...made money": the shift pours through the gate
     (28.86, 'c2a64396', dict()),                              # "...losing sleep": out of the hangar
-    (29.55, 'd1a53bd9', dict(fx=('shadow', 0.00, 0.30, 0.0))),   # his shadow falls over the typing pool
-    (31.77, '88b6baf2', dict(fx=('shadow', 0.30, 0.65, 0.0))),   # ...over the rows of workers
-    (34.25, '0dcb05f1', dict(fx=('shadow', 0.65, 1.00, 1.0))),   # ...over the line; the lenses flare on the downbeat
+    (29.55, 'd1a53bd9', dict(fx=('shadow', 0.15, 0.40, 0.0))),   # his shadow falls over the typing pool
+    (31.77, '88b6baf2', dict(fx=('shadow', 0.40, 0.70, 0.0))),   # ...over the rows of workers
+    (34.25, '0dcb05f1', dict(fx=('shadow', 0.70, 1.00, 1.0))),   # ...over the line; the lenses flare on the downbeat
     # ---- ACT II  MASTERPIECE (daylight Kodachrome; full band) ----------------------------------
     (36.60, 'f942c683', dict(flash=1)),                       # streamliner through poppies
     (37.66, '0b2188da', dict()),                              # See's: chocolate swirls in the vat
@@ -161,7 +161,7 @@ EDL_NOM = [
     (54.96, '5b5fe38d', dict()),                              # a hand plunges into the gold
     (55.87, '2b7dc36c', dict()),                              # refrain 4: the kettle boils over
     (56.84, 'db558592', dict()),                              # THE HIT: the vault door; a suited man walks in
-    (58.32, '99084d6e', dict()),                              # the limousine at night
+    (58.32, '99084d6e', dict(z=(1.30, 1.36))),                              # the limousine at night
     # ---- ACT III  WHICH ONE OF YOU (the line of record; the inquest) ----------------------------
     (59.79, '1f856017', dict(z=(1.0, 1.10), text=1)),          # the empty crematorium hall (HD)
     (61.64, '408b1444', dict(z=(1.0, 1.06))),                  # the empty carved chair, still warm
@@ -214,12 +214,12 @@ EDL_NOM = [
     (95.19, 'c0011d91', dict()),
     (95.56, '2e1a9dfc', dict()),
     (95.93, 'f79b2427', dict()),
-    (96.66, 'e7b5d9bf', dict()),
+    (96.66, '6058aaf6', dict()),                                # headlight through the bore
     (97.40, 'aac9c303', dict()),
     (97.77, '7b113361', dict()),
     (98.14, '91eea98b', dict(fx=('loom', 1.30, 'white', 2.0))),  # HIT: largest; the lenses white the frame out
     (99.25, 'a11ba534', dict()),
-    (99.98, '9bea6dfc', dict()),
+    (99.98, 'e7b5d9bf', dict()),                                # the frog, motionless: never notices
     (100.72, 'd5b6b1dd', dict()),
     # ---- CODA  DAWN (the fade; stillness is the point) --------------------------------------------
     (101.46, '48e57102', dict(src=9.0, z=(1.0, 1.04))),        # the night-shift worker carries his crate in
@@ -231,6 +231,8 @@ TEXT_WORDS = [  # lyric of record, word-timed by the ASR of the master (src/asr.
     ('Tell', 60.36), ('me', 61.00), ('which', 61.16), ('one', 61.34), ('of', 61.76), ('you', 61.92),
     ('deserves', 62.50), ('to', 63.76), ('rest', 64.04), ('in', 64.40), ('peace.', 64.82)]
 TEXT_END = 65.90
+LOOK_V = 'L1'   # bump to re-render every segment (grain/reframe/fx changes)
+TEXT_V = 'T2'   # bump to re-render the lyric shots
 
 def build_edl():
     starts = [snap(t) for t, _, _ in EDL_NOM]
@@ -342,19 +344,19 @@ def text_layer(img, t):
     vis = [(w, t0) for w, t0 in TEXT_WORDS if t >= t0]
     if not vis or t > TEXT_END: return img
     fade = min(1.0, (TEXT_END - t) / 0.5)
-    f = ImageFont.truetype(FONT_SERIF, 40)
+    f = ImageFont.truetype(FONT_SERIF, 50)
     l1 = TEXT_WORDS[:6]; l2 = TEXT_WORDS[6:]
     im = Image.fromarray(img); lay = Image.new('L', (W, H), 0); d = ImageDraw.Draw(lay)
-    for row, words, y in ((0, l1, H * 0.70), (1, l2, H * 0.70 + 56)):
+    for row, words, y in ((0, l1, H * 0.70), (1, l2, H * 0.70 + 66)):
         full = ' '.join(w for w, _ in words)
         x = (W - d.textlength(full, font=f)) / 2
         for w, t0 in words:
             a = min(1.0, max(0.0, (t - t0) / 0.25)) * fade
             if a > 0: d.text((x, y), w, font=f, fill=int(255 * a))
             x += d.textlength(w + ' ', font=f)
-    sh = lay.filter(ImageFilter.GaussianBlur(3))
+    sh = lay.filter(ImageFilter.GaussianBlur(6)).point(lambda v: min(255, v * 3))
     arr = np.asarray(im).astype(np.float32)
-    arr *= 1 - 0.55 * (np.asarray(sh, np.float32)[..., None] / 255)
+    arr *= 1 - 0.75 * (np.asarray(sh, np.float32)[..., None] / 255)
     m = np.asarray(lay, np.float32)[..., None] / 255
     arr = arr * (1 - m) + np.array([246, 241, 230], np.float32) * m
     return arr.astype(np.uint8)
@@ -391,7 +393,7 @@ def shot_frames(sh):
         yield img
 
 def seg_key(sh):
-    code = hashlib.md5(open(__file__, 'rb').read()).hexdigest()[:6]
+    code = LOOK_V + (TEXT_V if (sh['t0'] <= TEXT_END and sh['t1'] >= TEXT_WORDS[0][1]) else '')
     return hashlib.md5(json.dumps([sh['cid'], sh['t0'], sh['t1'], sh['src_in'], sh['speed'], sh['opts']],
                                   sort_keys=True, default=str).encode()).hexdigest()[:10] + '_' + code
 
@@ -412,7 +414,7 @@ def mux(segs):
     open(lst, 'w').write(''.join(f"file '{s}'\n" for s in segs))
     out = os.path.join(OUT, 'final.mp4')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-i', MASTER,
-                    '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '21',
+                    '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23',
                     '-pix_fmt', 'yuv420p', '-r', '24', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart',
                     out], check=True)
     return out
@@ -432,9 +434,33 @@ def strips():
             im.paste(Image.fromarray(f), (x, y)); d.text((x + 4, y + 3), f'{off + k}s', fill=(255, 255, 0))
         im.save(os.path.join(HERE, name), quality=78)
 
+ACTS = [('I  IN YOUR SLEEP', 0.0, 36.60), ('II  MASTERPIECE', 36.60, 59.79), ('III  WHICH ONE OF YOU', 59.79, 84.87),
+        ('IV  THE BOIL', 84.87, 101.46), ('CODA  DAWN', 101.46, DUR)]
+
+def act_of(t): return next(a for a, t0, t1 in ACTS if t0 - 0.1 <= t < t1 - 0.05)
+
+def ledger(edl):
+    rows = {}
+    for sh in edl:
+        e = LIB[sh['cid']]
+        r = rows.setdefault(sh['cid'], dict(id=e['fid'], url=e['url'], source_page=e['page'], title=e['title'],
+                            year=e['year'], resolution=e['res'], library=e['lib'], description=e['why'],
+                            rights='unverified - clear before release', uses=[]))
+        so = sh['src_in'] + e['clip_in']
+        r['uses'].append(dict(master_in=sh['t0'], master_out=sh['t1'], act=act_of(sh['t0']),
+                              clip_file_in=sh['src_in'], clip_file_out=round(sh['src_in'] + (sh['t1'] - sh['t0']) * sh['speed'], 3),
+                              source_film_in=round(so, 3), source_film_out=round(so + (sh['t1'] - sh['t0']) * sh['speed'], 3),
+                              speed=sh['speed'], composite=(sh['opts'].get('fx') or [None])[0]))
+    json.dump(dict(film='13-eulogy final', note='every archival clip in out/final.mp4; in/out = seconds in the archive '
+                   'clip file (clip_file_*) and in the parent film (source_film_*); caricature check: every used window '
+                   'viewed on the 1 fps strips', clips=list(rows.values())),
+              open(os.path.join(HERE, 'source-ledger.json'), 'w'), indent=1, default=str)
+
 def main():
     edl = build_edl()
     json.dump(edl, open(os.path.join(OUT, 'edl.json'), 'w'), indent=1, default=str)
+    ledger(edl)
+    if '--ledger' in sys.argv: return
     if '--probe' in sys.argv:
         from PIL import Image
         for ts in sys.argv[sys.argv.index('--probe') + 1].split(','):
