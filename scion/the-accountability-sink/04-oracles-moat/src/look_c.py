@@ -56,16 +56,15 @@ def skyline():
 def nearplane():
     """near plane: Reiniger's gate and grass, just behind the glass."""
     im = Image.new('L', (G.W * 2, G.H * 2), 0); d = ImageDraw.Draw(im)
-    for x in range(380, 1560, 46):
-        d.rectangle([x, 2 * 372, x + 8, 2 * 440], fill=255)
+    for x in range(380, 1560, 70):
+        d.rectangle([x, 2 * 372, x + 6, 2 * 470], fill=255)
         d.polygon([(x - 2, 2 * 372), (x + 4, 2 * 360), (x + 10, 2 * 372)], fill=255)
-    d.rectangle([380, 2 * 386, 1560, 2 * 392], fill=255)
-    d.rectangle([380, 2 * 416, 1560, 2 * 422], fill=255)
+    d.rectangle([380, 2 * 386, 1560, 2 * 390], fill=255)
     rng = np.random.default_rng(9)
     for x in range(0, G.W * 2, 6):
         h = int(rng.integers(10, 40))
-        d.polygon([(x, 2 * 440), (x + 3 + rng.integers(-6, 6), 2 * 440 - h), (x + 6, 2 * 440)], fill=255)
-    d.rectangle([0, 2 * 438, G.W * 2, G.H * 2], fill=255)
+        d.polygon([(x, 2 * 470), (x + 3 + rng.integers(-6, 6), 2 * 470 - h), (x + 6, 2 * 470)], fill=255)
+    d.rectangle([0, 2 * 468, G.W * 2, G.H * 2], fill=255)
     return np.asarray(im.resize((G.W, G.H), Image.BOX), np.float32) / 255.0
 
 
