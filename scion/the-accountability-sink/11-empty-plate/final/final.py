@@ -281,7 +281,7 @@ def cast_frame(kw, t, u):
         bg = bgc(("dbg", kw.get("bg", "dusk")), lambda: glow_bg(*{"dusk": ("#f3c25a", "#8a2c1e"), "cold": ("#9fd3d0", "#163a4a"),
                                                                   "red": ("#ff7a3a", "#3a0a10")}[kw.get("bg", "dusk")], cy=0.4, r=0.9))
         sip = ease(u) if kw.get("pose") == "coke" else None
-        box = lbox(C.DESK_BOX, kw.get("b1", C.DESK_BOX), ease(u))
+        box = lbox(kw.get("b0", C.DESK_BOX), kw.get("b1", C.DESK_BOX), ease(u))
         return draw(C.oracle_desk(t, kw.get("pose", "paper"), turn=kw.get("turn", 0.0) * u, sip=sip), "silhouette", box, t, bg)
     if n == "shadow":      # his shadow huge on the factory wall over the workers
         cv = C.Canvas(W, H, bg=np.full((H, W, 3), 0.6, np.float32))
@@ -289,6 +289,8 @@ def cast_frame(kw, t, u):
         C.render_shadow_wall(cv, t, C.fit(C.SHADOW_BOX, W, H, 0.0), grow=g, workers=kw.get("n", 6), glint=flare_at(t, kw.get("flare", ()), 0.25),
                              pal=kw.get("pal"))
         return underlight(cv.rgb * 255, 0.3)
+    if n == "shadow2":     # the second wall shadow: the workers stop, and their pixels are drawn up into his lenses
+        return shadow_absorb(kw, t, u)
     if n == "burner":
         tk = lerp(kw["k0"], kw["k1"], ease((u - 0.25) / 0.3))
         box = lbox(kw.get("b0", C.BURNER_BOX), kw.get("b1", C.BURNER_BOX), ease(u))
@@ -320,14 +322,71 @@ def cast_frame(kw, t, u):
         return draw(C.sink(t * 1.6, level=1.0 - 0.6 * u, things=kw.get("things", ("coin", "frog", "house", "coin"))), "cutout", box, t, bg)
     if n == "chair":
         bg = bgc("chbg", lambda: glow_bg("#ffcf70", "#5a1a18", cy=0.45))
-        return draw(C.empty_chair(t + 0.6), "silhouette", lbox(C.CHAIR_BOX, (200, 160, 920, 900), u), t, bg, margin=0.04)
+        tl = t - kw.get("t0c", 128.53)
+        return draw(C.empty_chair(tl + 0.6, rock=kw.get("rock", 1.0), decay=kw.get("decay", 0.9)), "silhouette",
+                    lbox(C.CHAIR_BOX, (260, 200, 880, 860), ease(u)), t, bg, margin=0.04)
     if n == "props":       # his breakfast: the bag, the cherry can, the folded paper, on the desk under the lamp
         bg = bgc("prbg", lambda: glow_bg("#f2c46a", "#3a1408", cx=0.45, cy=0.35, r=0.75))
         parts = C.stack(C.newspaper(330, 640, 520, 300, rot=-0.12), C.burger_bag(560, 500, 300, 380, crumple=0.3),
                         C.cherry_can(840, 600, 1.0, rot=0.05, t=t))
         box = lbox((40, 200, 1100, 860), (240, 300, 1000, 780), ease(u))
-        return underlight(draw(parts, "cutout", box, t, bg), 0.5)
+        img = underlight(draw(parts, "cutout", box, t, bg), 0.5)
+        if kw.get("dim"): img = img * (1 - 0.75 * ease(u))
+        return img
     raise KeyError(n)
+
+# ------------------------------------------------------------------ the shadow that eats the workers (Act V reveal)
+def _wall(t, n, gl, g):
+    cv = C.Canvas(W, H, bg=np.full((H, W, 3), 0.6, np.float32))
+    C.render_shadow_wall(cv, t, C.fit(C.SHADOW_BOX, W, H, 0.0), grow=g, workers=n, glint=gl)
+    return cv.rgb * 255
+
+_ABS = {}
+def shadow_absorb(kw, t, u):
+    """walk until t_stop; then the workers freeze and their pixels are pulled up into the shadow's two lenses
+    (8 px blocks, staggered, shrinking as they go in); the lenses flare whiter the more they swallow."""
+    ts = kw["t_stop"]; g = lerp(kw.get("g0", 0.6), kw.get("g1", 1.0), ease(u))
+    tw = min(t, ts)
+    key = (kw["t_stop"],)
+    if key not in _ABS:
+        a, b = _wall(ts, kw.get("n", 7), 0.0, lerp(kw.get("g0", 0.6), kw.get("g1", 1.0), ease((ts - kw["t0"]) / (kw["t1"] - kw["t0"])))), None
+        b = _wall(ts, 0, 0.0, lerp(kw.get("g0", 0.6), kw.get("g1", 1.0), ease((ts - kw["t0"]) / (kw["t1"] - kw["t0"]))))
+        d = np.abs(a - b).sum(2) > 30
+        bm = d.reshape(H // STEP, STEP, W // STEP, STEP).mean((1, 3)) > 0.08
+        by, bx = np.nonzero(bm)
+        rng = np.random.default_rng(5)
+        n = len(by)
+        x0 = bx * STEP + STEP / 2; y0 = by * STEP + STEP / 2
+        col = a[(by * STEP + STEP // 2), (bx * STEP + STEP // 2)]
+        lens = np.where(x0 < 640 + rng.normal(0, 120, n), 0, 1)
+        tx = np.where(lens == 0, 735.0, 1025.0) + rng.normal(0, 30, n); ty = 300.0 + rng.normal(0, 22, n)
+        order = np.argsort(np.argsort(-y0 + rng.normal(0, 60, n))) / max(n, 1)     # feet first
+        launch = ts + 0.15 + kw.get("spread", 0.75) * order
+        _ABS[key] = (a, b, bm, x0, y0, col, tx, ty, launch, rng.uniform(0.35, 0.55, n))
+    a, b0, bm, x0, y0, col, tx, ty, launch, fly = _ABS[key]
+    swallowed = float(np.mean(t >= launch + fly)) if len(launch) else 0.0
+    gl = max(flare_at(t, kw.get("flare", ()), 0.25), 0.9 * swallowed ** 0.7 * (1 if t >= ts else 0))
+    if t < ts:
+        img = _wall(tw, kw.get("n", 7), gl, g)
+    else:
+        img = _wall(tw, 0, gl, g)
+        vis = np.zeros_like(bm)
+        waiting = t < launch
+        vis[(y0[waiting] // STEP).astype(int), (x0[waiting] // STEP).astype(int)] = True
+        m = np.repeat(np.repeat(vis, STEP, 0), STEP, 1)
+        img[m] = mosaic(a, STEP)[m] if kw.get("pix", True) else a[m]
+        uu = np.clip((t - launch) / fly, 0, 1); fl = (t >= launch) & (uu < 1)
+        e = uu ** 2.2
+        px = (x0 + (tx - x0) * e)[fl].astype(int); py = (y0 + (ty - y0) * e - 60 * np.sin(np.pi * uu))[fl].astype(int)
+        sz = np.maximum(1, STEP * (1 - 0.8 * uu[fl])).astype(int); cs = col[fl]
+        for oy in range(STEP):
+            for ox in range(STEP):
+                ok = (ox < sz) & (oy < sz); xx, yy = px + ox, py + oy
+                ok &= (xx >= 0) & (xx < W) & (yy >= 0) & (yy < H)
+                if ok.any(): img[yy[ok], xx[ok]] = cs[ok]
+    # a colder, redder wall than the first time: night shift
+    img = img * np.array([1.08, 0.80, 0.74], np.float32)
+    return underlight(img, 0.45)
 
 # ------------------------------------------------------------------ the pixel relay (the film's engine)
 STEP = 8
@@ -442,40 +501,42 @@ def sh(t, kind, **kw): L.append((t, kind, kw))
 sh(0.00, "clip", k="8ffeee5d", s=17.0, z=(1.32, 1.10), f=(0.5, 0.58))                      # "Dearly beloved": the table laid in red
 sh(1.73, "clip", k="408b1444", s=1.0, ink="cherry", z=(1.05, 1.15))                     # the empty chair at the head of the table
 sh(2.57, "clip", k="2afc78a1", s=14.5, z=(1.05, 1.16), f=(0.5, 0.5))                       # the banquet hall
-sh(3.48, "cast", c="desk", pose="paper", bg="dusk", b1=(160, 60, 1760, 1000))             # "to celebrate a man": from behind, at the window
+sh(3.48, "cast", c="desk", pose="paper", bg="dusk", b1=(200, 80, 1720, 980))              # "to celebrate a man": from behind, at the window
+sh(4.82, "cast", c="desk", pose="coke", bg="red", b0=(560, 120, 1500, 650), b1=(680, 180, 1400, 585))   # closer: he lifts the can (cut on 4.82)
 sh(5.94, "clip", k="d2ed8576", s=1.0, ink="mustard", z=(1.10, 1.20), px=(0, 0))           # "paid when other people worked"
 sh(6.88, "clip", k="43c87583", s=2.0, z=(1.05, 1.18), f=(0.5, 0.55))                      # the counting room
 sh(7.75, "clip", k="5a8ed43b", s=0.8, ink="teal", z=(1.15, 1.25), f=(0.55, 0.45))         # the time clock
 sh(8.68, "clip", k="c2a64396", s=0.8, ink="ketchup", z=(1.05, 1.15))                      # "and work when other people paid"
+sh(9.72, "clip", k="c2a64396", s=4.2, ink="mustard", z=(1.35, 1.20), f=(0.4, 0.55))       # tighter on the crowd (cut on 9.72)
 sh(10.82, "clip", k="8d13b8fc", s=0.6, z=(1.15, 1.05))                                    # coins pour
 sh(11.16, "clip", k="36819db7", s=0.0, z=(1.12, 1.30), f=(0.42, 0.62))                    # the hand turns the burner up
 sh(13.10, "type", a="PROFIT", b="PROFIT", px=300, fill=[(13.10, "5b5fe38d", 0.4, 1.15)])  # "this a profit"
 sh(14.92, "clip", k="f036a407", s=25.0, z=(1.10, 1.25))                                   # NYSE floor
-sh(16.10, "clip", k="8287cff3", s=1.9, z=(1.25, 1.45), f=(0.5, 0.5))                      # ticker
+sh(16.10, "clip", k="8287cff3", s=0.0, z=(1.05, 1.18), f=(0.5, 0.5), px=(5, 7))           # ticker (crisp numerals, gridded)
 sh(17.33, "clip", k="9af58e95", s=4.0, ink="cherry", z=(1.08, 1.20))                      # brokerage board room
 sh(18.53, "cast", c="frog", h0=0.12, h1=0.2, b0=C.FROG_BOX, b1=(200, 200, 800, 760))       # the frog, warm, smiling
 sh(19.56, "type", a="PROFIT", b="PROPHET", px=250, t_m=20.55, dur_m=0.8,
    fill=[(19.56, "cast:oracle", 0, 1.0)])                                                 # "this a prophet": the lenses fill the letters
-sh(21.73, "cast", c="oracle", expr="watch", low=1.0, brow_up=1.0, b0=(200, 200, 800, 1000), b1=(240, 260, 760, 860), flare=(22.51,), bg="ox")
+sh(21.73, "cast", c="oracle", expr="sly", lens="ticker", low=1.0, brow_up=34, roll=-0.1, b0=(200, 170, 800, 880), b1=(270, 210, 750, 730), flare=(22.51,), bg="ox", hl=1.6)
 sh(23.20, "clip", k="14aa57e5", s=0.3, ink="plum", z=(1.05, 1.15))                        # a stout man in a bowler walks away (stand-in, from behind)
 sh(24.28, "clip", k="54555588", s=1.5, ink="teal", z=(1.10, 1.22))                        # at the wheel, from behind
 sh(25.24, "clip", k="1700deec", s=6.0, g="bw", ink="mint", z=(1.05, 1.15))                # "Hold on, my brother": the line
 sh(27.33, "clip", k="3e0c591a", s=0.5, z=(1.10, 1.25))                                    # the product
 sh(28.08, "clip", k="10c52146", s=1.0, ink="cherry", z=(1.10, 1.25), f=(0.5, 0.6), px=(4, 7))   # "the workers made the product" (pixels appear)
 sh(28.73, "clip", k="4523e39a", s=4.6, z=(1.05, 1.18), px=(7, 8))                         # bottling line
-sh(29.52, "relay", src=[("0dcb05f1", 10.0, "bw", "tangerine")], mode="image", target=("e5836bb8", 12.6), t1=31.20,
+sh(29.52, "relay", src=[("0dcb05f1", 10.0, "bw", "tangerine")], mode="image", target=("e5836bb8", 12.6), t1=30.90, fly=(0.3, 0.5),
    reveal=("e5836bb8", 12.6), zt=1.15)                                                              # "the shareholders got the profit": their pixels become the gold
 sh(31.74, "clip", k="7346d01a", s=0.4, z=(1.05, 1.20))                                    # "a moving stream of money"
-sh(32.94, "clip", k="f221f77a", s=0.6, z=(1.10, 1.20))                                    # money on the conveyor
+sh(32.94, "clip", k="f221f77a", s=0.6, z=(1.10, 1.20), px=(4, 6))                                    # money on the conveyor
 sh(34.00, "clip", k="cb181078", s=0.5, ink="teal", z=(1.05, 1.16))                        # "his little bucket underneath the faucet"
-sh(35.14, "clip", k="c20c3729", s=0.4, z=(1.10, 1.22))                                    # bills shovelled into the cart
+sh(35.14, "clip", k="c20c3729", s=0.4, z=(1.10, 1.22), px=(5, 7))                                    # bills shovelled into the cart
 sh(35.99, "cast", c="sink", things=("coin", "coin", "frog"))                              # the drain
 
 # ===== ACT II · APPRECIATION (36.88 - 57.73): loud. Every worker is now pixels; they drain; the money gleams
-sh(36.88, "clip", k="0dcb05f1", s=12.0, g="bw", ink="tangerine", z=(1.05, 1.18), px=(16, 10))
-sh(38.53, "clip", k="d1a53bd9", s=0.3, ink="mustard", z=(1.05, 1.15), px=(12, 14))          # Graeber: the typing pool
-sh(39.73, "cast", c="shadow", g0=0.1, g1=0.75, flare=(40.94,), n=6)                       # his shadow on the wall over the workers
-sh(41.73, "clip", k="5a8ed43b", s=2.6, ink="ketchup", z=(1.25, 1.35), f=(0.5, 0.45), px=(8, 12))
+sh(36.88, "cast", c="shadow", g0=0.1, g1=0.8, flare=(36.95, 38.42), n=6)                 # the drop: his shadow on the wall over the workers
+sh(38.53, "clip", k="0dcb05f1", s=12.0, g="bw", ink="tangerine", z=(1.05, 1.15), px=(3, 14))   # the line, read first, then it turns to tiles
+sh(39.73, "clip", k="d1a53bd9", s=0.3, ink="mustard", z=(1.05, 1.15), px=(4, 14))           # Graeber: the typing pool
+sh(40.94, "clip", k="5a8ed43b", s=2.0, ink="ketchup", z=(1.25, 1.35), f=(0.5, 0.45), px=(6, 12))
 sh(42.49, "relay", src=[("c2a64396", 2.0, "bw", "mint")], mode="drain", t1=43.72, drain=(640, 700))   # "the less you get paid for it"
 sh(43.72, "clip", k="edb2bcbc", s=15.0, ink="mint", z=(1.10, 1.20), f=(0.5, 0.55), px=(10, 12))    # "the nurse saves a life"
 sh(44.93, "clip", k="5ad0e0ad", s=2.0, ink="mustard", z=(1.05, 1.15), px=(10, 12))          # "the teacher educates a nation"
@@ -491,16 +552,16 @@ sh(53.73, "clip", k="b7c2d9ea", s=0.4, ink="mustard", z=(1.05, 1.15))           
 sh(54.13, "clip", k="91eea98b", s=0.6, ink="tangerine", z=(1.10, 1.20))                   # molten silver
 sh(54.53, "clip", k="6f4290de", s=0.3, ink="mustard", z=(1.15, 1.30))                     # silver dollars
 sh(55.32, "clip", k="c7589243", s=25.2, z=(1.15, 1.25), f=(0.5, 0.4))                     # the gold chest
-sh(55.73, "cast", c="oracle", expr="gold", low=1.0, yaw=-0.4, brow_up=1.0, roll=0.12, b0=(150, 150, 850, 1150), b1=(230, 250, 770, 640), flare=(56.11,), bg="gold", lens="gold")
+sh(55.73, "cast", c="oracle", expr="gold", low=1.0, yaw=-0.4, brow_up=34, roll=0.12, b0=(180, 160, 820, 900), b1=(270, 220, 740, 640), flare=(56.11,), bg="gold", lens="gold", hl=1.5)
 sh(56.53, "cast", c="palm")                                                               # coins slide into his palm
 sh(57.33, "clip", k="4ac66a9f", s=0.6, z=(1.10, 1.25))                                    # the counting machine
 
 # ===== ACT III · THE MEAL (57.73 - 80.92): STEAK -> STAKE; the paper; the relay of hands; the plate
-sh(57.73, "clip", k="f679a020", s=0.3, ink="teal", z=(1.10, 1.20))                        # paper rollers
+sh(57.73, "clip", k="e9ae57f7", s=5.6, z=(1.10, 1.45), f=(0.5, 0.55), sat=1.7)          # the turn: meat hits the pan, push in
 sh(58.53, "type", a="STEAK", b="STEAK", px=330, fill=[(58.53, "b0050466", 7.6, 1.35)])     # "this a steak": the butcher's steak in the letters
-sh(60.44, "clip", k="e9ae57f7", s=1.0, z=(1.15, 1.25))                                    # it sizzles
+sh(60.13, "clip", k="0d82cf5a", s=4.4, z=(1.15, 1.30))                                    # the fork lifts it (cut on 60.13)
 sh(61.72, "type", a="STEAK", b="STAKE", px=330, t_m=62.15, dur_m=0.8,
-   fill=[(61.72, "0d82cf5a", 0.4, 1.10), (62.95, "f679a020", 6.5, 1.1)])                  # "this a stake": the E leaps, the meat becomes paper
+   fill=[(61.72, "b0050466", 6.6, 1.10), (62.95, "f679a020", 6.5, 1.1)])                  # "this a stake": the E leaps, the meat becomes paper
 sh(64.13, "clip", k="169b76b7", s=1.0, ink="plum", z=(1.05, 1.18))                        # "thinking the paper made the dinner"
 sh(65.56, "clip", k="7912fddc", s=2.4, ink="teal", z=(1.10, 1.20))
 sh(67.19, "clip", k="fbcce2c6", s=0.3, z=(1.05, 1.15))                                    # "the farmer raised the cattle"
@@ -509,7 +570,7 @@ sh(68.94, "clip", k="3cd1694d", s=0.3, z=(1.10, 1.20))                          
 sh(69.57, "clip", k="cdf5aba3", s=7.8, z=(1.12, 1.22))
 sh(69.98, "clip", k="3a4a1687", s=1.6, z=(1.05, 1.15))                                    # "the chef prepared the dinner"
 sh(71.34, "clip", k="0d82cf5a", s=1.4, z=(1.08, 1.16))
-sh(72.20, "cast", c="oracle", expr="lean", b0=(180, 200, 820, 1000), b1=(230, 300, 770, 760), low=1.0, yaw=0.35, brow_up=1.0, flare=(72.95,), bg="teal")  # "Warren owned the hut"
+sh(72.20, "cast", c="oracle", expr="lean", lens="ticker", b0=(120, 120, 880, 1000), b1=(330, 250, 690, 560), low=1.0, yaw=0.4, roll=0.14, brow_up=38, flare=(72.55, 72.80), bg="teal", hl=1.8)  # "Warren owned the hut"
 sh(73.14, "clip", k="bb8901bc", s=1.0, z=(1.10, 1.20), px=(0, 5))                         # "everybody had a hand"
 sh(73.73, "clip", k="5c79cd36", s=1.2, z=(1.05, 1.15), px=(5, 6))
 sh(74.48, "clip", k="041452d6", s=0.3, z=(1.05, 1.14), px=(6, 6))
@@ -544,48 +605,49 @@ sh(94.92, "clip", k="d850addd", s=1.0, z=(1.05, 1.15))                          
 sh(95.33, "clip", k="e19c52da", s=4.0, z=(1.05, 1.12))                                    # refreshments card
 sh(95.73, "clip", k="cabde826", s=1.0, z=(1.05, 1.18))                                    # the spread
 sh(96.13, "clip", k="933fd809", s=17.0, z=(1.15, 1.25), px=(0, 8))
-sh(96.93, "relay", src=[("1700deec", 12.0, "bw", "ketchup")], mode="image", target=("dd6054fd", 5.3), t1=98.13,
+sh(96.93, "relay", src=[("1700deec", 12.0, "bw", "ketchup")], mode="image", target=("dd6054fd", 5.3), t1=97.85, fly=(0.3, 0.5),
    reveal=("dd6054fd", 5.3), zt=1.45, ft=(0.62, 0.5))                                     # the campaign is built from the workers' pixels
 sh(98.53, "clip", k="4cfa0101", s=1.0, ink="cherry", z=(1.05, 1.15))                      # "class warfare, all right"
-sh(99.32, "cast", c="oracle", expr="watch", b0=(100, 100, 900, 1150), b1=(220, 220, 780, 820), low=1.0, brow_up=1.0, roll=-0.1, lens="white", flare=(100.14,), bg="ox")
+sh(99.32, "cast", c="oracle", expr="flare", b0=(150, 130, 850, 950), b1=(260, 200, 760, 700), low=1.0, brow_up=34, yaw=-0.35, roll=-0.1, lens="white", flare=(99.35, 100.14,), bg="ox", hl=1.6)
 sh(100.53, "clip", k="c2a64396", s=3.5, ink="mint", z=(1.10, 1.20), px=(8, 10))          # "but it's my class"
 sh(101.33, "clip", k="2afc78a1", s=15.0, z=(1.10, 1.20))                                  # "the rich class"
 
 # ===== ACT V · STANDING OVATION (101.74 - 128.5): the scale goes vast; the choir; take away the workers
-sh(101.74, "cast", c="shadow", g0=0.6, g1=1.0, flare=(102.75, 103.92), n=7)               # "that's making war"
+sh(101.74, "cast", c="shadow2", g0=0.7, g1=1.0, t0=101.74, t1=103.92, t_stop=102.32, flare=(101.75,), n=7)   # "that's making war": the workers stop; his lenses drink them
 sh(103.92, "clip", k="47af3fa7", s=20.0, ink="mustard", z=(1.10, 1.25))                   # silver ingots
 sh(104.66, "type", a="WE'RE WINNING", b="WE'RE WINNING", px=150, fill=[(104.66, "5b5fe38d", 2.5, 1.1)])
 sh(105.73, "cast", c="oracle", expr="gold", lens="gold", b0=(230, 250, 770, 600), b1=(300, 300, 700, 520), flare=(106.44, 107.26), bg="gold")  # "straight from the Oracle"
 sh(107.52, "clip", k="86990282", s=21.5, z=(1.10, 1.25))                                  # gilded ceiling
 sh(108.45, "clip", k="72581186", s=4.5, ink="mustard", z=(1.05, 1.20))                    # the palace staircase (HD)
 sh(109.82, "clip", k="799360eb", s=0.5, ink="cherry", z=(1.05, 1.20))                     # the rotunda
-sh(111.28, "clip", k="6c48e6a7", s=0.4, z=(1.05, 1.15))                                   # "and they gave you"
-sh(112.06, "clip", k="26b229b9", s=8.0, z=(1.10, 1.20))                                   # "a standing ovation"
+sh(111.28, "clip", k="2afc78a1", s=18.4, z=(1.02, 1.22))                                  # "and they gave you": the Rotary ballroom, full scale
+sh(112.06, "clip", k="32d6cbbc", s=3.0, g="bw", ink="mustard", z=(1.05, 1.18))             # "a standing ovation": the banquet on its feet
 sh(112.80, "clip", k="88592cd3", s=0.2, ink="teal", z=(1.05, 1.15))
-sh(113.18, "clip", k="72a75739", s=10.0, z=(1.10, 1.20))
+sh(113.18, "clip", k="8654fdf2", s=1.2, g="bw", ink="cherry", z=(1.05, 1.18))             # the gentlemen raise their glasses (HD)
 sh(114.02, "cast", c="desk", pose="coke", bg="red", b1=(200, 80, 1720, 1000))             # he sips at the window, watching
 sh(115.32, "cast", c="frog", h0=0.55, h1=0.72, bg="hot", b0=(160, 160, 840, 900), b1=(260, 260, 740, 700))
-sh(116.53, "clip", k="4c951b23", s=4.0, g="bw", ink="mustard", z=(1.05, 1.20))            # "they called you a genius": the vault hatch, a halo
+sh(116.53, "clip", k="4c951b23", s=4.0, g="bw", ink="mustard", z=(1.05, 1.20), px=(4, 5))            # "they called you a genius": the vault hatch, a halo
 sh(117.74, "clip", k="db558592", s=14.0, ink="teal", z=(1.10, 1.25))
 sh(118.53, "cast", c="lid", heat=0.75)                                                    # "a saint": his hand strokes the pot lid
 sh(119.73, "clip", k="e5836bb8", s=12.4, z=(1.15, 1.35))                                  # Franklin
 sh(120.53, "clip", k="1dccd3c3", s=1.5, ink="tangerine", z=(1.05, 1.18))                  # the safe wheel (HD)
 sh(121.73, "clip", k="95873538", s=6.0, ink="cherry", z=(1.05, 1.15))                     # "your philosophy on every financial page"
-sh(122.53, "clip", k="8287cff3", s=2.5, z=(1.30, 1.50))
+sh(122.53, "clip", k="8287cff3", s=0.6, z=(1.10, 1.25), px=(6, 8))
 sh(123.33, "cast", c="burner", k0=0.55, k1=0.95, heat=0.85, b0=C.BURNER_BOX, b1=(280, 760, 1120, 1260))   # he turns it up again
 sh(124.13, "relay", src=[("6f4290de", 0.3, "bw", "mustard")], mode="away", t1=125.74, order="centre", hold=0.35)    # "take away the workers": the money leaves
 sh(125.74, "relay", src=[("0dcb05f1", 15.0, "bw", "ketchup")], mode="away", t1=126.93, order="random", hold=0.3)    # the factories
 sh(126.93, "relay", src=[("7eab61be", 0.5, "auto", None)], mode="away", t1=128.53, order="centre", focus=(700, 300), hold=0.35)  # the freight
 
 # ===== CODA · WHAT DOES THE ORACLE MANUFACTURE? (128.53 - 144.85)
-sh(128.53, "cast", c="chair")                                                             # the empty chair, still rocking
-sh(130.73, "cast", c="sink", things=("coin", "frog", "house", "coin"))                    # down the drain
-sh(133.00, "clip", k="8cae8044", s=31.2, z=(1.05, 1.20), f=(0.5, 0.6))                    # the real empty plate
-sh(135.13, "cast", c="oracle", expr="watch", expr2="oracle", t2=136.3, low=1.0, yaw=0.3, brow_up=1.0, b0=(150, 150, 850, 1150), b1=(230, 250, 770, 600), flare=(136.3,), bg="ox")
+sh(128.53, "cast", c="chair", rock=1.6)                                                    # the empty chair, rocking hard, creaking down
+sh(130.20, "cast", c="sink", things=("coin", "frog", "house", "coin"))                    # down the drain
+sh(132.30, "clip", k="8cae8044", s=31.2, z=(1.05, 1.25), f=(0.5, 0.6))                    # the real empty plate
+sh(133.90, "cast", c="props", dim=True)                                                   # his breakfast left on the desk, the lamp going down
+sh(135.35, "cast", c="oracle", expr="watch", expr2="oracle", t2=136.3, low=1.0, yaw=0.3, roll=0.08, brow_up=34, b0=(160, 140, 840, 900), b1=(290, 230, 720, 600), flare=(136.3,), bg="ox", hl=1.7)
 sh(137.33, "cast", c="frog", h0=0.95, h1=1.0, bg="hot", b0=(240, 220, 760, 700), b1=(300, 300, 700, 620))   # boiled, still smiling
 sh(139.42, "clip", k="7912fddc", s=4.2, ink="teal", z=(1.05, 1.15))                       # the press
 sh(140.62, "clip", k="4cfa0101", s=3.0, ink="cherry", z=(1.05, 1.18))                     # "another annual report"
-sh(141.72, "clip", k="f679a020", s=6.0, ink="mustard", z=(1.05, 1.18))                    # "about why the annual report"
+sh(141.72, "clip", k="f679a020", s=6.0, ink="mustard", z=(1.05, 1.18), px=(5, 8))                    # "about why the annual report"
 sh(142.85, "cast", c="desk", pose="paper", bg="cold", b1=(300, 120, 1620, 960), fade=144.3)   # "was great": he folds the paper; black
 
 SHOTS = []
@@ -683,6 +745,7 @@ def render_relay(t0, t1, kw, ts):
             target = Clip(tg[0], tg[1], 0.2).graded(0, kw.get("zt", 1.10), *kw.get("ft", (0.5, 0.5)))
     R = Relay(src, t0 + kw.get("hold", 0.04), kw["t1"], mode=mode, target=target, region=kw.get("region"), drain=kw.get("drain", (640, 650)),
               fly=kw.get("fly", (0.45, 0.75)), order=kw.get("order", "near"), focus=kw.get("focus"))
+    ghost = mosaic(reveal.graded(0.0, kw.get("zt", 1.10), *kw.get("ft", (0.5, 0.5))), STEP) if reveal is not None else None
     out = []
     for t in ts:
         tl = t - t0
@@ -694,7 +757,12 @@ def render_relay(t0, t1, kw, ts):
             base = empty_grid(t) * 0.8 + np.asarray(INK["teal"], np.float32) * 0.08
         else:
             base = empty_grid(t)
+        if ghost is not None:      # the target is already there, faint, under the flying blocks: forming, not noise
+            base = base * 0.35 + ghost * 0.65
         img = R.frame(t, base, take=kw.get("take"))
+        if ghost is not None and t <= kw["t1"]:
+            gk = 0.22 + 0.38 * ease((t - t0) / (kw["t1"] - t0 + 1e-6))
+            img = img * (1 - gk) + ghost * gk
         if reveal is not None and t > kw["t1"]:        # the landed mosaic comes alive as the real target picture
             k = ease((t - kw["t1"]) / 0.35)
             rv = reveal.graded(t - kw["t1"], kw.get("zt", 1.10) + 0.03 * (t - kw["t1"]), *kw.get("ft", (0.5, 0.5)))

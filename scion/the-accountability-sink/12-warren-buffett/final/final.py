@@ -118,6 +118,10 @@ def word_t(word, after=0.0):
 # sources (archival, candidate, rights unchecked -> source-ledger.json)
 # =====================================================================================
 SEL = {c['id'][:8]: c for c in json.load(open(os.path.join(OUT, 'sel.json')))}
+# repair pass: sharper library alternates (HD vault / safes / factory, coins, clerks, an HD stand-in from behind)
+for _c in json.load(open(os.path.join(ROOT, 'library', 'library.json')))['clips']:
+    if _c['id'][:8] in ('2343b254', '64da8189', '50c3bced', '0fa14077', '7a6ff37f', '0519fdee', '1f856017', '69209186'):
+        SEL.setdefault(_c['id'][:8], _c)
 EXTRA = json.load(open(os.path.join(OUT, 'extra.json')))
 REELSRC = json.load(open(os.path.join(FILM, 'src', 'ledger_shots.json')))
 USED = {}       # key -> list of (clip_in, clip_out, where)  (filled while building the EDL)
@@ -160,7 +164,8 @@ def decode(key, off, dur):
     return a
 
 # pillarboxed HD scans: picture area inside the file (x0, x1 as fraction of width)
-PICT = {'72581186': (0.125, 0.875), '4c951b23': (0.06, 0.94), '35e162d4': (0.0, 1.0)}
+PICT = {'72581186': (0.125, 0.875), '4c951b23': (0.06, 0.94), '35e162d4': (0.0, 1.0),
+        '64da8189': (0.13, 0.87), '0fa14077': (0.13, 0.87), '50c3bced': (0.13, 0.87)}
 
 # =====================================================================================
 # grade (black / white + flash)
@@ -462,16 +467,19 @@ def poster(kind, flare=0.0):
     k = (kind, round(flare, 1))
     if k not in _post:
         pw, ph = 420, 540
+        # repair: every poster is the MAN, not the mask -- opaque ticker / gold lenses, 3/4, brow up
         if kind == 'watch':
-            parts = C.oracle(1.0, 'watch', low=1.0, menace=1.0, blink=0.0, flare=flare)
+            parts = C.oracle(1.0, 'sly', low=1.0, menace=1.0, lens='ticker', brow_up=40, blink=0.0, flare=flare)
         elif kind == 'ticker':
-            parts = C.oracle(1.0, 'oracle', low=0.8, blink=0.0, flare=flare)
+            parts = C.oracle(1.0, 'oracle', low=1.0, menace=1.0, lens='ticker', brow_up=36, blink=0.0, flare=flare)
         else:
-            parts = C.oracle(1.0, 'sly', low=0.7, lens='gold', blink=0.0, flare=flare)
+            parts = C.oracle(1.0, 'gold', low=1.0, menace=1.0, lens='gold', brow_up=38, blink=0.0, flare=flare)
         cv = C.Canvas(pw, ph, bg=C.bg_paper(pw, ph, 'cutout'))
         C.render(cv, parts, 'cutout', C.fit((150, 110, 850, 1100), pw, ph, 0.02, (0.5, 0.55)), t=1.0)
         g = cv.rgb @ LUMA
         g = np.clip((g - 0.15) / 0.75, 0, 1)
+        yy = np.linspace(0, 1, ph, dtype=np.float32)[:, None]
+        g = g * (0.35 + 0.8 * yy ** 1.3)          # lit from the street below: the brow sinks into shadow
         # halftone-ish newsprint texture + torn edge
         r = np.random.default_rng(len(kind))
         g = g * (0.92 + 0.08 * cv2.GaussianBlur(r.normal(0, 1, g.shape).astype(np.float32), (0, 0), 1.2))
@@ -558,6 +566,7 @@ def r_letters(t, tl, d, p):
         return inner
     m = word_mask(p['w'], box, s, (cx, cy))
     ground = p.get('ground', 0.94)
+    inner = inner * p.get('gain', 1.0) + p.get('lift', 0.0)
     return inner * m + ground * (1 - m)
 
 def r_door(t, tl, d, p):
@@ -579,6 +588,11 @@ def r_oracle(t, tl, d, p):
     b0 = np.array(box, np.float32); b1 = np.array(p.get('box1', box), np.float32)
     bb = tuple((b0 + (b1 - b0) * min(1, tl / d)).tolist())
     f = cast_lum(parts, bb, p.get('style', 'cutout'), 0.03, t, margin=0.0, pal=DARKPAL)
+    rot = p.get('rot', 0.0) + p.get('rot1', 0.0) * min(1, tl / max(d, 1e-3))
+    if rot or 'shift' in p:     # dutch angle, off-centre: the camera is low and to one side, never level
+        sx, sy = p.get('shift', (0, 0))
+        M = cv2.getRotationMatrix2D((W / 2, H * 0.62), rot, 1.0); M[0, 2] += sx; M[1, 2] += sy
+        f = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=0.03)
     return punch(f * (0.18 + 0.75 * UNDER) * (0.6 + 0.5 * VIG), 0.02, 0.8)       # hard underlight: forehead sinks, jowls lit
 
 def r_cast(t, tl, d, p):
@@ -688,9 +702,13 @@ def build():
     # ---------------------------------------------------------------- I. THE STRUCTURE
     A = 'I'
     t_str = w('structure'); t_resp = w('responsibility'); t_org = w('organize')
-    add(0.0, 3.204, 'door', A, sp=0.06, z=1.0, push=0.05, light=0.0)           # near-silent: the door in the dark
-    add(3.204, t_str, 'door', A, sp=0.09, z=1.55, push=0.15, cxo=0.3, light=0.05)
-    flashes(0.3, t_str, thr=0.30, gap=0.6)
+    # repair: the prologue door is cut to 2.35 s + 1.67 s and lit by slow press flashes; between them the
+    # HD empty hall (rows of empty seats: nobody in the chair of record)
+    add(0.0, snap(2.35), 'door', A, sp=0.06, z=1.0, push=0.08, light=0.0)       # near-silent: the door in the dark
+    add(snap(2.35), snap(3.17), 'arc', A, k='1f856017', o=0.5, z=1.0, push=0.12)
+    add(snap(3.17), t_str, 'door', A, sp=0.12, z=1.55, push=0.2, cxo=0.3, light=0.05, content=('shadow', {'k': 0.6}))
+    for tt, ss in ((0.21, 0.55), (1.81, 0.7), (3.17, 0.9), (3.58, 0.6), (4.03, 1.0)):
+        FLASHES.append((tt, ss))
     add(t_str, t_resp, 'letters', A, w='STRUCTURE', k='88b6baf2', o=1.0, open=0.25, zoomk=40)
     add(t_resp, snap(6.6), 'arc', A, k='d1a53bd9', o=0.2, z=1.02)
     SLABS.append((t_resp, snap(6.6), 'RESPONSIBILITY', (60, 470, W - 60, 640)))
@@ -716,8 +734,10 @@ def build():
     # ---------------------------------------------------------------- II. THE POSTER CHILD
     A = 'II'
     t_war = w('warren'); t_buf = w('buffett'); t_like = w('like', 24.0); t_talk = w('talk')
-    montage(19.32, t_war, A, [('8fc42ff9', 0.4, {'z': 1.0}), ('b58f0372', 0.5), ('b60d2e57', 9.0, {'z': 1.0}),
-                              ('95873538', 2.0), ('54555588', 0.2)], minlen=0.4, maxlen=0.9)
+    # repair: the drive-in sign is cropped to BURGERS/MALTS/FRIES (its cartoon head stays out of frame); the
+    # unreadable comics page is replaced by an HD 1923 group of bankers seen from behind
+    montage(19.32, t_war, A, [('8fc42ff9', 0.4, {'z': 1.0}), ('b58f0372', 0.5, {'z': 1.45, 'cy': 1.0, 'cx': 0.4, 'drift': (0, 0)}),
+                              ('b60d2e57', 9.0, {'z': 1.0}), ('2343b254', 3.0, {'z': 1.0}), ('54555588', 0.2)], minlen=0.4, maxlen=0.9)
     add(t_war, t_buf, 'poster', A, layout='single', kind='watch', push0=0.0, push=0.05)
     FLASHES.append((t_war, 1.0)); FLASHES.append((t_buf, 0.9))
     add(t_buf, snap(23.9), 'poster', A, layout='wall', kind='watch', push0=0.1, push=0.25, beatflare=0.0)
@@ -732,17 +752,27 @@ def build():
         kd, q = plan[i % len(plan)]
         add(seg[i], seg[i + 1], kd, A, **q)
     flashes(snap(23.9), t_talk, thr=0.55, gap=0.6, scale=0.8)
-    add(t_talk, 31.3, 'oracle', A, expr='oracle', kw=dict(low=1.0, menace=1.0, lens='white'), flare=0.0, beatflare=1.0,
-        box=(200, 250, 800, 1150), box1=(260, 330, 740, 900))
+    # repair: no centred eye-level grin -- from below, dutch angle, off-centre, ticker lenses, one brow up,
+    # pushing in until the glasses fill the frame
+    add(t_talk, snap(30.5, 0.3), 'oracle', A, expr='oracle', kw=dict(low=1.0, menace=1.0, lens='ticker', brow_up=40, roll=0.12),
+        flare=0.0, beatflare=0.9, box=(200, 260, 820, 1100), box1=(300, 300, 800, 800), rot=-9, rot1=-3, shift=(170, 40))
+    add(snap(30.5, 0.3), 31.3, 'oracle', A, expr='gold', kw=dict(low=1.0, menace=1.0, lens='gold', brow_up=40),
+        flare=0.0, beatflare=1.0, box=(280, 270, 820, 800), box1=(320, 300, 780, 700), rot=7, shift=(-170, 30))
     # ---------------------------------------------------------------- III. THE AMBUSH
     A = 'III'
     t_bf = w('buffett', 35.0); t_we = w('we', 37.5); t_resp2 = w('responsibility', 41.0); t_end3 = 42.44
-    press = [('35e162d4', 0.2, {'z': 1.0}), ('fd98e48d', 0.4), ('7dde1f58', 2.0), ('580864da', 1.0), ('10d69650', 0.3),
-             ('35fecf1b', 0.5), ('40bc6ea3', 4.3), ('52e4af85', 3.3)]
-    passes = [dict(sp=0.18, z=1.0, content=None), dict(sp=0.22, z=1.25, content=('can', {'s': 0.9, 'dx': -40})),
-              dict(sp=-0.2, z=1.1, content=('shadow', {'k': 0.85})), dict(sp=0.25, z=1.4, content=('frog', {'s': 0.8}), cyo=0.3),
-              dict(sp=0.3, z=1.0, content=('bag', {'s': 0.8, 'dx': 60})), dict(sp=0.45, z=1.2, refl=1.0, content=('paper', {'s': 1.0}))]
-    seg = cutpoints(31.3, t_bf, 0.45, 1.4, 0.4)
+    # repair: the midpoint escalates.  Press-pack and newsreel cuts against door passes that never run over ~0.9 s;
+    # every pass carries ONE big, instantly legible thing filling the glass (the can, the bag, the frog, the paper,
+    # his shadow, his reflection).  The pace tightens toward "Mr. Buffett!", which is a flash-bulb barrage.
+    press = [('fd98e48d', 0.4), ('7dde1f58', 2.0), ('40bc6ea3', 4.3), ('35fecf1b', 0.5), ('182ffbfe', 0.3, {'z': 1.0}),
+             ('10d69650', 0.3), ('52e4af85', 3.3), ('35e162d4', 0.2, {'z': 1.0})]
+    passes = [dict(sp=0.22, z=1.3, light=0.45, content=('can', {'s': 1.75})),
+              dict(sp=-0.25, z=1.15, light=0.3, content=('shadow', {'k': 0.9})),
+              dict(sp=0.28, z=1.35, light=0.5, content=('frog', {'s': 1.55}), cyo=0.2),
+              dict(sp=0.3, z=1.3, light=0.45, content=('bag', {'s': 1.75})),
+              dict(sp=0.45, z=1.25, light=0.5, refl=1.0, content=('paper', {'s': 2.1})),
+              dict(sp=0.35, z=1.45, light=0.5, content=('can', {'s': 1.9, 'dx': 30}))]
+    seg = cutpoints(31.3, t_bf, 0.4, 0.85, 0.33)
     pi = 0
     for i in range(len(seg) - 1):
         if i % 2 == 0:
@@ -750,18 +780,23 @@ def build():
             add(seg[i], seg[i + 1], 'arc', A, k=k, o=o, **(r[0] if r else {}))
         else:
             add(seg[i], seg[i + 1], 'door', A, **passes[pi % len(passes)]); pi += 1
-    flashes(31.3, t_end3, thr=0.40, gap=0.36, scale=1.0)
+    flashes(31.3, t_end3, thr=0.36, gap=0.34, scale=1.0)
     FLASHES.append((31.3, 1.0))
-    # "Mr. Buffett!": the burst; the door spins hard, empty
-    add(t_bf, t_we, 'door', A, sp=0.9, z=1.0, push=0.3, content=None)
-    for dt in (0.0, 0.36, 0.72):
-        FLASHES.append((t_bf + dt, 1.0))
-    INSERTS.append((snap(t_bf + 0.9, 0.2), 'arc', dict(k='231a2461', o=0.3, z=1.0), 3))
-    # "we have to know: where's the responsibility?"  slabs build over the door; passes keep diverging
-    seg = cutpoints(t_we, t_end3, 0.5, 1.5, 0.4)
+    # "Mr. Buffett!": the barrage -- flash bulbs, flash guns, a burst, the door spinning hard with his reflection
+    seg = cutpoints(t_bf, t_we, 0.34, 0.55, 0.22)
+    burst = [('door', dict(sp=0.9, z=1.0, push=0.3, light=0.6, content=None)), ('arc', dict(k='231a2461', o=0.3, z=1.0)),
+             ('arc', dict(k='52e4af85', o=2.0, z=1.15)), ('door', dict(sp=1.1, z=1.3, push=0.3, light=0.7, refl=1.0, content=None)),
+             ('arc', dict(k='3786adfe', o=0.2, z=1.0)), ('arc', dict(k='fd98e48d', o=2.0, z=1.2)),
+             ('door', dict(sp=1.3, z=1.5, push=0.3, light=0.8, content=('shadow', {'k': 0.95}))), ('arc', dict(k='40bc6ea3', o=1.0, z=1.2))]
     for i in range(len(seg) - 1):
-        if i % 3 == 2:
-            k, o, *r = press[(i + 3) % len(press)]
+        kd, q = burst[i % len(burst)]
+        add(seg[i], seg[i + 1], kd, A, **q)
+        FLASHES.append((seg[i], 1.0))
+    # "we have to know: where's the responsibility?"  slabs build over door passes and the press, 1:1
+    seg = cutpoints(t_we, t_end3, 0.4, 0.9, 0.33)
+    for i in range(len(seg) - 1):
+        if i % 2 == 1:
+            k, o, *r = press[(i // 2 + 3) % len(press)]
             add(seg[i], seg[i + 1], 'arc', A, k=k, o=o, **(r[0] if r else {}))
         else:
             add(seg[i], seg[i + 1], 'door', A, **passes[pi % len(passes)]); pi += 1
@@ -816,21 +851,32 @@ def build():
             v = pool[order[st[0] % len(order)]]; st[0] += 1; return v
         return nxt
     mc, wc = cyc(money, 3), cyc(workers, 4)
+    # full-frame single shots draw from the sharper plates (HD / 640); the 320x240 ones go into splits and grids
+    mhd = cyc([('72581186', 4.5), ('4c951b23', 3.0), ('1dccd3c3', 1.5), ('64da8189', 3.0), ('50c3bced', 5.0),
+               ('7a6ff37f', 0.5), ('799360eb', 0.5), ('e5836bb8', 6.0), ('8d13b8fc', 2.5)], 5)
+    whd = cyc([('10c52146', 2.0), ('d1a53bd9', 0.5), ('061ce367', 4.0), ('0fa14077', 2.0), ('0519fdee', 4.0)], 6)
     add(t_money, t_mon, 'arc', A, k='db558592', o=0.8, z=1.0, push=0.1)
     add(t_mon, snap(57.3), 'letters', A, w='MONEY', k='8d13b8fc', o=0.3, open=0.3, zoomk=30)
-    montage(snap(57.3), snap(60.6), A, [money[1], money[2], money[3], money[7], money[6], money[13], money[19]], minlen=0.4, maxlen=1.0)
+    # repair: the soft 320x240 bullion cart / coin hoppers are replaced full-frame by sharper plates (HD vault gate
+    # and safe works, 640 coin scatter); the soft ones live on only as small grid cells
+    montage(snap(57.3), snap(60.6), A, [('7a6ff37f', 0.2), money[2], ('64da8189', 1.0), money[7], ('1dccd3c3', 0.5),
+                                        money[13], ('50c3bced', 2.0), money[19]], minlen=0.4, maxlen=1.0)
     seg = cutpoints(snap(60.6), snap(63.3), 0.45, 1.0, 0.35)
     for i in range(len(seg) - 1):     # 2-up: wealth | wealth
         add(seg[i], seg[i + 1], 'split', A, ks=[mc(), mc()])
     add(snap(63.3), t_ppl0, 'grid', A, n=(2, 2), t0=snap(63.3), ons=onsets_in(snap(63.3), t_ppl0, 0.0), pool=money[10:22])
-    add(t_ppl0, t_ppl, 'arc', A, k='97cda27d', o=6.0, z=1.0)
+    add(t_ppl0, t_ppl, 'arc', A, k='0519fdee', o=2.0, z=1.0)
     add(t_ppl, t_x, 'letters', A, w='PEOPLE', k='c2a64396', o=1.5, open=0.35, zoomk=20)
     flashes(t_money, t_x, thr=0.55, gap=0.45, scale=0.8)
     # EXTRACTION: three waves, each tighter and hotter than the last
     # wave 1: wealth | worker split screens, frog inserts, the looming Oracle on the track's biggest hit
     t_w2, t_w3, t_prof0 = snap(75.6), snap(83.3), w('a', 90.5)
     t_max = snap(70.97)
-    seg = cutpoints(t_x, t_max, 0.4, 1.0, 0.35)
+    # repair: PROFIT lands where the line of record starts ("There's ..." 67.66), like MONEY and PEOPLE;
+    # the letters stay inside the frame (no zoom-through)
+    t_pf1 = snap(68.9, 0.3)
+    add(t_x, t_pf1, 'letters', A, w='PROFIT', k='e5836bb8', o=6.0, open=0.35, zoomk=0.12, ground=0.03, gain=0.8, lift=0.25, box=(110, 140, W - 110, H - 140))
+    seg = cutpoints(t_pf1, t_max, 0.4, 1.0, 0.35)
     for i in range(len(seg) - 1):
         add(seg[i], seg[i + 1], 'split', A, ks=[mc(), wc()])
     add(t_max, snap(72.5), 'oracle', A, expr='oracle', kw=dict(low=1.0, menace=1.0, lens='ticker'), beatflare=1.0,
@@ -840,7 +886,7 @@ def build():
     plan = [lambda i: ('split', dict(ks=[wc(), mc()])),
             lambda i: ('cast', dict(kind='frog', heat0=0.55 + 0.02 * i, heat1=0.6 + 0.02 * i, push=0.4)),
             lambda i: ('split', dict(ks=[mc(), wc()])),
-            lambda i: ('arc', dict(zip(('k', 'o'), mc()), z=1.06))]
+            lambda i: ('arc', dict(zip(('k', 'o'), mhd()), z=1.06))]
     for i in range(len(seg) - 1):
         kd, q = plan[i % 4](i)
         add(seg[i], seg[i + 1], kd, A, **q)
@@ -872,47 +918,72 @@ def build():
         elif m == 3:
             add(seg[i], seg[i + 1], 'split', A, ks=[mc(), wc(), mc()])
         else:
-            k, o = wc(); add(seg[i], seg[i + 1], 'arc', A, k=k, o=o, z=1.08)
+            k, o = whd(); add(seg[i], seg[i + 1], 'arc', A, k=k, o=o, z=1.08)
     flashes(t_x, t_prof0, thr=0.55, gap=0.36, scale=1.0)
     # PROFIT ... being extracted: the bricks of cash slide into the dark
     t_prof = w('profit'); t_ext = w('extracted'); t_where = w('where', 92.0)
     add(t_prof0, t_prof, 'arc', A, k='f221f77a', o=0.0, z=1.0)
-    add(t_prof, t_ext, 'letters', A, w='PROFIT', k='f221f77a', o=1.5, open=0.3, zoomk=20)
+    add(t_prof, t_ext, 'letters', A, w='PROFIT', k='f221f77a', o=1.5, open=0.3, zoomk=0.12, ground=0.03, gain=0.8, lift=0.25, box=(110, 140, W - 110, H - 140))
     add(t_ext, t_where, 'cast', A, kind='sink', style='line', things=('coin', 'coin', 'house'), push=0.6)
     # ---------------------------------------------------------------- V. THE WALL
     add(t_where, T_END, 'wall', 'V')
-    for t in (93.275, 101.738, 105.581, 97.6, 99.62, 102.6):
-        tt = snap(t, 0.3)
-        INSERTS.append((tt, 'pick', {}, 2))
+    # repair: the wall is lit by press flashes on the measured onsets, and money / Oracle images cut through it
+    # for 4-6 frames on the strongest onsets (they were single frames before)
+    flashes(t_where, 104.3, thr=0.3, gap=0.36, scale=0.85)
+    for j, (tt, nf) in enumerate(((93.27, 5), (95.75, 5), (98.66, 5), (100.21, 5), (101.74, 6), (105.58, 5),
+                                  (109.42, 5), (110.41, 4))):
+        INSERTS.append((snap(tt, 0.1), 'pick', {'j': j}, nf))
 
 build()
+# keep press flashes < 3 Hz: at most one pop per 0.33 s (the stronger wins)
+_fl = []
+for te, st in sorted(FLASHES):
+    if _fl and te - _fl[-1][0] < 0.33:
+        if st > _fl[-1][1]: _fl[-1] = (te, st)
+    else:
+        _fl.append((te, st))
+FLASHES[:] = _fl
 
 # ------------------------------------------------------------------ insert picks in the wall
-WALL_INS = [('oracle', dict(expr='oracle', kw=dict(lens='white', low=1.0, menace=1.0), flare=1.0, box=(230, 250, 770, 560))),
-            ('arc', dict(k='35e162d4', o=0.6, z=1.0)), ('cast', dict(kind='frog', heat0=1.0, push=0.6)),
-            ('arc', dict(k='6f4290de', o=0.5)), ('arc', dict(k='10d69650', o=1.0)),
-            ('oracle', dict(expr='oracle', kw=dict(lens='ticker', low=1.0, menace=1.0), flare=0.5, box=(230, 250, 770, 560)))]
+WALL_INS = [('oracle', dict(expr='oracle', kw=dict(lens='ticker', low=1.0, menace=1.0, brow_up=40), flare=0.0, beatflare=0.0,
+                             box=(330, 300, 780, 700), rot=-8, shift=(120, 20))),
+            ('arc', dict(k='4c951b23', o=3.0, z=1.0)),
+            ('cast', dict(kind='shadow', grow0=0.9, growk=0.1, glint=1.0)),
+            ('arc', dict(k='e5836bb8', o=6.0, z=1.1)),
+            ('oracle', dict(expr='gold', kw=dict(lens='gold', low=1.0, menace=1.0, brow_up=40), flare=0.0, beatflare=0.0,
+                            box=(330, 300, 760, 640), rot=7, shift=(-140, 20))),
+            ('arc', dict(k='8d13b8fc', o=2.5, z=1.05)),
+            ('oracle', dict(expr='oracle', kw=dict(lens='white', low=1.0, menace=1.0, brow_up=40), flare=1.0, beatflare=0.0,
+                            box=(360, 330, 740, 600), rot=-6, shift=(0, 30))),
+            ('arc', dict(k='72581186', o=4.5, z=1.0))]
 for kd, q in WALL_INS:
-    if kd == 'arc': use(q['k'], q['o'], 0.2, 'V insert')
-use('231a2461', 0.3, 0.2, 'III insert'); use('3786adfe', 0.2, 0.2, 'V insert')
+    if kd == 'arc': use(q['k'], q['o'], 0.25, 'V insert')
+
 
 # =====================================================================================
 # V. the wall (Scher slabs from the questions of record over the empty door)
 # =====================================================================================
+DEFINE_T = 104.4     # "Who's responsible for the unaccountability machine?" -- the defining passage
+
 def build_wall():
     ws = [dict(x) for x in LK.WORDS if x['t0'] >= 92.0]
-    rows, cur = [], []
-    for k, x in enumerate(ws):
-        cur.append(x)
-        nxt_row = ws[k + 1]['row'] if k + 1 < len(ws) else None
-        if x['word'].endswith('?') or x['norm'] == 'man' or nxt_row != x['row']:
-            rows.append(cur); cur = []
-    if cur: rows.append(cur)
     for x in ws:
         x['word'] = x['word'].rstrip(':')
         x['d'] = max(x['d'], 0.16 * (1 + len(x['word']) / 4))    # keep short-time long words legible
+    early = [x for x in ws if x['t0'] < DEFINE_T]
+    defin = [x for x in ws if x['t0'] >= DEFINE_T]
+    rows, cur = [], []
+    for k, x in enumerate(early):
+        cur.append(x)
+        nxt_row = early[k + 1]['row'] if k + 1 < len(early) else None
+        if x['word'].endswith('?') or x['norm'] == 'man' or nxt_row != x['row']:
+            rows.append(cur); cur = []
+    if cur: rows.append(cur)
+    # repair: the defining passage is the LARGEST type on the wall -- two tall rows across the top 44 %
+    # (WHO'S RESPONSIBLE / FOR THE UNACCOUNTABILITY MACHINE?), widths by letter count so nothing is condensed
+    TOPH = 0.44
     rh = np.array([sum(x['d'] for x in r) for r in rows])
-    rh = np.clip(rh / rh.sum(), 0.11, 0.24); rh /= rh.sum()
+    rh = np.clip(rh / rh.sum(), 0.09, 0.2); rh = rh / rh.sum() * (1 - TOPH)
     yb = 1.0
     for r, h in zip(rows, rh):
         tot = sum(x['d'] for x in r); xx = 0.0
@@ -920,29 +991,88 @@ def build_wall():
             fr = x['d'] / tot
             x['box'] = (xx, yb - h, xx + fr, yb); xx += fr
         yb -= h
+    dA = [x for x in defin if x['norm'] in ('whos', 'responsible')]
+    dB = [x for x in defin if x not in dA]
+    for r, h in ((dB, 0.235), (dA, TOPH - 0.235)):
+        tot = sum(len(x['word']) + 1.2 for x in r); xx = 0.0
+        for x in r:
+            fr = (len(x['word']) + 1.2) / tot
+            x['box'] = (xx, yb - h, xx + fr, yb); xx += fr
+        yb -= h
     return ws
 
 WALL = build_wall()
-T_CLOSE = WALL[-1]['t0']
-CLOSE_BEAT = float(BEATS[int(np.searchsorted(BEATS, T_CLOSE + 0.05))])
+# full-frame punch-ins on the spoken onsets of the defining passage; each word docks into the wall when the
+# next one is spoken.  They alternate black-on-white / white-on-black: a hard inversion on every onset.
+_wt = {x['norm']: x['t0'] for x in WALL if x['t0'] >= DEFINE_T}
+PUNCH = [(_wt['whos'], 105.2, "WHO'S"), (_wt['responsible'], _wt['for'], 'RESPONSIBLE'),
+         (_wt['for'], _wt['unaccountability'], 'FOR THE'), (_wt['unaccountability'], _wt['machine'], 'UNACCOUNTABILITY'),
+         (_wt['machine'], 107.89, 'MACHINE?')]
+for x in WALL:     # a punched word lands in the wall when its punch ends
+    for a_, b_, wd in PUNCH:
+        if x['word'] in wd.split() and a_ - 0.01 <= x['t0'] <= b_:
+            x['t0'] = b_
+T_CLOSE = 107.89                    # measured onset after MACHINE?: the true whiteout
+CLOSE_BEAT = T_CLOSE
 FINAL_POP = snap(110.968, 0.05)
+# hard inversions of the closed wall on measured onsets (kept >= 0.34 s apart, < 3 Hz)
+INVERT = []
+for _t, _s in onsets_in(T_CLOSE + 0.3, FINAL_POP - 0.1, 0.2):
+    if not INVERT or _t - INVERT[-1] >= 0.34:
+        INVERT.append(_t)
 WRECT = (70, 18, 1210, 702)
 FLY = 0.28
+# behind the wall: a new image on each strong measured onset (door / money / shadow wall / ticker lenses),
+# seen through the gaps until the wall closes
+_bgk = [('door', {}), ('arc', dict(k='72581186', o=4.0, z=1.0)), ('cast', dict(kind='shadow', grow0=0.7, growk=0.3, glint=1.0)),
+        ('arc', dict(k='64da8189', o=2.0, z=1.0)),
+        ('oracle', dict(expr='oracle', kw=dict(lens='ticker', low=1.0, menace=1.0, brow_up=40), beatflare=0.0,
+                        box=(300, 300, 800, 760), rot=-8, shift=(140, 30))),
+        ('arc', dict(k='4c951b23', o=1.0, z=1.0)), ('arc', dict(k='e5836bb8', o=4.0, z=1.0)), ('door', {}),
+        ('arc', dict(k='1dccd3c3', o=0.8, z=1.0)), ('cast', dict(kind='shadow', grow0=1.0, growk=0.0, glint=1.0)),
+        ('arc', dict(k='50c3bced', o=3.0, z=1.0)),
+        ('oracle', dict(expr='gold', kw=dict(lens='gold', low=1.0, menace=1.0, brow_up=40), beatflare=0.0,
+                        box=(330, 300, 760, 640), rot=7, shift=(-150, 30)))]
+WBG = [(92.42, 0)]
+for _t, _s in onsets_in(92.9, DEFINE_T, 0.3):
+    if _t - WBG[-1][0] >= 0.75:
+        WBG.append((_t, len(WBG) % len(_bgk)))
+for kd, q in _bgk:
+    if kd == 'arc': use(q['k'], q['o'], 1.5, 'V wall ground')
+
+def wall_bg(t, s):
+    k = max(j for j, (tb, _) in enumerate(WBG) if tb <= t + 1e-9) if t >= WBG[0][0] else 0
+    tb, ki = WBG[k]; te = WBG[k + 1][0] if k + 1 < len(WBG) else T_END
+    kd, q = _bgk[ki]
+    if kd == 'door':
+        zd = 1.0 + 0.35 * (t - 92.42) / (T_END - 92.42)
+        return door(t, 0.4, 0.14, zd, None, 0.55 * s)
+    return RENDER[kd](t, t - tb, te - tb, q) * (0.8 + 0.4 * s)
 
 def wall_frame(t, i):
-    z = 1.0 + 0.004 * (t - 92.42) + (0.22 * min(1, (t - T_CLOSE) / 4.0) ** 0.8 if t > T_CLOSE else 0)
-    # tremor after closure
+    # the defining passage: full-frame punch-ins, alternating inversions
+    for j, (a_, b_, wd) in enumerate(PUNCH):
+        if a_ <= t < b_:
+            u = (t - a_) / max(b_ - a_, 1e-3)
+            sc = 1.12 - 0.12 * min(1, u * 3)
+            inv = j % 2 == 1
+            f = np.full((H, W), 0.02 if inv else 0.97, np.float32)
+            n = len(wd)
+            bh = min(560, int(1.9 * (W - 80) / max(n, 3)) + 120)
+            m = word_mask(wd, (40, H / 2 - bh / 2, W - 40, H / 2 + bh / 2), sc)
+            f = f * (1 - m) + (0.98 if inv else 0.02) * m
+            if t - a_ < 2 / FPS:   # the hit: one flash frame on the onset
+                f = f * 0.4 + 0.75
+            return f
+    z = 1.0 + 0.004 * (t - 92.42) + (0.1 * min(1, (t - T_CLOSE) / 3.0) ** 0.8 if t > T_CLOSE else 0)
     trx = 3 * math.sin(t * 37) * (t > CLOSE_BEAT); tr_y = 2 * math.sin(t * 29 + 1) * (t > CLOSE_BEAT)
     cx, cy = W / 2 + trx, H / 2 + tr_y
     x0, y0, x1, y1 = [(WRECT[0] - W / 2) * z + cx, (WRECT[1] - H / 2) * z + cy, (WRECT[2] - W / 2) * z + cx, (WRECT[3] - H / 2) * z + cy]
     bi = int(np.searchsorted(BEATS, t + 1e-9)) - 1
     s = math.exp(-(t - BEATS[bi]) / 0.11)
-    if t >= CLOSE_BEAT:
-        s *= max(0.3, 1.0 - 0.14 * (bi - int(np.searchsorted(BEATS, CLOSE_BEAT - 1e-6))))
-    # the door behind, pushing in, lit by the beat flashes
-    zd = 1.0 + 0.35 * (t - 92.42) / (T_END - 92.42)
-    f = door(t, 0.4, 0.14, zd, None, 0.55 * s)
-    f = f * (0.85 - 0.3 * min(1, (t - 92.42) / 14))
+    s = max(s, FLASH(t))
+    f = wall_bg(t, s)
+    f = f * (0.62 - 0.2 * min(1, (t - 92.42) / 12))
     occl = np.zeros((H, W), np.float32)
     lay = []
     for x in WALL:
@@ -957,7 +1087,6 @@ def wall_frame(t, i):
             mx = W / 2 + (mx - W / 2) * u; my = H / 2 + (my - H / 2) * u
             hw, hh = hw * k, hh * k
         lay.append((x, (mx - hw, my - hh, mx + hw, my + hh), age))
-    # slab shadows on the door (flash from below-left/right alternating)
     for x, (a, b, c, e), age in lay:
         if age >= FLY:
             dx = 18 if bi % 2 else -18
@@ -968,12 +1097,14 @@ def wall_frame(t, i):
         land = max(0.0, 1 - age / 0.2)
         paper = min(1.0, 0.82 + 0.15 * s + 0.2 * land)
         f = slab(f, x['word'], box, 0.03, paper)
-    if t >= CLOSE_BEAT:
-        wv = math.exp(-(t - CLOSE_BEAT) / 0.18) if t - CLOSE_BEAT < 1.2 else 0
-        f = f * (1 - wv) + 1.25 * wv
-        f = f * (0.85 + 0.3 * s)
+    if t >= T_CLOSE:
+        dt = t - T_CLOSE
+        wv = 1.0 if dt < 3 / FPS else math.exp(-(dt - 3 / FPS) / 0.22)       # a true whiteout, then the wall returns
+        f = f * (1 - wv) + 1.3 * wv
+        for ti in INVERT:                                                   # hard inversions on the closed type
+            if 0 <= t - ti < 3 / FPS:
+                f = 1.0 - np.clip(f, 0, 1)
         if t >= FINAL_POP:
-            # the last flash: the wall burns out and leaves the afterimage of his glasses
             dt = t - FINAL_POP
             w2 = math.exp(-dt / 0.14)
             k = min(1, dt / 0.35)
@@ -995,9 +1126,8 @@ def render_insert(kind, p, t, i):
     if kind == 'white':
         return np.full((H, W), 1.25, np.float32)
     if kind == 'pick':
-        j = int(t * 7) % len(WALL_INS)
-        kd, q = WALL_INS[j]
-        return RENDER[kd](t, 0.05, 0.2, q) * 1.15 + 0.25
+        kd, q = WALL_INS[p['j'] % len(WALL_INS)]
+        return RENDER[kd](t, 0.05, 0.25, q) * 1.1 + 0.08
     return RENDER[kind](t, 0.0, 0.2, p)
 
 def frame(i):
@@ -1008,7 +1138,8 @@ def frame(i):
     t0, t1, kind, p, act = shot_at(t)
     if kind == 'wall':
         f = wall_frame(t, i)
-        return finish(f, i, 0.0, vig=0.6, grain=0.03)
+        pun = any(a_ <= t < b_ for a_, b_, _ in PUNCH) or t >= T_CLOSE
+        return finish(f, i, 0.0 if pun else FLASH(t) * 0.45, vig=0.6, grain=0.03)
     f = RENDER[kind](t, t - t0, t1 - t0, p)
     fl = FLASH(t) if kind not in ('door', 'poster') else FLASH(t) * 0.35
     for ts, te, wd, box in SLABS:
@@ -1030,7 +1161,7 @@ def frame(i):
 def render_chunk(args):
     a, b, path = args
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'gray', '-s', f'{W}x{H}', '-r', str(FPS),
-                          '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '24', '-pix_fmt', 'yuv420p',
+                          '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-pix_fmt', 'yuv420p',
                           '-x264-params', 'keyint=48', path], stdin=subprocess.PIPE)
     for i in range(a, b):
         p.stdin.write(np.ascontiguousarray(frame(i)).tobytes())

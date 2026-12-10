@@ -515,7 +515,7 @@ def fx_ecu(img, t, tt, dur):
     s = W / (x1 - x0) * (1.25 + 0.10 * tt)
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 + 10
     view = (s, W / 2 - s * cx, H / 2 - s * cy)
-    fl = 0.2 + 0.5 * math.exp(-((tt - 0.37) / 0.12) ** 2)
+    fl = 0.12 * math.exp(-((tt - 0.37) / 0.12) ** 2)   # mostly no flare: the room reflected gold in the lenses
     parts = C.oracle(t, 'gold', low=0.5, lens='gold', flare=fl, yaw=0.12, roll=0.06)
     cv = C.Canvas(W, H, bg=img.astype(np.float32) / 255.0)
     C.render(cv, parts, 'silhouette', view, t=t, opts={'rim_light': 2.4})

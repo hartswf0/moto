@@ -1,6 +1,6 @@
 # 07 · The Charitable Trust · FINAL
 
-`out/final.mp4`: 1280×720, 24 fps, H.264 (crf 23 via `harness.write_reel`), 81.54 s, 61 MB. The **whole song** (0 → 81.549 s) is muxed unaltered from `.masters/07.ogg`. Code: `final.py` (`fetch`, `preview`, `render`, `strip`, `ledger`). The heavy cache `out/cache` is a symlink to `/dev/shm/ca07`; the root disk was full when this was built. Strips: `final-strip.jpg` (0–49 s) and `final-strip-2.jpg` (50–81 s), at 1 fps. (Repair pass: see the last section.)
+`out/final.mp4`: 1280×720, 24 fps, H.264 (crf 23 via `harness.write_reel`), 81.54 s, 63 MB. The **whole song** (0 → 81.549 s) is muxed unaltered from `.masters/07.ogg`. Code: `final.py` (`fetch`, `preview`, `render`, `strip`, `ledger`). The heavy cache `out/cache` was deleted after the render, per the disk budget; `python3 -I final.py fetch` rebuilds it (about 1 GB, uint8). Strips: `final-strip.jpg` (0–49 s) and `final-strip-2.jpg` (50–81 s), at 1 fps. (Repair pass: see the last section.)
 
 **Medium and palette (brief table: "burning prints, empty thrones / fire on monochrome").**
 * Every archival image is a monochrome print that keeps playing while it burns.
