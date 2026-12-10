@@ -1,6 +1,6 @@
 # 02 · Warren Buffett (1): reel
 
-* **File:** `reel/out/reel.mp4`. It is 1280×720 at 24 fps, 56.77 s and 15.8 MB.
+* **File:** `reel/out/reel.mp4`. It is 1280×720 at 24 fps, 56.77 s and 32.2 MB (after the repair; see "Repair" below).
 * **Code:** `reel/reel.py`. Run `python3 -I reel.py` for the reel, or `python3 -I reel.py 170 195` to render stills at those times.
 * **Audio:** the master excerpt, muxed with `harness.write_reel()`. A second pass re-encodes the picture only, at CRF 27, and stream-copies the audio.
 * **Strip:** `reel/reel-strip.jpg`, 2 fps.
@@ -73,3 +73,44 @@ There is no text, no chart, no UI and no likeness of anyone real. There are no q
   * No independent critic or viewer test; this is self-review from two full renders plus still passes.
   * Iteration 1 fixes: 62 holes became 31 because they swamped the image. Holes were dropped from the needle scene. The patches now fall at the break. The needle got a visible rounded head and a larger eye. The caravan was reframed out of a half-black frame.
   * Iteration 2 fixes: the caravan framing, and size (46 MB → 15.8 MB).
+
+## Repair (2026-12-10, after the viewer-critic's WATCH.json)
+The critic lost interest at 22 s, and two rule 4 breaches were open. Where this section disagrees with the sections above, this section wins. Those sections describe the earlier reel.
+
+### Breaches (rule 4: "unknown is not permission")
+* **Rights check, now recorded in `02-warren-buffett-1/source-ledger.json`.** Each source was checked against two records: the movingimagearchive.com source page ("Provenance and rights") and the archive.org metadata API (`licenseurl`). The reel now uses only items whose own holding collection dedicates them to the public domain:
+  * **Rex 1941 amateur film:** Prelinger Home Movies, `Paradeof1941`.
+  * ***Wonderful World (Part II)*:** Prelinger, `wonderful_world_2`.
+  * ***Time For Coffee*:** Prelinger, `TimeForCoffe`. This is the new coin plate.
+  * This is recorded evidence, not a legal opinion. The producer still has to sign off before release.
+* ***The Money Story* (2000) is removed.** Both records say "US Bureau of the Mint, PD". However, a 2000 agency video can contain contracted material, so it is replaced. The new coin plate is *Time For Coffee* (Prelinger, colour): a tray of coins tipped into tins by hand, 183.612–191.901 s, cut on the same onsets. It is graded brighter and warmer (gain 1.22, warm 0.13).
+* ***Afghanistan* (1973) is removed.** NARA marks it CC0, but its original producer is not stated, and it shows identifiable cameleers. At 178.898 and 181.696 s it is replaced by the *Wonderful World* caravan, left unfilled as plain shadow. The same camels come back filled with the parade at 193 s, so the replacement also gives a rhyme.
+* ***Golden Gate City*** (Prelinger, PD) is cleared, but it is cut for picture reasons: it was the overexposed B&W coin plate.
+* **Crowds and likeness:** only the Rex crowds and riders appear, in wide and mid shots. Nobody is singled out or satirised. There is still no text, quote, document or likeness, and the master is untouched (`harness.write_reel`; the reel ends on its last sample).
+
+### Root cause of "loses me at 22 s"
+The tithe holes lived in **screen space** and never healed. By 17–40 s about 30 cream rectangles sat in fixed positions over every cut, and the tokens flew 0.33 s off-frame. Nothing on screen connected a hole to debt. The mechanism is now rebuilt (`apply_tithe`, `ledger_geom`, `_slots`):
+* **Holes are pinned to the image.** Each hole is mapped through its shot's push transform (`hole_rect`), rides the image, and leaves with the shot. At most 8 are visible; in practice 1–4 per shot.
+* **Each token flies, unbroken and on screen, to a paper camel and sticks there.** The flight is linear over 0.45 s, under one beat, and the token shrinks into its slot. The camel sits bottom-right from the first tithe (162.725 s). Its shape is matted from the real *Wonderful World* camel at 25.0 s. It begins as blank cream paper and is assembled from the parade's own pixels, legs first. It grows from 190 to 420 px wide with each landing, in a linear 0.33 s step, and sways on the half bar. The debt accumulates in the camel, not on the screen.
+* At 193.004 s the hard cut to the real camel silhouettes, filled with the parade, pays off the paper camel. The falling screen-space "ticker tape" is gone, because there are no screen-space patches left to drop.
+
+### Other fixes from the critic's list
+* **Macroblocking at 0–6 s:** each source now goes through `deblock=strong` and `hqdn3d` *before* the 2× lanczos upscale. The grade's unsharp is cut from 0.55 to 0.28 and grain from 5 to 4. The output is a single CRF 23 encode; the old second CRF 27 pass is dropped.
+* **Dark blue Canal St wide (162.725 s):** replaced by Rex `cffe70f3` (bright orange riders). The 191.901 s return uses `91ebc064` (teal float over the crowd), and the muddy crowd at 173.035 s is now `4e207544` (red jackets).
+* **Black ground band in the camel shots:** the camel shots are now framed top-anchored. The close camels use zoom 1.18, which puts the frame's bottom at the source horizon. The caravan uses zoom 2.4 with y-anchor 0.18. Where a sliver of ground remains in the filled caravan, it is filled with the parade.
+* **Ending (209.212 s to the cut):**
+  * **Layout.** The needle now fills the frame's height: a cream deckled paper strip with its rounded head at the top and its point off the bottom. A parade-filled paper camel, 700 px and up, is **physically half through the eye**. Its head and neck are on the left of the shaft and its rear on the right. Its torso shows only through the eye, and it inches forward.
+  * **Steps.** On each measured onset (209.212, 209.676, 211.255, 212.126, 212.973) the eye widens (64→~380 px), the needle widens, and the camel grows ("increasing the size of the camel, making the needle and wider—"). Each step is linear over 0.33 s.
+  * **Ground.** The background is the real dusk sky sampled from *Wonderful World*, with the Rex crowd low in frame. It replaces the flat oxblood.
+  * **Cut.** The reel hard-cuts on the master's last sample, mid-widening.
+
+### Check
+* **Strip.** I re-rendered and rebuilt the strip (`reel-strip.jpg`, 2 fps) and read it.
+  * The parade plays clean with 1–4 pinned holes, and the paper camel visibly fills with parade patches.
+  * The coins are warm and readable, and the camel shots have no black band.
+  * The ending reads as needle-plus-camel-half-through at every step.
+* **Remaining weak points:**
+  * The sources are still 320×240, so the picture is soft home-movie film.
+  * The hump of the paper camel is never fully covered (31 tokens).
+  * The dusk sky in the caravan shots is large and plain for about 2 s at a time.
+  * No second critic pass has been run yet.
