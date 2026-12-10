@@ -115,6 +115,13 @@ PICK = {
     'lava':     ('lava', 0.5, 2.0, 'lava fountain'),
     'lavan':    ('lavan', 0.0, 4.0, 'night lava flow'),
     'forge':    ('forge', 0.3, 2.6, 'forge fire'),
+    # --- repair pass: money shots not yet seen, for the climax (HD where possible)
+    'manor':    ('751dfdfc', 0.5, 3.0, 'tree avenue leading to a manor house (1925 HD scan)'),
+    'limo':     ('e2feb513', 1.0, 3.0, 'chauffeured motorcar on an estate drive (1935 HD scan)'),
+    'yacht':    ('325aa49a', 0.5, 2.5, 'a motor yacht slams through the swell'),
+    'armour':   ('b2077a9a', 0.0, 2.5, 'a SECURITY armoured truck rolls out of the Fed garage'),
+    'chand':    ('e60ea75b', 0.0, 1.5, 'crystal chandelier glitters in the dark'),
+    'jewels':   ('45cc7bca', 0.5, 2.5, "rings and brooches glitter on velvet pedestals (Borsheims category)"),
 }
 
 
@@ -213,8 +220,8 @@ def CST(name, **kw):
     return ('cast', name, kw)
 
 
-def TXT(*lines, ink=True):
-    return ('text', lines, ink)
+def TXT(*lines, st='serif', size=None):
+    return ('text', lines, st, size)
 
 
 PL = ('plate', {})
@@ -358,17 +365,20 @@ def grade(f, mode):
     if mode == 'neg':
         l2 = 1 - scurve(lum)
         return np.stack([l2 * 0.97, l2, l2 * 1.03], 2)
-    if mode == 'gild':      # money: monochrome, but its highlights glow like embers / molten gold
+    if mode == 'gild':      # money: monochrome, but its highlights glow like embers / molten gold (never clipped white)
         l2 = scurve(lum)
         mono = np.stack([l2 * 0.96, l2 * 0.99, l2 * 1.03], 2)
-        hi = np.clip((l2 - 0.62) / 0.36, 0, 1) ** 1.6
-        gold = blackbody(0.40 + 0.55 * hi) * (0.6 + 0.7 * l2[..., None])
-        return mono * (1 - 0.75 * hi[..., None]) + gold * 0.8 * hi[..., None]
-    if mode == 'hot':       # colour fire footage: keep it, push it
-        g = np.clip(f * 1.2, 0, 1)
-        return g
-    if mode == 'hotbw':     # b/w fire / molten metal: luminance -> incandescence
-        return blackbody(np.clip((lum - 0.10) / 0.8, 0, 1) ** 1.1) * 1.2
+        hi = np.clip((l2 - 0.58) / 0.40, 0, 1) ** 1.5
+        gold = blackbody(0.34 + 0.40 * hi) * (0.62 + 0.45 * l2[..., None])
+        return mono * (1 - 0.8 * hi[..., None]) + gold * 0.95 * hi[..., None]
+    if mode == 'hot':       # colour fire footage: keep it, soft shoulder instead of a hard clip
+        g = (1 - np.exp(-2.4 * f)) / (1 - math.exp(-2.4))
+        return g * 0.97
+    if mode == 'hotbw':     # b/w fire / molten metal: luminance -> incandescence (smooth, unbanded)
+        l = cv2.GaussianBlur(lum, (0, 0), 1.2)
+        x = np.clip((l - 0.08) / 0.85, 0, 1)
+        x = (1 - np.exp(-2.0 * x)) / (1 - math.exp(-2.0))
+        return blackbody(x * 0.92) * 0.95 + (l[..., None] * 0.12)
     return f
 
 
@@ -449,31 +459,96 @@ def plate_img(t, ht, zoom=1.0, cx=0.5, cy=0.5):
 
 # ============================================================== text prints (lyric of record only)
 FONT = '/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf'
+FONTS = {
+    'serif':  ('/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf', 150, 40),
+    'type':   ('/usr/share/fonts/truetype/freefont/FreeMonoBold.ttf', 92, 22),
+    'huge':   ('/usr/share/fonts/opentype/inter/InterDisplay-Black.otf', 255, -10),
+    'italic': ('/usr/share/fonts/truetype/freefont/FreeSerifBoldItalic.ttf', 118, 18),
+    'stencil': ('/usr/share/fonts/opentype/inter/Inter-Black.otf', 168, 30),
+    'plaque': ('/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf', 30, 6),
+    'ember':  ('/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf', 96, 16),
+}
+PAPERS = {'serif': (0.80, 0.985, 0.95), 'type': (0.74, 0.96, 0.86), 'huge': (0.86, 0.99, 0.97),
+          'italic': (0.78, 0.97, 0.90), 'stencil': (0.62, 0.99, 1.0)}
 _TXT = {}
 
 
-def text_img(lines, ink=True):
-    """a printed card: black serif capitals on off-white paper (the ink burns first)."""
-    key = (tuple(lines), ink)
+def text_mask(lines, st='serif', size=None, w=W, h=H, pos=(0.5, 0.5), lead=None):
+    """the letters as a float mask (cached)"""
+    key = ('m', tuple(lines), st, size, w, h, pos, lead)
     if key not in _TXT:
-        im = Image.new('L', (W, H), 0)
+        fp, sz, ld = FONTS[st]
+        sz = size or sz; ld = ld if lead is None else lead
+        im = Image.new('L', (w, h), 0)
         d = ImageDraw.Draw(im)
-        size = 150 if len(lines) <= 2 else 110
-        f = ImageFont.truetype(FONT, size)
+        f = ImageFont.truetype(fp, sz)
         hs = [d.textbbox((0, 0), l, font=f) for l in lines]
-        tot = sum(b[3] - b[1] for b in hs) + 40 * (len(lines) - 1)
-        y = (H - tot) // 2
-        for l, b in zip(lines, hs):
-            w = b[2] - b[0]
-            d.text(((W - w) // 2 - b[0], y - b[1]), l, font=f, fill=255)
-            y += b[3] - b[1] + 40
-        a = np.asarray(im, np.float32) / 255
-        a = cv2.GaussianBlur(a, (0, 0), 0.8)
-        paper = 0.80 + 0.09 * cv2.resize(fbm(55, 5, 8), (W, H))
-        ink_c = 0.07
-        img = paper * (1 - a) + ink_c * a
-        _TXT[key] = np.stack([img * 1.0, img * 0.985, img * 0.95], 2).astype(np.float32)
+        tot = sum(bb[3] - bb[1] for bb in hs) + ld * (len(lines) - 1)
+        y = int(h * pos[1] - tot / 2)
+        for l, bb in zip(lines, hs):
+            tw = bb[2] - bb[0]
+            d.text((int(w * pos[0] - tw / 2) - bb[0], y - bb[1]), l, font=f, fill=255)
+            y += bb[3] - bb[1] + ld
+        _TXT[key] = cv2.GaussianBlur(np.asarray(im, np.float32) / 255, (0, 0), 0.7)
     return _TXT[key]
+
+
+def text_img(lines, st='serif', size=None):
+    """a printed card: black capitals on paper (the ink burns first).  st varies the type per repetition."""
+    key = (tuple(lines), st, size)
+    if key not in _TXT:
+        a = text_mask(lines, st, size)
+        pv, gk, bk = PAPERS.get(st, PAPERS['serif'])
+        paper = pv + 0.09 * cv2.resize(fbm(55 + len(st), 5, 8), (W, H))
+        if st == 'type':      # typed on a yellowed index card: faint ruled lines, a little ink spread
+            paper = paper - 0.05 * (np.abs(((GY + 18) % 64) - 32) < 1.2)
+            a = np.clip(cv2.GaussianBlur(a, (0, 0), 1.1) * 1.25, 0, 1)
+        if st == 'stencil':   # newsprint grey
+            paper = paper + 0.03 * (np.random.default_rng(3).random((H, W)) - 0.5)
+        img = paper * (1 - a) + 0.06 * a
+        _TXT[key] = np.stack([img, img * gk, img * bk], 2).astype(np.float32)
+    return _TXT[key]
+
+
+def brand_apply(img, br, t):
+    """the lyric scorched INTO a print, letter by letter, left to right (a branding iron)"""
+    m = text_mask(br['lines'], br.get('st', 'stencil'), br.get('size'), pos=br.get('pos', (0.5, 0.5)))
+    u = (t - br['t0']) / br.get('dur', 0.6)
+    if u <= 0:
+        return img
+    if not hasattr(brand_apply, 'cols'):
+        brand_apply.cols = np.linspace(0, 1, W, dtype=np.float32)[None, :]
+    xs = np.nonzero(m.max(0) > 0.1)[0]
+    x0, x1 = (xs[0] / W, xs[-1] / W) if len(xs) else (0, 1)
+    xn = (brand_apply.cols - x0) / max(1e-3, x1 - x0)
+    front = 1.15 * min(1.0, u)
+    rev = np.clip((front - xn) / 0.04, 0, 1)
+    fresh = np.exp(-np.clip(front - xn, 0, None) / 0.10) * rev            # just-branded letters glow
+    mm = m * rev
+    halo = cv2.GaussianBlur(m, (0, 0), 6) * rev
+    out = img * (1 - 0.35 * halo[..., None]) + np.array([0.30, 0.15, 0.05], np.float32) * (0.35 * halo * (1 - m))[..., None]
+    out = out * (1 - mm[..., None]) + 0.03 * mm[..., None]
+    glow = m * fresh + 0.25 * cv2.GaussianBlur(m * fresh, (0, 0), 3)
+    edge = np.clip(cv2.GaussianBlur(m, (0, 0), 1.6) - m * 0.7, 0, 1) * rev * (0.45 + 0.55 * math.exp(-max(0.0, u - 1) * 1.5))
+    return out + blackbody(np.clip(0.55 + 0.4 * glow, 0, 1)) * (glow * 1.4 + edge * 0.9)[..., None]
+
+
+def ember_text(img, ly, t):
+    """lyric-of-record typography in the fire: letters smoulder in, glow, and burn away at t1"""
+    m = text_mask(ly['lines'], ly.get('st', 'ember'), ly.get('size'), pos=ly.get('pos', (0.5, 0.82)))
+    a_in = ease((t - ly['t0']) / 0.25)
+    a_out = 1 - ease((t - (ly['t1'] - 0.3)) / 0.3)
+    k = a_in * a_out
+    if k <= 0:
+        return img
+    n = HF(77, 1)
+    flick = 0.85 + 0.15 * math.sin(t * 23) + 0.2 * (n - 0.5)
+    dark = cv2.GaussianBlur(m, (0, 0), 9)
+    out = img * (1 - 0.55 * k * dark[..., None])
+    core = m * k
+    out = out * (1 - core[..., None]) + core[..., None] * blackbody(np.clip(0.62 + 0.25 * n, 0, 1))[...] * flick[..., None]
+    glow = cv2.GaussianBlur(m, (0, 0), 4) * k
+    return out + blackbody(np.full((H, W), 0.5, np.float32)) * (glow * 0.6)[..., None]
 
 
 # ============================================================== the cast (drawn; imported live from cast/cast.py)
@@ -497,6 +572,58 @@ def draw(parts, style, box, t, margin=0.0, bg=None, anchor=(0.5, 0.5), opts=None
     C.render(cv, parts, style, C.fit(box, W, H, margin, anchor), t=t, opts=opts, pal=pal)
     C.finish(cv, style)
     return cv.array()
+
+
+def cast_rgba(parts, style, box, t, w=W, h=H, margin=0.0, anchor=(0.5, 0.5)):
+    """a cast element on its own: (premultiplied rgb, alpha) for compositing over anything"""
+    cv = C.Canvas(w, h, bg=np.zeros((h, w, 3), np.float32))
+    C.render(cv, parts, style, C.fit(box, w, h, margin, anchor), t=t)
+    return np.clip(cv.rgb, 0, None), np.clip(cv.alpha, 0, 1)
+
+
+def sinister(f, lens=None, roll=0.0, top=0.25, k=1.0, glint=0.0, warm=1.0):
+    """the director's note: hard underlight from the coil below, the top of the head in black, the opaque
+    lenses the only light up there.  f: float rgb [0,1] of the drawn bust; lens: mask of the lenses."""
+    lum = f @ np.array([0.299, 0.587, 0.114], np.float32)
+    lum = np.clip((lum - 0.04) / 0.9, 0, 1) ** 1.15
+    lift = np.clip((VY[..., 0] - top) / (1 - top), 0, 1) ** 1.9 * 1.45
+    key = lum * (0.035 + lift * k)
+    out = np.stack([key, key, key], 2) * (1 + warm * np.array([0.55, 0.10, -0.30], np.float32) * VY ** 1.2)
+    # the rim: a thin hot edge where the coil light grazes the jaw and the cheek
+    edge = np.clip(lum - cv2.GaussianBlur(lum, (0, 0), 3), 0, 1) * np.clip(VY[..., 0] * 1.6 - 0.4, 0, 1)
+    out = out + blackbody(np.full((H, W), 0.45, np.float32)) * (edge * 1.6)[..., None]
+    if lens is not None:
+        em = f * lens[..., None]
+        grn = np.clip((em[..., 1] - em[..., 0] - 0.08) * 6, 0, 1)[..., None]     # the green ticker -> ember numbers
+        em = em * (1 - grn) + blackbody(np.clip(em.max(2) * 1.05, 0, 1)) * 1.1 * grn
+        hot = (em.max(2) > 0.55).astype(np.float32) * lens
+        out = out * (1 - lens[..., None]) + em * 1.15 * lens[..., None]
+        out = out + cv2.GaussianBlur(em, (0, 0), 9) * 0.6
+        if glint > 0:   # a white streak sliding across the glass
+            out = out + glint * cv2.GaussianBlur(hot, (0, 0), 14)[..., None] * 1.6 + glint * lens[..., None] * 0.8
+    if roll:
+        M = cv2.getRotationMatrix2D((W / 2, H / 2), roll, 1.0 + abs(roll) * 0.012)
+        out = cv2.warpAffine(out.astype(np.float32), M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    return out
+
+
+def oracle_sinister(t, expr, box, lens_kind=None, roll=0.0, glint=0.0, flare=0.0, k=1.0, **over):
+    """the bust, from below, underlit; lens_kind forces opaque lenses ('ticker' | 'gold' | 'white')"""
+    kw = dict(over)
+    if lens_kind: kw['lens'] = lens_kind
+    kw.setdefault('low', 1.0)
+    if flare: kw['flare'] = flare
+    im = draw(C.oracle(t, expr, **kw), 'cutout', box, t, bg=np.zeros((H, W, 3), np.float32))
+    kw2 = dict(kw); kw2['lens'] = None; kw2.pop('flare', None); kw2['eyes'] = 'closed'
+    im2 = draw(C.oracle(t, expr, **kw2), 'cutout', box, t, bg=np.zeros((H, W, 3), np.float32))
+    f = im.astype(np.float32) / 255; f2 = im2.astype(np.float32) / 255
+    d = np.abs(f - f2).max(2)
+    lens = (d > 0.10).astype(np.float32) * (VY[..., 0] < 0.75)
+    lens = cv2.GaussianBlur(cv2.morphologyEx(lens, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)), (0, 0), 1.2)
+    out = sinister(f, lens, roll=roll, glint=glint, k=k)
+    bg = ember_bg(t, 0.55) * np.clip(VY * 1.4 - 0.35, 0, 1)        # the coil's glow, low in the frame
+    a = np.clip(cv2.GaussianBlur((f.max(2) > 0.03).astype(np.float32), (0, 0), 1.0), 0, 1)[..., None]
+    return out * a + bg * (1 - a)
 
 
 def ember_bg(t, k=1.0):
@@ -626,6 +753,20 @@ def castgrade_local(rgb, under):
 _UPS = {}
 
 
+_LV = {}
+
+
+def levels(key):
+    """per-clip exposure: 1st / 99.5th luminance percentile over sampled frames (lifts the near-black prints)"""
+    if key not in _LV:
+        cl = clip(key)
+        smp = np.asarray(cl[::max(1, len(cl) // 8)], np.float32).mean(3) / 255
+        lo, hi = np.percentile(smp, 1.0), np.percentile(smp, 99.5)
+        hi = max(hi, lo + 0.45)
+        _LV[key] = (float(lo), float(hi))
+    return _LV[key]
+
+
 def arc_frame(key, cin, sp, g, t_in, seed=0):
     cl = clip(key)
     n = len(cl)
@@ -633,9 +774,17 @@ def arc_frame(key, cin, sp, g, t_in, seed=0):
     if fi >= n:   # ping-pong rather than freeze
         p = fi % max(1, 2 * n - 2); fi = p if p < n else 2 * n - 2 - p
     fr = cl[max(0, fi)].astype(np.float32) / 255
+    small = fr.shape[1] < 900
+    if small:      # soften the 320x240 macroblocks before the upscale; texture comes back as grain, not as blocks
+        fr = cv2.GaussianBlur(fr, (0, 0), 0.75)
     f = cv2.resize(fr, (W, H), interpolation=cv2.INTER_CUBIC)
-    if fr.shape[1] < 900:
-        f = sharpen(f, 0.5, 1.6)
+    if g in ('mono', 'gild'):
+        lo, hi = levels(key)
+        f = (f - lo) / (hi - lo)
+    if small:
+        f = sharpen(f, 0.35, 2.2)
+        gr = cv2.resize(GRAIN[(fi + 3 * seed) % 8], (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
+        f = f + gr * 0.045 * (0.35 + np.clip(f.mean(2, keepdims=True), 0, 1))
     return grade(np.clip(f, 0, 1), g)
 
 
@@ -647,7 +796,7 @@ def src_frame(src, t_in, d, t, seed=0):
     if kind == 'cast':
         return cast_frame(src[1], src[2], t_in, d, t)
     if kind == 'text':
-        return text_img(src[1], src[2]).copy()
+        return text_img(src[1], src[2], src[3]).copy()
     if kind == 'plate':
         o = src[1]
         if o.get('dive'):     # dive into the coil: it whitens as we fall in
