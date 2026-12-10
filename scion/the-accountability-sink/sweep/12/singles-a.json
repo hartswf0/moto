@@ -1,0 +1,232 @@
+[
+ {
+  "id": "ALL:075",
+  "title": "Babies — Milestones Without a Universal Ladder",
+  "family": "Observational and collective documentaries",
+  "says": "Attempt units of one practical problem across two environments; keep pauses and abandonment, internal duration, no ranking or invented simultaneity. Bland if: milestone scoreboard / triumphant montage.",
+  "mechanism_on_song": "The 'child' is refused (private minors). The shared problem becomes reaching what is behind a door: session A = the singer's question attempts, segmented from ASR onsets (pause = onset gap >1.5 s; the 12.8 s and 21.8 s pauses get screen width), over the empty Berlin door; session B = the 1932 press pack's own attempts, segmented from its measured motion energy on its own 0-12 s clock. No reply is ever cut in.",
+  "measured_inputs": [
+   "asr.json word onsets",
+   "fd98e48d frame-difference motion (4 fps)",
+   "door loop src time from t"
+  ],
+  "t": 107.9,
+  "strength": 2,
+  "why": "The pause-as-content logic fits the song's long instrumental gaps and the unanswered question; but it is a timeline diagram in a still, and the observational warmth of the lineage is lost without children."
+ },
+ {
+  "id": "OUL:system-instruction-compiler",
+  "title": "System-instruction compiler",
+  "family": "Compiler",
+  "says": "Trace one input through a system to its consequence: actor, in/out state, success condition, classify each step; find the bottleneck where generation outruns review.",
+  "mechanism_on_song": "Compiles the defining line as the representative input: singer -> door -> press -> institution -> addressee, each step classified (the addressee step is 'unavailable', success NONE). Bottleneck panel counts questions proposed in cues.json by t (6) against answer lines (0): queue depth only grows; x100 load gives queue 600, served 0. The accountability sink rendered as a queue with no reader.",
+  "measured_inputs": [
+   "cues.json lines (question count by t)",
+   "lyric at t"
+  ],
+  "t": 107.9,
+  "strength": 2,
+  "why": "The lineage's own vocabulary (service rate, queue depth, reader) is the song's thesis almost verbatim; as an image it is a table, so it is strongest as an on-screen structure in an ensemble, not alone."
+ },
+ {
+  "id": "PAE:030",
+  "title": "SAM 2 — Prompted Mask Proposal Swarm",
+  "family": "Algorithms & Techniques",
+  "says": "Prompted segmentation proposals at scale, human-inspectable masks, and refusal to infer invisible parts without evidence.",
+  "mechanism_on_song": "Prompt points on the empty Berlin door produce region-grow mask proposals (SAM2 stand-in, declared) with object IDs and confidence proxy; the fourth prompt is the sung word WHO'S, placed in the doorway: its proposal is background void, so it is rejected with a visible correction stroke and NO figure mask is drawn.",
+  "measured_inputs": [
+   "door frame at loop src time",
+   "prompt word onset 104.44 (ASR)",
+   "region areas/compactness measured"
+  ],
+  "t": 107.9,
+  "strength": 3,
+  "why": "The lineage's refusal clause ('no silently invented hands or feet') is identical to this film's Rule 2; segmentation becomes the occlusion regime's honest inverse - the machine is asked who and returns nothing."
+ },
+ {
+  "id": "PAE:018",
+  "title": "Cartoon Saloon — Painterly Puppet Discipline",
+  "family": "Studios & Software",
+  "says": "Authored drawing identity kept through a reusable rig: layered drawings, painted textures, turn sheets, line weight never mechanically changed.",
+  "mechanism_on_song": "A flat-painted questioner puppet (no likeness: hat, notebook) in a patterned interior of spiral roundels; the revolving door is a knot-ornament rotating per beat; turn sheet shows three poses with a locked 3 px stroke; mouth opening = measured rms.",
+  "measured_inputs": [
+   "rms",
+   "beat_index/phase"
+  ],
+  "t": 107.9,
+  "strength": 1,
+  "why": "Rig discipline translates only as style; nothing in the song needs a painterly puppet, and the only figure allowed is a generic reporter. Could be any film's character sheet with a different label: borderline nominal."
+ },
+ {
+  "id": "IOW:S028",
+  "title": "The Legible City",
+  "family": "world",
+  "says": "Text built as navigable architecture; reading speed becomes a bodily input; text must stay legible at declared distances; forbidden geometry is not crossed.",
+  "mechanism_on_song": "Each sung word from 92.4 s becomes a building at its ASR onset x 3 m/s, height = its sung duration; the camera trails the voice by a declared 5 s reading lead; every facade carries a measured glyph-size legibility test (ok/x); the door at the route's end is forbidden geometry ('no route'). At t_def WHO'S stands in front of and hides RESPONSIBLE.",
+  "measured_inputs": [
+   "asr.json onsets and durations",
+   "words/s over last 6 s",
+   "t"
+  ],
+  "t": 107.9,
+  "strength": 3,
+  "why": "Strongest native fit: the questions literally become a street you cannot drive through to the door; the occlusion of RESPONSIBLE by WHO'S is emergent from the measured timing, not drawn."
+ },
+ {
+  "id": "IOW:S029",
+  "title": "Very Nervous System",
+  "family": "physical",
+  "says": "Motion-to-sound mapping instrument with causal timing and bounded levels; never infer intention from movement.",
+  "mechanism_on_song": "Senses the 1932 press pack's motion in 6x4 zones (frame difference at 1/12 s) and maps each column to a band of the master's spectrum at t; brightness = motion x band energy. The instrument's audio output is MUTED because the song may not be altered: sensing without sounding.",
+  "measured_inputs": [
+   "fd98e48d frame diff",
+   "master FFT band energy at t"
+  ],
+  "t": 107.9,
+  "strength": 1,
+  "why": "Honest inversion but weak: the lineage's core is the felt loop between body and sound, which the unaltered-song rule cuts. Useful only as a DRIVE source in an ensemble (motion -> another lineage's parameter)."
+ },
+ {
+  "id": "PAE:053",
+  "title": "Atlanta Moving Image — Civic Footage Performer",
+  "family": "Archives & Provenance",
+  "says": "Civic archive footage gets an animated afterlife that never falsifies the recorded event; timecode, place, people, rights stay coupled; a paper figure plays at the edge.",
+  "mechanism_on_song": "Stemmen verkiezingen (1922) street fragment is inset unmodified on a paper ground with collection id, source timecode, title-derived event tag and a marked place hypothesis; a paper reporter holding 'WHO'S RESPONSIBLE?' stands outside the frame edge; an md5 of the archive region before/after compositing proves the pixels are untouched.",
+  "measured_inputs": [
+   "35e162d4 frame at (t-31.3) mod clip",
+   "md5 of archive region"
+  ],
+  "t": 107.9,
+  "strength": 2,
+  "why": "Good ethics match (no one in the 1922 crowd is made to answer); the edge-only interaction is the lineage's exact hard proof. The image is quiet; the question addresses history rather than the door."
+ },
+ {
+  "id": "IOW:S062",
+  "title": "Physical House of Dust",
+  "family": "physical",
+  "says": "A poetic score (House of Dust quatrain) translated into a habitat proposal where every design choice traces to a clause or a declared invention; no construction without checks.",
+  "mechanism_on_song": "Generates a Knowles-form quatrain from this song's own lexicon, clause chosen by measured beat index: A HOUSE OF PROFIT / BEHIND A REVOLVING DOOR / USING THE LIGHT OF A QUESTION / INHABITED BY NOBODY ACCOUNTABLE. The plan tags walls, entry, light to C1-C3 with cue times; C4's occupied area is drawn UNFILLED; one clause is flagged as invention; 'no construction' stamp.",
+  "measured_inputs": [
+   "beat_index (seed)",
+   "cue onsets for each clause"
+  ],
+  "t": 107.9,
+  "strength": 3,
+  "why": "The quatrain form is exactly the song's structure of questions about who lives in the machine; the unrealised fourth clause is the occlusion regime in architectural terms. Text-led but structurally native."
+ },
+ {
+  "id": "PAE:015",
+  "title": "Omid Poursaeed — Learned Layered Puppet",
+  "family": "Research Pioneers",
+  "says": "Infer a layered character from few drawings, with visibility layers and uncertainty; low-confidence parts are flagged for correction, never hidden.",
+  "mechanism_on_song": "The only actor permitted is the 1927 revolving door: six sparse example frames (with a crude measured edge-angle hypothesis each) produce a 4-wing layered turning puppet posed by beat; back wings carry low confidence and are flagged; the 'occupant' visibility layer is present in 0 of 6 examples and is therefore not learned or generated.",
+  "measured_inputs": [
+   "6 frames of 182ffbfe (edge column)",
+   "beat_index/phase"
+  ],
+  "t": 107.9,
+  "strength": 2,
+  "why": "The rule 'occupant appears in 0/6 examples -> not generated' is a strong, lineage-specific statement of Rule 2; the puppet itself is crude and the angle estimates are weak."
+ },
+ {
+  "id": "PAE:036",
+  "title": "Bounded Biharmonic Weights — Auto-Rig Swarm",
+  "family": "Algorithms & Techniques",
+  "says": "Automatic smooth, bounded, local skinning weights on irregular silhouettes; no remote influence leaks; deterministic deformation.",
+  "mechanism_on_song": "The defining line's words form a Scher slab-wall silhouette (slab width = sung duration); handles at each slab; harmonic weights (BBW proxy, declared) are solved inside the wall; heat map of WHO'S shows locality (adjacent leak 0.24, remote 0.04); each handle is lifted by its sung duration x rms and the wall is skinned.",
+  "measured_inputs": [
+   "ASR durations 104.44-108.08",
+   "rms"
+  ],
+  "t": 107.9,
+  "strength": 2,
+  "why": "Weight locality reads as responsibility that does not propagate beyond the neighbouring word; mechanism is real (solved weights), image is a diagram plus a stepped wall rather than a performed rig."
+ },
+ {
+  "id": "IOW:S095",
+  "title": "The Castle of Crossed Destinies",
+  "family": "cinema",
+  "says": "Shared visual tokens laid out in a grid; stories arise from traversal direction and adjacency; generated readings are not authorial.",
+  "mechanism_on_song": "Nine archival cards (door, pack, bulbs, flash, street, lenses, feet, back room, house) in a fixed 3x3 layout; THE DOOR is the shared centre of every traversal; row, column and diagonal readings change its meaning (turning point / waiting / exit); the active traversal = beat index mod 3; readings marked generated.",
+  "measured_inputs": [
+   "beat_index",
+   "plates 2,4,8 + local shots"
+  ],
+  "t": 107.9,
+  "strength": 2,
+  "why": "The centre card as the place every story must pass through is a good image of the sink; the readings are my prose, so the strength rests on the layout rule rather than on the pictures."
+ },
+ {
+  "id": "IOW:S057",
+  "title": "Mother of All Demos",
+  "family": "engineering",
+  "says": "Live collaborative knowledge-state with attributable, recoverable edits across sites; disclose simulated network conditions.",
+  "mechanism_on_song": "An NLS-style outline of the song's questions numbered 1, 1a, 1b..., a journal of every word sung since 104.44 as an attributed insert with timestamp, a cursor bug on the word being sung (ASR), a 'site B' video window of the 1932 pack with its link marked simulated, and line 1z: addressee session never connected, 0 edits.",
+  "measured_inputs": [
+   "asr.json",
+   "cues.json",
+   "fd98e48d frame"
+  ],
+  "t": 107.9,
+  "strength": 2,
+  "why": "Attribution is the lineage's whole point and the song is about the absence of it; '0 edits by addressee' is a clean, non-defamatory statement of that. Visually it is a period UI pastiche."
+ },
+ {
+  "id": "IOW:S065",
+  "title": "Cent (mille milliards de) poèmes: Une recréation raisonnée",
+  "family": "world",
+  "says": "Second-order selection over a combinatorial poem: reasoned constraint vs matched random choice; keep rejected poems; no superiority from selection.",
+  "mechanism_on_song": "Two strip-book poems from the same 10 cue lines: REASONED (predicate: question or 'responsib-') vs MATCHED RANDOM (seed = beat index); predicate satisfaction counted (3/4 vs 1/4); rejected lines kept on screen; caption refuses to claim the reasoned poem is better.",
+  "measured_inputs": [
+   "cues.json lines",
+   "beat_index"
+  ],
+  "t": 107.9,
+  "strength": 2,
+  "why": "Shows that the insistent questioning is partly a selection effect - a self-critical move the film can use; a text panel, weak as picture."
+ },
+ {
+  "id": "IOW:S136",
+  "title": "Quake demo format",
+  "family": "engineering",
+  "says": "Decode version-specific demo streams into events with byte offsets; alternate viewpoints; no invented authoritative server state.",
+  "mechanism_on_song": "Parses the real master .ogg: finds the Ogg page whose granule position covers t (byte 0x117E5F), hex-dumps it, and 'decodes' the moment as messages (tick = beat, svc_print = lyric, ent1 voice rms); ent2 'addressee' has no update in the stream and is not drawn in the alternate top-down view.",
+  "measured_inputs": [
+   ".masters/12.ogg bytes (page header, granule)",
+   "beat_index",
+   "rms",
+   "lyric/ASR word"
+  ],
+  "t": 107.9,
+  "strength": 2,
+  "why": "The recording as a perspective-specific record of the voice only, never the world it asked, is a sharp reading; real byte offsets make it checkable. Visually technical."
+ },
+ {
+  "id": "IOW:S044",
+  "title": "Design 3-2. Data 4, 4, 5, 5, 5",
+  "family": "archive",
+  "says": "Computation as a score for hand painting: coded marks vs manual marks traced; distinct printout and painting identities.",
+  "mechanism_on_song": "Data = ASR word durations quantised to 5 classes; row 0 is the last 12 sung words, rows 1-7 continue by a Markov chain measured from the whole song (seed = beat); printout beside a gouache grid; one manual decision is traced: the last code-5 (longest-sung) cell is left unpainted and boxed in red.",
+  "measured_inputs": [
+   "ASR durations (whole song)",
+   "beat_index"
+  ],
+  "t": 107.9,
+  "strength": 2,
+  "why": "The song's own rhythm becomes a Kawano grid; the traced manual void is a small, honest translation of the empty slot. Looks like generic generative art without its labels."
+ },
+ {
+  "id": "IOW:S073",
+  "title": "Video2Game",
+  "family": "world",
+  "says": "Recorded video reconstructed into space plus an executable interaction layer; view fidelity and physics validity tested separately; no mechanics inferred from appearance.",
+  "mechanism_on_song": "Berlin door shot gets hand-placed colliders; view fidelity measured as held-out-frame residual (8.5/255); physics marked UNVERIFIED so the door is static; interaction = one thrown question per beat since 104.44, each trajectory stopping at the door plane.",
+  "measured_inputs": [
+   "182ffbfe frames t and t+0.25 s",
+   "beat_index since 104.44"
+  ],
+  "t": 107.9,
+  "strength": 2,
+  "why": "Questions as projectiles that the reconstructed door absorbs is clear and song-specific; colliders are hand-placed, so the reconstruction half is thin."
+ }
+]
