@@ -25,7 +25,7 @@ import common as C
 import look_a
 
 NAME = 'C  The Pinhole Window'
-M = 5.0                      # minification, inverted: each pinhole sees the whole play
+M = 4.2                      # minification, inverted: each pinhole sees the whole play
 A_FAR, A_PUP, A_NEAR = 0.10, 0.30, 0.55
 C0 = np.array([480.0, 230.0])
 STAGE_SCALE = 1.0

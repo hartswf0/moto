@@ -23,6 +23,7 @@ C_DAMP, K_SPRING, GAIN = 2.2, 1.0, 3.2
 BOUND, STEP_S, NPOS = 0.72, 0.30, 25
 SUB = 10
 NOISE = 0.5
+KICK0, KICK1 = 1.5, 5.0
 DWELL_S = 0.40
 
 
@@ -38,7 +39,7 @@ def disturbances():
     out = []
     for n, l in enumerate(LINES):
         f0, f1 = int(l["t0"] * FPS), max(int(l["t0"] * FPS) + 1, int(l["t1"] * FPS))
-        mag = 1.5 + 5.0 * float(rn[f0:f1].mean())
+        mag = KICK0 + KICK1 * float(rn[f0:f1].mean())
         if is_question(l["text"]):
             mask = np.ones(4)
             mag *= 1.3
