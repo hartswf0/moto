@@ -554,7 +554,7 @@ def load_archive():
     return np.frombuffer(r, np.uint8).reshape(-1, 240, 320).astype(np.float32) / 255.0
 LAMP = np.array([-4.6, 3.1, -3.4])
 class LookC:
-    NAME = 'C  Colloquy of Mirrors'; GRAFT = 'IOW:S013 Colloquy of Mobiles (Pask)'; REFUSE = 1.0; EPS = 0.04
+    NAME = 'C  Colloquy of Mirrors'; GRAFT = 'IOW:S013 Colloquy of Mobiles (Pask)'; REFUSE = 1.6; EPS = 0.08
     PRIM = 'law of reflection, mirror normal per clerk; wall exposure (H&D) is the routing input'
     cols = dict(wall=(150, 154, 148), floor=(92, 94, 90), desk=(96, 98, 94), suit=(52, 56, 58), head=(170, 166, 158))
     def __init__(self):

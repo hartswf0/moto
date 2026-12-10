@@ -40,8 +40,8 @@ def skyline():
     rng = np.random.default_rng(7)
     x = 0
     while x < G.W * 2:
-        wdt = int(rng.integers(50, 130)); h = int(rng.integers(260, 640))
-        base = 2 * 470
+        wdt = int(rng.integers(30, 70)); h = int(rng.integers(60, 200))
+        base = 2 * 445
         if rng.random() < 0.45:   # silo
             d.rectangle([x, base - h, x + wdt * 0.6, base], fill=255)
             d.ellipse([x, base - h - wdt * 0.3, x + wdt * 0.6, base - h + wdt * 0.3], fill=255)
@@ -56,15 +56,11 @@ def skyline():
 def nearplane():
     """near plane: Reiniger's gate and grass, just behind the glass."""
     im = Image.new('L', (G.W * 2, G.H * 2), 0); d = ImageDraw.Draw(im)
-    for x in range(380, 1560, 70):
+    for x in range(380, 1560, 140):
         d.rectangle([x, 2 * 372, x + 6, 2 * 470], fill=255)
         d.polygon([(x - 2, 2 * 372), (x + 4, 2 * 360), (x + 10, 2 * 372)], fill=255)
     d.rectangle([380, 2 * 386, 1560, 2 * 390], fill=255)
-    rng = np.random.default_rng(9)
-    for x in range(0, G.W * 2, 6):
-        h = int(rng.integers(10, 40))
-        d.polygon([(x, 2 * 470), (x + 3 + rng.integers(-6, 6), 2 * 470 - h), (x + 6, 2 * 470)], fill=255)
-    d.rectangle([0, 2 * 468, G.W * 2, G.H * 2], fill=255)
+    d.rectangle([0, 2 * 452, G.W * 2, G.H * 2], fill=255)      # the stage floor, a contact plane
     return np.asarray(im.resize((G.W, G.H), Image.BOX), np.float32) / 255.0
 
 
@@ -108,7 +104,7 @@ def render(t, puppets=True, info=None, v=(0.0, 0.0)):
     fx, fy = coords(A_FAR); px, py = coords(A_PUP); nx, ny = coords(A_NEAR)
     B = np.asarray(Image.fromarray(T.backlight(t)).resize((G.W, G.H), Image.BILINEAR))
     sky = _sample(B, fx, fy)
-    tr = (1 - 0.92 * _sample(skyline(), fx, fy)) * (1 - _sample(pm, px, py)) * (1 - 0.97 * _sample(nearplane(), nx, ny))
+    tr = (1 - 0.85 * _sample(skyline(), fx, fy)) * (1 - _sample(pm, px, py)) * (1 - 0.9 * _sample(nearplane(), nx, ny))
     seen = _sample(pm, px, py) * w.inside
     g2, L, it_, touch = C.couple(g, seen)
     # each piece is a lens: brightest at its pinhole axis, falling off to its lead

@@ -23,6 +23,7 @@ C_DAMP, K_SPRING, GAIN = 2.2, 1.0, 3.2
 BOUND, STEP_S, NPOS = 0.72, 0.30, 25
 SUB = 10
 NOISE = 0.5
+DWELL_S = 0.40
 
 
 def table(seed=1954):
@@ -60,6 +61,7 @@ def simulate(policy="auto", seed=1954, start_pos=(0, 0, 0, 0), operator_frames=(
     opset = set(int(f) for f in operator_frames)
     dt = 1.0 / (FPS * SUB)
     next_ok = np.zeros(4)          # time at which unit i's relay may step again
+    since = np.zeros(4)            # last time unit i was inside its bound
     X = np.zeros((NFR + 1, 4)); V = np.zeros((NFR + 1, 4)); P = np.zeros((NFR + 1, 4), int)
     A_hist = np.zeros((NFR + 1, 4, 4)); OUT = np.zeros((NFR + 1, 4), bool)
     steps = []; kicks = []
@@ -75,7 +77,9 @@ def simulate(policy="auto", seed=1954, start_pos=(0, 0, 0, 0), operator_frames=(
         out = np.abs(x) > BOUND
         if policy == "auto":
             for i in range(4):
-                if out[i] and t >= next_ok[i]:
+                if not out[i]:
+                    since[i] = t
+                if out[i] and t - since[i] >= DWELL_S and t >= next_ok[i]:
                     pos[i] = (pos[i] + 1) % NPOS; next_ok[i] = t + STEP_S
                     steps.append(dict(frame=f, t=round(t, 3), unit=i, pos=int(pos[i]), by="relay"))
         elif policy == "operator" and f in opset and out.any():
