@@ -242,7 +242,7 @@ def T_sink(i, W=1920, H=1080):
 def T_coins(i, W=1920, H=1080):
     t = i / FPS
     offer = C.smoothstep(0.8, 1.8, t); drop = C.smoothstep(1.6, 3.4, t)
-    return frame(C.widows_coins(t, offer=offer, drop=drop), "line", W, H, (60, 420, 1010, 1100), t=t, margin=0.0)
+    return frame(C.widows_coins(t, offer=offer, drop=drop, floor=True), "line", W, H, (60, 420, 1010, 1100), t=t, margin=0.0)
 
 def T_house(i, W=1920, H=1080):
     t = i / FPS

@@ -1788,7 +1788,7 @@ def coin(cx, cy, r=46.0, spin=0.0, tilt=0.42, seed=0, name="coin"):
         parts.append(S(f"{name}_dots", T(ellipse(0, 0, r * 0.78, r * 0.78), cx, cy, sx=sx, sy=tilt), "coin_dark", r * 0.03, tags={"detail", "flat", "closed"}, alpha=0.5))
     return parts
 
-def widows_coins(t=0.0, offer=0.0, drop=0.0):
+def widows_coins(t=0.0, offer=0.0, drop=0.0, floor=None):
     """THE WIDOW'S TWO COINS in an old cupped palm.  offer 0..1 tips the hand forward;
     drop 0..1 sends both coins tumbling out (spinning) toward the bottom-left."""
     parts = []
@@ -1843,7 +1843,7 @@ def widows_coins(t=0.0, offer=0.0, drop=0.0):
             spin = (8.5 + 2 * i) + 0.2 * i + v * 14 * math.exp(-2 * v)
             tilt = lerp(1.0, 0.32, min(1.0, v * 1.6))
         parts += coin(x, y, 50, spin=spin, tilt=tilt, seed=i, name=f"coin{i}")
-    if drop > 0:
+    if (drop > 0) if floor is None else floor:
         parts.insert(0, F("floor", np.array([(100, 1010), (1010, 1010), (1010, 1100), (100, 1100)]), "step", tags={"flat"}))
     return parts
 
