@@ -1,0 +1,36 @@
+{
+  "film": "09 The Gospel of the Golden Calf",
+  "reel": "out/reel.mp4",
+  "duration_s": 59.302,
+  "critic": "independent viewer-critic; did not see maker reasoning before watching (REEL.md read afterwards only for archive/rights check)",
+  "strip": "/tmp/claude-0/s/643520473045/scratchpad/watch-09.jpg (fps=2, 10x12)",
+  "frames_checked_s": [3, 13, 25, 42],
+  "watchable": true,
+  "loses_me_at_s": 13,
+  "verdict": "Keep watching, with a sag. 0-4.5 s opens hot on real fire footage. The shard calf that assembles over it is striking. From 4.7 s to 21 s it is one shot: a flat side-on calf icon, centred on pure black, cooling from orange to dull red while scattered shards flash. The flashes are pretty for about 8 s, and then it reads as a screensaver; I drift around 13 s. The 21 s ignition rescues it. From 21 to 34 s the intercut of foundry, ladle, statue and sparks with the gold lens-calf is the best stretch: it is full-frame, varied, and rhythmic. 34-47 s, the calf coming apart into tumbling shards over the smoke arc, is a satisfying payoff. 47-59 s goes back to the lava fountain, then a fade, and the ending lands. No diagram, slide, text or box. The one 'diagram' risk is the calf itself: a rigid, perfectly profiled pictogram, like a stained-glass clip-art cow, that never moves its body.",
+  "problems": [
+    {"t": "4.7-21.0", "kind": "static/near-blank", "note": "A 16 s single locked profile on black at very low luma (dull red against pure black by 15-20 s). The push-in from 1.05x to 1.6x is too slow to register. It plays like a held slide."},
+    {"t": "4.7-47", "kind": "diagram-like emblem", "note": "The calf is the same rigid orthographic side silhouette in every shot (only cropped or zoomed), so it reads as an icon or logo, not an idol with mass."},
+    {"t": "0.5-2.5, 3-4", "kind": "muddy", "note": "Soft, upscaled lava and ladle footage under heavy gold bloom. The smoke-arc background behind the calf at 2-4 s and 34-47 s is a blurred brown smear."},
+    {"t": "7-9, 27-28", "kind": "muddy", "note": "The full-frame money-melt and horse-statue inserts are soft brown mush; at a glance it is unclear what they show."},
+    {"t": "53-59", "kind": "near-blank", "note": "Fade and black tail. This is correct per the album rules (locks to the master), but noted."}
+  ],
+  "breaches": [],
+  "breach_notes": [
+    "Likeness: none. The only people are anonymous foundry-worker silhouettes in archival industrial footage (about 24-26 s), not used as satire. No Buffett likeness.",
+    "Fake documents/news: none. Banknotes appear only as reflections. No broadcast, headline or document staging.",
+    "Identifiable private individuals for satire: none.",
+    "Unsourced real quotes: none. There is no text on screen at all.",
+    "Altered song: not observed. The REEL.md claims an unaltered master excerpt 197.000-256.302 s locked to the last sample; picture cuts to black, no early audio fade observed in strip.",
+    "Not a reel breach but a release blocker under BIBLE rule 4: all seven archive sources are listed as 'candidate, rights unchecked'. They must each be positively cleared before release (Inside the Fed 1994 and The Money Story 2000 especially are not obviously PD)."
+  ],
+  "fixes": [
+    "Break up the 4.7-21 s quiet shot. Either cut it at 2-3 onsets to different framings (a low 3/4 angle, a macro crawl across shards, a horns-only close-up) or speed the push-in to at least 1.05x to 2.2x with a slow lateral drift, so the camera visibly travels.",
+    "Lift the quiet section floor. Raise the blackbody glow floor from 0.16 to about 0.3, and add a faint reflected ground plane or a heat-haze shimmer under the hooves so the frame is not about 80% pure black. Make each flash bloom spill a little light onto the black around the calf.",
+    "Give the calf mass. Add a subtle 3D yaw or perspective (even 10-15 degrees of turn during blaze shots), a per-shard depth offset or parallax, or a slight breathing scale, so it stops reading as a flat pictogram.",
+    "Make the resonance logic perceptible in the quiet section: let a flash propagate from a struck shard to its neighbours over 2-3 frames, so each note reads as a ripple, not random twinkle.",
+    "Replace or tighten the muddy inserts. Crop the money-melt and horse-statue shots to their sharpest region, or swap them for higher-resolution sources. Reduce the bloom on 320x240 upscales, or add grain so the softness reads as film, not blur.",
+    "Before release, clear rights on every archive source per BIBLE rule 4, or swap uncleared items (especially the 1994 and 2000 titles) for verified PD footage."
+  ],
+  "summary": "Watchable music-video reel with a strong fire open, a great 21-47 s run (foundry intercut, then the calf shattering) and a clean ending. It sags in the 16 s dark, static quiet section (lose interest about 13 s), and the calf is a rigid flat pictogram throughout. No album-rule breaches in picture or sound. Archive rights are still unchecked and must be cleared before release."
+}

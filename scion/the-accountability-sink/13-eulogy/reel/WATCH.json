@@ -1,0 +1,37 @@
+{
+  "film": "13-eulogy",
+  "reel": "13-eulogy/reel/out/reel.mp4",
+  "duration_s": 52.54,
+  "watchable": true,
+  "loses_me_at_s": 26,
+  "verdict": "Keep watching, marginally. It is a real picture throughout: archival relay from a 1948 worker in a dark doorway to fog, bird on a wire, tank, rafters, swallows, coffee pot, foggy field and morning tree. Nothing is a diagram, slide, panel or blank, and nothing is boxed in. The night-to-dawn colour arc reads clearly and suits the closing film. Interest sags in the tank-to-rafters stretch (about 20-31 s): soft, near-static shots of about 6 s each, with only grain and a push. The swallows at about 31 s win me back. The soft upscaled sources and the blob-matte handovers are the main craft weaknesses. The blob mattes read as mould or cut-out paper, worst on the swallows-to-coffee handover (about 36-38 s) and the rafters (about 25 s).",
+  "observations": [
+    "0-2 s: B&W rail yard with steam. Strong, cool opener.",
+    "2-8 s: worker from behind carrying a crate toward the doorway. The best image; anonymous, no face.",
+    "8-13 s: pink fog dawn. Calm, a little long.",
+    "13-19 s: bird on a wire. Lovely silhouette but almost motionless.",
+    "19-31 s: loading tank, then barn rafters. Soft, low-motion and muddy-warm. This is where attention drops.",
+    "31-37 s: swallows. The liveliest block, but very blurry and smeared.",
+    "37-43 s: coffee pot with a 'Coffee' canister (diegetic text, fine). Warm and tactile.",
+    "43-52.5 s: foggy field, then the overexposing morning tree. A quiet end, with a cut on the last sample and no early fade.",
+    "Handover mattes: hard-edged irregular blobs that look like stains or torn paper, not like light."
+  ],
+  "breaches": [],
+  "breach_check": {
+    "likeness_of_real_person": "None. No Buffett, no synthesised person; the only human is an anonymous 1948 worker seen from behind, plus hands only in the coffee film.",
+    "fake_documents_or_news": "None. No broadcast, obituary or document styling.",
+    "identifiable_private_individual_for_satire": "None. The worker is unidentifiable (back view) and is not used satirically.",
+    "unsourced_real_quotes": "None. No on-screen quotation text. The only text is the diegetic 'Coffee' canister.",
+    "altered_song": "None found. REEL.md states the excerpt 55.008-107.555 s is stream-copied; video 52.542 s vs audio 52.522 s.",
+    "note_not_a_breach_but_release_blocker": "BIBLE rule 4: rights for all nine archive clips are marked 'unchecked' in REEL.md. 'Unknown is not permission.' Each needs a rights check before release."
+  },
+  "fixes": [
+    "Shorten the tank and rafters tenures (about 19-31 s). Either merge them into one roughly 6 s reign, or give each a single clear motion event (light flare across the rafters, steam from the tank) so that no 5 s block sits at a grey delta of about 2.",
+    "Soften the colonisation matte edge: feather it 8-15 px and bias it toward luminance, so the next holder arrives as light bleeding in rather than as cut-out blobs. This matters most on swallows-to-coffee and tank-to-rafters.",
+    "Consider holding the worker until he actually crosses into the doorway (extend the source a little past 14.9 s if it exists). Then the 'deserves to rest' beat lands on an empty doorway before the fog takes over.",
+    "Lightly denoise or sharpen the 320-426 px sources (or use a better transfer if the archive has one). The bird, swallows and tree are visibly mushy at 720p.",
+    "Vary one tenure length. For example, let the swallows run 1.5 refrains and the bird run 0.5, so the even roughly 5.9 s metronome doesn't become predictable by the fourth handover.",
+    "Before release, clear the rights on all nine archive items (rule 4)."
+  ],
+  "summary": "A watchable, genuinely pictorial dawn relay with no rule breaches. Attention dips at about 20-31 s (tank and rafters), and the blob-matte transitions look like mould. Tighten the middle, feather the mattes, and clear the archive rights."
+}

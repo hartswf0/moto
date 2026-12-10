@@ -1,0 +1,41 @@
+{
+  "film": "12 Warren Buffett",
+  "reel": "12-warren-buffett/reel/out/reel.mp4",
+  "duration_s": 58.805,
+  "critic": "independent viewer-critic (did not read maker reasoning before judging; REEL.md consulted only for shot provenance after viewing)",
+  "evidence": ["/tmp/claude-0/s/643520473045/scratchpad/watch-12.jpg (fps=2 strip)", "full frames at 3, 20, 26, 33, 35, 50, 57 s"],
+  "watchable": true,
+  "loses_me_at_s": 27,
+  "regain_at_s": 46,
+  "timeline": {
+    "0-17": "Strong. Money stacker, riffling bills, counting machine, cut hard on onsets; the MONEY slam lands. Kinetic, tactile, good grain.",
+    "17-24": "Dial/bolt close-up held ~4 s, then returns. Handsome but slack; first dip.",
+    "24-45": "The Report door loop. Five passes of the same dark, soft, upscaled 1927 revolving door with only 1.00-1.45 zoom steps. At viewer distance the passes read as the same shot repeated, and the plate is muddy (crushed blacks, no edge detail). Press-pack and view-camera reverse angles rescue it briefly, but this is where attention drifts (~27 s).",
+    "46-54": "Best section. Scher slab wall builds word by word bottom-up over the door, flying words, 2-frame flash inserts. Legible, rhythmic, a real image.",
+    "54-58.8": "Closure whiteout then the wall pushed edge to edge in grey-on-cream: low contrast, near-static, reads as a text slide for the last ~4 s before black."
+  },
+  "problems": {
+    "diagram_or_slide": "Last ~4 s (54.5-58.8) is a flat grey type wall with almost no motion: a slide.",
+    "static": "Dial shot 17-24 s held too long; door passes nearly identical.",
+    "blank": "None; cuts to black only at the last sample.",
+    "muddy": "Door plate (24-45 s) dark and soft; detail lost at 1280x720.",
+    "boxed_in": "No letterbox/pillarbox. Wall slabs are boxed by design (Scher); acceptable."
+  },
+  "breaches": [],
+  "rule_notes": [
+    "Rule 2 (likeness): pass. The doorway is empty in every pass checked; no figure is presented as Buffett; no synthesized footage, voice, broadcast or document.",
+    "Rule 3 (quotations): pass. Wall text is the song's own lyric (questions of record), not set in quotation marks or attributed as Buffett's words; no Buffett quotes on screen.",
+    "Rule 5 (text on screen): wall is the designed Identity-after-Scher exception. MONEY / PEOPLE / PROFIT slams are lyric nouns in the same apparatus; acceptable but they stretch the exception into the pre-wall half.",
+    "Rule 6 (one clock), minor risk: the dial at 17-24 s has numerals and hands and reads to a viewer as a clock showing an arbitrary time. Either it is a vault-bolt dial (then fine) or it must read 03:14 + master time.",
+    "Archival people: 1932 press pack and Photography 1946 men are identifiable but shown only as press/apparatus, not satirized or presented as the subject. Rights still rest on per-item PD checks per ARCHIVE-LEDGER (not verified here).",
+    "Rule 1 (master unaltered): REEL.md states AAC copied byte for byte; not independently verified by checksum."
+  ],
+  "fixes": [
+    "Door loop 24-45 s: lift the plate (curves/local contrast, keep grain) so the door's glass and handles read; vary each pass by more than zoom (different flash timing per pass so each pass has a different shadow/exposure, or alternate frame offset/direction of revolution) so Report divergence is visible, not just inferred.",
+    "Cut the door section from 5 passes to 3-4 and give the time to reverse-angle press shots, or begin the wall's first slab earlier (e.g. 'WHERE' already at ~41 s is good; seed a ghost slab from pass 3).",
+    "Trim the dial hold at 17-21 s to under 2 s, or confirm it is not a clock; if it is a clock, set its hands to 03:14 + master time per rule 6.",
+    "Final 54.5-58.8 s: keep it alive. Raise contrast back to black ink on paper, keep flashes firing on the last beats (the 110.968 exposure should be a visible white pop), add a slow continued push or slab tremor so the wall is not a still slide before black.",
+    "Optionally hold MONEY/PEOPLE/PROFIT to the minimum frames needed; they are effective but compete with the wall as the film's only text idea."
+  ],
+  "summary": "Watchable and mostly strong: a punchy money montage and an excellent Scher type wall bracketing a sag in the middle, where five near-identical dark, muddy passes of the empty door lose attention around 27 s until the wall starts at ~46 s. The last ~4 s go grey and static, reading like a slide. No rule breaches found: no likeness, no fake documents, no attributed quotes; one rule-6 clock ambiguity on the dial shot to resolve."
+}

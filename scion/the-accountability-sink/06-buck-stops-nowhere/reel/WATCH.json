@@ -1,0 +1,34 @@
+{
+  "film": "06 The Buck Stops Nowhere",
+  "file": "out/reel.mp4",
+  "duration_s": 55.08,
+  "critic": "independent viewer-critic (did not read maker reasoning before the strip; REEL.md read afterwards only for the rights check)",
+  "method": "ffmpeg fps=2 tile 10x12 strip; full frames at 14, 27, 40, 50 s; per-second mean luma (signalstats YAVG)",
+  "watchable": true,
+  "keep_watching": "Yes, through the middle. 0-6 s is a dim, slow open. 7-31 s is the best stretch: the white press flash at ~7 s, coffin, the 'Make it quick' stamp hits (13-15 s), the typing keys, the cash conveyor, falling money, and the NOWHERE stamps piling up across cuts (21-31 s). It plays as a real music video with cuts on onsets, not as a diagram.",
+  "loses_me_at_s": 37,
+  "why": "From ~36 s to the end, mean luma drops from 75-118 to 43-58 and stays there. The reversed coffin shots (36-44 s) are near-black, slow and muddy, with faint pinkish ink ghosts. They read as an underexposed rerun of shots already seen, not as a deliberate reversal. The reverse leg revisits only a few shots, so the palindrome is not legible to a viewer. The ending (Bookbinders woman, then the hall pulling back) is still murky.",
+  "frame_checks": {
+    "diagram": "none; the CG desk ring is gone, all live footage",
+    "static_slide": "none; the 0.33 s freeze is intentional and too short to register as a slide",
+    "blank": "~7 s is a blown-out white flash frame (intended hinge); the last ~1 s goes to black on the master's end (correct)",
+    "muddy": "0-6 s (luma 41-51) and 36-54 s (luma 43-58). Upscaled 320x240 sources are soft throughout.",
+    "boxed_in": "no letterbox or pillarbox; full-frame 16:9. The stamp pile at 27-31 s covers most of the frame, which is effective but close to clutter."
+  },
+  "breaches": [
+    "Possible rule 2 / private-individual concern: at ~46-52 s a clearly identifiable woman from Bookbinders (1961), a private individual, is shown in close-up with red NOWHERE stamps across and beside her face, inside a satire. REEL.md says the workers are shown 'sympathetically', but the frame itself reads as the stamp branding her. Needs a rights and identity check, or a reframe.",
+    "Sensitive borrowing: the Het crematorium Westerveld (1925) coffin is a real funeral record, and it is stamped NOWHERE repeatedly (27-31 s). The person in it is not identified, but this is real mortuary footage used for a satirical eulogy; flag it for producer judgment (REEL.md itself rejected other funeral footage as too grave).",
+    "Rule 4 (archival rights): every clip is marked 'rights unchecked' in REEL.md, including What Makes Us Tick (1952), Inside the Fed (1994) and Money Connection (1997), which are less likely to be public domain. 'Unknown is not permission', so this blocks release until cleared.",
+    "Minor rule 5 note: a newspaper masthead ('THE NEW ERA') is legible at ~14 s. It is genuine diegetic archival print, not a fabricated document, so it is not a breach. No fabricated news, no Buffett likeness, no quoted statements, and the audio is reported as stream-copied (unaltered master), so rules 1 and 3 appear satisfied."
+  ],
+  "fixes": [
+    "Lift the outro: grade the reversed coffin and office shots (36-54 s) up to about 70-80 mean luma, or swap one of the two coffin reversals for a brighter reversed shot (stamps, typing keys, falling money in reverse, which reads instantly as reversal). Keep the quiet by slowing it down, not by underexposing it.",
+    "Make the palindrome legible: in reverse, use the most recognisable forward shots (falling money flying back up, the dollar sliding back, the bar cart rolling back) so a viewer sees that 'it runs backwards' within 2 s.",
+    "Hook earlier: open on a brighter moving shot, or bring the lamp hot spot up so 'the buck' reads as an object in the first 2 s. Consider moving the first visible stamp or the flash earlier.",
+    "Bookbinders close-up (~46-52 s): reframe to her hands and the paper only (Bresson-style, as the pilot does), or keep the face but stop any NOWHERE impression from touching her. Best is to cut to hands.",
+    "Westerveld coffin: have the producer confirm that using it is acceptable; otherwise substitute a staged or emblematic crate, or a non-funeral crate (for example the bar cart), for the stamped beats.",
+    "Clear rights for every clip in ARCHIVE-LEDGER.md before release; replace the 1990s Fed and Money Connection clips and the 1952 animation if PD status cannot be established.",
+    "Optionally thin the stamp pile at 29-31 s to 3-4 impressions so the coffin stays readable under them."
+  ],
+  "summary": "A watchable, well-cut archival music video. 7-31 s is strong: the flash hinge, the stamp hits on onsets and the NOWHERE pile-up. It loses me at ~37 s, where the reversed outro turns dark and muddy (luma ~45-55) and the palindrome does not read. There is no diagram, slide or boxing, and there are no fabricated documents, likenesses or quotes. Open issues: an identifiable private woman is stamped NOWHERE near her face (~46-52 s), real 1925 funeral footage is used for satire, and all clip rights are unchecked."
+}
