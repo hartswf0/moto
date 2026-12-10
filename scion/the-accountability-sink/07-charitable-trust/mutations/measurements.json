@@ -1,10 +1,10 @@
 {
  "moments": [
   17.206,
-  58.746,
+  30.48,
   60.697
  ],
- "G_half_concealed_at": 58.48433333333334,
+ "G_ignition_L_below_0p95_at": 56.19266666666667,
  "placements": [
   0.0,
   4.203,
@@ -66,40 +66,15 @@
   "orders_allowed": 5,
   "acyclic": true
  },
- "B_t58.746": {
-  "observed_pairs": 19,
-  "orders_allowed": 1,
+ "B_t30.48": {
+  "observed_pairs": 15,
+  "orders_allowed": 7,
   "acyclic": true
  },
  "B_t60.697": {
   "observed_pairs": 21,
   "orders_allowed": 1,
   "acyclic": true
- },
- "ash_conservation": {
-  "steps": 1536,
-  "all_equal_total": true,
-  "N": 134400,
-  "at_60_92": [
-   {
-    "t": 60.9167,
-    "unplaced_or_on_print": 0,
-    "air": 0,
-    "tray": 0,
-    "smoke_loss": 25973,
-    "coil": 108427,
-    "total": 134400
-   }
-  ],
-  "final": {
-   "t": 63.9583,
-   "unplaced_or_on_print": 0,
-   "air": 0,
-   "tray": 0,
-   "smoke_loss": 25973,
-   "coil": 108427,
-   "total": 134400
-  }
  },
  "H_asset_exists": false,
  "relation": [
