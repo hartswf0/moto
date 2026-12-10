@@ -32,8 +32,8 @@
     {
      "master_in": 142.6,
      "master_out": 144.103,
-     "clip_in_rel": 2.8,
-     "clip_out_rel": 4.0,
+     "clip_in_rel": 4.0,
+     "clip_out_rel": 2.8,
      "speed": -0.8,
      "grade": "office grey, selective red"
     }
@@ -67,8 +67,8 @@
     {
      "master_in": 141.49,
      "master_out": 142.6,
-     "clip_in_rel": 5.29,
-     "clip_out_rel": 6.4,
+     "clip_in_rel": 6.4,
+     "clip_out_rel": 5.29,
      "speed": -1.0,
      "grade": "office grey, selective red"
     }
@@ -102,8 +102,8 @@
     {
      "master_in": 140.481,
      "master_out": 141.49,
-     "clip_in_rel": 8.59,
-     "clip_out_rel": 9.4,
+     "clip_in_rel": 9.4,
+     "clip_out_rel": 8.59,
      "speed": -0.8,
      "grade": "office grey, selective red"
     },
@@ -113,7 +113,7 @@
      "clip_in_rel": 1.0,
      "clip_out_rel": 9.0,
      "speed": 1.0,
-     "grade": "inset in a drawn org-chart box (office grey)"
+     "grade": "office grey, inside an org-chart box"
     }
    ]
   },
@@ -156,7 +156,7 @@
      "clip_in_rel": 3.0,
      "clip_out_rel": 11.0,
      "speed": 1.0,
-     "grade": "inset in a drawn org-chart box (office grey)"
+     "grade": "office grey, inside an org-chart box"
     }
    ]
   },
@@ -404,7 +404,7 @@
      "clip_in_rel": 0.2,
      "clip_out_rel": 8.2,
      "speed": 1.0,
-     "grade": "inset in a drawn org-chart box (office grey)"
+     "grade": "office grey, inside an org-chart box"
     }
    ]
   },
@@ -482,8 +482,8 @@
     {
      "master_in": 30.2,
      "master_out": 32.206,
-     "clip_in_rel": 6.78,
-     "clip_out_rel": 12.0,
+     "clip_in_rel": 12.0,
+     "clip_out_rel": 6.78,
      "speed": -2.6,
      "grade": "office grey, selective red"
     }
@@ -571,8 +571,8 @@
     {
      "master_in": 100.87,
      "master_out": 101.982,
-     "clip_in_rel": 4.44,
-     "clip_out_rel": 6.0,
+     "clip_in_rel": 6.0,
+     "clip_out_rel": 4.44,
      "speed": -1.4,
      "grade": "stamp-red duotone (money)"
     },
@@ -587,8 +587,8 @@
     {
      "master_in": 134.49,
      "master_out": 136.139,
-     "clip_in_rel": 0.12,
-     "clip_out_rel": 1.6,
+     "clip_in_rel": 1.6,
+     "clip_out_rel": 0.12,
      "speed": -0.9,
      "grade": "stamp-red duotone (money)"
     }
@@ -625,7 +625,7 @@
      "clip_in_rel": 18.0,
      "clip_out_rel": 26.0,
      "speed": 1.0,
-     "grade": "inset in a drawn org-chart box (office grey)"
+     "grade": "office grey, inside an org-chart box"
     }
    ]
   },
@@ -691,9 +691,9 @@
     },
     {
      "master_in": 136.139,
-     "master_out": 138.24,
-     "clip_in_rel": 3.2,
-     "clip_out_rel": 5.3,
+     "master_out": 137.15,
+     "clip_in_rel": 5.3,
+     "clip_out_rel": 4.29,
      "speed": -1.0,
      "grade": "office grey, selective red"
     }
@@ -727,8 +727,8 @@
     {
      "master_in": 127.292,
      "master_out": 128.987,
-     "clip_in_rel": 5.31,
-     "clip_out_rel": 7.0,
+     "clip_in_rel": 7.0,
+     "clip_out_rel": 5.31,
      "speed": -1.0,
      "grade": "stamp-red duotone (money)"
     }
@@ -770,8 +770,8 @@
     {
      "master_in": 133.677,
      "master_out": 134.49,
-     "clip_in_rel": 3.19,
-     "clip_out_rel": 4.0,
+     "clip_in_rel": 4.0,
+     "clip_out_rel": 3.19,
      "speed": -1.0,
      "grade": "office grey, selective red"
     }
@@ -813,8 +813,8 @@
     {
      "master_in": 130.728,
      "master_out": 132.4,
-     "clip_in_rel": 2.53,
-     "clip_out_rel": 4.2,
+     "clip_in_rel": 4.2,
+     "clip_out_rel": 2.53,
      "speed": -1.0,
      "grade": "stamp-red duotone (money)"
     }
@@ -851,7 +851,7 @@
      "clip_in_rel": 5.0,
      "clip_out_rel": 13.0,
      "speed": 1.0,
-     "grade": "inset in a drawn org-chart box (office grey)"
+     "grade": "office grey, inside an org-chart box"
     }
    ]
   },
@@ -991,33 +991,6 @@
    ]
   },
   {
-   "id": "8287cff3-41a5-5891-902f-b13a2094eb19",
-   "id8": "8287cff3",
-   "title": "Communications Primer, A",
-   "year": null,
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/91b82445-e2ba-5fd3-9416-002b9ff3e9c4/v3-ffmpeg-openclip-1/clips/8287cff3-41a5-5891-902f-b13a2094eb19.mp4",
-   "page": "https://www.movingimagearchive.com/sources/communications-primer-a-91b82445",
-   "resolution": "320x240",
-   "library": true,
-   "archive_clip_start_s": 241.81,
-   "vetted_window_rel_s": [
-    1.88,
-    4.5
-   ],
-   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
-   "rights": "unverified - clear per use before release",
-   "uses": [
-    {
-     "master_in": 53.31,
-     "master_out": 54.637,
-     "clip_in_rel": 1.9,
-     "clip_out_rel": 3.09,
-     "speed": 0.9,
-     "grade": "stamp-red duotone (money)"
-    }
-   ]
-  },
-  {
    "id": "4937833a-ce22-5d6c-bb4e-8aa5bcc7439a",
    "id8": "4937833a",
    "title": "The Eagle Has Landed: The Flight of Apollo 11",
@@ -1102,7 +1075,7 @@
      "clip_in_rel": 2.0,
      "clip_out_rel": 10.0,
      "speed": 1.0,
-     "grade": "inset in a drawn org-chart box (office grey)"
+     "grade": "office grey, inside an org-chart box"
     }
    ]
   },
@@ -1361,34 +1334,7 @@
      "clip_in_rel": 1.0,
      "clip_out_rel": 9.0,
      "speed": 1.0,
-     "grade": "inset in a drawn org-chart box (office grey)"
-    }
-   ]
-  },
-  {
-   "id": "e9eae2e7-29db-54f6-9d11-0ffefe5bc0b2",
-   "id8": "e9eae2e7",
-   "title": "THE PHOTOGRAPHER",
-   "year": 1948,
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/the-photographer/clips/0000369002-0000378511.mp4",
-   "page": "https://www.movingimagearchive.com/sources/the-photographer",
-   "resolution": "640x480",
-   "library": true,
-   "archive_clip_start_s": 369.0,
-   "vetted_window_rel_s": [
-    0.0,
-    9.51
-   ],
-   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
-   "rights": "unverified - clear per use before release",
-   "uses": [
-    {
-     "master_in": 74.6,
-     "master_out": 75.95,
-     "clip_in_rel": 1.0,
-     "clip_out_rel": 2.35,
-     "speed": 1.0,
-     "grade": "office grey, selective red"
+     "grade": "office grey, inside an org-chart box"
     }
    ]
   },
@@ -1428,8 +1374,8 @@
     {
      "master_in": 128.987,
      "master_out": 130.728,
-     "clip_in_rel": 4.86,
-     "clip_out_rel": 6.6,
+     "clip_in_rel": 6.6,
+     "clip_out_rel": 4.86,
      "speed": -1.0,
      "grade": "office grey, selective red"
     }
@@ -1606,33 +1552,6 @@
    ]
   },
   {
-   "id": "96beebf8-e38c-5f1b-8c67-28e9be3d6790",
-   "id8": "96beebf8",
-   "title": "Drive-in Intermission 9",
-   "year": null,
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/b55b3a6a-5621-52b6-a229-793f34e3a4c4/v4-conditional-luna-1/clips/96beebf8-e38c-5f1b-8c67-28e9be3d6790.mp4",
-   "page": "https://www.movingimagearchive.com/sources/drive-in-intermission-9-b55b3a6a",
-   "resolution": "320x240",
-   "library": true,
-   "archive_clip_start_s": 166.9,
-   "vetted_window_rel_s": [
-    1.8,
-    6.01
-   ],
-   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
-   "rights": "unverified - clear per use before release",
-   "uses": [
-    {
-     "master_in": 86.29,
-     "master_out": 87.59,
-     "clip_in_rel": 2.0,
-     "clip_out_rel": 3.3,
-     "speed": 1.0,
-     "grade": "office grey, selective red"
-    }
-   ]
-  },
-  {
    "id": "b60d2e57-d7cc-51f9-acb4-9017e5a750ed",
    "id8": "b60d2e57",
    "title": "Drive-in Intermission 2",
@@ -1731,10 +1650,10 @@
    "rights": "unverified - clear per use before release",
    "uses": [
     {
-     "master_in": 94.72,
+     "master_in": 94.2,
      "master_out": 95.89,
-     "clip_in_rel": 1.4,
-     "clip_out_rel": 2.57,
+     "clip_in_rel": 1.5,
+     "clip_out_rel": 3.19,
      "speed": 1.0,
      "grade": "office grey, selective red"
     }
@@ -2036,6 +1955,14 @@
    "rights": "unverified - clear per use before release",
    "uses": [
     {
+     "master_in": 90.488,
+     "master_out": 91.371,
+     "clip_in_rel": 12.0,
+     "clip_out_rel": 12.88,
+     "speed": 1.0,
+     "grade": "office grey, selective red"
+    },
+    {
      "master_in": 116.7,
      "master_out": 117.563,
      "clip_in_rel": 10.0,
@@ -2100,8 +2027,8 @@
     {
      "master_in": 125.597,
      "master_out": 127.292,
-     "clip_in_rel": 0.97,
-     "clip_out_rel": 2.5,
+     "clip_in_rel": 2.5,
+     "clip_out_rel": 0.97,
      "speed": -0.9,
      "grade": "office grey, selective red"
     }
@@ -2130,9 +2057,149 @@
      "clip_in_rel": 1.0,
      "clip_out_rel": 9.0,
      "speed": 1.0,
-     "grade": "inset in a drawn org-chart box (office grey)"
+     "grade": "office grey, inside an org-chart box"
     }
    ]
+  },
+  {
+   "id": "165014b7-6718-5733-a420-67e23b858494",
+   "id8": "165014b7",
+   "title": "Telephone and Telegraph",
+   "year": 1946,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/telephone-and-telegraph/clips/0000080247-0000084551.mp4",
+   "page": "https://www.movingimagearchive.com/sources/telephone-and-telegraph",
+   "resolution": "640x480",
+   "library": true,
+   "archive_clip_start_s": 80.25,
+   "vetted_window_rel_s": [
+    0.0,
+    4.3
+   ],
+   "caricature_check": "clear: 1 fps over the whole library clip viewed on 2026-12-10 repair pass (a white clerk chalking a quotation board; a roadside BURGERS 23c / MALTS / FRIES sign with distant customers) -- no caricature",
+   "rights": "unverified - clear per use before release",
+   "uses": [
+    {
+     "master_in": 53.31,
+     "master_out": 54.637,
+     "clip_in_rel": 0.4,
+     "clip_out_rel": 1.73,
+     "speed": 1.0,
+     "grade": "stamp-red duotone (money)"
+    }
+   ]
+  },
+  {
+   "id": "b58f0372-1f19-5cf0-9821-efe8c2a74893",
+   "id8": "b58f0372",
+   "title": "Girls Beware",
+   "year": 1961,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/girls-beware/clips/0000382983-0000412779.mp4",
+   "page": "https://www.movingimagearchive.com/sources/girls-beware",
+   "resolution": "640x480",
+   "library": true,
+   "archive_clip_start_s": 382.98,
+   "vetted_window_rel_s": [
+    13.78,
+    17.88
+   ],
+   "caricature_check": "clear: 1 fps over the whole library clip viewed on 2026-12-10 repair pass (a white clerk chalking a quotation board; a roadside BURGERS 23c / MALTS / FRIES sign with distant customers) -- no caricature",
+   "rights": "unverified - clear per use before release",
+   "uses": [
+    {
+     "master_in": 86.29,
+     "master_out": 87.59,
+     "clip_in_rel": 13.9,
+     "clip_out_rel": 15.2,
+     "speed": 1.0,
+     "grade": "office grey, selective red"
+    }
+   ]
+  }
+ ],
+ "removed_in_repair": [
+  {
+   "id": "8287cff3-41a5-5891-902f-b13a2094eb19",
+   "id8": "8287cff3",
+   "title": "Communications Primer, A",
+   "year": null,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/91b82445-e2ba-5fd3-9416-002b9ff3e9c4/v3-ffmpeg-openclip-1/clips/8287cff3-41a5-5891-902f-b13a2094eb19.mp4",
+   "page": "https://www.movingimagearchive.com/sources/communications-primer-a-91b82445",
+   "resolution": "320x240",
+   "library": true,
+   "archive_clip_start_s": 241.81,
+   "vetted_window_rel_s": [
+    1.88,
+    4.5
+   ],
+   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
+   "rights": "unverified - clear per use before release",
+   "uses": [
+    {
+     "master_in": 53.31,
+     "master_out": 54.637,
+     "clip_in_rel": 1.9,
+     "clip_out_rel": 3.09,
+     "speed": 0.9,
+     "grade": "stamp-red duotone (money)"
+    }
+   ],
+   "removed_reason": "repair: soft 320x240 ticker close-up replaced by 165014b7 (640x480 quotation board)"
+  },
+  {
+   "id": "e9eae2e7-29db-54f6-9d11-0ffefe5bc0b2",
+   "id8": "e9eae2e7",
+   "title": "THE PHOTOGRAPHER",
+   "year": 1948,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/the-photographer/clips/0000369002-0000378511.mp4",
+   "page": "https://www.movingimagearchive.com/sources/the-photographer",
+   "resolution": "640x480",
+   "library": true,
+   "archive_clip_start_s": 369.0,
+   "vetted_window_rel_s": [
+    0.0,
+    9.51
+   ],
+   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "rights": "unverified - clear per use before release",
+   "uses": [
+    {
+     "master_in": 74.6,
+     "master_out": 75.95,
+     "clip_in_rel": 1.0,
+     "clip_out_rel": 2.35,
+     "speed": 1.0,
+     "grade": "office grey, selective red"
+    }
+   ],
+   "removed_reason": "repair: unreadable car-windshield shot cut; beat given to a second angle of the shadow over the workers"
+  },
+  {
+   "id": "96beebf8-e38c-5f1b-8c67-28e9be3d6790",
+   "id8": "96beebf8",
+   "title": "Drive-in Intermission 9",
+   "year": null,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/b55b3a6a-5621-52b6-a229-793f34e3a4c4/v4-conditional-luna-1/clips/96beebf8-e38c-5f1b-8c67-28e9be3d6790.mp4",
+   "page": "https://www.movingimagearchive.com/sources/drive-in-intermission-9-b55b3a6a",
+   "resolution": "320x240",
+   "library": true,
+   "archive_clip_start_s": 166.9,
+   "vetted_window_rel_s": [
+    1.8,
+    6.01
+   ],
+   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "rights": "unverified - clear per use before release",
+   "uses": [
+    {
+     "master_in": 86.29,
+     "master_out": 87.59,
+     "clip_in_rel": 2.0,
+     "clip_out_rel": 3.3,
+     "speed": 1.0,
+     "grade": "office grey, selective red"
+    }
+   ],
+   "removed_reason": "repair: burger sauce read as blood under the red grade; replaced by b58f0372 BURGERS 23c sign"
   }
  ]
 }

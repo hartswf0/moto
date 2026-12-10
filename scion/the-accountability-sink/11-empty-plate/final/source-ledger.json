@@ -1,6 +1,6 @@
 {
  "film": "11 The Oracle's Empty Plate",
- "clips": 86,
+ "clips": 85,
  "sources": [
   {
    "id": "8ffeee5d-a822-54b8-a738-16ad94a53982",
@@ -76,7 +76,15 @@
      "song_out": 101.738,
      "clip_in_s": 15.0,
      "clip_out_s": 15.41,
-     "shot": 98,
+     "shot": 100,
+     "kind": "clip"
+    },
+    {
+     "song_in": 111.363,
+     "song_out": 112.129,
+     "clip_in_s": 18.4,
+     "clip_out_s": 19.17,
+     "shot": 108,
      "kind": "clip"
     }
    ],
@@ -100,7 +108,7 @@
      "song_out": 6.885,
      "clip_in_s": 1.0,
      "clip_out_s": 1.94,
-     "shot": 4,
+     "shot": 5,
      "kind": "clip"
     }
    ],
@@ -124,7 +132,7 @@
      "song_out": 7.755,
      "clip_in_s": 2.0,
      "clip_out_s": 2.87,
-     "shot": 5,
+     "shot": 6,
      "kind": "clip"
     }
    ],
@@ -148,15 +156,15 @@
      "song_out": 8.684,
      "clip_in_s": 0.8,
      "clip_out_s": 1.73,
-     "shot": 6,
+     "shot": 7,
      "kind": "clip"
     },
     {
-     "song_in": 41.726,
+     "song_in": 40.937,
      "song_out": 42.493,
-     "clip_in_s": 2.6,
-     "clip_out_s": 3.37,
-     "shot": 32,
+     "clip_in_s": 2.0,
+     "clip_out_s": 3.56,
+     "shot": 34,
      "kind": "clip"
     }
    ],
@@ -177,10 +185,18 @@
    "uses": [
     {
      "song_in": 8.684,
-     "song_out": 10.82,
+     "song_out": 9.718,
      "clip_in_s": 0.8,
-     "clip_out_s": 2.94,
-     "shot": 7,
+     "clip_out_s": 1.83,
+     "shot": 8,
+     "kind": "clip"
+    },
+    {
+     "song_in": 9.718,
+     "song_out": 10.82,
+     "clip_in_s": 4.2,
+     "clip_out_s": 5.3,
+     "shot": 9,
      "kind": "clip"
     },
     {
@@ -188,7 +204,7 @@
      "song_out": 43.723,
      "clip_in_s": 2.0,
      "clip_out_s": 3.23,
-     "shot": 33,
+     "shot": 35,
      "kind": "relay"
     },
     {
@@ -196,7 +212,7 @@
      "song_out": 101.332,
      "clip_in_s": 3.5,
      "clip_out_s": 4.3,
-     "shot": 97,
+     "shot": 99,
      "kind": "clip"
     }
    ],
@@ -220,7 +236,7 @@
      "song_out": 11.157,
      "clip_in_s": 0.6,
      "clip_out_s": 0.94,
-     "shot": 8,
+     "shot": 10,
      "kind": "clip"
     }
    ],
@@ -244,7 +260,7 @@
      "song_out": 13.1,
      "clip_in_s": 0.0,
      "clip_out_s": 1.94,
-     "shot": 9,
+     "shot": 11,
      "kind": "clip"
     }
    ],
@@ -268,7 +284,7 @@
      "song_out": 14.954,
      "clip_in_s": 0.4,
      "clip_out_s": 2.25,
-     "shot": 10,
+     "shot": 12,
      "kind": "type"
     },
     {
@@ -276,7 +292,7 @@
      "song_out": 105.732,
      "clip_in_s": 2.5,
      "clip_out_s": 3.57,
-     "shot": 101,
+     "shot": 103,
      "kind": "type"
     }
    ],
@@ -300,7 +316,7 @@
      "song_out": 16.103,
      "clip_in_s": 25.0,
      "clip_out_s": 26.15,
-     "shot": 11,
+     "shot": 13,
      "kind": "clip"
     }
    ],
@@ -322,17 +338,17 @@
     {
      "song_in": 16.103,
      "song_out": 17.369,
-     "clip_in_s": 1.9,
-     "clip_out_s": 3.17,
-     "shot": 12,
+     "clip_in_s": 0.0,
+     "clip_out_s": 1.27,
+     "shot": 14,
      "kind": "clip"
     },
     {
      "song_in": 122.532,
      "song_out": 123.333,
-     "clip_in_s": 2.5,
-     "clip_out_s": 3.3,
-     "shot": 118,
+     "clip_in_s": 0.6,
+     "clip_out_s": 1.4,
+     "shot": 120,
      "kind": "clip"
     }
    ],
@@ -356,7 +372,7 @@
      "song_out": 18.553,
      "clip_in_s": 4.0,
      "clip_out_s": 5.18,
-     "shot": 13,
+     "shot": 15,
      "kind": "clip"
     }
    ],
@@ -380,7 +396,7 @@
      "song_out": 24.28,
      "clip_in_s": 0.3,
      "clip_out_s": 1.38,
-     "shot": 17,
+     "shot": 19,
      "kind": "clip"
     }
    ],
@@ -404,7 +420,7 @@
      "song_out": 25.24,
      "clip_in_s": 1.5,
      "clip_out_s": 2.46,
-     "shot": 18,
+     "shot": 20,
      "kind": "clip"
     }
    ],
@@ -428,7 +444,7 @@
      "song_out": 27.33,
      "clip_in_s": 6.0,
      "clip_out_s": 8.09,
-     "shot": 19,
+     "shot": 21,
      "kind": "clip"
     },
     {
@@ -436,7 +452,7 @@
      "song_out": 76.161,
      "clip_in_s": 8.0,
      "clip_out_s": 8.84,
-     "shot": 67,
+     "shot": 69,
      "kind": "clip"
     },
     {
@@ -444,7 +460,7 @@
      "song_out": 98.534,
      "clip_in_s": 12.0,
      "clip_out_s": 13.6,
-     "shot": 94,
+     "shot": 96,
      "kind": "relay"
     }
    ],
@@ -468,7 +484,7 @@
      "song_out": 28.166,
      "clip_in_s": 0.5,
      "clip_out_s": 1.34,
-     "shot": 20,
+     "shot": 22,
      "kind": "clip"
     }
    ],
@@ -492,7 +508,7 @@
      "song_out": 28.735,
      "clip_in_s": 1.0,
      "clip_out_s": 1.57,
-     "shot": 21,
+     "shot": 23,
      "kind": "clip"
     }
    ],
@@ -516,7 +532,7 @@
      "song_out": 29.524,
      "clip_in_s": 4.6,
      "clip_out_s": 5.39,
-     "shot": 22,
+     "shot": 24,
      "kind": "clip"
     }
    ],
@@ -540,15 +556,15 @@
      "song_out": 31.742,
      "clip_in_s": 10.0,
      "clip_out_s": 12.22,
-     "shot": 23,
+     "shot": 25,
      "kind": "relay"
     },
     {
-     "song_in": 36.885,
-     "song_out": 38.534,
+     "song_in": 38.534,
+     "song_out": 39.729,
      "clip_in_s": 12.0,
-     "clip_out_s": 13.65,
-     "shot": 29,
+     "clip_out_s": 13.2,
+     "shot": 32,
      "kind": "clip"
     },
     {
@@ -556,7 +572,7 @@
      "song_out": 126.932,
      "clip_in_s": 15.0,
      "clip_out_s": 16.2,
-     "shot": 121,
+     "shot": 123,
      "kind": "relay"
     }
    ],
@@ -580,7 +596,7 @@
      "song_out": 31.742,
      "clip_in_s": 12.6,
      "clip_out_s": 14.82,
-     "shot": 23,
+     "shot": 25,
      "kind": "relay"
     },
     {
@@ -588,7 +604,7 @@
      "song_out": 31.742,
      "clip_in_s": 12.6,
      "clip_out_s": 12.65,
-     "shot": 23,
+     "shot": 25,
      "kind": "relay"
     },
     {
@@ -596,7 +612,7 @@
      "song_out": 52.535,
      "clip_in_s": 6.6,
      "clip_out_s": 7.4,
-     "shot": 41,
+     "shot": 43,
      "kind": "clip"
     },
     {
@@ -604,7 +620,7 @@
      "song_out": 120.535,
      "clip_in_s": 12.4,
      "clip_out_s": 13.2,
-     "shot": 115,
+     "shot": 117,
      "kind": "clip"
     }
    ],
@@ -628,7 +644,7 @@
      "song_out": 32.938,
      "clip_in_s": 0.4,
      "clip_out_s": 1.6,
-     "shot": 24,
+     "shot": 26,
      "kind": "clip"
     }
    ],
@@ -652,7 +668,7 @@
      "song_out": 34.0,
      "clip_in_s": 0.6,
      "clip_out_s": 1.66,
-     "shot": 25,
+     "shot": 27,
      "kind": "clip"
     }
    ],
@@ -676,7 +692,7 @@
      "song_out": 35.143,
      "clip_in_s": 0.5,
      "clip_out_s": 1.64,
-     "shot": 26,
+     "shot": 28,
      "kind": "clip"
     }
    ],
@@ -700,7 +716,7 @@
      "song_out": 35.991,
      "clip_in_s": 0.4,
      "clip_out_s": 1.25,
-     "shot": 27,
+     "shot": 29,
      "kind": "clip"
     }
    ],
@@ -720,11 +736,11 @@
    "rights": "unverified - clear per use",
    "uses": [
     {
-     "song_in": 38.534,
-     "song_out": 39.729,
+     "song_in": 39.729,
+     "song_out": 40.937,
      "clip_in_s": 0.3,
-     "clip_out_s": 1.5,
-     "shot": 30,
+     "clip_out_s": 1.51,
+     "shot": 33,
      "kind": "clip"
     }
    ],
@@ -748,7 +764,7 @@
      "song_out": 44.931,
      "clip_in_s": 15.0,
      "clip_out_s": 16.21,
-     "shot": 34,
+     "shot": 36,
      "kind": "clip"
     }
    ],
@@ -772,7 +788,7 @@
      "song_out": 46.51,
      "clip_in_s": 2.0,
      "clip_out_s": 3.58,
-     "shot": 35,
+     "shot": 37,
      "kind": "clip"
     }
    ],
@@ -796,7 +812,7 @@
      "song_out": 47.345,
      "clip_in_s": 3.0,
      "clip_out_s": 3.84,
-     "shot": 36,
+     "shot": 38,
      "kind": "clip"
     },
     {
@@ -804,7 +820,7 @@
      "song_out": 48.135,
      "clip_in_s": 3.8,
      "clip_out_s": 4.59,
-     "shot": 37,
+     "shot": 39,
      "kind": "relay"
     }
    ],
@@ -828,7 +844,7 @@
      "song_out": 49.331,
      "clip_in_s": 1.0,
      "clip_out_s": 2.2,
-     "shot": 38,
+     "shot": 40,
      "kind": "clip"
     }
    ],
@@ -852,7 +868,7 @@
      "song_out": 50.132,
      "clip_in_s": 2.0,
      "clip_out_s": 2.8,
-     "shot": 39,
+     "shot": 41,
      "kind": "clip"
     }
    ],
@@ -876,7 +892,7 @@
      "song_out": 51.734,
      "clip_in_s": 8.0,
      "clip_out_s": 9.6,
-     "shot": 40,
+     "shot": 42,
      "kind": "clip"
     },
     {
@@ -884,7 +900,7 @@
      "song_out": 118.526,
      "clip_in_s": 14.0,
      "clip_out_s": 14.79,
-     "shot": 113,
+     "shot": 115,
      "kind": "clip"
     }
    ],
@@ -908,7 +924,7 @@
      "song_out": 53.325,
      "clip_in_s": 0.2,
      "clip_out_s": 0.99,
-     "shot": 42,
+     "shot": 44,
      "kind": "clip"
     }
    ],
@@ -932,7 +948,7 @@
      "song_out": 53.731,
      "clip_in_s": 0.4,
      "clip_out_s": 0.81,
-     "shot": 43,
+     "shot": 45,
      "kind": "clip"
     }
    ],
@@ -956,7 +972,7 @@
      "song_out": 54.126,
      "clip_in_s": 0.4,
      "clip_out_s": 0.79,
-     "shot": 44,
+     "shot": 46,
      "kind": "clip"
     }
    ],
@@ -980,7 +996,7 @@
      "song_out": 54.532,
      "clip_in_s": 0.6,
      "clip_out_s": 1.01,
-     "shot": 45,
+     "shot": 47,
      "kind": "clip"
     }
    ],
@@ -1004,7 +1020,7 @@
      "song_out": 55.322,
      "clip_in_s": 0.3,
      "clip_out_s": 1.09,
-     "shot": 46,
+     "shot": 48,
      "kind": "clip"
     },
     {
@@ -1012,7 +1028,7 @@
      "song_out": 125.736,
      "clip_in_s": 0.3,
      "clip_out_s": 1.9,
-     "shot": 120,
+     "shot": 122,
      "kind": "relay"
     }
    ],
@@ -1036,7 +1052,7 @@
      "song_out": 55.728,
      "clip_in_s": 25.2,
      "clip_out_s": 25.61,
-     "shot": 47,
+     "shot": 49,
      "kind": "clip"
     }
    ],
@@ -1060,20 +1076,20 @@
      "song_out": 57.725,
      "clip_in_s": 0.6,
      "clip_out_s": 0.97,
-     "shot": 50,
+     "shot": 52,
      "kind": "clip"
     }
    ],
    "note": "in/out are seconds inside the clip mp4; add parent_clip_in_s for the time in the parent film"
   },
   {
-   "id": "f679a020-cbc7-59fc-923d-35a6da67886e",
-   "id8": "f679a020",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/be321bc2-4689-5e58-8407-82288bd25e0a/v4-conditional-luna-1/clips/f679a020-cbc7-59fc-923d-35a6da67886e.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/dateline-long-island-pt-2-be321bc2",
-   "title": "Dateline Long Island (Pt 2)",
-   "year": null,
-   "parent_clip_in_s": 106.44,
+   "id": "e9ae57f7-e3e6-550f-baa0-20bbc268e7e2",
+   "id8": "e9ae57f7",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/be126e6a-2b93-56cd-8528-647902488abf/v4-conditional-luna-1/clips/e9ae57f7-e3e6-550f-baa0-20bbc268e7e2.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/chicken-of-tomorrow-the-be126e6a",
+   "title": "Chicken of Tomorrow, The",
+   "year": 1948,
+   "parent_clip_in_s": 68.569,
    "resolution": "320x240",
    "from_library": false,
    "library_check": null,
@@ -1082,25 +1098,9 @@
     {
      "song_in": 57.725,
      "song_out": 58.526,
-     "clip_in_s": 0.3,
-     "clip_out_s": 1.1,
-     "shot": 51,
-     "kind": "clip"
-    },
-    {
-     "song_in": 61.719,
-     "song_out": 64.134,
-     "clip_in_s": 6.5,
-     "clip_out_s": 7.68,
-     "shot": 54,
-     "kind": "type"
-    },
-    {
-     "song_in": 141.72,
-     "song_out": 142.849,
-     "clip_in_s": 6.0,
-     "clip_out_s": 7.13,
-     "shot": 130,
+     "clip_in_s": 5.6,
+     "clip_out_s": 6.4,
+     "shot": 53,
      "kind": "clip"
     }
    ],
@@ -1121,35 +1121,19 @@
    "uses": [
     {
      "song_in": 58.526,
-     "song_out": 60.523,
+     "song_out": 60.128,
      "clip_in_s": 7.6,
-     "clip_out_s": 9.59,
-     "shot": 52,
+     "clip_out_s": 9.2,
+     "shot": 54,
      "kind": "type"
-    }
-   ],
-   "note": "in/out are seconds inside the clip mp4; add parent_clip_in_s for the time in the parent film"
-  },
-  {
-   "id": "e9ae57f7-e3e6-550f-baa0-20bbc268e7e2",
-   "id8": "e9ae57f7",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/be126e6a-2b93-56cd-8528-647902488abf/v4-conditional-luna-1/clips/e9ae57f7-e3e6-550f-baa0-20bbc268e7e2.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/chicken-of-tomorrow-the-be126e6a",
-   "title": "Chicken of Tomorrow, The",
-   "year": 1948,
-   "parent_clip_in_s": 68.569,
-   "resolution": "320x240",
-   "from_library": false,
-   "library_check": null,
-   "rights": "unverified - clear per use",
-   "uses": [
+    },
     {
-     "song_in": 60.523,
-     "song_out": 61.719,
-     "clip_in_s": 1.0,
-     "clip_out_s": 2.2,
-     "shot": 53,
-     "kind": "clip"
+     "song_in": 61.719,
+     "song_out": 64.134,
+     "clip_in_s": 6.6,
+     "clip_out_s": 7.83,
+     "shot": 56,
+     "kind": "type"
     }
    ],
    "note": "in/out are seconds inside the clip mp4; add parent_clip_in_s for the time in the parent film"
@@ -1168,19 +1152,51 @@
    "rights": "unverified - clear per use",
    "uses": [
     {
-     "song_in": 61.719,
-     "song_out": 64.134,
-     "clip_in_s": 0.4,
-     "clip_out_s": 1.63,
-     "shot": 54,
-     "kind": "type"
+     "song_in": 60.128,
+     "song_out": 61.719,
+     "clip_in_s": 4.4,
+     "clip_out_s": 5.99,
+     "shot": 55,
+     "kind": "clip"
     },
     {
      "song_in": 71.343,
      "song_out": 72.168,
      "clip_in_s": 1.4,
      "clip_out_s": 2.23,
-     "shot": 62,
+     "shot": 64,
+     "kind": "clip"
+    }
+   ],
+   "note": "in/out are seconds inside the clip mp4; add parent_clip_in_s for the time in the parent film"
+  },
+  {
+   "id": "f679a020-cbc7-59fc-923d-35a6da67886e",
+   "id8": "f679a020",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/be321bc2-4689-5e58-8407-82288bd25e0a/v4-conditional-luna-1/clips/f679a020-cbc7-59fc-923d-35a6da67886e.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/dateline-long-island-pt-2-be321bc2",
+   "title": "Dateline Long Island (Pt 2)",
+   "year": null,
+   "parent_clip_in_s": 106.44,
+   "resolution": "320x240",
+   "from_library": false,
+   "library_check": null,
+   "rights": "unverified - clear per use",
+   "uses": [
+    {
+     "song_in": 61.719,
+     "song_out": 64.134,
+     "clip_in_s": 6.5,
+     "clip_out_s": 7.68,
+     "shot": 56,
+     "kind": "type"
+    },
+    {
+     "song_in": 141.72,
+     "song_out": 142.849,
+     "clip_in_s": 6.0,
+     "clip_out_s": 7.13,
+     "shot": 133,
      "kind": "clip"
     }
    ],
@@ -1204,7 +1220,7 @@
      "song_out": 65.562,
      "clip_in_s": 1.0,
      "clip_out_s": 2.43,
-     "shot": 55,
+     "shot": 57,
      "kind": "clip"
     }
    ],
@@ -1228,7 +1244,7 @@
      "song_out": 67.187,
      "clip_in_s": 2.4,
      "clip_out_s": 4.03,
-     "shot": 56,
+     "shot": 58,
      "kind": "clip"
     },
     {
@@ -1236,7 +1252,7 @@
      "song_out": 140.62,
      "clip_in_s": 4.2,
      "clip_out_s": 5.4,
-     "shot": 128,
+     "shot": 131,
      "kind": "clip"
     }
    ],
@@ -1260,7 +1276,7 @@
      "song_out": 68.127,
      "clip_in_s": 0.3,
      "clip_out_s": 1.24,
-     "shot": 57,
+     "shot": 59,
      "kind": "clip"
     },
     {
@@ -1268,7 +1284,7 @@
      "song_out": 80.922,
      "clip_in_s": 1.0,
      "clip_out_s": 4.19,
-     "shot": 69,
+     "shot": 71,
      "kind": "relay"
     }
    ],
@@ -1292,7 +1308,7 @@
      "song_out": 68.94,
      "clip_in_s": 2.0,
      "clip_out_s": 2.81,
-     "shot": 58,
+     "shot": 60,
      "kind": "clip"
     }
    ],
@@ -1316,7 +1332,7 @@
      "song_out": 69.567,
      "clip_in_s": 0.3,
      "clip_out_s": 0.93,
-     "shot": 59,
+     "shot": 61,
      "kind": "clip"
     },
     {
@@ -1324,7 +1340,7 @@
      "song_out": 80.922,
      "clip_in_s": 2.3,
      "clip_out_s": 5.49,
-     "shot": 69,
+     "shot": 71,
      "kind": "relay"
     },
     {
@@ -1332,7 +1348,7 @@
      "song_out": 80.922,
      "clip_in_s": 2.3,
      "clip_out_s": 2.35,
-     "shot": 69,
+     "shot": 71,
      "kind": "relay"
     }
    ],
@@ -1356,7 +1372,7 @@
      "song_out": 69.98,
      "clip_in_s": 7.8,
      "clip_out_s": 8.21,
-     "shot": 60,
+     "shot": 62,
      "kind": "clip"
     }
    ],
@@ -1380,7 +1396,7 @@
      "song_out": 71.343,
      "clip_in_s": 1.6,
      "clip_out_s": 2.96,
-     "shot": 61,
+     "shot": 63,
      "kind": "clip"
     },
     {
@@ -1388,7 +1404,7 @@
      "song_out": 80.922,
      "clip_in_s": 3.0,
      "clip_out_s": 6.19,
-     "shot": 69,
+     "shot": 71,
      "kind": "relay"
     }
    ],
@@ -1412,7 +1428,7 @@
      "song_out": 73.735,
      "clip_in_s": 1.0,
      "clip_out_s": 1.59,
-     "shot": 64,
+     "shot": 66,
      "kind": "clip"
     }
    ],
@@ -1436,7 +1452,7 @@
      "song_out": 74.559,
      "clip_in_s": 1.2,
      "clip_out_s": 2.02,
-     "shot": 65,
+     "shot": 67,
      "kind": "clip"
     },
     {
@@ -1444,7 +1460,7 @@
      "song_out": 91.73,
      "clip_in_s": 6.3,
      "clip_out_s": 7.5,
-     "shot": 82,
+     "shot": 84,
      "kind": "clip"
     }
    ],
@@ -1468,7 +1484,7 @@
      "song_out": 75.326,
      "clip_in_s": 0.3,
      "clip_out_s": 1.07,
-     "shot": 66,
+     "shot": 68,
      "kind": "clip"
     }
    ],
@@ -1492,7 +1508,7 @@
      "song_out": 77.729,
      "clip_in_s": 0.0,
      "clip_out_s": 1.57,
-     "shot": 68,
+     "shot": 70,
      "kind": "clip"
     }
    ],
@@ -1516,15 +1532,15 @@
      "song_out": 80.922,
      "clip_in_s": 32.0,
      "clip_out_s": 35.19,
-     "shot": 69,
+     "shot": 71,
      "kind": "relay"
     },
     {
-     "song_in": 133.0,
-     "song_out": 135.13,
+     "song_in": 132.3,
+     "song_out": 133.9,
      "clip_in_s": 31.2,
-     "clip_out_s": 33.33,
-     "shot": 125,
+     "clip_out_s": 32.8,
+     "shot": 127,
      "kind": "clip"
     }
    ],
@@ -1548,7 +1564,7 @@
      "song_out": 81.525,
      "clip_in_s": 0.3,
      "clip_out_s": 0.9,
-     "shot": 70,
+     "shot": 72,
      "kind": "clip"
     }
    ],
@@ -1572,7 +1588,7 @@
      "song_out": 82.535,
      "clip_in_s": 1.0,
      "clip_out_s": 1.41,
-     "shot": 72,
+     "shot": 74,
      "kind": "clip"
     }
    ],
@@ -1596,7 +1612,7 @@
      "song_out": 83.36,
      "clip_in_s": 1.0,
      "clip_out_s": 1.83,
-     "shot": 73,
+     "shot": 75,
      "kind": "clip"
     }
    ],
@@ -1620,7 +1636,7 @@
      "song_out": 85.333,
      "clip_in_s": 0.4,
      "clip_out_s": 1.2,
-     "shot": 75,
+     "shot": 77,
      "kind": "clip"
     }
    ],
@@ -1644,7 +1660,7 @@
      "song_out": 85.728,
      "clip_in_s": 14.0,
      "clip_out_s": 14.39,
-     "shot": 76,
+     "shot": 78,
      "kind": "clip"
     }
    ],
@@ -1668,7 +1684,7 @@
      "song_out": 86.529,
      "clip_in_s": 2.6,
      "clip_out_s": 3.4,
-     "shot": 77,
+     "shot": 79,
      "kind": "clip"
     }
    ],
@@ -1692,7 +1708,7 @@
      "song_out": 88.932,
      "clip_in_s": 4.4,
      "clip_out_s": 5.61,
-     "shot": 79,
+     "shot": 81,
      "kind": "clip"
     },
     {
@@ -1700,7 +1716,7 @@
      "song_out": 98.534,
      "clip_in_s": 5.3,
      "clip_out_s": 6.9,
-     "shot": 94,
+     "shot": 96,
      "kind": "relay"
     },
     {
@@ -1708,7 +1724,7 @@
      "song_out": 98.534,
      "clip_in_s": 5.3,
      "clip_out_s": 5.35,
-     "shot": 94,
+     "shot": 96,
      "kind": "relay"
     }
    ],
@@ -1732,7 +1748,7 @@
      "song_out": 89.722,
      "clip_in_s": 2.7,
      "clip_out_s": 3.49,
-     "shot": 80,
+     "shot": 82,
      "kind": "clip"
     }
    ],
@@ -1756,7 +1772,7 @@
      "song_out": 90.535,
      "clip_in_s": 0.5,
      "clip_out_s": 1.31,
-     "shot": 81,
+     "shot": 83,
      "kind": "clip"
     }
    ],
@@ -1780,7 +1796,7 @@
      "song_out": 92.926,
      "clip_in_s": 14.5,
      "clip_out_s": 14.89,
-     "shot": 84,
+     "shot": 86,
      "kind": "clip"
     }
    ],
@@ -1804,7 +1820,7 @@
      "song_out": 93.367,
      "clip_in_s": 16.0,
      "clip_out_s": 16.44,
-     "shot": 85,
+     "shot": 87,
      "kind": "clip"
     }
    ],
@@ -1828,7 +1844,7 @@
      "song_out": 93.762,
      "clip_in_s": 12.0,
      "clip_out_s": 12.39,
-     "shot": 86,
+     "shot": 88,
      "kind": "clip"
     },
     {
@@ -1836,7 +1852,7 @@
      "song_out": 96.932,
      "clip_in_s": 17.0,
      "clip_out_s": 17.81,
-     "shot": 93,
+     "shot": 95,
      "kind": "clip"
     }
    ],
@@ -1860,7 +1876,7 @@
      "song_out": 94.134,
      "clip_in_s": 5.5,
      "clip_out_s": 5.87,
-     "shot": 87,
+     "shot": 89,
      "kind": "clip"
     }
    ],
@@ -1884,7 +1900,7 @@
      "song_out": 94.54,
      "clip_in_s": 4.6,
      "clip_out_s": 5.01,
-     "shot": 88,
+     "shot": 90,
      "kind": "clip"
     }
    ],
@@ -1908,7 +1924,7 @@
      "song_out": 94.923,
      "clip_in_s": 12.0,
      "clip_out_s": 12.38,
-     "shot": 89,
+     "shot": 91,
      "kind": "clip"
     }
    ],
@@ -1932,7 +1948,7 @@
      "song_out": 95.33,
      "clip_in_s": 1.0,
      "clip_out_s": 1.41,
-     "shot": 90,
+     "shot": 92,
      "kind": "clip"
     }
    ],
@@ -1956,7 +1972,7 @@
      "song_out": 95.782,
      "clip_in_s": 4.0,
      "clip_out_s": 4.45,
-     "shot": 91,
+     "shot": 93,
      "kind": "clip"
     }
    ],
@@ -1980,7 +1996,7 @@
      "song_out": 96.119,
      "clip_in_s": 1.0,
      "clip_out_s": 1.34,
-     "shot": 92,
+     "shot": 94,
      "kind": "clip"
     }
    ],
@@ -2004,7 +2020,7 @@
      "song_out": 99.358,
      "clip_in_s": 1.0,
      "clip_out_s": 1.82,
-     "shot": 95,
+     "shot": 97,
      "kind": "clip"
     },
     {
@@ -2012,7 +2028,7 @@
      "song_out": 141.72,
      "clip_in_s": 3.0,
      "clip_out_s": 4.1,
-     "shot": 129,
+     "shot": 132,
      "kind": "clip"
     }
    ],
@@ -2036,7 +2052,7 @@
      "song_out": 104.606,
      "clip_in_s": 20.0,
      "clip_out_s": 20.66,
-     "shot": 100,
+     "shot": 102,
      "kind": "clip"
     }
    ],
@@ -2060,7 +2076,7 @@
      "song_out": 108.449,
      "clip_in_s": 21.5,
      "clip_out_s": 22.43,
-     "shot": 103,
+     "shot": 105,
      "kind": "clip"
     }
    ],
@@ -2084,7 +2100,7 @@
      "song_out": 109.738,
      "clip_in_s": 4.5,
      "clip_out_s": 5.79,
-     "shot": 104,
+     "shot": 106,
      "kind": "clip"
     }
    ],
@@ -2108,55 +2124,31 @@
      "song_out": 111.363,
      "clip_in_s": 0.5,
      "clip_out_s": 2.12,
-     "shot": 105,
+     "shot": 107,
      "kind": "clip"
     }
    ],
    "note": "in/out are seconds inside the clip mp4; add parent_clip_in_s for the time in the parent film"
   },
   {
-   "id": "6c48e6a7-977b-5fb1-8b1b-6df1106c6ab4",
-   "id8": "6c48e6a7",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/c903bddb-a7c8-599e-a441-3321e506fdc0/v4-conditional-luna-1/clips/6c48e6a7-977b-5fb1-8b1b-6df1106c6ab4.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/federal-judicial-center-media-demo-c903bddb",
-   "title": "Federal Judicial Center Media Demo",
-   "year": 1995,
-   "parent_clip_in_s": 371.371,
-   "resolution": "360x240",
-   "from_library": false,
-   "library_check": null,
-   "rights": "unverified - clear per use",
-   "uses": [
-    {
-     "song_in": 111.363,
-     "song_out": 112.129,
-     "clip_in_s": 0.4,
-     "clip_out_s": 1.17,
-     "shot": 106,
-     "kind": "clip"
-    }
-   ],
-   "note": "in/out are seconds inside the clip mp4; add parent_clip_in_s for the time in the parent film"
-  },
-  {
-   "id": "26b229b9-6819-5931-8d28-ed5e2de9c7ec",
-   "id8": "26b229b9",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/b4721b35-985e-5ad3-82a9-81c6b7658c10/v4-conditional-luna-1/clips/26b229b9-6819-5931-8d28-ed5e2de9c7ec.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/belmont-high-school-graduation-06-08-1997-b4721b35",
-   "title": "Belmont High School Graduation 06/08/1997",
-   "year": 1997,
-   "parent_clip_in_s": 3045.51,
-   "resolution": "640x480",
-   "from_library": false,
-   "library_check": null,
+   "id": "32d6cbbc-5014-5d09-b269-4d9118e043d3",
+   "id8": "32d6cbbc",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/8c3086db-fc20-582b-a790-963b1b704b60/v4-conditional-luna-1/clips/32d6cbbc-5014-5d09-b269-4d9118e043d3.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/his-royal-highness-rare-australian-trailer-8c3086db",
+   "title": "His Royal Highness - Rare Australian Trailer",
+   "year": 1932,
+   "parent_clip_in_s": 176.6,
+   "resolution": "320x240",
+   "from_library": true,
+   "library_check": "clear: whole clip every 0.5 s, 2x zoom; white-tie banquet crowd, no blackface or minstrel figure",
    "rights": "unverified - clear per use",
    "uses": [
     {
      "song_in": 112.129,
      "song_out": 112.756,
-     "clip_in_s": 8.0,
-     "clip_out_s": 8.63,
-     "shot": 107,
+     "clip_in_s": 3.0,
+     "clip_out_s": 3.63,
+     "shot": 109,
      "kind": "clip"
     }
    ],
@@ -2180,31 +2172,31 @@
      "song_out": 113.18,
      "clip_in_s": 0.2,
      "clip_out_s": 0.62,
-     "shot": 108,
+     "shot": 110,
      "kind": "clip"
     }
    ],
    "note": "in/out are seconds inside the clip mp4; add parent_clip_in_s for the time in the parent film"
   },
   {
-   "id": "72a75739-b39b-585f-9251-c28d33ecfe1d",
-   "id8": "72a75739",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/68986e5b-9a52-5a0c-baa0-1cf3d6f3bb09/v4-conditional-luna-1/clips/72a75739-b39b-585f-9251-c28d33ecfe1d.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/belmont-high-school-graduation-06-03-2000-68986e5b",
-   "title": "Belmont High School Graduation 06/03/2000",
-   "year": 2000,
-   "parent_clip_in_s": 1849.25,
-   "resolution": "640x480",
-   "from_library": false,
-   "library_check": null,
+   "id": "8654fdf2-0dd5-55aa-9ecb-c9b81191dac9",
+   "id8": "8654fdf2",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/herinnering-uit-het-leven-van-onzen-grootsten-toneelspeler/clips/0000385280-0000390680.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/herinnering-uit-het-leven-van-onzen-grootsten-toneelspeler",
+   "title": "Herinnering uit het leven van onzen grootsten toneelspeler",
+   "year": 1919,
+   "parent_clip_in_s": 385.28,
+   "resolution": "1440x1080",
+   "from_library": true,
+   "library_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
    "rights": "unverified - clear per use",
    "uses": [
     {
      "song_in": 113.18,
      "song_out": 114.02,
-     "clip_in_s": 10.0,
-     "clip_out_s": 10.84,
-     "shot": 109,
+     "clip_in_s": 1.2,
+     "clip_out_s": 2.04,
+     "shot": 111,
      "kind": "clip"
     }
    ],
@@ -2228,7 +2220,7 @@
      "song_out": 117.737,
      "clip_in_s": 4.0,
      "clip_out_s": 5.21,
-     "shot": 112,
+     "shot": 114,
      "kind": "clip"
     }
    ],
@@ -2252,7 +2244,7 @@
      "song_out": 121.731,
      "clip_in_s": 1.5,
      "clip_out_s": 2.7,
-     "shot": 116,
+     "shot": 118,
      "kind": "clip"
     }
    ],
@@ -2276,7 +2268,7 @@
      "song_out": 122.532,
      "clip_in_s": 6.0,
      "clip_out_s": 6.8,
-     "shot": 117,
+     "shot": 119,
      "kind": "clip"
     }
    ],
@@ -2300,7 +2292,7 @@
      "song_out": 128.53,
      "clip_in_s": 0.5,
      "clip_out_s": 2.1,
-     "shot": 122,
+     "shot": 124,
      "kind": "relay"
     }
    ],

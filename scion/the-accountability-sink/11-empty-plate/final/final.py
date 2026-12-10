@@ -533,7 +533,7 @@ sh(35.14, "clip", k="c20c3729", s=0.4, z=(1.10, 1.22), px=(5, 7))               
 sh(35.99, "cast", c="sink", things=("coin", "coin", "frog"))                              # the drain
 
 # ===== ACT II · APPRECIATION (36.88 - 57.73): loud. Every worker is now pixels; they drain; the money gleams
-sh(36.88, "cast", c="shadow", g0=0.1, g1=0.8, flare=(36.95, 38.42), n=6)                 # the drop: his shadow on the wall over the workers
+sh(36.88, "cast", c="shadow", g0=0.1, g1=0.8, flare=(36.89, 37.30, 38.42), n=6)                 # the drop: his shadow on the wall over the workers
 sh(38.53, "clip", k="0dcb05f1", s=12.0, g="bw", ink="tangerine", z=(1.05, 1.15), px=(3, 14))   # the line, read first, then it turns to tiles
 sh(39.73, "clip", k="d1a53bd9", s=0.3, ink="mustard", z=(1.05, 1.15), px=(4, 14))           # Graeber: the typing pool
 sh(40.94, "clip", k="5a8ed43b", s=2.0, ink="ketchup", z=(1.25, 1.35), f=(0.5, 0.45), px=(6, 12))

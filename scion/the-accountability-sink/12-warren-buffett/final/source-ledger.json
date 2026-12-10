@@ -229,10 +229,10 @@
     },
     {
      "clip_in": 0.8,
-     "clip_out": 2.3,
+     "clip_out": 2.33,
      "parent_in": 134.12,
-     "parent_out": 135.62,
-     "where": "V wall ground"
+     "parent_out": 135.65,
+     "where": "V 101.74-103.27 wall ground"
     }
    ]
   },
@@ -627,34 +627,10 @@
     },
     {
      "clip_in": 1.0,
-     "clip_out": 2.5,
+     "clip_out": 2.54,
      "parent_in": 16.68,
-     "parent_out": 18.18,
-     "where": "V wall ground"
-    }
-   ]
-  },
-  {
-   "id": "50c3bced-403b-5ec8-af0c-60a3f3c1f9b4",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/brandkastenfabriek-de-haas/clips/0000071600-0000095000.mp4",
-   "page": "https://www.movingimagearchive.com/sources/brandkastenfabriek-de-haas",
-   "title": "Brandkastenfabriek De Haas",
-   "year": 1926,
-   "clip_in_parent": 71.6,
-   "resolution": "1920x1080",
-   "library_window": [
-    83.3,
-    95.0
-   ],
-   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
-   "rights": "unverified - public-domain-leaning archive; clear per use",
-   "uses": [
-    {
-     "clip_in": 14.7,
-     "clip_out": 16.2,
-     "parent_in": 86.3,
-     "parent_out": 87.8,
-     "where": "V wall ground"
+     "parent_out": 18.22,
+     "where": "V 97.12-98.66 wall ground"
     }
    ]
   },
@@ -793,10 +769,10 @@
     },
     {
      "clip_in": 31.63,
-     "clip_out": 33.13,
+     "clip_out": 32.56,
      "parent_in": 130.07,
-     "parent_out": 131.57,
-     "where": "V wall ground"
+     "parent_out": 131.0,
+     "where": "V 94.82-95.75 wall ground"
     }
    ]
   },
@@ -924,10 +900,10 @@
     },
     {
      "clip_in": 4.0,
-     "clip_out": 5.5,
+     "clip_out": 4.78,
      "parent_in": 87.08,
-     "parent_out": 88.58,
-     "where": "V wall ground"
+     "parent_out": 87.86,
+     "where": "V 93.27-94.05 wall ground"
     }
    ]
   },
@@ -2085,10 +2061,10 @@
     },
     {
      "clip_in": 9.88,
-     "clip_out": 11.38,
+     "clip_out": 11.42,
      "parent_in": 1388.83,
-     "parent_out": 1390.33,
-     "where": "V wall ground"
+     "parent_out": 1390.37,
+     "where": "V 98.66-100.21 wall ground"
     }
    ]
   },

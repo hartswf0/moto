@@ -181,7 +181,7 @@ A('81612e81', 5.0, 47.620, 1.0, (1.24, 1.30), (.60, .5))                        
 A('7c8cecb3', 8.7, 49.110, 1.0, (1.02, 1.10))                                            # "Ask the manager, ask the board"
 A('45b6dc95', 1.7, 50.810, 1.0, (1.00, 1.10))                                            # suited man into the bank, from behind
 A('9af58e95', 2.0, 52.480, 1.0, (1.04, 1.12), g='r')                                     # quotation board
-A('8287cff3', 1.9, 53.310, 0.9, (1.10, 1.22), g='r')                                     # ticker
+A('165014b7', 0.4, 53.310, 1.0, (1.02, 1.12), g='r')                                     # a clerk chalks prices on the quotation board (640x480)
 A('4937833a', 2.4, 54.637, 1.0, (1.00, 1.08))                                            # the back of a head against the window
 # "Who approved the form? ..." -- WHO? stamps on every Who
 A('33b03161', 0.3, 56.290, 1.0, (1.12, 1.02))                                            # APPROVED stamp
@@ -200,7 +200,7 @@ A('7a4f7c1d', 11.5, 69.170, 1.0, (1.00, 1.06), g='r')                           
 A('88b6baf2', 1.0, 70.287, 0.8, (1.00, 1.08))                                            # "Ask the person..." rows of bent heads
 K('form', 71.490)                                                                        # "...who checked the box" -- the red tick
 K('shadow', 73.050, grow=(0.0, 0.45))                                                    # his shadow on the factory wall over the workers
-A('e9eae2e7', 1.0, 74.600, 1.0, (1.00, 1.08))                                            # a silhouette through a car's rear window
+K('shadow', 74.513, grow=(0.45, 0.6), view=(760, 260, 1920, 1080))                         # second angle: low, among the workers, under him
 K('shadow', 75.950, grow=(0.6, 0.85), glint_at=(75.95,))                                 # the lenses glint as the chorus lands
 K('frog', 76.580, heat=(0.18, 0.30), push=(1.0, 1.10))                                   # the frog in the pot (cool)
 A('d2ed8576', 0.5, 77.620, 1.0, (1.02, 1.10))                                            # shift crowd at the gate
@@ -211,14 +211,15 @@ A('edfe5b00', 1.0, 81.430, 1.0, (1.02, 1.10))                                   
 K('burner', 82.900, turn=(0.25, 0.45), notch=(83.75,))                                   # HIS hand turns the burner a notch
 A('10c52146', 1.0, 84.380, 1.0, (1.00, 1.08))                                            # chocolates packed by hand (See's category)
 A('8fc42ff9', 0.3, 85.430, 1.0, (1.10, 1.0))                                             # DRINK Coca-Cola (red survives)
-A('96beebf8', 2.0, 86.290, 1.0, (1.06, 1.16))                                            # the burger (his breakfast)
+A('b58f0372', 13.9, 86.290, 1.0, (1.04, 1.12), (.45, .5))                               # BURGERS 23c (his breakfast; no meat on screen)
 A('b60d2e57', 15.0, 87.590, 1.0, (1.00, 1.08))                                           # Dairy Queen cone in the stars
 K('frog', 88.190, heat=(0.45, 0.52), push=(1.12, 1.2))
 A('f6433334', 0.5, 88.820, 1.0, (1.02, 1.10))                                            # hands on the line
 K('desk', 89.280)                                                                        # "Ask the manager..." him, from behind, the paper
+A('0dcb05f1', 12.0, 90.488, 1.0, (1.04, 1.12))                                            # the line keeps moving
 A('4c951b23', 1.0, 91.371, 1.0, (1.00, 1.10), g='r')                                     # the vault hatch, a tiny figure (HD)
 K('handcan', 93.042)                                                                     # long fingers round the can
-A('54555588', 1.4, 94.720, 1.0, (1.00, 1.08))                                            # at the wheel, from behind
+A('54555588', 1.5, 94.200, 1.0, (1.00, 1.08))                                            # at the wheel, from behind
 
 # ---------------- ACT IV  A MOMENT OF SILENCE  (95.89 - 109.75)  the midpoint: he looms; then the hourly wage
 K('oracle', 95.890, mode='loom', flare_at=(96.90,))                                     # from below, lenses blind white
@@ -252,7 +253,7 @@ A('c7589243', 25.1, 115.868, 1.0, (1.00, 1.12), g='r')                          
 A('0dcb05f1', 10.0, 116.700, 1.0, (1.00, 1.08))                                          # assembly line
 A('b7c2d9ea', 1.5, 117.563, 1.0, (1.06, 1.14), g='r')                                    # "pass it along"
 A('c33d39ad', 1.5, 118.190, 1.0, (1.08, 1.16))
-K('frog', 119.234, heat=(0.92, 1.0), push=(1.1, 1.3))
+K('reach', 119.234, heat=(0.92, 1.0), glint=119.70)                                    # NEW: his shadow reaches over the boiling pot
 A('f036a407', 24.0, 120.093, 1.0, (1.00, 1.10), g='r')                                   # the trading floor
 K('oracle', 120.930, mode='lenses')                                                      # lenses fill the frame
 A('35524093', 1.0, 121.998, 1.0, (1.06, 1.14))                                           # the pan bursts into flame
@@ -267,7 +268,8 @@ A('b7c2d9ea', 4.2, 130.728, -1.0, (1.10, 1.0), g='r')                           
 K('frog', 132.400, heat=(1.0, 0.35), push=(1.25, 1.0))                                   # the pot cools: rewind
 A('c33d39ad', 4.0, 133.677, -1.0, (1.12, 1.04))                                          # the coin is handed back
 A('db558592', 1.6, 134.490, -0.9, (1.10, 1.0), g='r')                                    # the vault swings shut again
-A('a64ab8d2', 5.3, 136.139, -1.0, (1.12, 1.02))                                          # the bills go back in the wallet
+A('a64ab8d2', 5.3, 136.139, -1.0, (1.12, 1.02))
+K('palm', 137.150)                                                                       # his palm opens; the coins slide back out                                          # the bills go back in the wallet
 K('shadow', 138.240, grow=(1.0, 0.0), glint_at=(139.99,), vanish=True)                   # he folds back into the wall; the workers vanish
 A('f2894ed0', 9.4, 140.481, -0.8, (1.14, 1.0), (.5, .55), lit=[(140.48, .30, .80), (141.07, .52, .70)], dim=0.6, out_at=143.33)
 A('aebd6237', 6.4, 141.490, -1.0, (1.12, 1.0))                                           # the swirl unwinds
@@ -325,23 +327,27 @@ def _strikes():
     add(103.15, 'MAKE IT QUICK', .5, .72, 0.62)
     add(108.57, 'HOURLY WAGE', .5, .80, 0.66)
     STRIKES.sort()
+    ded = []
+    for q in STRIKES:      # one stamp per sung word: ASR doubles ('nowhere, nowhere' 0.12 s apart) strike once
+        if ded and q[1] == ded[-1][1] and q[0] - ded[-1][0] < 0.35: continue
+        ded.append(q)
+    STRIKES[:] = ded
 _strikes()
 PILE = 3
 
 def ink_layer(T):
+    """one stamp per sung word: it slams, holds ~0.45 s, and is gone within ~1 s; a newer stamp wipes the
+    older one at once, so ink never piles up or ghosts (RELAX. on the near-silent cold open holds longer)."""
     a = np.zeros((H, W), np.float32); shake = 0.0
     for idx, (ts, word, x, y, ang, scl, stren) in enumerate(STRIKES):
         if T < ts: continue
         age = T - ts
-        k = stren
-        later = [q[0] for q in STRIKES if ts < q[0] <= T]
-        if len(later) >= PILE: k *= 0.10 + 0.90 * math.exp(-(T - later[PILE - 1]) / 0.3)
-        if len(later) >= 6: k *= math.exp(-(T - later[5]) / 0.4)                       # only a few ghosts survive
-        k *= 0.10 + 0.90 * math.exp(-max(0.0, age - 2.2) / 0.6)                            # fresh ink dries to a ghost
-        if age > 9.0: k *= math.exp(-(age - 9.0) / 1.0)
-        if T > 125.6 and ts < 125.0: k *= 0.25 + 0.75 * math.exp(-(T - 125.6) / 1.5)   # old ink soaks in
-        if word == 'RELAX.' and ts < 1 and T > 2.0: k *= math.exp(-(T - 2.0) / 0.25)
-        if k < 0.01: continue
+        hold = 1.85 if (word == 'RELAX.' and ts < 1) else (0.9 if word in ('HOURLY WAGE',) else 0.45)
+        if age > hold + 1.0: continue
+        k = stren * math.exp(-max(0.0, age - hold) / 0.2)
+        nxt = [q[0] for q in STRIKES if ts < q[0] <= T]
+        if nxt: k *= math.exp(-(T - nxt[0]) / 0.06)
+        if k < 0.02: continue
         p = stamp_patch(word, 100 + idx)
         sc = scl * (1 + 0.22 * math.exp(-age / 0.035))
         M = cv2.getRotationMatrix2D((p.shape[1] / 2, p.shape[0] / 2), ang, sc)
@@ -484,7 +490,8 @@ def cast_scene(s, T, fi):
         glint = max([math.exp(-max(0, T - ga) / 0.35) if T >= ga else 0.0 for ga in s.get('glint_at', ())] + [0.0])
         nw = 6
         if s.get('vanish'): nw = max(0, 6 - int((T - s['t']) / 0.42))           # folds the paper: workers go, one per beat
-        C.render_shadow_wall(cv, t, grow=grow, glint=glint, workers=nw, pal=G)
+        view = C.fit(s['view'], W, H, 0.0) if s.get('view') else None
+        C.render_shadow_wall(cv, t, view=view, grow=grow, glint=glint, workers=nw, pal=G)
         return grade_grey(to_float(cv))
     if kind == 'frog':
         h0, h1 = s['heat']; heat = h0 + (h1 - h0) * ease(u)
@@ -492,6 +499,26 @@ def cast_scene(s, T, fi):
         cv = canvas("#b4b4ae")
         C.render(cv, C.frog(t, heat=heat, pot="enamel"), 'line', push_view(C.FROG_BOX, k), t=t, pal=G)
         return grade_grey(to_float(cv))
+    if kind == 'reach':     # the frog at the boil; HIS shadow reaches over the pot: the hand, then the head with its glint
+        cv = canvas("#b4b4ae")
+        h0, h1 = s['heat']; heat = h0 + (h1 - h0) * ease(u)
+        v = push_view(C.FROG_BOX, 1.0 + 0.12 * ease(u))
+        C.render(cv, C.frog(t, heat=heat, pot="enamel"), 'line', v, t=t, pal=G)
+        e = ease((T - s['t']) / max(0.2, (s['t1'] - s['t']) * 0.85))
+        hd = C.place(C.oracle(t, 'watch', blink=0.0, low=0.8, glare=0.0, flare=0.0), 150 - 260 * e, -950 + 260 * e, 1.7)
+        C.cast_shadow(cv, hd, v, k=0.62, blur=10, t=t)
+        hand = C.place(C.oracle_hand('flat', t, name='rh'), 1380 - 260 * e, -160 + 330 * e, 1.9, -0.7 + 0.15 * e)
+        C.cast_shadow(cv, hand, v, k=0.78, blur=6, t=t)
+        gl = max(0.0, math.sin(math.pi * min(1.0, max(0.0, (T - s.get('glint', s['t'] + 0.45)) / 0.4))))
+        if gl > 0.02:
+            g = [p for p in C.place(C.oracle(t, 'watch', blink=0.0, low=0.8, flare=gl), 150 - 260 * e, -950 + 260 * e, 1.7) if p.name.startswith('flare')]
+            C.render(cv, g, 'silhouette', v, t=t)
+        return underlight(grade_grey(to_float(cv)), 0.7)
+    if kind == 'palm':      # rewind: his fingers open and the coins slide back OUT of his palm, up onto the ledge
+        cv = C.Canvas(W, H, bg=np.full((H, W, 3), 0.12, np.float32))
+        k = 1.0 - 0.75 * ease(u); cl = max(0.0, 1.0 - 2.5 * u)
+        C.render(cv, C.coins_to_palm(t, k=k, n=7, close=cl), 'line', push_view(C.PALM_BOX, 1.3 - 0.08 * u), t=t, pal=G)
+        return underlight(grade_grey(to_float(cv)), 0.8) * 1.3
     if kind == 'burner':
         t0_, t1_ = s['turn']
         turn = t0_
@@ -502,15 +529,14 @@ def cast_scene(s, T, fi):
         C.render(cv, C.oracle_burner(t, turn=turn), 'line', C.fit(box, W, H, 0.04), t=t, pal=G)
         return underlight(grade_grey(to_float(cv)), 0.6)
     if kind == 'desk':
-        cv = C.Canvas(W, H, bg=np.full((H, W, 3), 0.16, np.float32))
-        C.render(cv, C.oracle_desk(t, 'paper', turn=0.15 * math.sin(t * 1.3)), 'silhouette', push_view(C.DESK_BOX, 1.0 + 0.12 * u, margin=0.0),
-                 t=t, pal=dict(G, sil_bg="#b9bab4", sil_bg2="#55575a", rim="#ff4a3a", window_sky="#d8d8d0", distant="#7a7c7a"))
-        return grade_grey(to_float(cv))
+        return desk_frame(T, s, u)
     if kind == 'handcan':
-        cv = C.Canvas(W, H, bg=np.full((H, W, 3), 0.20, np.float32))
-        C.render(cv, C.oracle_hand_can(t, lift=ease(u) * 0.6, squeeze=0.3 + 0.3 * math.sin(t * 5)), 'line',
-                 push_view(C.HAND_BOX, 1.0 + 0.1 * u, margin=0.0), t=t, pal=G)
-        return underlight(grade_grey(to_float(cv)), 0.8)
+        cv = C.Canvas(W, H, bg=np.full((H, W, 3), 0.10, np.float32))
+        v = push_view(HANDCAN_BOX, 1.0 + 0.12 * ease(u), margin=0.0)
+        C.render(cv, hand_can_parts(t, tap=1.0, squeeze=0.5 + 0.5 * math.sin(t * 3.0)), 'line', v, t=t, pal=G)
+        img = grade_grey(to_float(cv))
+        lamp = spot_mask((0.32, 0.30), 520)[..., None]
+        return img * (0.30 + 0.85 * lamp) + 0.35 * np.clip((yy / H - 0.45) / 0.55, 0, 1)[..., None] * INK[None, None, :] * img.mean(-1, keepdims=True)
     if kind == 'oracle':
         return oracle_frame(T, s, u)
     if kind == 'chair':
@@ -525,32 +551,186 @@ def tuple_mix(a, b, k):
     ca, cb = C._c(a), C._c(b); c = ca + (cb - ca) * float(np.clip(k, 0, 1))
     return '#' + ''.join(f'{int(round(v * 255)):02x}' for v in c)
 
+EYE_PARTS = ('eyew', 'pupil', 'glintp', 'lidup', 'hood', 'bag', 'eye', 'crow')
+def sinister(t, lens='white', flare=0.0, ticker=None, **kw):
+    """the Oracle staged sinister: opaque lenses (no eyes, no pupil dots anywhere), ticker text reading
+    the right way round, one brow up, 3/4, tilted, from below.  cast.py is imported, not copied."""
+    E = dict(blink=0.0, low=1.0, menace=1.0, lens=lens, flare=0.0, brow_up=34, yaw=0.3, roll=0.09, grin=1.35, tilt=-0.85, raise_=-14)
+    E.update(kw)
+    parts = C.oracle(t, 'flare', ticker=ticker, **E)
+    out = []
+    for p in parts:
+        if p.name.startswith(EYE_PARTS) or p.name.startswith(('flare', 'glare')): continue
+        if p.name.startswith('temple') and not p.name.startswith('templearm'): continue
+        if p.name.startswith('tick'): p.tags.discard('mirror')
+        if p.name.startswith('lens'): p.tags.discard('glow')
+        out.append(p)
+    return out
+
+def lens_mask(parts, view, grow=1.0):
+    m = np.zeros((H, W), np.float32)
+    for p in parts:
+        if p.name in ('lens-1', 'lens1') and p.geom is not None:
+            for g in C._px(p.geom, view):
+                c = g.mean(0); g = c + (g - c) * grow
+                cv2.fillPoly(m, [np.round(g).astype(np.int32)], 1.0, cv2.LINE_AA)
+    return m
+
+def under_map(face_y, chin_y):
+    """light from below the chin: bright at the chin, dying out by the brow."""
+    d = np.clip((yy - face_y) / max(1.0, chin_y - face_y), 0, 1.4)
+    return (d ** 1.6).astype(np.float32)
+
+def bust(T, view, lens='white', flare=0.0, ticker=None, ul=1.0, bg=0.05, lamp=None, **kw):
+    """sinister bust: face lit only from below (hot stamp-red), the top of the head lost in the dark;
+    the opaque lenses are the only highlight; flare 0..1 blows them out white with a bloom and star."""
+    parts = sinister(T, lens, 0.0, ticker, **kw)
+    cv = C.Canvas(W, H, bg=np.full((H, W, 3), bg, np.float32))
+    C.render(cv, parts, 'line', view, t=T, pal=G)
+    img = grade_grey(to_float(cv))
+    s_, tx, ty = view
+    eye_y = 430 * s_ + ty; chin_y = 700 * s_ + ty; fx = 520 * s_ + tx
+    m = under_map(eye_y - 60 * s_, chin_y) * np.exp(-(((xx - fx) / (520 * s_)) ** 2))
+    m = np.where(yy > chin_y + 40 * s_, m * np.exp(-(yy - chin_y - 40 * s_) / (160 * s_)), m)
+    img = img ** 1.25
+    lit = img * (0.06 + 0.72 * m[..., None]) + ul * 0.95 * m[..., None] * INK[None, None, :] * (0.3 + img.mean(-1, keepdims=True))
+    if lamp is not None: lit = lit + 0.35 * img * spot_mask(lamp[:2], lamp[2])[..., None]
+    lm = cv2.GaussianBlur(lens_mask(parts, view, 0.96), (0, 0), 1.2)[..., None]
+    if lens == 'white':
+        glass = np.full_like(img, 0.80) * (0.85 + 0.15 * FIBRE[..., None])
+    else:
+        glass = img * 1.15
+    out = lit * (1 - lm) + glass * lm
+    if flare > 0.01:
+        bl = cv2.GaussianBlur(lens_mask(parts, view, 1.0), (0, 0), 40 * s_ + 8)[..., None]
+        out = out * (1 - lm * flare) + lm * flare * 1.25 + bl * flare * 1.4 * np.array([1.0, 0.92, 0.85], np.float32)
+        for q in (-1, 1):    # four-point star on each lens rim
+            g = [p for p in parts if p.name == f'lens{q}'][0].geom
+            c = C._px(g, view)[0]; cx_, cy_ = c[:, 0].max() - 0.25 * (c[:, 0].max() - c[:, 0].min()), c[:, 1].min() + 0.2 * (c[:, 1].max() - c[:, 1].min())
+            L = (60 + 420 * flare) * s_
+            st = np.zeros((H, W), np.float32)
+            cv2.line(st, (int(cx_ - L), int(cy_)), (int(cx_ + L), int(cy_)), 1.0, max(2, int(5 * s_)), cv2.LINE_AA)
+            cv2.line(st, (int(cx_), int(cy_ - L * 0.22)), (int(cx_), int(cy_ + L * 0.22)), 1.0, max(2, int(3 * s_)), cv2.LINE_AA)
+            st = cv2.GaussianBlur(st, (0, 0), 2.0) + cv2.GaussianBlur(st, (0, 0), 9.0)
+            out = out + (st * flare * 1.3)[..., None]
+    return out
+
+HANDCAN_BOX = (150, 80, 1250, 700)
+def hand_can_parts(t, tap=1.0, squeeze=0.0):
+    """his hand round the cherry can, seen from the thumb side: four long thin fingers pass BEHIND the can
+    and their tips curl round its far (left) edge onto the face, long nails; the thumb lies across the
+    front; the back of the hand and the cuff come in from the right edge of frame.  The tips drum, one by one."""
+    ycan, xcan, cs = 390.0, 560.0, 1.32
+    back, front = [], []
+    # sleeve + cuff from the right edge
+    back.append(C.F("hc_sleeve", C.path("M 905 300 C 1000 280 1150 270 1300 262 L 1300 610 C 1150 590 1000 580 905 560 Z"), "suit"))
+    back.append(C.F("hc_cuff", C.path("M 860 312 L 925 300 L 930 566 L 866 552 Z"), "shirt"))
+    back.append(C.F("hc_link", C.ellipse(896, 440, 9, 12), "tie_dot", tags={"detail"}))
+    fy = [292, 346, 400, 452]
+    fl = [318, 328, 324, 312]
+    for k in range(4):   # the long fingers, behind the can: only the stretch past its far edge shows
+        y = fy[k] + 4 * squeeze * (k - 1.5)
+        back += C._bony_finger(735, y, fl[k], 17 - 1.0 * k, curl=0.0, seed=k, name=f"hcf{k}", bend=0.15)
+    can = C.cherry_can(xcan, ycan, cs, name="hcan", t=t)
+    # the tips curl round the far edge onto the face of the can, nails toward us; they drum in turn
+    for k in range(4):
+        ph = (t * 1.7 - k * 0.16) % 1.0
+        lift = tap * max(0.0, math.sin(ph * 2 * math.pi)) ** 3
+        y = fy[k] + 4 * squeeze * (k - 1.5)
+        x0 = 735 - fl[k] + 4
+        front += C._bony_finger(x0 - 10 * lift, y, 92 + 10 * (k % 2), 15.5 - 1.0 * k, curl=0.5 + 0.6 * lift, seed=10 + k, name=f"hct{k}", bend=0.9, dir=-0.5 - 0.25 * lift)
+    # back of the hand: knuckles at the can's near edge, tendons running back to the wrist
+    hb = C.path("M 680 300 C 720 282 790 280 860 300 L 870 556 C 820 580 740 586 690 560 C 676 470 672 380 680 300 Z")
+    front.append(C.F("hc_back", hb, "hand"))
+    for k in range(4):
+        front.append(C.S(f"hc_kn{k}", C.bez((692, fy[k] - 2), (684, fy[k] + 8), (684, fy[k] + 20), (692, fy[k] + 30), 8), "hand_shade", (1, 3, 1), tags={"detail", "flat"}))
+        front.append(C.S(f"hc_ten{k}", C.bez((850, 318 + 66 * k), (800, 316 + 62 * k), (750, 312 + 58 * k), (708, fy[k] + 10), 12), "hand_shade", (1, 3.5, 1.2), tags={"detail", "flat"}))
+    front.append(C.S("hc_vein", C.bez((852, 470), (810, 440), (770, 500), (726, 476), 14), "#9fb0c8", (2, 4, 2), alpha=0.6, tags={"detail", "flat", "nosil"}))
+    # the thumb across the front of the can, pointing up-left, its nail catching the light
+    front += C._bony_finger(735, 520, 300, 25, curl=-0.15, seed=9, name="hcth", bend=-0.3, dir=math.pi + 0.28)
+    r0 = np.random.default_rng(7)
+    for k in range(12):
+        front.append(C.F(f"hc_sp{k}", C.ellipse(r0.uniform(690, 860), r0.uniform(300, 560), r0.uniform(3, 8), r0.uniform(3, 6)), "#a8693f", alpha=0.45, tags={"detail", "flat", "noline", "nosil"}))
+    return C.stack(back, can, front)
+
+def desk_frame(T, s, u):
+    """HIM from behind at the desk by the window: the broadsheet held up in front of him against the light,
+    the glasses arms hooked over his ears, the lens ends poking out each side and glinting, white wisps lit
+    by one desk lamp.  He folds the paper in half (the world goes on outside)."""
+    t = T
+    img = np.full((H, W, 3), 0.05, np.float32)
+    # window behind: grey daylight through a half-lowered venetian blind
+    wx0, wy0, wx1, wy1 = 250, 40, 1030, 560
+    win = np.zeros((H, W), np.float32); win[wy0:wy1, wx0:wx1] = 1.0
+    for k in range(9): win[wy0 + 18 + k * 26: wy0 + 18 + k * 26 + 9, wx0:wx1] = 0.25
+    win[:, 630:642] *= 0.1; win[300:312, wx0:wx1] *= 0.1
+    win = cv2.GaussianBlur(win, (0, 0), 2.0)
+    img = img + win[..., None] * np.array([0.62, 0.63, 0.64], np.float32) * FIBRE[..., None]
+    fold = ease((T - s['t'] - 0.55) / 0.6)
+    cv = C.Canvas(W, H, bg=np.zeros((H, W, 3), np.float32))
+    pw = 860 * (1 - 0.5 * fold)
+    paper = C.newspaper(500 + 0 * fold, 640 - 40 * fold, pw, 470, rot=0.0, name="dp", print_alpha=0.5)
+    head = C.oracle_back(t, turn=0.25 * math.sin(t * 0.9))
+    parts = C.stack(paper, head)
+    view = push_view((0, 120, 1000, 1100), 1.0 + 0.06 * u, margin=0.0, anchor=(0.5, 0.52))
+    # draw on transparent: render on black and on white, recover alpha
+    cvb = C.Canvas(W, H, bg=np.zeros((H, W, 3), np.float32)); C.render(cvb, parts, 'line', view, t=t, pal=G)
+    cvw = C.Canvas(W, H, bg=np.ones((H, W, 3), np.float32)); C.render(cvw, parts, 'line', view, t=t, pal=G)
+    b, w_ = to_float(cvb), to_float(cvw)
+    al = np.clip(1 - (w_ - b).mean(-1, keepdims=True), 0, 1)
+    fg = grade_grey(np.where(al > 0.02, b / np.maximum(al, 0.02), 0))
+    # lighting: the head and shoulders are a dark mass against the window; the paper glows with backlight;
+    # the lamp (lower left) catches the wisps, the ear rims and the glasses arms
+    lampm = spot_mask((0.30, 0.42), 360)[..., None]
+    pmask = np.zeros((H, W), np.float32)
+    for p in parts:
+        if p.name == 'dp_sheet':
+            for g in C._px(p.geom, view): cv2.fillPoly(pmask, [np.round(g).astype(np.int32)], 1.0, cv2.LINE_AA)
+    hm = np.zeros((H, W), np.float32)
+    for p in head:
+        if p.kind == 'fill' and p.geom is not None and p.name in ('suit', 'skull', 'fringe', 'ear-1', 'ear1', 'puff-1', 'puff1', 'collar'):
+            for g in C._px(p.geom, view): cv2.fillPoly(hm, [np.round(g).astype(np.int32)], 1.0, cv2.LINE_AA)
+    hm = cv2.GaussianBlur(hm, (0, 0), 1.0)[..., None]
+    pm = (cv2.GaussianBlur(pmask, (0, 0), 1.0)[..., None]) * (1 - hm)
+    lit = fg * (pm * 0.95 + (1 - pm) * (0.26 + 0.9 * lampm))
+    out = img * (1 - al) + lit * al
+    # the only highlight: a hard glint on each lens end, flaring on the beat
+    gl = 0.6 + 0.4 * math.exp(-max(0.0, T - s['t']) / 0.3)
+    lm = np.zeros((H, W), np.float32)
+    for p in head:
+        if p.name in ('lens-1', 'lens1'):
+            for g in C._px(p.geom, view): cv2.fillPoly(lm, [np.round(g).astype(np.int32)], 1.0, cv2.LINE_AA)
+    sk = np.zeros((H, W), np.float32)
+    for p in head:
+        if p.name in ('skull', 'fringe', 'ear-1', 'ear1', 'puff-1', 'puff1'):
+            for g in C._px(p.geom, view): cv2.fillPoly(sk, [np.round(g).astype(np.int32)], 1.0, cv2.LINE_AA)
+    lm = lm * (1 - cv2.dilate(sk, np.ones((5, 5), np.uint8)))
+    out = out * (1 - lm[..., None] * 0.5) + lm[..., None] * 0.55 * gl + cv2.GaussianBlur(lm, (0, 0), 6)[..., None] * gl * 0.5
+    # desk edge + the can on it, low in frame, in red underlight
+    out[int(H * 0.93):] *= 0.35
+    return out
+
 def oracle_frame(T, s, u):
     t = T; mode = s['mode']
     flare = max([math.exp(-max(0, T - fa) / 0.4) if T >= fa else 0.0 for fa in s.get('flare_at', ())] + [0.0])
-    dark = C.Canvas(W, H, bg=np.full((H, W, 3), 0.13, np.float32) * (0.8 + 0.4 * (yy / H))[..., None])
-    if mode == 'loom':     # from below, huge, lenses blind white; the grin holds
-        parts = C.oracle(t, 'watch', blink=0.0, low=1.0, menace=1.0, lens='white', flare=flare, brow_up=0.7, roll=-0.06)
-        C.render(dark, parts, 'line', push_view((200, 250, 800, 1150), 1.0 + 0.22 * u, margin=0.0), t=t, pal=G)
-        return underlight(grade_grey(to_float(dark)), 1.0)
+    if mode == 'loom':     # from below, huge, lenses blind white; the grin holds; he leans in
+        box = lerp_box((160, 260, 860, 980), (250, 320, 790, 800), ease(u))
+        return bust(t, C.fit(box, W, H, 0.0), 'white', flare, roll=0.06 + 0.06 * u, lean=0.4 * u)
     if mode == 'ticker':   # the lenses go opaque with numbers; push to fill the frame
         tk = ["SINK 0.00", "WAGE 7.25", "FROG 98.6", "BUCK ---", "NOWHERE", "+inf"]
-        parts = C.oracle(t, 'oracle', blink=0.0, low=0.5, menace=1.0, lens='ticker', ticker=tk, yaw=0.25)
-        box = lerp_box((120, 70, 880, 1100), (230, 250, 770, 560), ease(u))
-        C.render(dark, parts, 'line', C.fit(box, W, H, 0.02), t=t, pal=G)
-        return underlight(grade_grey(to_float(dark)), 0.9)
+        box = lerp_box((150, 220, 850, 900), (240, 320, 770, 570), ease(u))
+        return bust(t, C.fit(box, W, H, 0.0), 'ticker', 0.0, tk, yaw=0.22)
     if mode == 'lenses':
         tk = ["NOBODY", "SIGNED", "0.00", "FROG 212", "WAGE 7.25", "+inf"]
-        parts = C.oracle(t, 'oracle', blink=0.0, low=0.3, menace=1.0, lens='ticker', ticker=tk, yaw=-0.2, lean=0.5)
-        C.render(dark, parts, 'line', C.fit(lerp_box((260, 300, 740, 540), (300, 330, 700, 520), ease(u)), W, H, 0.0), t=t, pal=G)
-        return underlight(grade_grey(to_float(dark)), 1.0)
-    if mode == 'flood':    # the white flare on the biggest onset; the stamp-red flood rises over everything
-        parts = C.oracle(t, 'watch', blink=0.0, low=1.0, menace=1.0, lens='white', flare=max(flare, 0.3), brow_up=0.8, roll=0.05)
-        C.render(dark, parts, 'line', push_view((200, 250, 800, 1150), 1.25 + 0.15 * u, margin=0.0), t=t, pal=G)
-        img = underlight(grade_grey(to_float(dark)), 1.0)
-        fl = ease((T - s['t'] - 0.25) / 0.9)
-        red = grade_red(img) * 0.9
-        return img * (1 - fl) + red * fl
+        box = lerp_box((250, 300, 760, 560), (290, 330, 720, 530), ease(u))
+        return bust(t, C.fit(box, W, H, 0.0), 'ticker', 0.0, tk, yaw=-0.18, roll=-0.06)
+    if mode == 'flood':    # the white flare on the biggest onset; tilt and lean in; the stamp-red flood rises
+        box = lerp_box((240, 300, 800, 860), (330, 340, 740, 720), ease(u * 1.4))
+        img = bust(t, C.fit(box, W, H, 0.0), 'white', max(flare, 0.25), roll=0.10 + 0.08 * ease(u), lean=0.6, brow_up=40)
+        fl = ease((T - s['t'] - 0.35) / 0.9)
+        red = grade_red(np.clip(img, 0, 1)) * 0.95
+        lm = np.clip(img.mean(-1, keepdims=True) - 0.85, 0, 1) * 4     # the white lenses burn through the flood
+        return img * (1 - fl) + (red * (1 - lm) + img * lm) * fl
     raise ValueError(mode)
 
 # ---------------- the org chart (drawn; every box a live archival clerk; the top box is him)
@@ -570,8 +750,8 @@ def chart_layout():
 BOXES = chart_layout()
 # camera keys (time, centre x, centre y, px per unit): climbs one chain of command, bottom box -> top box,
 # moving on measured onsets / sung words
-CAM = [(22.06, -575, 0, 2.6), (22.48, -575, 0, 2.6), (23.55, -600, -100, 1.15), (24.59, -520, -150, 0.52), (25.36, -470, -300, 0.8),
-       (26.91, -900, -500, 1.0), (27.80, -760, -560, 1.05), (28.24, -420, -660, 0.72), (28.79, 0, -800, 4.2), (29.26, 0, -800, 4.5)]
+CAM = [(22.06, -575, 0, 2.6), (22.48, -575, 0, 2.6), (23.55, -620, -100, 1.7), (24.59, -690, -200, 2.4), (25.36, -600, -300, 1.7),
+       (26.91, -460, -400, 2.3), (27.80, -760, -560, 1.6), (28.24, -330, -740, 1.3), (28.79, 0, -800, 4.2), (29.26, 0, -800, 4.6)]
 REVEAL = [(4, 22.06), (3, 23.55), (2, 25.36), (1, 26.58), (0, 27.80)]   # level appears on sung words box/name/boss/claim
 
 def chart_cam(T):
@@ -627,13 +807,10 @@ def chart_frame(T, s, fi):
     return img
 
 def top_box(T, bw, bh):
-    """the top of the chart: not a name, a pair of glasses that flare on 'claim'."""
-    cw, chh = max(8, bw), max(8, bh)
-    cv = C.Canvas(cw, chh, bg=np.full((chh, cw, 3), 0.10, np.float32))
+    """the top of the chart: no name, him from below, blank white lenses that flare on 'claim'."""
     fl = math.exp(-max(0, T - 28.79) / 0.5) if T >= 28.79 else 0.0
-    parts = C.oracle(T, 'watch', blink=0.0, low=0.7, menace=1.0, lens='white' if T >= 28.0 else None, flare=fl)
-    C.render(cv, parts, 'line', C.fit((230, 200, 770, 700), cw, chh, 0.0), t=T, pal=G)
-    return underlight_small(grade_grey(cv.array().astype(np.float32) / 255.0))
+    img = bust(T, C.fit((210, 300, 830, 860), W, H, 0.0), 'white', fl)
+    return cv2.resize(np.clip(img, 0, 1.6), (max(8, bw), max(8, bh)), interpolation=cv2.INTER_AREA)
 
 def underlight_small(img):
     h = img.shape[0]; g = np.linspace(0, 1, h, dtype=np.float32)[:, None, None]

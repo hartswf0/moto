@@ -1039,8 +1039,10 @@ WBG = [(92.42, 0)]
 for _t, _s in onsets_in(92.9, DEFINE_T, 0.3):
     if _t - WBG[-1][0] >= 0.75:
         WBG.append((_t, len(WBG) % len(_bgk)))
-for kd, q in _bgk:
-    if kd == 'arc': use(q['k'], q['o'], 1.5, 'V wall ground')
+for _j, (_tb, _ki) in enumerate(WBG):
+    if _bgk[_ki][0] == 'arc':
+        _te = WBG[_j + 1][0] if _j + 1 < len(WBG) else DEFINE_T
+        use(_bgk[_ki][1]['k'], _bgk[_ki][1]['o'], _te - _tb, f'V {_tb:.2f}-{_te:.2f} wall ground')
 
 def wall_bg(t, s):
     k = max(j for j, (tb, _) in enumerate(WBG) if tb <= t + 1e-9) if t >= WBG[0][0] else 0

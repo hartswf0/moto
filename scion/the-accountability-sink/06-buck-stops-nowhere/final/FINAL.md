@@ -197,3 +197,65 @@ That makes 17 distinct money shots.
  142.600  1.50  d5b6b1dd  g    sp=-0.8  lyric/section  rms=0.099
  144.103  3.90  black     cast sp=None  lyric/section  rms=0.0  <-- HOLD
 ```
+
+## Repair (after the critic's watch, WATCH.json)
+
+Every must_fix, content flag and dead spot was fixed at the root in `final.py`. `cast.py` is still imported and not copied. The sinister staging is done in the film's own wrappers.
+
+**The Oracle, made sinister (`sinister()`, `bust()`, `lens_mask()`).**
+- Every Oracle close-up now goes through one wrapper. It calls `C.oracle(expr='flare')` from below (low=1), turned 3/4 (yaw 0.3), with the head tilted (roll ≈0.1), one brow raised (brow_up 34-40) and a wider grin.
+- The wrapper strips every eye part (eye whites, pupils, catch-lights, lids, hoods, bags) and the stray temple stroke. That stroke was the "pupil dot" the critic saw showing through the additive white lens.
+- The lenses are composited after the lighting. They are opaque white glass, or ticker, and they are the only highlight. The face is lit only from below: hot stamp-red at the chin, black by the brow.
+- A flare (`flare_at`) blows the lenses out to white, with a bloom and a short four-point star on the beat.
+- Ticker lenses: the `mirror` tag is removed from the text parts. NOBODY / SIGNED / FROG 212 / WAGE 7.25 now read correctly at 98.9-100.9 and 120.93-122.0. This fixes the mirrored-lens bug at the root, since both shots shared the flag.
+
+**Where he changed:**
+- **28.24-29.26, top of the org chart.** The top box holds the new bust from below with blank white lenses, flaring white on 'claim' (28.79).
+- **95.89, loom.** He leans in, with blank lenses and a flare at 96.90.
+- **98.92, ticker lenses.** They push in to fill the frame.
+- **120.93, NOBODY/SIGNED lenses.** These now read correctly.
+- **122.625, climax.** It opens on the full white flare on the song's biggest onset. The head tilts further and leans in (brow_up 40), then the frame floods stamp-red while the white lenses burn through the red.
+
+**Org chart (22.06-29.26).**
+- The camera keys are rescaled so the live clerk boxes are about 350-500 px wide and readable.
+- The climb follows the red connector line to the top box, so no frame is empty paper.
+
+**Desk from behind (89.28-90.49, 1.21 s, was 2.09 s).** This is a new `desk_frame()`, a line drawing rather than a silhouette:
+- `C.oracle_back` (bald crown, white horseshoe fringe and wisps, glasses arms over the ears, lens ends poking out both sides) is set against a window with a venetian blind.
+- The broadsheet is held up in front of him against the light. It folds in half during the shot.
+- One desk-lamp pool lights the wisps and arms, and the lens ends glint. There are no clamp hands and no ear-blobs.
+- New cut at 90.488 (onset): Master Hands assembly line, 0dcb05f1 at 12.0 s.
+
+**Hand round the can (93.042-94.20, 1.16 s, was 1.68 s).** This is a new `hand_can_parts()`:
+- Four long thin fingers pass behind the can. Their tips curl round its far edge onto the face, with long nails, and drum one after another.
+- The thumb lies across the front, the knuckles and back of the hand sit at the near edge, and the cuff and sleeve come in from the right edge of frame.
+- A slow squeeze, a single lamp and a red underlight.
+
+**Act III reveal.** The car-windshield shot (e9eae2e7) is cut. 74.513-75.95 is now a second angle of the shadow wall: low among the walking workers, with the huge lenses above them. 75.95 is the wide shot with the glint.
+
+**Stamps (`ink_layer`).**
+- One stamp per sung word. It slams, holds 0.45 s and is gone within about 1 s. A newer stamp wipes the older one within 0.06 s.
+- ASR doubles less than 0.35 s apart strike only once (134.25/134.37 and 141.07/141.19).
+- Exceptions: RELAX. holds through the near-silent cold open, and HOURLY WAGE holds 0.9 s.
+- No residue on non-'nowhere' shots, no stacking at 110-114, and no ghost WHO? copies.
+
+**Swaps.**
+- Burger 96beebf8 → b58f0372, the 'BURGERS 23¢ / MALTS / FRIES' roadside sign (Girls Beware 1961, 640x480). No meat on screen.
+- Soft ticker close-up 8287cff3 → 165014b7, a clerk chalking prices on a quotation board (Telephone and Telegraph 1946, 640x480, stamp-red).
+
+**New Oracle escalation in Act V (119.234, `reach`).** The frog is at full boil (heat 0.92→1.0) while his shadow reaches over the pot: first the long hand, then the head shadow with the lenses as two lit holes, glinting at 119.70. This has not appeared earlier in the film.
+
+**Outro.** The wallet rewind is cut to 1.0 s. A new 'palm' beat (137.15-138.24, `C.coins_to_palm` in reverse) shows his fingers opening while the coins slide back out of his palm onto the ledge.
+
+**Hold check (`python3 final.py cuts`).** The longest shot with music under it is 2.35 s (the chart, 26.91), the cold-open basin is 2.28 s at RMS 0.001, and the only shot over 2.5 s is the black after the last audible sample.
+
+**Ledger.** `source-ledger.json` is rebuilt from the shot list:
+- 8287cff3, e9eae2e7 and 96beebf8 move to `removed_in_repair`, with reasons.
+- 165014b7 and b58f0372 are added. Both were checked frame by frame for caricature and are clear.
+- `uses` is regenerated for every clip.
+
+**Still weak.**
+- The archival plates are still mostly 320x240 sources upscaled.
+- The bust is still recognisably the same cast drawing in all three close-ups. The menace comes from staging (blank lenses, underlight, angle), not from new geometry.
+- The desk shot's newspaper sits mostly behind his head.
+- The sink top view and front view (8.04-10.73) are two drawn shots back to back. The scene detector may read them as one 2.7 s hold, but the music is sparse there.
