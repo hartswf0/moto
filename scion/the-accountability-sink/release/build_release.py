@@ -38,12 +38,14 @@ ARCHIVE_HOST = "Moving Image Archive / Internet Archive"
 ALBUM = "THE ACCOUNTABILITY SINK"
 ARTIST = "Cool Radio"
 
-DISCLAIMER = ("Satire. The funeral is the bit: Warren Buffett is alive. He appears only as a drawn "
-              "caricature, a shadow, or a stand-in seen from behind; no footage, photograph or recording "
-              "of him is used. Not affiliated with or endorsed by him, Berkshire Hathaway, or any brand shown.")
+DISCLAIMER = ("Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and "
+              "commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from "
+              "behind; no footage, photograph or recording of him is used, and no words are put in his mouth "
+              "beyond his published quotes. Not affiliated with or endorsed by Berkshire Hathaway, his family, "
+              "or any brand shown.")
 
-SHORT_DISCLAIMER = ("Satire: Warren Buffett is alive; the funeral is the bit. Drawn caricature only, "
-                    "no footage of him. Not affiliated with or endorsed by him.")
+SHORT_DISCLAIMER = ("Warren Buffett died on December 1, 2026, at 96. This is satire and commentary, a counter-eulogy: "
+                    "drawn caricature only, no footage of him. Not affiliated with or endorsed by Berkshire Hathaway or his family.")
 
 HASH = ["#TheAccountabilitySink", "#CoolRadio", "#WarrenBuffett", "#Satire"]
 
@@ -91,7 +93,7 @@ V = [
   screen="A ringed hand asleep in moonlight and a vault door opening for a man seen only from behind, cut hard against the foundry night shift under sodium lamps; a hand turns the burner up one notch under a frog who thinks the water's fine; the time card clocks 03:14, and the stamp comes down: REST IN PEACE.",
   quotes=[],
   hashtags=HASH + ["#Shorts"],
-  pinned="Made money in your sleep, or made money losing sleep: which one are you? The whole funeral, 13 songs in one film ({total}): " + LONGCUT_URL,
+  pinned="Made money in your sleep, or made money losing sleep: which one are you? The whole service, 13 songs in one film ({total}): " + LONGCUT_URL,
   tags=["you made money in your sleep", "rest in peace", "night shift", "workers vs billionaires",
         "foundry archive footage", "billionaire satire", "short music video", "eat the rich song"]),
 
@@ -109,7 +111,7 @@ V = [
   screen="Luke 12 engraved in copper, barns torn down on hinged plates until the barn is Berkshire (freight trains, soft-serve, Coca-Cola signs, boxed chocolates), the Oracle as an engraved caricature with ticker tape in his lenses, a frog in the pot, and the camera falling all the way back down to one little house. The song is cut off mid-sentence; Warren Buffett (1) picks it up.",
   quotes=[SRC_LUKE12, SRC_MARK836],
   hashtags=HASH + ["#OracleOfOmaha"],
-  pinned="\"Imagine evaluating the Roman Empire by how reasonably priced Caesar's sandals were.\" What's your billionaire's little house? The whole funeral: " + LONGCUT_URL,
+  pinned="\"Imagine evaluating the Roman Empire by how reasonably priced Caesar's sandals were.\" What's your billionaire's little house? The whole service: " + LONGCUT_URL,
   tags=["everybody relax this a barn", "Luke 12", "rich fool parable", "bigger barns",
         "Berkshire Hathaway satire", "Buffett house Omaha", "copper engraving animation", "billionaire satire"]),
 
@@ -126,7 +128,7 @@ V = [
   screen="Saul Bass paper titles cut into a 1941 New Orleans parade; every Everybody relax adds a paper object to the procession (a camel, a ruler, capital, coins sown like seed), every pass of the parade takes a little more, and the camel built from ledger scraps jams its head into the eye of the needle. The song cuts off mid-word; Camel Through the Needle (Track 8) is the same sermon with the Giving Pledge verse added.",
   quotes=[SRC_MATT1924, SRC_RULER, SRC_WIDOW],
   hashtags=HASH + ["#CamelThroughTheNeedle"],
-  pinned="\"Warren heard that passage and immediately began researching undervalued manufacturers of needles.\" Still doesn't fit. The whole funeral: " + LONGCUT_URL,
+  pinned="\"Warren heard that passage and immediately began researching undervalued manufacturers of needles.\" Still doesn't fit. The whole service: " + LONGCUT_URL,
   tags=["everybody relax this a camel", "camel through the eye of a needle", "rich young ruler",
         "widow's two coins", "Saul Bass titles", "paper cutout animation", "$157 billion", "billionaire satire"]),
 
@@ -144,7 +146,7 @@ V = [
   screen="One green vector screen draws a needle, then a camel, then a spreadsheet cell reading 157,000,000,000 that ticks up by one; the workers come through in phosphor green and the wealth in desert gold; a vector ruler measures the camel, then the eye, and the camel never fits.",
   quotes=[SRC_PLEDGE, SRC_MATT1924, SRC_RULER, SRC_WIDOW],
   hashtags=HASH + ["#GivingPledge"],
-  pinned="\"My family and I will give up nothing we need or want.\" The widow gave two coins. Which one made an actual sacrifice? The whole funeral: " + LONGCUT_URL,
+  pinned="\"My family and I will give up nothing we need or want.\" The widow gave two coins. Which one made an actual sacrifice? The whole service: " + LONGCUT_URL,
   tags=["still doesn't fit", "Giving Pledge", "Matthew 19:24", "eye of a needle", "widow's two coins",
         "vector CRT animation", "electro funk", "philanthropy satire"]),
 
@@ -152,7 +154,7 @@ V = [
   title="You Cannot Make a King. You Can Only Ask. | The Charitable Trust",
   alt=["I'm Finna Face It | The Charitable Trust · Cool Radio",
        "The Charitable Trust (Warren Buffett Satire) | Cool Radio"],
-  logline="You cannot make a king. You can only ask. Eight times over a boom-bap piano loop, at the reading of the will.",
+  logline="You cannot make a king. You can only ask. Eight times, over a boom-bap piano loop.",
   open=["I'm finna face it."],
   body=[
    "The shortest sermon on the album, and the coldest. After the Giving Pledge comes the giving that changes nothing about who wears the crown. You can petition. You can apply to the foundation. You can only ask. Then a filtered voice on a telephone line answers back, to the fade.",
@@ -160,7 +162,7 @@ V = [
   screen="Index cards, photographs and archive prints on a hotplate, each burning through to the next; the only colour is fire and what fire touches (gold on money, molten metal, a cherry can, ember numbers in his lenses); a gilt portrait gets a brass plaque, and a long-fingered hand turns the knob up one notch per act.",
   quotes=[],
   hashtags=HASH + ["#BoomBap"],
-  pinned="You cannot make a king. You can only ask. So who are you still asking? The whole funeral: " + LONGCUT_URL,
+  pinned="You cannot make a king. You can only ask. So who are you still asking? The whole service: " + LONGCUT_URL,
   tags=["you cannot make a king", "you can only ask", "charitable trust", "billionaire philanthropy",
         "burning film animation", "boom bap", "lo-fi hip hop", "short music video"]),
 
@@ -178,7 +180,7 @@ V = [
   screen="The whole sermon staged in leaded glass, a church window cut once that never moves, only the light through it; silhouette players act the reading, the Oracle stands in the glass as a saint with dark glasses and a halo, and on the moat a ring of dark glass floods round the centre panel and cuts its light off from everyone else.",
   quotes=[SRC_LUKE12, SRC_MARK836],
   hashtags=HASH + ["#StainedGlass"],
-  pinned="\"Whether eternal life could be purchased below intrinsic value\": discuss. The whole funeral: " + LONGCUT_URL,
+  pinned="\"Whether eternal life could be purchased below intrinsic value\": discuss. The whole service: " + LONGCUT_URL,
   tags=["this is not a song", "shareholders mourners", "economic moat", "Luke 12", "radio play",
         "stained glass animation", "silhouette animation", "billionaire satire"]),
 
@@ -194,7 +196,7 @@ V = [
   screen="A calf of glowing glass shards builds itself from the hooves up, walks the trading floor and a parade of brands, towers over a town of little glass houses and splits into a stampede, while the Oracle watches from his window with the idol in his glasses and turns the burner up; at the one quiet stretch it stands lit by nothing, then ignites, sheds its shards and goes down the drain.",
   quotes=[SRC_CALF],
   hashtags=HASH + ["#GoldenCalf"],
-  pinned="No words for this one. The sermon resumes with The Unaccountability Machine (Track 5). The whole funeral: " + LONGCUT_URL,
+  pinned="No words for this one. The sermon resumes with The Unaccountability Machine (Track 5). The whole service: " + LONGCUT_URL,
   tags=["golden calf", "Exodus 32", "idol", "synth boogie", "instrumental music video",
         "glass shard animation", "money worship", "dark arpeggio"]),
 
@@ -214,7 +216,7 @@ V = [
   screen="The machine itself, filling a wall: switchboard intake, a conveyor of tiny workers, clicking relays and four gauges that always settle back to centre over a riveted septic tank; workers go into the hopper and coins come out of the spout, a card reading WHERE IS RESPONSIBILITY? goes in the slot, and the camera pulls back to find the whole thing running inside the Oracle's glasses.",
   quotes=[SRC_DAVIES],
   hashtags=HASH + ["#UnaccountabilityMachine"],
-  pinned="Who is responsible for the unaccountability machine? Wrong answers only. The whole funeral: " + LONGCUT_URL,
+  pinned="Who is responsible for the unaccountability machine? Wrong answers only. The whole service: " + LONGCUT_URL,
   tags=["unaccountability machine", "accountability sink", "Dan Davies", "septic tank",
         "where is responsibility", "cybernetics", "homeostat", "corporate responsibility"]),
 
@@ -227,15 +229,15 @@ V = [
         "My brother, let me think."],
   body=[
    "The machine at full size, on turntables. Davies' sink, read the way only this song reads it: \"I call it a sink because it's like a septic tank— / Now that's a distinguished, professor-level way / Of describing what happens when responsibility gets flushed away.\" Then the chairman's own words, \"We delegate almost to the point of abdication,\" and the verdict: \"That's a fascinating choice of terminology / For a man receiving an empire's compensation.\"",
-   "\"When the railroad makes money, that's brilliant capital allocation; / When the workers have a grievance, that's a local management situation.\" \"Our favorite holding period is forever.\" \"Well, Warren, the undertaker read your shareholder letter: / No market volatility, no quarterly pressure— / Six feet of real estate, a permanent investment structure.\"",
-   "What should we write on the stone? Great Investor? Financial Innovator? Legendary Capital Allocator? No. \"Here lies Warren Buffett.\" Three times. The funeral is the bit: the man is alive, and the thing being buried is the machine.",
+   "\"When the railroad makes money, that's brilliant capital allocation; / When the workers have a grievance, that's a local management situation.\" \"When the stock goes up, that's Warren's reputation; / When the system breaks down, that's someone else's explanation.\"",
+   "What should we write? Great Investor? Financial Innovator? Legendary Capital Allocator? No. The counter-eulogy is for the machine as much as the man: \"They say the chairman passed away, the managers passed the blame, / The subsidiaries passed the cash, the machine remained the same.\"",
   ],
   screen="A pink six-storey cutaway dollhouse of marionettes: a red buck handed down floor by floor to the basement sink while coins ride a riser up to a gold cup on the roof, every puppet pointing at the next, the house going cold while only the chairman's thermostat glows gold, the camera pulling back to the Oracle holding the strings, and the facade turning into a headstone with the name line left blank. Then, \"Ev-ev-everybody needs a puppet show.\"",
-  quotes=[SRC_DELEGATE, SRC_FOREVER, SRC_DAVIES],
+  quotes=[SRC_DELEGATE, SRC_DAVIES],
   hashtags=HASH + ["#Turntablism"],
-  pinned="\"Every department gets the blame; only Omaha gets the cup.\" Name one company where that isn't true. (Satire: he is alive.) The whole funeral: " + LONGCUT_URL,
+  pinned="\"Every department gets the blame; only Omaha gets the cup.\" Name one company where that isn't true. (Satire and commentary.) The whole service: " + LONGCUT_URL,
   tags=["everybody relax this a sink", "unaccountability machine", "delegate to the point of abdication",
-        "holding period is forever", "dollhouse animation", "marionettes", "turntable scratches", "Berkshire Hathaway satire"]),
+        "buck stops nowhere", "dollhouse animation", "marionettes", "turntable scratches", "Berkshire Hathaway satire"]),
 
  dict(folder="06-buck-stops-nowhere", title_song="The Buck Stops Nowhere", dur="2:28",
   title="Nobody Signed a Thing. | The Buck Stops Nowhere · Cool Radio",
@@ -252,9 +254,9 @@ V = [
   screen="Grey office archive from the 1920s to the 1950s where only a few reds survive, and a red spot of lamplight, the buck, hops desk to desk on the beat; rubber stamps land on the sung words; an org chart builds itself out of live clerks and climbs to a top box with no name in it, only his face with the lenses gone white.",
   quotes=[],
   hashtags=HASH + ["#TheBuckStopsNowhere"],
-  pinned="Ask the manager. Ask the board. Ask the person who checked the box. Then tag whoever checked the box. The whole funeral: " + LONGCUT_URL,
+  pinned="Ask the manager. Ask the board. Ask the person who checked the box. Then tag whoever checked the box. The whole service: " + LONGCUT_URL,
   tags=["the buck stops nowhere", "nobody signed a thing", "ask the manager ask the board", "the buck stops here",
-        "org chart", "office archive footage", "corporate bureaucracy", "hourly wage"]),
+        "org chart", "office archive footage", "corporate bureaucracy", "hourly wage", "moment of silence"]),
 
  dict(folder="11-empty-plate", title_song="The Oracle's Empty Plate", dur="2:25",
   title="The Richest Man Brought an Empty Plate | The Oracle's Empty Plate",
@@ -271,7 +273,7 @@ V = [
   screen="A funeral banquet laid in red with an empty carved chair at the head of the table; PROFIT turns into PROPHET and STEAK into STAKE; the farmer, the butcher and the chef hand the meal down the line and dissolve into pixels that land on a real archival empty plate; one ad per beat (Coca-Cola, Dairy Queen, Heinz, a breakfast bag beside the cherry can); and printing presses running off the annual report.",
   quotes=[SRC_CLASS, SRC_GRAEBER],
   hashtags=HASH + ["#ClassWarfare"],
-  pinned="\"The farmer raised the cattle, the butcher made the cut, / The chef prepared the dinner—Warren owned the hut.\" Who made your dinner? The whole funeral: " + LONGCUT_URL,
+  pinned="\"The farmer raised the cattle, the butcher made the cut, / The chef prepared the dinner—Warren owned the hut.\" Who made your dinner? The whole service: " + LONGCUT_URL,
   tags=["empty plate", "everybody relax this a profit", "class warfare", "we're winning", "David Graeber",
         "bullshit jobs", "gospel choir", "billionaire breakfast"]),
 
@@ -288,26 +290,26 @@ V = [
   screen="Newsreel cameras and flash guns trained on a drawn revolving door that turns and turns with nobody in it (each pass carries a cherry can, a burger bag, a frog in a pot, his shadow); MONEY, PEOPLE and PROFIT cut out of vault and counting-room footage; the questions stacked into a wall of type, one word per beat, until it closes to white. A staged, drawn ambush of an empty door: nothing on screen is a real news report.",
   quotes=[SRC_DAVIES],
   hashtags=HASH + ["#BoomBap"],
-  pinned="We really need to know: who's responsible for the unaccountability machine? The whole funeral: " + LONGCUT_URL,
+  pinned="We really need to know: who's responsible for the unaccountability machine? The whole service: " + LONGCUT_URL,
   tags=["who's responsible", "unaccountability machine", "Dan Davies", "revolving door", "press flashes",
-        "kinetic typography", "soul guitar boom bap", "black and white music video"]),
+        "kinetic typography", "soul guitar boom bap", "black and white music video", "Mr Buffett"]),
 
  dict(folder="13-eulogy", title_song="Eulogy For Warren Buffett", dur="1:48",
-  title="Eulogy For Warren Buffett (Satire) | Who Deserves to Rest in Peace?",
+  title="Eulogy For Warren Buffett | A Satirical Counter-Eulogy · Cool Radio",
   alt=["You Made Money in Your Sleep | Eulogy For Warren Buffett (Satire)",
-       "Eulogy For Warren Buffett (Satire: He's Alive) · Cool Radio"],
-  logline="Tell me which one of you deserves to rest in peace. Sung twelve times over neo-soul piano, at the graveside of a man who is alive.",
+       "Who Deserves to Rest in Peace? | Eulogy For Warren Buffett (Satire)"],
+  logline="Tell me which one of you deserves to rest in peace. Sung twelve times over neo-soul piano: a counter-eulogy, not an obituary.",
   open=["You made money in your sleep.",
         "They called it a masterpiece.",
         "Your workers made money... losing sleep."],
   body=[
-   "The service ends where it began. The four lines that opened the album (The Oracle's Annual Report, Track 3) come back slowed into a lament, and the last one is sung until the room empties. No verdict, just the question, at the graveside of a man who is still alive.",
+   "The service ends where it began. The four lines that opened the album (The Oracle's Annual Report, Track 3) come back slowed into a lament, and the last one is sung until the room empties. No verdict on the man; just the question, put to the fortune and to the people who made it.",
   ],
-  screen="The mint and the counting room at night cut against the foundry, the switchboard and the time clock; his shadow growing across the workers; the line set as an inscription over an empty crematorium hall; then the satire set down: a night-shift worker carries his crate home, first light comes up over a misty field, and a cherry can stands on an empty red seat. REST IN PEACE.",
+  screen="The mint and the counting room at night cut against the foundry, the switchboard and the time clock; his shadow growing across the workers; the line set as an inscription over an empty hall; then the satire set down: a night-shift worker carries his crate home, first light comes up over a misty field, and a cherry can stands on an empty red seat. REST IN PEACE.",
   quotes=[],
   hashtags=HASH + ["#NeoSoul"],
-  pinned="Satire, not news: he is alive. The question stands. Tell me which one of you deserves to rest in peace. All 13 songs as one film: " + LONGCUT_URL,
-  tags=["eulogy", "rest in peace", "you made money in your sleep", "satirical eulogy", "neo soul",
+  pinned="A counter-eulogy, not an obituary. The question stands: tell me which one of you deserves to rest in peace. All 13 songs as one film: " + LONGCUT_URL,
+  tags=["eulogy", "rest in peace", "you made money in your sleep", "counter-eulogy", "neo soul",
         "night shift", "workers", "album closer"]),
 ]
 
@@ -365,7 +367,7 @@ THUMBS = {
 }
 
 LONGCUT = dict(
- title="A Funeral for a Man Who Is Still Alive | THE ACCOUNTABILITY SINK",
+ title="A Counter-Eulogy in 13 Songs (Satire) | THE ACCOUNTABILITY SINK",
  alt=["THE ACCOUNTABILITY SINK: Warren Buffett Satire, Full Album Film",
       "Everybody Relax. This a Film. | THE ACCOUNTABILITY SINK (Full Album)"],
  logline="You made money in your sleep. They called it a masterpiece.",
@@ -373,24 +375,24 @@ LONGCUT = dict(
        "Tell me which one of you deserves to rest in peace."],
  body=[
   "Dearly beloved. \"Good evening, shareholders—I mean mourners. Old habits.\"",
-  "THE ACCOUNTABILITY SINK is a funeral in 13 songs for a man who is still alive. Cool Radio reads Luke 12 and Matthew 19 over Warren Buffett's balance sheet: the rich man who tore down his barns to build bigger ones, the camel and the needle, the rich young ruler, the widow's two coins. $157 billion, 96 years, and every documentary mentions the same thing. \"Just the little house.\"",
+  "THE ACCOUNTABILITY SINK is a counter-eulogy in 13 songs: the sermon the obituaries leave out. Cool Radio reads Luke 12 and Matthew 19 over Warren Buffett's balance sheet: the rich man who tore down his barns to build bigger ones, the camel and the needle, the rich young ruler, the widow's two coins. $157 billion, 96 years, and every documentary mentions the same thing. \"Just the little house.\"",
   "Then the machine. Dan Davies named it; the song says it plainer: \"He calls it a sink, 'cause it's like a septic tank.\" \"Responsibility travels downward, profit travels up. / Every department gets the blame; only Omaha gets the cup.\" Ask the manager. Ask the board. Ask the person who checked the box. Nobody signed a thing.",
   "Everybody relax. This a film.",
   "The pictures are the paperwork: foundry night shifts, typing pools, switchboards, mint presses, bank training films and railroad promos, {clips} archival clips from {sources} source films, cut to the beat. The Oracle himself never appears. You get his glasses with the ticker running in them, his shadow on a factory wall, and a hand turning the burner up one notch under a frog who thinks the water's fine.",
  ],
  hashtags=["#TheAccountabilitySink", "#CoolRadio", "#WarrenBuffett", "#Satire"],
  pinned="Pick one: the barn, the camel, the sink or the empty plate. Which sermon landed? Chapters are in the description; each film on its own is in the playlist: " + PLAYLIST_URL,
- tags=["full album film", "visual album", "a funeral in 13 songs", "Oracle of Omaha", "Berkshire Hathaway",
+ tags=["full album film", "visual album", "counter-eulogy", "Oracle of Omaha", "Berkshire Hathaway",
        "accountability sink", "unaccountability machine", "Dan Davies", "billionaire satire", "archival footage",
        "animated film"],
 )
 
 PLAYLIST = dict(
- title="THE ACCOUNTABILITY SINK · Cool Radio · a funeral in 13 songs (satire)",
+ title="THE ACCOUNTABILITY SINK · Cool Radio · a counter-eulogy in 13 songs",
  description=(
   "You made money in your sleep.\nThey called it a masterpiece.\nYour workers made money losing sleep.\n"
   "Tell me which one of you deserves to rest in peace.\n\n"
-  "A funeral in 13 songs for a man who is still alive. Cool Radio reads Luke 12 and Matthew 19 over "
+  "A satirical counter-eulogy in 13 songs. Cool Radio reads Luke 12 and Matthew 19 over "
   "Warren Buffett's balance sheet, then names the machine: \"Responsibility travels downward, profit travels up.\"\n\n"
   "The films play in service order, not album order. The accusation (Track 3) opens, the Golden Calf (Track 9) "
   "stands in the middle without a word, and the eulogy (Track 13) closes. Each film has its own medium: copper "
@@ -421,16 +423,16 @@ RATIONALE = [
 SHORTS = [
  dict(rank=1, folder="03-annual-report", t_in=0.0, t_out=34.41, length=34.4,
       title="You made money in your sleep. #Shorts",
-      description="The Oracle's Annual Report, Track 3 of THE ACCOUNTABILITY SINK by Cool Radio, the whole song. The whole funeral: " + LONGCUT_URL + "\n" + SHORT_DISCLAIMER,
+      description="The Oracle's Annual Report, Track 3 of THE ACCOUNTABILITY SINK by Cool Radio, the whole song. The whole service: " + LONGCUT_URL + "\n" + SHORT_DISCLAIMER,
       why="The whole song is a complete Short with a self-contained hook and payoff (the REST IN PEACE stamp and a hard cut mid-tear). Crop 9:16 centred on the action: hands, the frog pot, the Oracle reveal at 19-23 s, which is centre-framed. Shorts allow up to 3 minutes, so the full 34 s fits."),
  dict(rank=2, folder="11-empty-plate", t_in=57.70, t_out=89.12, length=31.4,
       title="Steak or stake? He brought an empty plate. #Shorts",
-      description="From The Oracle's Empty Plate, Track 11 of THE ACCOUNTABILITY SINK by Cool Radio. The whole funeral: " + LONGCUT_URL + "\n" + SHORT_DISCLAIMER,
+      description="From The Oracle's Empty Plate, Track 11 of THE ACCOUNTABILITY SINK by Cool Radio. The whole service: " + LONGCUT_URL + "\n" + SHORT_DISCLAIMER,
       why="STEAK becomes STAKE, the hand-to-hand meal relay, workers' pixels flying onto a real empty plate (76.24-81.18), then SAME / SAME / SAME on the little house and \"That's what they want you to think\" (86.32-89.12). It's the most quotable lyric run and the type is legible in a vertical crop."),
  dict(rank=3, folder="10-unaccountability-machine-1", t_in=190.50, t_out=225.50, length=35.0,
       title="What should we write on the headstone? (satire) #Shorts",
-      description="Satire: Warren Buffett is alive, and the funeral is the bit. From The Unaccountability Machine (1), Track 10 of THE ACCOUNTABILITY SINK by Cool Radio. The whole funeral: " + LONGCUT_URL + "\n" + SHORT_DISCLAIMER,
-      why="\"What should we write?\" The three epitaphs are gilded and then scraped off on the No, the dark house, then three carved HERE LIES strikes (215.67 / 217.23 / 220.35) and the snap into \"Ev-ev-everybody needs a puppet show\" (223.88). The dollhouse facade is a tall subject that crops naturally to 9:16. The caption itself says satire, and the Short's description opens by saying he is alive."),
+      description="Satire and commentary: a counter-eulogy, not news. From The Unaccountability Machine (1), Track 10 of THE ACCOUNTABILITY SINK by Cool Radio. The whole service: " + LONGCUT_URL + "\n" + SHORT_DISCLAIMER,
+      why="\"What should we write?\" The three epitaphs are gilded and then scraped off on the No, the dark house, then three carved HERE LIES strikes (215.67 / 217.23 / 220.35) and the snap into \"Ev-ev-everybody needs a puppet show\" (223.88). The dollhouse facade is a tall subject that crops naturally to 9:16. The caption itself says satire, and the Short's description opens by calling it satire and a counter-eulogy, not news."),
 ]
 SHORTS_ALT = [
  dict(folder="12-warren-buffett", t_in=89.0, t_out=112.875, length=23.9,
@@ -441,7 +443,7 @@ SHORTS_ALT = [
 
 LEADS = [
  ("11-empty-plate", "Lead single", "Its lyric is the most quotable on the album and its imagery the most universal (food, workers, an empty plate). It turns on a genuine, sourced quote (the 2006 class-warfare line) and lifts with a gospel choir. It's the easiest video to share with someone who doesn't follow finance."),
- ("10-unaccountability-machine-1", "Second single / the 'event' video", "The biggest production (the dollhouse), turntable scratches, and \"Here lies Warren Buffett\" three times. Its title, both alternates and the thumbnail carry the word satire so it never reads as death news."),
+ ("10-unaccountability-machine-1", "Second single / the 'event' video", "The biggest production (the dollhouse), turntable scratches, and \"Here lies Warren Buffett\" three times. Its title, both alternates and the thumbnail carry the word satire so it never reads as news or an obituary."),
  ("03-annual-report", "Short / teaser and album trailer", "At 34 seconds it's the album's thesis. Release it first as a Short a few days before the album, then pin it as the playlist opener."),
 ]
 
@@ -713,8 +715,11 @@ def markdown(d):
           "(funeral, sermon, roast), and only then what is on screen, in one sentence. The long cut uses the model description from `VOICE.md`, tightened.",
           "- **Quotes.** Every string in double quotation marks is verbatim from `lyrics.md`, or one of Buffett's four published lines that the songs quote, "
           "named with its source. `check_quotes.py` enforces this on this file and `release.json`. Thumbnail text is a tagline and is never set in quotation marks.",
-          "- **Satire.** Every description ends with the same line: the funeral is the bit, he is alive, drawn caricature or stand-in only, no affiliation. "
-          "The two death-themed videos (Tracks 10 and 13) carry the word satire in the title and both alternates, and Track 10 also on its thumbnail.",
+          "- **Satire after his death.** Warren Buffett died on December 1, 2026, at 96, and the album is released as a satirical counter-eulogy. Every description ends with the same line: "
+          "the date and age, satire and commentary, drawn caricature or stand-in only, no words put in his mouth beyond his published quotes, no affiliation with Berkshire Hathaway or his family. "
+          "The roast stays on the wealth, the machine and the myth: nothing mocks his family's grief, the burial or his body (the undertaker / six-feet lines of Track 10 are not quoted), "
+          "nothing speculates about his death, and nothing is styled as a news report or an official obituary. "
+          "The two death-themed videos (Tracks 10 and 13) carry satire or counter-eulogy in the title and both alternates, and Track 10 also on its thumbnail.",
           "- **Numbers.** Clip and source-film counts come from `rights-pass.json` (the figures in `RIGHTS.md`: 1,071 clips from 236 source films across the album); "
           "the runtime comes from `chapters.py`; $157 billion, 96 years, $31,500 and 1958 are the lyrics' own figures.",
           "- **Rights.** Descriptions credit the archive but do **not** claim public domain. Human sign-off on the remaining sources is still a publishing gate (below).", ""]
@@ -769,7 +774,7 @@ REPAIR = [
  "- **Quotes.** Every quoted string is verbatim from `lyrics.md` or one of Buffett's four published lines, which are listed with their source under QUOTED IN THIS SONG. The Graeber and Davies lines are named as the song's own wording, not as quotes from the books. The thumbnail tagline about the dividend is not used anywhere in the copy.",
  "- **Track numbers.** Track N is the album's number everywhere (the Shorts said Track 1 for The Oracle's Annual Report and track 9 for The Unaccountability Machine (1); both now give the album numbers 3 and 10). Long-cut chapters carry no numbers; running-order positions appear only as ordinals in these notes.",
  "- **Archive counts.** Per-film clip and source counts now come from `rights-pass.json`, so they add up to the 1,071 clips from 236 source films in `RIGHTS.md` (the old per-film credit for Track 6 said 69 clips; the rights pass counts 72).",
- "- **Disclaimer.** One line on every video: the funeral is the bit, Warren Buffett is alive, drawn caricature or stand-in only, no affiliation or endorsement.", "",
+ "- **Disclaimer (after his death on 1 December 2026).** One line on every video, from the coordinator's pattern: he died on December 1, 2026, at 96; the album is satire and commentary, a counter-eulogy; drawn caricature or stand-in only; no words put in his mouth beyond his published quotes; no affiliation with Berkshire Hathaway, his family or any brand. Every earlier line saying he was living is gone.", "",
  "### Publishing gates (still open: do not publish until each one is closed)", "",
  "| gate | status | what closes it |", "|---|---|---|",
 ] + [f"| {g} | {st} | {w} |" for g, st, w in GATES] + [""]
