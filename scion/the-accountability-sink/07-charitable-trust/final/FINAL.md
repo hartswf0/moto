@@ -1,6 +1,6 @@
 # 07 · The Charitable Trust · FINAL
 
-`out/final.mp4`: 1280×720, 24 fps, H.264 (crf 23 via `harness.write_reel`), 81.54 s, 61 MB. The **whole song** (0 → 81.549 s) is muxed unaltered from `.masters/07.ogg`. Code: `final.py` (`fetch`, `preview`, `render`, `strip`, `ledger`). The heavy cache `out/cache` is a symlink to `/dev/shm/ca07`; the root disk was full when this was built. Strips: `final-strip.jpg` (0–49 s) and `final-strip-2.jpg` (50–81 s), at 1 fps.
+`out/final.mp4`: 1280×720, 24 fps, H.264 (crf 23 via `harness.write_reel`), 81.54 s, 61 MB. The **whole song** (0 → 81.549 s) is muxed unaltered from `.masters/07.ogg`. Code: `final.py` (`fetch`, `preview`, `render`, `strip`, `ledger`). The heavy cache `out/cache` is a symlink to `/dev/shm/ca07`; the root disk was full when this was built. Strips: `final-strip.jpg` (0–49 s) and `final-strip-2.jpg` (50–81 s), at 1 fps. (Repair pass: see the last section.)
 
 **Medium and palette (brief table: "burning prints, empty thrones / fire on monochrome").**
 * Every archival image is a monochrome print that keeps playing while it burns.
@@ -18,24 +18,22 @@
 * the frog's skin, steam and flame;
 * the final cooling (76.0 → 78.62 s, when the last sound ends).
 
-## Acts
+## Acts (after the repair pass)
 | act | time | turn | what |
 |---|---|---|---|
-| I · THE ASK | 0.00–24.80 | medium and scale: **prints lying on the hotplate** | Lyric of record as printed cards that burn letter-first: "YOU CANNOT MAKE A KING." / "YOU CAN ONLY ASK." The Oracle's hand turns the knob (first notch, 3.53). Then empty seats, top-hats from behind, the factory gate, the 9:00 clock, the drawn frog in the pot, the little house, the tap, freight smoke, the saucepan on the gas ring, the frog's eye. The hand turns the knob again (18.55). Then the hearing chair, the time-clock punch, the driver from behind, and the vault. Prints arrive about every 2 beats and **grow from 0.64× to 0.85×** across the act. |
-| II · THE TRUST | 24.80–48.92 | **dive into the coil → full frame**; money hits on the measured onsets | Vault door (25.45) against hangar workers, $100 sheets, bullion cart, rail gang, outflow pipe. **"I saw my frame get refined" (30.65): his portrait in a gilt frame. The frame brightens ("refines") while the flame wall burns behind it, and the lenses turn to gold.** Then gold bars, and molten silver on the biggest hit (33.27). He strokes the frog pot's lid ("I fall in love in this side of me"). Coins, typing pool, counting room, Coca-Cola, the palace staircase. **Midpoint escalation (39.78–42.40): a push from the bust into the lenses, which go opaque with ticker numbers and flare white on 40.82. Then his vast shadow on the factory wall over walking workers.** Then flame wall, banquet, NYSE floor burning onto the ticker, Dairy Queen, the vault hatch, the time clock, the banknote conveyor, and the knob to 0.72 (48.30). |
-| III · FIRESTORM | 48.92–60.02 | **cut rate doubles**: a cut on every snare onset or half-beat (0.28–0.35 s) | Lava, gold chest, the frog, white-hot pour, batteries, silver dollars, Heinz, forge, the safe wheel, **coins sliding into his palm**, chocolates, gold coins, the pan bursting into flame, the burger, **his hand round the cherry can**, the counting machine. The knob goes to max (54.15) while the frog keeps smiling. In the breakdown: the giant shadow with glinting lenses, then the desk silhouette with the newspaper. **Then the shadow-wall print burns away and the workers vanish with it (57.70–60.02); only his shadow is left.** |
-| IV · I'M FINNA FACE IT | 60.02–81.55 | **reveal: the face that is never shown** | The lyric card "I'M FINNA FACE IT." burns into his drawn face from below (watch: hooded and underlit). The lenses flare white (62.93), then go opaque with numbers and **burn out from the lenses** into the 1925 crematorium card ("room in which the ashes are handed to the family"). The card burns into the empty room, and that burns into the **full coil** (67.85). Then: the frog boiled red and still smiling; the empty rocking chair against fire; the sink drain (a coin, the frog and the little house go down); his hand sets the can down; night lava; his silhouette sipping at the window as the heat fails; the coil cooling to grey. Black from 78.62, the last audible sound. Six full-strength memory flashes land on tail onsets (vault, gate, sheets, the hall, the palace, the time clock). |
-
-The second half is more intense than the first: Act III has the fastest cutting in the film, Act IV has the largest Oracle scale (lens close-ups, a wall-sized shadow) and the most fire colour, and the flashes break up the tail. The longest hold while music plays is 2.32 s (57.70–60.02, the burning shadow wall in the breakdown). The only longer stillness is black after the last sound (78.62–81.55).
+| I · THE ASK | 0.00–24.29 | medium and scale: **prints on the hotplate, closing in from 0.50× to full frame** | The loop is 8 repetitions of "You cannot make a king. / You can only ask." (measured by self-similarity of the master at 5.36, 7.69, 10.31, 12.86, 15.58, 18.09, 20.71, 23.10 s). Each repetition gets its own type: a typed index card that **curls** off the coil (5.34), the line **branded** into the chairB print (7.48), a **full-frame huge** cropped card burning ink-first (10.05), branded into the factory-gate print (12.70), an italic card that **flash-ignites** (15.30), ember type under the hand on the knob (17.95/18.95), a stencil newsprint card (20.50), and branded full frame into the empty chair (23.10). The grammar breaks: a **wide top-down shot of the whole hotplate** with five prints, one igniting (3.95), and an **extreme close-up of the emulsion blistering** and popping onto the coil (8.64). The hand turns the knob at 3.53 and 18.55. |
+| II · THE TRUST | 24.29–48.92 | **dive into the coil → full frame** | Money hits on measured onsets cut against workers, with burns that vary (spiral, flash, curl, line, bleach). **"I saw my frame get refined, me," is engraved on the brass plaque under the gilt portrait (30.48)**. He is shot from below, the top of his head in black, his lenses opaque white and then gold. **"I fall in love in this side of me." smoulders as ember type (32.70–35.72)** over the bars, the molten pour (33.27) and the hand on the lid. Midpoint (39.78–42.40): from below into the lenses (gold → ticker → white flare on 40.82), then his vast shadow over the workers. Jewels (Borsheims category) flash-ignite at 46.97. |
+| III · FIRESTORM | 48.92–60.02 | **cut rate doubles**, then the breakdown changes staging | The snare run cuts every 0.3 s. The frog is now the orange step of the heat ramp (49.60). Coins slide into his palm. **His long grey fingers wrap in front of a saturated cherry can (53.50)**. The knob goes to max. Breakdown: **he folds the newspaper and the workers vanish**: the halftone photo of the factory gate folds away under his fingers (55.43). Then **he sets the sweating can down on the folded paper and taps its rim with one long finger on the beats** (57.70; 57.96, 58.72, 59.40). |
+| IV · I'M FINNA FACE IT | 60.02–81.55 | **reveal: the face from below, then the whole wall burns** | The card burns ink-first into his face: from below, underlit, a 7° dutch tilt, the lenses opaque white with glints on onsets (61.35). A sly 3/4 view follows (62.93). Then the ticker lenses (ember numbers) **burn out from the glass** into the 1925 crematorium card and then the empty room (deliberate callback). **The room burns onto the whole hotplate: twelve Act I prints and cards ignite at once (67.85).** The boiled red frog follows **under his vast shadow, with only the lenses lit, flaring on 69.17 and 70.36**. Then the rocking chair against fire, the sink drain, and **four money shots not seen before**: the manor avenue (HD), the chauffeured limousine (HD), the motor yacht and the chandelier. Then the silhouette sipping at the window, and the coil cooling to black on the last sound (78.62). Three memory flashes: the workers (70.36), the typed "(YOU CAN ONLY ASK.)" (73.07, the untimed lyric line) and the time clock (76.51). |
 
 ## Motifs and cast
 * **Frog in the heating pot.**
   * Drawn: `C.frog`, `C.oracle_burner`, `C.oracle_stroke_lid`.
-  * Archival: the saucepan on the gas ring, the pan bursting into flame, the tree frog's eye.
+  * Archival: the saucepan on the gas ring, the pan bursting into flame.
 * **Sink and water.**
   * Archival: the tap and basin, the outflow pipe.
   * Drawn: `C.sink` drain swirl.
-* **Workers.** Factory gate, hangar exodus, time-clock punch (twice), rail gang, typing pool, chocolate packers, and the drawn workers under his shadow (`C.render_shadow_wall`).
+* **Workers.** Factory gate, hangar exodus, time-clock punch (plus a memory flash), rail gang, typing pool, chocolate packers, and the drawn workers under his shadow (`C.render_shadow_wall`).
 * **Business stock.** NYSE floor, ticker, counting room, Fed conveyor, counting machine, banquet, top-hatted bank dignitaries.
 * **Brands.**
   * Shown by name: Coca-Cola, Dairy Queen, Heinz.
@@ -45,27 +43,12 @@ The second half is more intense than the first: Act III has the fastest cutting 
   * The drawn sinister caricature (`watch`, `oracle` and `flare` expressions; `gold` lenses in the portrait), always underlit.
   * The hand on the knob, on the lid, with the coins and with the can.
   * The giant wall shadow.
-  * The desk silhouette with paper and can.
+  * The desk silhouette sipping the can; the hands folding the newspaper and tapping the can.
   * Archival stand-ins from behind: the driver, the man walking into the vault, the top-hats.
 * **Empty thrones.** Crematorium hall (HD), carved armchair, chair pushed back, hearing chair, the receiving room, and the drawn rocking chair.
 
-## Money shots used (16)
-1. vault door db558592
-2. $100 sheets e5836bb8
-3. bullion cart b7c2d9ea
-4. stamped bars 72f206a1
-5. molten silver at the mint 91eea98b
-6. hand in coins 5b5fe38d
-7. counting room 43c87583
-8. palace staircase 72581186 (HD)
-9. banquet 2afc78a1
-10. NYSE f036a407 with ticker 8287cff3
-11. vault hatch 4c951b23 (HD)
-12. Fed conveyor f221f77a
-13. gold chest c7589243
-14. silver dollars 6f4290de
-15. safe wheel 1dccd3c3 (HD)
-16. gold coins f22b6dc8 and counting machine 4ac66a9f
+## Money shots used (21)
+vault door db558592 · $100 sheets e5836bb8 · bullion cart b7c2d9ea · stamped bars 72f206a1 · molten silver 91eea98b · hand in coins 5b5fe38d · counting room 43c87583 · palace staircase 72581186 (HD) · banquet 2afc78a1 · NYSE f036a407 with ticker 8287cff3 · vault hatch 4c951b23 (HD) · jewels on velvet 45cc7bca (Borsheims category, new) · Fed conveyor f221f77a · gold chest c7589243 · silver dollars 6f4290de · safe wheel 1dccd3c3 (HD) · gold coins f22b6dc8 · counting machine 4ac66a9f · **new in Act IV:** manor avenue 751dfdfc (HD), chauffeured limousine e2feb513 (HD), motor yacht 325aa49a, crystal chandelier e60ea75b.
 
 ## Hard-line check
 * I looked at every archival shot in the strips and in previews at 2 fps, and all of them are catalogued as caricature-checked in the library.
@@ -81,88 +64,91 @@ The second half is more intense than the first: Act III has the fastest cutting 
 ## Cut list (measured onsets; `final.py` SHOTS)
 | time (s) | source | scale | transition |
 |---|---|---|---|
-| 0.00-1.45 | lyric type: YOU CANNOT / MAKE A KING. | on plate x0.70 | burn 0.50 spots |
-| 1.45-2.76 | lyric type: YOU CAN / ONLY ASK. | on plate x0.73 | burn 0.80 spots |
-| 2.76-4.20 | cast: knob | full | cut |
-| 4.20-5.53 | hallhd (1f856017, mono) | on plate x0.64 | burn 0.42 spiral |
-| 5.53-6.80 | chairB (408b1444, mono) | on plate x0.66 | burn 0.45 edge |
-| 6.80-8.03 | tophats (2343b254, mono) | on plate x0.67 | burn 0.45 spots |
-| 8.03-9.36 | gate (d2ed8576, mono) | on plate x0.68 | burn 0.48 edge |
-| 9.36-10.70 | clock (c7d6c14d, mono) | on plate x0.69 | burn 0.50 spiral |
-| 10.70-12.03 | cast: frog | full | burn 0.35 edge |
-| 12.03-13.24 | house (2f6a257f, mono) | on plate x0.71 | burn 0.50 spots |
-| 13.24-14.58 | tap (c1f29936, mono) | on plate x0.72 | burn 0.50 edge |
-| 14.58-15.91 | freight (7eab61be, mono) | on plate x0.73 | burn 0.50 spiral |
-| 15.91-17.21 | saucepan (704b05e2, mono) | on plate x0.75 | burn 0.50 spiral |
-| 17.21-17.90 | frogeye (b6ba55d2, mono) | on plate x0.76 | cut |
-| 17.90-19.81 | cast: burner | full | burn 0.30 edge |
-| 19.81-21.13 | hearing (bd338f7c, mono) | on plate x0.77 | burn 0.50 spots |
-| 21.13-22.43 | tclock (5a8ed43b, mono) | on plate x0.78 | burn 0.50 edge |
-| 22.43-23.66 | driver (54555588, mono) | on plate x0.80 | burn 0.55 spiral |
-| 23.66-24.29 | vault (db558592, gild) | on plate x0.82 | burn 0.30 spots |
-| 24.29-24.80 | chairW (b1c278e3, mono) | on plate x0.85 | burn 0.30 spots |
-| 24.80-25.45 | hotplate coil dive | full | cut |
-| 25.45-26.75 | vault (db558592, gild) | full | burn 0.45 spiral |
-| 26.75-27.42 | hangar (c2a64396, mono) | full | burn 0.30 spots |
-| 27.42-28.05 | sheets (e5836bb8, gild) | full | burn 0.30 edge |
-| 28.05-29.35 | bullion (b7c2d9ea, gild) | full | burn 0.45 spiral |
-| 29.35-30.02 | railgang (97e9dfbc, mono) | full | burn 0.35 edge |
+| 0.00-1.45 | lyric type (serif): YOU CANNOT / MAKE A KING. | x0.50 | letter 0.55 |
+| 1.45-2.76 | lyric type (serif): YOU CAN / ONLY ASK. | x0.52 | letter 0.85 |
+| 2.76-3.95 | cast: knob | full | cut |
+| 3.95-5.34 | top-down hotplate, 5 prints | full | cut |
+| 5.34-6.39 | lyric type (type): YOU CANNOT / MAKE A KING. | x0.54 | curl 1.00 |
+| 6.39-7.48 | hallhd (1f856017, mono) | x0.57 | spots 0.50 |
+| 7.48-8.64 | chairB (408b1444, mono) + brand: YOU CAN ONLY ASK. | x0.60 | line 0.55 |
+| 8.64-10.05 | emulsion ECU of tophats | full | cut |
+| 10.05-11.01 | lyric type (huge): YOU CANNOT / MAKE A KING. | full | letter 0.95 |
+| 11.01-12.70 | cast: frog | full | edge 0.40 |
+| 12.70-13.86 | gate (d2ed8576, mono) + brand: YOU CAN / ONLY ASK. | x0.64 | curl 1.00 |
+| 13.86-14.58 | house (2f6a257f, mono) | x0.67 | cut |
+| 14.58-15.30 | tap (c1f29936, mono) | x0.69 | bleach (0.45 s) |
+| 15.30-16.51 | lyric type (italic): You cannot make a king. / You can only ask. | x0.72 | flash (0.14 s) |
+| 16.51-17.21 | freight (7eab61be, mono) | x0.75 | spiral 0.50 |
+| 17.21-17.90 | saucepan (704b05e2, mono) | x0.77 | cut |
+| 17.90-19.71 | cast: burner | full | edge 0.30 |
+| 19.71-20.50 | hearing (bd338f7c, mono) | x0.81 | curl 0.75 |
+| 20.50-21.34 | lyric type (stencil): YOU CAN / ONLY ASK. | x0.85 | spots 0.60 |
+| 21.34-22.22 | tclock (5a8ed43b, mono) | x0.88 | line 0.55 |
+| 22.22-23.10 | driver (54555588, mono) | x0.93 | flash (0.14 s) |
+| 23.10-24.29 | chairW (b1c278e3, mono) + brand: YOU CANNOT / MAKE A KING. | full | spots 0.90 |
+| 24.29-25.45 | hotplate coil dive | full | cut |
+| 25.45-26.75 | vault (db558592, gild) | full | spiral 0.45 |
+| 26.75-27.42 | hangar (c2a64396, mono) | full | cut |
+| 27.42-28.05 | sheets (e5836bb8, gild) | full | flash (0.14 s) |
+| 28.05-29.35 | bullion (b7c2d9ea, gild) | full | curl 0.70 |
+| 29.35-30.02 | railgang (97e9dfbc, mono) | full | line 0.45 |
 | 30.02-30.65 | outflow (7346d01a, mono) | full | cut |
 | 30.65-32.65 | cast: portrait | full | cut |
-| 32.65-33.27 | bars (72f206a1, gild) | full | burn 0.25 spots |
-| 33.27-34.57 | molten (91eea98b, hotbw) | full | burn 0.40 edge |
-| 34.57-35.87 | cast: lid | full | burn 0.35 spiral |
-| 35.87-36.55 | coinhand (5b5fe38d, gild) | full | burn 0.30 spots |
-| 36.55-37.18 | typing (d1a53bd9, mono) | full | burn 0.40 edge |
-| 37.18-37.85 | counting (43c87583, gild) | full | burn 0.35 spiral |
-| 37.85-38.48 | coke (8fc42ff9, mono) | full | burn 0.40 spots |
-| 38.48-39.78 | palace (72581186, gild) | full | burn 0.50 spiral |
+| 32.65-33.27 | bars (72f206a1, gild) | full | spots 0.25 |
+| 33.27-34.57 | molten (91eea98b, hotbw) | full | edge 0.40 |
+| 34.57-35.87 | cast: lid | full | bleach (0.45 s) |
+| 35.87-36.55 | coinhand (5b5fe38d, gild) | full | cut |
+| 36.55-37.18 | typing (d1a53bd9, mono) | full | edge 0.40 |
+| 37.18-37.85 | counting (43c87583, gild) | full | flash (0.14 s) |
+| 37.85-38.48 | coke (8fc42ff9, mono) | full | spots 0.40 |
+| 38.48-39.78 | palace (72581186, gild) | full | spiral 0.50 |
 | 39.78-41.08 | cast: glare | full | cut |
-| 41.08-42.40 | cast: shadow | full | burn 0.30 edge |
+| 41.08-42.40 | cast: shadow | full | edge 0.30 |
 | 42.40-43.07 | wild (c9bdbe3b, hot) | full | cut |
-| 43.07-43.70 | banquet (2afc78a1, gild) | full | burn 0.35 spots |
-| 43.70-45.00 | nyse (f036a407, mono) | full | burn 0.50 spiral |
-| 45.00-45.67 | dq (b60d2e57, mono) | full | burn 0.35 edge |
-| 45.67-46.97 | hatch (4c951b23, gild) | full | burn 0.45 spiral |
-| 46.97-47.62 | tclock (5a8ed43b, mono) | full | burn 0.40 spots |
-| 47.62-48.30 | conveyor (f221f77a, gild) | full | burn 0.40 edge |
+| 43.07-43.70 | banquet (2afc78a1, gild) | full | spots 0.35 |
+| 43.70-45.00 | nyse (f036a407, mono) | full | spiral 0.50 |
+| 45.00-45.67 | dq (b60d2e57, mono) | full | line 0.45 |
+| 45.67-46.97 | hatch (4c951b23, gild) | full | spiral 0.45 |
+| 46.97-47.62 | jewels (45cc7bca, gild) | full | flash (0.14 s) |
+| 47.62-48.30 | conveyor (f221f77a, gild) | full | edge 0.40 |
 | 48.30-48.92 | cast: knob | full | cut |
 | 48.92-49.27 | lava (ff6c70ce, hot) | full | cut |
-| 49.27-49.60 | goldchest (c7589243, gild) | full | burn 0.25 spots |
+| 49.27-49.60 | goldchest (c7589243, gild) | full | spots 0.25 |
 | 49.60-49.93 | cast: frog | full | cut |
 | 49.93-50.22 | whitehot (a725e070, hot) | full | cut |
-| 50.22-50.56 | battery (edfe5b00, mono) | full | burn 0.30 edge |
+| 50.22-50.56 | battery (edfe5b00, mono) | full | edge 0.30 |
 | 50.56-50.90 | dollars (6f4290de, gild) | full | cut |
-| 50.90-51.21 | heinz (53451974, mono) | full | burn 0.30 spots |
+| 50.90-51.21 | heinz (53451974, mono) | full | spots 0.30 |
 | 51.21-51.53 | forge (3fcbe3f9, hotbw) | full | cut |
-| 51.53-51.87 | safe (1dccd3c3, mono) | full | burn 0.30 edge |
+| 51.53-51.87 | safe (1dccd3c3, mono) | full | line 0.50 |
 | 51.87-52.20 | cast: palm | full | cut |
-| 52.20-52.52 | choc (10c52146, mono) | full | burn 0.30 spots |
+| 52.20-52.52 | choc (10c52146, mono) | full | spots 0.30 |
 | 52.52-52.83 | goldcoins (f22b6dc8, gild) | full | cut |
 | 52.83-53.17 | panflame (35524093, hot) | full | cut |
-| 53.17-53.50 | burger (96beebf8, mono) | full | burn 0.30 spots |
+| 53.17-53.50 | burger (96beebf8, mono) | full | spots 0.35 |
 | 53.50-53.87 | cast: can | full | cut |
 | 53.87-54.15 | cmachine (4ac66a9f, gild) | full | cut |
-| 54.15-55.43 | cast: burner | full | burn 0.30 edge |
-| 55.43-56.60 | cast: shadow | full | cut |
-| 56.60-57.70 | cast: desk | full | burn 0.30 edge |
-| 57.70-60.02 | cast: shadow | full | burn 1.05 edge |
-| 60.02-61.35 | lyric type: I'M FINNA / FACE IT. | full | burn 0.75 spots |
-| 61.35-62.93 | cast: face | full | burn 0.25 edge |
+| 54.15-55.43 | cast: burner | full | edge 0.30 |
+| 55.43-57.70 | cast: paper | full | cut |
+| 57.70-60.02 | cast: cantap | full | flash (0.12 s) |
+| 60.02-61.35 | lyric type (serif): I'M FINNA / FACE IT. | full | letter 0.75 |
+| 61.35-62.93 | cast: face | full | edge 0.25 |
 | 62.93-63.95 | cast: face | full | cut |
-| 63.95-65.53 | cast: face | full | burn 1.00 spiral |
-| 65.53-66.55 | card (5b135863, card) | full | burn 0.90 spiral |
-| 66.55-67.85 | room (5b135863, mono) | full | burn 1.05 spots |
-| 67.85-69.17 | hotplate coil close | full | cut |
-| 69.17-70.70 | cast: frog | full | burn 0.30 edge |
+| 63.95-65.53 | cast: face | full | lens 1.00 |
+| 65.53-66.55 | card (5b135863, card) | full | spiral 0.90 |
+| 66.55-67.85 | room (5b135863, mono) | full | spots 1.05 |
+| 67.85-69.17 | top-down hotplate, 12 prints | full | cut |
+| 69.17-70.70 | cast: frogshadow | full | edge 0.30 |
 | 70.70-71.77 | cast: chair | full | cut |
-| 71.77-73.33 | cast: sink | full | burn 0.35 spiral |
-| 73.33-74.40 | cast: can | full | cut |
-| 74.40-75.95 | lavan (d8189150, hot) | full | cut |
+| 71.77-73.33 | cast: sink | full | spiral 0.35 |
+| 73.33-73.89 | manor (751dfdfc, mono) | full | curl 0.70 |
+| 73.89-74.40 | limo (e2feb513, gild) | full | flash (0.14 s) |
+| 74.40-75.17 | yacht (325aa49a, mono) | full | line 0.50 |
+| 75.17-75.95 | chand (e60ea75b, gild) | full | spots 0.50 |
 | 75.95-77.30 | cast: desk | full | cut |
 | 77.30-78.62 | hotplate coil close cool | full | cut |
 
-Flashes (full-strength, 3–4 frames): 68.13 vault, 70.36 gate, 71.24 sheets, 73.07 hall, 76.21 palace, 76.51 time clock.
+Flashes (full-strength, 3–5 frames): 70.36 gate, 73.07 typed "(YOU CAN / ONLY ASK.)", 76.51 time clock. Lyric ember type: 17.95–18.92, 18.95–19.71, 32.70–35.72.
 
 ## Iterations (watched)
 1. **Preview v1 (2 fps tiles).** Four problems:
@@ -176,3 +162,57 @@ Flashes (full-strength, 3–4 frames): 68.13 vault, 70.36 gate, 71.24 sheets, 73
 * Most archive is 320×240. It is cached at 480×270, upscaled with lanczos/cubic and sharpening, and hidden by grain and burn texture. The HD Dutch scans are the sharpest shots.
 * The coil close-up (67.85–69.17) is a clean procedural spiral, so it is graphic rather than photographic.
 * Rights are unchecked for every clip (`source-ledger.json`). Release is blocked until they are cleared.
+
+## Repair (after the critic's WATCH.json)
+The critic's verdict is saved as `WATCH.json`. Every must-fix was handled at the root in `final.py`.
+* **Act I preset fatigue.**
+  * Act I was rebuilt on the song's structure: one typeset lyric per loop repetition (eight repetitions plus the two intro cards).
+  * Five new grammars break the "print on black" loop: the wide top-down hotplate (`wall_frame`), the emulsion-blister ECU (`blister_frame`), the edge-curl burn (`burn_curl`), the full-frame cropped type card, and branded type (`brand_apply`).
+  * Print scale now runs from 0.50× to full frame (23.10).
+  * The near-black prints are fixed by a per-clip exposure stretch (`levels`); top-hats now play as a bright ECU.
+* **Lyric of record.**
+  * Eight repetitions are typed, in five type styles (serif, typewriter, huge display, italic, stencil) and three placements (card, branded into a print, ember type).
+  * "I saw my frame get refined, me," is engraved on the plaque. "I fall in love in this side of me." is ember type.
+  * The untimed "(You can only ask.)" returns as a typed flash in the tail.
+* **Oracle face.**
+  * There is a new `sinister()` / `oracle_sinister()` pass for every face shot (portrait, midpoint, Act IV), built on cast.py's own "man" expressions with `low=1`:
+    * hard underlight with the top of the head in black;
+    * rim light on the jaw;
+    * a dutch roll;
+    * lenses that are always opaque (white, gold or ember-ticker) and isolated by a two-render difference mask, so they stay the brightest thing in the frame and glint on onsets.
+  * No face shot shows his eyes.
+* **Cherry can.**
+  * The can is a saturated cherry red (`castgrade(keepred=True)`) with the grey fingers in front of it.
+  * The second use is new: he sets the sweating can down on the folded paper and taps its rim on the beat (`can_tap`). The Act IV repeat is gone.
+* **Act IV recycling.**
+  * The procedural-coil close-up, the vault, hall, palace and sheets flashes, the cherry-hand repeat and the night lava are gone.
+  * Their replacements:
+    * the whole wall of Act I prints igniting at once;
+    * his shadow over the boiling frog with only the lenses lit;
+    * four new money shots.
+  * Three memory flashes are left.
+  * The breakdown is no longer the shadow wall: he folds the newspaper and the workers vanish.
+* **Mush.**
+  * Sources at 320×240 get a pre-upscale soften, a gentler sharpen and luminance-weighted film grain.
+  * `hot` has a soft shoulder instead of ×1.2 clipping. `hotbw` is smoothed and unbanded. `gild` highlights stop short of white.
+  * The molten pour now reads as a smooth incandescent pour.
+* **Frog continuity.** The heat is pinned per shot (`fh`): pale gold (11.0, 17.9), orange (49.6), orange-red (54.2), then boiled red (69.2).
+* **Window pose.** The two-cups pose is gone. The only window silhouette is the one-arm sip (75.95).
+* **Transition sameness.** Ten transition types are now used: 29 cuts, 12 spots, 10 edge, 7 spiral, 7 flash, 6 line, 5 curl, 4 letter, 2 bleach and 1 lens.
+* **Minor.**
+  * The banquet is lifted by the exposure stretch.
+  * The lens → card → room chain moves throughout: each card sits for ≤1.0 s and burns while it plays.
+* **Content.**
+  * The new clips are all library-swept clear (manor, limo, chandelier, jewels); the yacht is low-risk. I checked their cached windows frame by frame (4 frames each) and saw no caricature.
+  * The new text is all lyric of record. The newspaper is illegible bars plus a halftone archive photo, with no words.
+* **Re-watched.**
+  * 1 fps strips.
+  * Full frames at 0.5–11.5, 12–26, 28–48.6 and 49.7–77.8 at ≈0.6 s spacing (preview).
+  * The final mp4 at 52.9–53.55 and 73.5–74.0. That check found a flash afterglow washing out the can shot and the manor blowing out to yellow; both were fixed before the last render.
+* **Still weak.**
+  * The drawn bust is cute at heart: the menace comes from the light, the angle and the lenses, not from the drawing.
+  * The coil seen during the dive (24.3–25.4) and at the cool-down is still procedural.
+  * The blister ECU reads a little graphic (round pops).
+  * The fully folded newspaper (56.9–57.7) is a near-blank back page for ~0.8 s: intentional (the workers are gone) but quiet.
+  * Rights are still unchecked.
+

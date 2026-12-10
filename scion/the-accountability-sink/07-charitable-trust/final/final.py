@@ -314,7 +314,7 @@ SHOTS = [
     S(52.20, 52.52, A('choc', 0.5), None, (0.3, 'spots', (0.5, 0.5))),
     S(52.52, 52.83, A('goldcoins', 0.2, 1.0, 'gild'), None, NB),
     S(52.83, 53.17, A('panflame', 1.6, 1.0, 'hot'), None, NB),
-    S(53.17, 53.50, A('burger', 0.5), None, (0.10, 'flash', (0.5, 0.5))),
+    S(53.17, 53.50, A('burger', 0.5), None, (0.35, 'spots', (0.5, 0.5))),
     S(53.50, 53.87, CST('can', lift0=0.0, lift1=0.6), None, NB),
     S(53.87, 54.15, A('cmachine', 0.4, 1.0, 'gild'), None, NB),
     S(54.15, 55.43, CST('burner', k0=0.72, k1=1.0, fh=0.9, box0=(140, 300, 1060, 1180), box1=(180, 160, 1020, 1000)), None, (0.3, 'edge', (0.5, 0.0))),
@@ -334,7 +334,7 @@ SHOTS = [
     S(69.17, 70.70, CST('frogshadow', z0=0.6, z1=0.9, glint=(69.17, 70.36)), None, (0.3, 'edge', (0.5, 0.0))),
     S(70.70, 71.77, CST('chair'), None, NB),
     S(71.77, 73.33, CST('sink'), None, (0.35, 'spiral', (0.5, 0.55))),
-    S(73.33, 73.89, A('manor', 0.5, 1.0, 'gild'), None, (0.7, 'curl', (1.0, 0.5))),
+    S(73.33, 73.89, A('manor', 0.5, 1.0, 'mono'), None, (0.7, 'curl', (1.0, 0.5))),
     S(73.89, 74.40, A('limo', 1.0, 1.0, 'gild'), None, FL),
     S(74.40, 75.17, A('yacht', 0.5, 1.0, 'mono'), None, (0.5, 'line', (0.0, 0.5))),
     S(75.17, 75.95, A('chand', 0.0, 1.0, 'gild'), None, (0.5, 'spots', (0.5, 0.5))),
@@ -1448,8 +1448,9 @@ class Renderer:
         if rim is None and wall_rim is not None:
             rim = wall_rim
         # the cut after a flash-ignite lands on a white-hot afterglow
-        if si > 0 and SHOTS[si - 1]['burn'] is not None and SHOTS[si - 1]['burn'][1] == 'flash' and t_in < 0.17:
-            img = img + blackbody(np.full((H, W), 0.85, np.float32)) * (1.6 * (1 - t_in / 0.17) ** 2)
+        if si > 0 and SHOTS[si - 1]['burn'] is not None and SHOTS[si - 1]['burn'][1] == 'flash' and t_in < min(0.17, 0.25 * d):
+            ag = min(0.17, 0.25 * d)
+            img = img + blackbody(np.full((H, W), 0.85, np.float32)) * (1.6 * (1 - t_in / ag) ** 2)
         if sh['scale']:
             img, _ = on_plate(img, sh, t, si)
         if rim is not None:

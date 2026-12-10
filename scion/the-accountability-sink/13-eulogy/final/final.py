@@ -196,6 +196,7 @@ EDL_NOM = [
     (73.06, '2343b254', dict()),                               # rest: top hats from behind (HD 1923)
     (73.80, '6f805d1c', dict()),                               # no rest: the miner in silhouette
     (74.54, '9af58e95', dict(fx=('tiny',))),                   # HIT: tiny, far back behind the counter; only his gold lenses glint
+    (75.28, '9af58e95', dict(at=0.9, fx=('ecu',))),            # ...then the gold lenses alone fill the board room
     (76.01, '799360eb', dict()),                               # rest: the rotunda, its tall clock
     (76.75, 'f5f048cf', dict()),                               # no rest: the stamping clock
     (77.49, '6f4290de', dict()),                               # rest: silver dollars
@@ -431,7 +432,7 @@ def fx_tiny(img, t, tt, dur):
     C = _cast()
     s = 0.20
     view = (s, W * 0.700 - s * 500, H * 0.655 - s * 1100 + s * 330)
-    fl = 0.35 + 0.65 * math.exp(-((tt - 0.74) / 0.20) ** 2)
+    fl = 0.35 + 0.65 * math.exp(-((tt - 0.50) / 0.18) ** 2)
     parts = C.oracle(t, 'gold', low=0.2, lens='gold', flare=0.0, yaw=0.30, roll=0.10)
     col, al = _layer(parts, view, t, {'rim_light': 2.0})
     yc = int(H * 0.640)                       # the counter top: he stands behind it
@@ -439,17 +440,17 @@ def fx_tiny(img, t, tt, dur):
     f = _comp(img, col, al)
     lens = [p for p in parts if 'lens' in p.name]
     _, lm = _layer(lens, view, t, {'rim_light': 0}); lm[yc:] = 0
-    f = _bloom(f, lm, 1.6 * fl, col=(255, 214, 120))
+    f = _bloom(f, lm, 3.0 * fl, col=(255, 214, 120))
     ys, xs = np.nonzero(lm > 0.5)
     if len(xs):
-        f = _star(f, xs.mean(), ys.mean(), 1.6 * fl, 140 + 700 * fl)
+        f = _star(f, xs.mean(), ys.mean(), 2.4 * fl, 160 + 760 * fl)
     return f.astype(np.uint8)
 
 def fx_profile(img, t, tt):
     """in profile he leans in over the flames from the left; the lens catches the fire and blooms white."""
     import cv2
     C = _cast()
-    parts = C.oracle_profile(t, 'watch', tilt=0.18)
+    parts = [p for p in C.oracle_profile(t, 'watch', tilt=0.18) if not p.name.startswith(('fly', 'strand', 'comb'))]
     s = H / 820.0
     view = (s, W * 0.47 - 725 * s, 34 - 122 * s)
     col, al = _layer(parts, view, t, {'rim_light': 3.2})
@@ -502,14 +503,32 @@ def fx_lenses(img, t, tt, dur):
     k = C.smoothstep(0.35, 1.0, u)
     return (a * (1 - k) + 255 * k).astype(np.uint8)
 
+def fx_ecu(img, t, tt, dur):
+    """the opaque gold lenses alone, filling the frame over the room (the scale jump after the tiny figure)."""
+    C = _cast()
+    x0, y0, x1, y1 = 230, 250, 770, 560
+    s = W / (x1 - x0) * (1.25 + 0.10 * tt)
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 + 10
+    view = (s, W / 2 - s * cx, H / 2 - s * cy)
+    fl = 0.2 + 0.5 * math.exp(-((tt - 0.37) / 0.12) ** 2)
+    parts = C.oracle(t, 'gold', low=0.5, lens='gold', flare=fl, yaw=0.12, roll=0.06)
+    cv = C.Canvas(W, H, bg=img.astype(np.float32) / 255.0)
+    C.render(cv, parts, 'silhouette', view, t=t, opts={'rim_light': 2.4})
+    return cv.array()
+
 def fx_can(img, t, tt):
     """the coda's trace: his can left standing on the empty seat, backlit by the low sun (silhouette, rim-lit)."""
     C = _cast()
     s = 0.42
     view = (s, W * 0.60 - s * 500, H * 0.745 - s * 692)
+    import cv2
     parts = C.cherry_can(500, 520, 1.0, rot=0.0, t=t, drops=False)
-    col, al = _layer(parts, view, t, {'rim_light': 4.0, 'light_dir': (0.6, -0.8)})
-    return _comp(img, col, al).astype(np.uint8)
+    col, al = _layer(parts, view, t, None, style='cutout')   # cut paper: the one coloured trace he leaves
+    sh = np.zeros((H, W), np.float32)
+    cv2.ellipse(sh, (int(W * 0.60 + 10), int(H * 0.745 - 2)), (int(70 * s * 1.6), int(14 * s * 1.6)), 0, 0, 360, 1.0, -1)
+    sh = cv2.GaussianBlur(sh, (0, 0), 6)
+    base = img.astype(np.float32) * (1 - 0.55 * sh[..., None])
+    return _comp(base, col, al).astype(np.uint8)
 
 # ------------------------------------------------------------------ the lyric of record, as an inscription
 FONT_INS = '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'
@@ -607,6 +626,7 @@ def shot_frames(sh, only=None):
             elif fx[0] == 'low': img = fx_low(img, t, tt)
             elif fx[0] == 'lenses': img = fx_lenses(img, t, tt, dur)
             elif fx[0] == 'can': img = fx_can(img, t, tt)
+            elif fx[0] == 'ecu': img = fx_ecu(img, t, tt, dur)
         if o.get('flash') and j < 4:
             k2 = (1 - j / 4) * 0.8
             img = (img.astype(np.float32) * (1 - k2) + 255 * k2).astype(np.uint8)
