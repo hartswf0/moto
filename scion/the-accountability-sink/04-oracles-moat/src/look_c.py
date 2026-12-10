@@ -25,10 +25,10 @@ import common as C
 import look_a
 
 NAME = 'C  The Pinhole Window'
-M = 2.2                      # minification, inverted
-A_FAR, A_PUP, A_NEAR = 0.22, 0.0, -0.16
+M = 5.0                      # minification, inverted: each pinhole sees the whole play
+A_FAR, A_PUP, A_NEAR = 0.10, 0.30, 0.55
 C0 = np.array([480.0, 230.0])
-STAGE_SCALE = 1.3
+STAGE_SCALE = 1.0
 STAGE_PIVOT = (300.0, 430.0)
 VIGNETTE = 0.6
 
@@ -68,9 +68,24 @@ def nearplane():
     return np.asarray(im.resize((G.W, G.H), Image.BOX), np.float32) / 255.0
 
 
+def stage_target(items):
+    """where the pinholes look (Norstein's attention): the acting puppet, else the stage centre."""
+    pts = []
+    for it in items:
+        if it['plane'] != 'window':
+            continue
+        if it['kind'] == 'god':
+            pts.append((it['tip'][0], it['tip'][1] + 40))
+        else:
+            pts.append((it['x'] + 20, it['y'] - 70))
+    if not pts:
+        return np.array([480.0, 330.0])
+    return np.mean(np.array(pts), 0)
+
+
 def _sample(img, sx, sy):
-    xi = np.clip(sx.astype(np.int32), 0, G.W - 1)
-    yi = np.clip(sy.astype(np.int32), 0, G.H - 1)
+    xi = np.clip(np.round(sx).astype(np.int32), 0, G.W - 1)
+    yi = np.clip(np.round(sy).astype(np.int32), 0, G.H - 1)
     return img[yi, xi]
 
 
@@ -87,8 +102,9 @@ def render(t, puppets=True, info=None, v=(0.0, 0.0)):
     yy, xx = np.mgrid[0:G.H, 0:G.W].astype(np.float32)
     dx, dy = xx - cx, yy - cy
     vx, vy = v
+    S0 = stage_target(items)
     def coords(a):
-        return (cx + a * (cx - C0[0] - vx) - M * dx, cy + a * (cy - C0[1] - vy) - M * dy)
+        return (S0[0] + a * (cx - C0[0] - vx) - M * dx, S0[1] + a * (cy - C0[1] - vy) - M * dy)
     fx, fy = coords(A_FAR); px, py = coords(A_PUP); nx, ny = coords(A_NEAR)
     B = np.asarray(Image.fromarray(T.backlight(t)).resize((G.W, G.H), Image.BILINEAR))
     sky = _sample(B, fx, fy)

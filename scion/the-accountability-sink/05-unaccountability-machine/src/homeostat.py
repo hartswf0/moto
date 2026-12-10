@@ -22,6 +22,7 @@ from common import FPS, NFR, LINES, is_question, audio_features, norm01
 C_DAMP, K_SPRING, GAIN = 2.2, 1.0, 3.2
 BOUND, STEP_S, NPOS = 0.72, 0.30, 25
 SUB = 10
+NOISE = 0.5
 
 
 def table(seed=1954):
@@ -82,7 +83,7 @@ def simulate(policy="auto", seed=1954, start_pos=(0, 0, 0, 0), operator_frames=(
             pos[i] = (pos[i] + 1) % NPOS
             steps.append(dict(frame=f, t=round(t, 3), unit=i, pos=int(pos[i]), by="operator"))
         A = np.array([U[i, pos[i]] for i in range(4)])
-        noise = 0.9 * on[f] * jitter[f]
+        noise = NOISE * on[f] * jitter[f]
         for _ in range(SUB):
             acc = -C_DAMP * v - K_SPRING * x + GAIN * A @ x + noise
             v = v + acc * dt
@@ -93,11 +94,13 @@ def simulate(policy="auto", seed=1954, start_pos=(0, 0, 0, 0), operator_frames=(
     return dict(x=X, v=V, pos=P, A=A_hist, out=OUT, steps=steps, kicks=kicks, policy=policy, seed=seed)
 
 
-def recovery(tr, window_s=6.0):
-    """For each disturbance: seconds until all |x| < BOUND/2 and stay there 0.5 s (or None)."""
+def recovery(tr):
+    """For each disturbance: seconds until all |x| < BOUND/2 and stay there 0.5 s,
+    searched only up to the next disturbance (or the end); None = not absorbed in time."""
     X = tr["x"]; res = []
-    for k in tr["kicks"]:
-        f0 = k["frame"]; f1 = min(len(X), f0 + int(window_s * FPS)); rec = None
+    ks = tr["kicks"]
+    for n, k in enumerate(ks):
+        f0 = k["frame"]; f1 = ks[n + 1]["frame"] if n + 1 < len(ks) else len(X); rec = None
         calm = np.all(np.abs(X[f0:f1]) < BOUND / 2, axis=1)
         need = int(0.5 * FPS)
         for j in range(len(calm) - need):
