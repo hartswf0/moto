@@ -1,0 +1,30 @@
+{
+  "film": "05 The Unaccountability Machine",
+  "reel": "05-unaccountability-machine/reel/out/reel.mp4",
+  "watched": "1280x720, 57.07 s; strip at 2 fps (tile 10x12) plus full frames at 5, 18, 20, 24, 33, 50, 52.5 s",
+  "watchable": true,
+  "loses_me_at_s": 50,
+  "verdict": "Keep watching for most of it. The opening (tap, drain, a hand pulling through a bundle of wire, a relay rack, sand pouring into a tin trough) is tactile and well cut, and the beat drop lands on the machine. The six-colour light pools keep held shots alive. 'WHERE DOES IT GO?' swirling into the drain (about 39-42 s) is the best moment. Interest falls in two places. From 14 to 38 s the hands-on-keyset/switchboard shots repeat (the same keyset with NAM/CAL/GUY labels shows up at least 4 times), and the translucent blue waterline band across the bottom third starts to look like a lower-third graphic rather than water. The tail, from about 49.5 s to the end, is the bigger problem: 0.5 s of black, then about 5 s of a mostly black frame with a narrow vertical slit (a third of the width or less), then 1.9 s of black. The concept (the Turk cabinet door) is clear on paper, but on screen it reads as a boxed-in, near-empty frame.",
+  "checks": {
+    "diagram": "No. The archival US map (about 19-21 s) is a real map with live motion and the water overlay on it. It is brief and doesn't play as an explanatory diagram.",
+    "static_slide": "No held stills. Every shot has motion or a light drift.",
+    "blank": "Black at 49.46-50.0 s and 55.08-57.07 s (blackdetect). The end black follows the last audible sound, which is fine. The 50-55 s slit section is near-blank in practice.",
+    "muddy": "Some. 17-19 s (the sluice/rushing-water shot) is a low-contrast brown wash, and 21-23 s is murky purple. The 22-26 s drain-bubble shots are soft but readable.",
+    "boxed_in": "Yes, the 50-55 s cabinet slit: the picture is confined to a narrow vertical strip in a black frame for about 5 s. The waterline band also partly boxes the lower third for most of 18-49 s."
+  },
+  "breaches": [
+    "Rule 5 (text on screen is diegetic or absent), borderline: 'WHERE DOES IT GO?' is a burned-in lyric in white sans type over the sink basin (about 39-41 s). 05 is not one of the listed exceptions (02, 03, 10, 12). Laying it on the basin and swirling it away makes it semi-diegetic, but it is still a lyric title card.",
+    "No likeness, fake document/news, private-individual satire, or unsourced real quote found. Only hands appear. The 'STORM THREAT' lettering on the map is archival and incidental, and it does not read as fabricated news.",
+    "Song: duration (57.07 s) and level (max -1.1 dB) match the master excerpt described in REEL.md, and the picture goes to black at the master's end with no early fade. I did not do a bit-exact check of the audio against the master.",
+    "Not an album-rule breach, but worth noting: the BIBLE's apparatus for 05 (a simulated Ashby homeostat with needles in troughs, a vector HUD) is absent. The reel replaces it with archival water and switchboard footage. Rule 4 rights: the archival sources (the BIBLE names the Eames Primer, PD status unverified) need a ledger check before release."
+  ],
+  "fixes": [
+    "Tail (49.5-57 s): open the slit wider (at least 0.5 W at its peak) and fill it with a recognisable image (the operator's hands, lit), or drop the slit and cut full-frame hands, then hard black on the last audible sound at about 55.45 s. The 0.5 s black at 49.46 s should be a cut, not a gap.",
+    "Cut the repeated keyset close-ups from 4-5 appearances to 2. Replace the others with different machinery (relay banks, a uniselector, needles in a trough) so 14-38 s keeps escalating.",
+    "Make the waterline read as water: drop the hard pale hairline at the surface, add a meniscus highlight and refraction of the picture above it, and keep the tint close to the shot's own colour instead of flat cyan-blue.",
+    "Lift the 17-19 s and 21-23 s shots (raise black point and mid contrast) or swap them for cleaner rushing-water archive.",
+    "For Rule 5: either cut the 'WHERE DOES IT GO?' type, or make it truly diegetic (scratched or painted into the basin enamel in the archival frame, matched to perspective and grain) and record the exception in the BIBLE.",
+    "Optional: bring back a hint of the homeostat (a needle in a trough re-centring after each question line, 40-49 s) so the film delivers its stated thesis, not just water."
+  ],
+  "summary": "Watchable, tactile archival-water and switchboard reel with a strong drain-swirl moment. It loses me at about 50 s, where the cabinet-slit tail turns into a boxed, near-black frame. Mid-section keyset shots repeat. One borderline Rule 5 breach (burned-in lyric). No likeness, fake-news or quote breaches."
+}
