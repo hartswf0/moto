@@ -57,7 +57,7 @@ def _font(path, size):
 
 def sheet():
     cw, ch = 440, 353          # cells crop the frame to x150-810, y10-540 (window + floor); full frames in the mp4
-    left, gap, lab = 250, 10, 62
+    left, gap, lab = 230, 10, 64
     head = 124
     Wd = left + 3 * (cw + gap) + gap
     Hd = head + 4 * (ch + lab + gap) + 40
@@ -91,7 +91,13 @@ def sheet():
             ly = T.lyric_at(m['t'])
             d.text((x, y + ch + 4), f"{name.split()[0]} · {m['key']} · {m['t']:.2f} s · {m['lyric']}"[:80], font=_font(FONT, 11), fill=(225, 218, 200))
             d.text((x, y + ch + 20), f"cue line @{ly['t0']:.2f} s: {ly['text']}"[:84], font=_font(FONT, 10), fill=(150, 146, 135))
-            d.text((x, y + ch + 36), prims[j][:86], font=_font(FONT, 10), fill=(240, 200, 120))
+            f10 = _font(FONT, 10)
+            line, yy = '', y + ch + 34
+            for wd in prims[j].split():
+                if d.textlength(line + ' ' + wd, font=f10) > cw - 4:
+                    d.text((x, yy), line.strip(), font=f10, fill=(240, 200, 120)); yy += 13; line = ''
+                line += ' ' + wd
+            d.text((x, yy), line.strip(), font=f10, fill=(240, 200, 120))
     d.text((gap, Hd - 28), 'Every pixel rendered by code in 04-oracles-moat/src (no archive footage, by design). Times: ASR word onsets (../src/asr.json) and beats (../src/beatgrids.json).',
            font=_font(FONT, 12), fill=(150, 146, 135))
     LOOKS_DIR.mkdir(exist_ok=True)
