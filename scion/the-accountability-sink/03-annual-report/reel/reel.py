@@ -88,6 +88,11 @@ SRC = {   # key: (file, 16:9 crop y-offset inside the 4:3 picture as a fraction 
     'lathe':  ('eadc1a8a-6989-5d12-915d-920f2c1493a2', 0.25, 'Master Hands: hand on a turret-lathe chuck'),
     'press':  ('e45bdf96-35aa-5ce1-9673-28df7d6e5e53', 0.25, 'Master Hands: hands feeding a punch press'),
     'liners': ('d74bbb01-9435-54e3-af6c-076e2ac2e115', 0.25, 'Master Hands: hands seating cylinder liners'),
+    # Revision 2: hands/metal-only pour shots replace the whole-body silhouettes (crop = x, y, w, h in source px)
+    'ladle':  ('e2da5e75-aac3-567c-84c8-0b7e570ed647', (900, 90, 800, 450), 'Master Hands: the glowing pour spout in smoke (no figure in the crop)'),
+    'rod':    ('e2da5e75-aac3-567c-84c8-0b7e570ed647', (640, 0, 1040, 585), 'Master Hands: a hand with a skimming rod over the molten spout (face cropped out)'),
+    'cast':   ('98bec736-20c7-5c6b-9d27-29ab8fc40861', (980, 470, 720, 405), 'Master Hands: molten iron into the mould, sparks (machinery only)'),
+    'stream': ('55312ab2', (0, 50, 320, 180), 'Master Hands (Part II): the molten stream into the mould, close'),
 }
 SW, SH = 1440, 810                              # 16:9 window inside the 1440x1080 4:3 picture (no pillarbox)
 
@@ -106,10 +111,13 @@ def decode(key, c0, c1):
     k = (key, round(c0, 3), round(c1, 3))
     if k in _dec:
         return _dec[k]
-    p = os.path.join(CACHE, f'{key}_{c0:.3f}_{c1:.3f}.npy')
+    p = os.path.join(CACHE, f'{key}_{c0:.3f}_{c1:.3f}.npy')   # key names its crop
     if not os.path.exists(p):
-        y = int(SRC[key][1] * 1080)
-        vf = f'fps={FPS},crop={SW}:{SH}:240:{y},format=gray'
+        cr = SRC[key][1]
+        if isinstance(cr, tuple):
+            vf = f'fps={FPS},crop={cr[2]}:{cr[3]}:{cr[0]}:{cr[1]},scale={SW}:{SH}:flags=bicubic,format=gray'
+        else:
+            vf = f'fps={FPS},crop={SW}:{SH}:240:{int(cr * 1080)},format=gray'
         raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{c0:.3f}', '-i', src_path(key), '-t', f'{c1 - c0:.3f}',
                               '-vf', vf, '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True, check=True).stdout
         a = np.frombuffer(raw, np.uint8); a = a[: len(a) // (SW * SH) * SW * SH].reshape(-1, SH, SW)
@@ -146,167 +154,147 @@ def grade_sodium(g, gain=1.0):
     hot = np.clip(g - 0.72, 0, None)[..., None] * np.array([0.3, 0.6, 1.1], np.float32)
     return (rgb + hot) * gain
 
-# =========================================================================== the sleeper's night (drawn)
-WW, WH = 2560, 1440                             # world = 2x the frame; camera zoom 1 shows all of it
-HCX, HCY, HS = 1180, 760, 430                   # the pilot's sleeping hand, enlarged (pose unchanged)
+# =========================================================================== the sleeper's hand (PHOTOGRAPHED)
+# Revision 2: "you" is no longer drawn. It is a real 35mm close-up of a hand at rest in the dark
+# (Mental Hospital, 1953, movingimagearchive.com clip 4ffceaf3, candidate, rights unchecked): hand
+# only, no face. Its lit skin is keyed into a matte (luminance key, temporal smoothing, signed
+# distance field) and the workers' footage plays inside that real silhouette.
+PLATE_ID = '4ffceaf3'
+PLATE_URL = R2 + 'mental-hospital/clips/0000034701-0000038405.mp4'
+PW, PH = 640, 480                               # plate pixels (the "world" for the night shots)
+PVIEW = 600.0                                   # plate pixels across the frame at camera z = 1
+HAND_C = (330.0, 300.0)                         # the hands' mass (matte centroid, lower hand)
 
-def _noise(shape, sigma, seed):
-    from scipy.ndimage import gaussian_filter
-    r = np.random.default_rng(seed).standard_normal(shape).astype(np.float32)
-    n = gaussian_filter(r, sigma)
-    return (n - n.mean()) / (n.std() + 1e-6)
+def _plate_src():
+    p = os.path.join(OUT, 'clips', PLATE_ID + '.mp4')
+    if not os.path.exists(p):
+        subprocess.run(['curl', '-s', '-o', p, PLATE_URL], check=True)
+    return p
 
-def _blurL(m, r):
-    return np.asarray(Image.fromarray(m).filter(ImageFilter.GaussianBlur(r)), np.float32) / 255.0
-
-def build_world():
-    p = os.path.join(CACHE, 'world_v5.npz')
+def build_plate():
+    """Unique 24 fps film frames of the hand (the 29.97 telecine's repeated fields dropped), the
+    keyed matte, and its signed distance (src px, > 0 outside the hand). Cached."""
+    p = os.path.join(CACHE, 'plate_v2.npz')
     if os.path.exists(p):
-        return dict(np.load(p))
-    h2, w2 = WH // 2, WW // 2                   # compute cloth at half res, upsample
-    yy, xx = np.mgrid[0:h2, 0:w2].astype(np.float32)
-    n1 = _noise((h2, w2), 70, 1); n2 = _noise((h2, w2), 40, 2); n3 = _noise((h2, w2), 6, 3)
-    folds = np.sin((xx * 0.75 + yy * 0.45) / 55 + 2.2 * n1) * (0.6 + 0.4 * np.tanh(n2))
-    folds += 0.5 * np.sin((xx * -0.3 + yy * 0.9) / 38 + 1.7 * n2) * np.clip(n1 + 0.3, 0, 1)
-    hgt = folds * 9 + n3 * 0.35
-    gy, gx = np.gradient(hgt)
-    L = np.array([-0.55, -0.62, 0.56]); L /= np.linalg.norm(L)
-    nz = 1.0 / np.sqrt(gx ** 2 + gy ** 2 + 1)
-    shade = np.clip((-gx * L[0] - gy * L[1] + L[2]) * nz, 0, 1)
-    shade = 0.25 + 0.75 * shade ** 1.4
-    sheet = np.asarray(Image.fromarray((shade * 255).astype(np.uint8)).resize((WW, WH), Image.BICUBIC), np.float32) / 255
-    # hand: the pilot's pose (film.hand_points), drawn with tapered phalanges; per-part volume
-    palm, fingers, thumb = film.hand_points(HCX, HCY, HS, film.SLEEP_CURL, 0.04, film.SLEEP_ROT)
-    parts = []; creases = Image.new('L', (WW, WH), 0); dc = ImageDraw.Draw(creases)
-    def capsule(d, p, q, r0, r1, n=12):
-        for k in range(n + 1):
-            u = k / n; x = p[0] + (q[0] - p[0]) * u; y = p[1] + (q[1] - p[1]) * u; r = r0 + (r1 - r0) * u
-            d.ellipse([x - r, y - r, x + r, y + r], fill=255)
-    for j, poly in enumerate(fingers + [thumb]):
-        m = Image.new('L', (WW, WH), 0); d = ImageDraw.Draw(m)
-        base = HS * (0.105 if j < 4 else 0.125) * (0.86 if j == 3 else 1.0)
-        rs = [base, base * 0.86, base * 0.76, base * 0.66][:len(poly)]
-        for k in range(len(poly) - 1):
-            capsule(d, poly[k], poly[k + 1], rs[k], rs[k + 1])
-            if k > 0:                                   # knuckle crease across the joint
-                (x0, y0), (x1, y1) = poly[k - 1], poly[k + 1]
-                dx, dy = x1 - x0, y1 - y0; L_ = math.hypot(dx, dy) + 1e-6
-                nx, ny = -dy / L_, dx / L_; x, y = poly[k]
-                dc.line([(x - nx * rs[k] * 0.55, y - ny * rs[k] * 0.55), (x + nx * rs[k] * 0.55, y + ny * rs[k] * 0.55)], fill=255, width=5)
-        parts.append((m, HS * 0.06))
-    m = Image.new('L', (WW, WH), 0); ImageDraw.Draw(m).polygon(palm, fill=255)
-    m = m.filter(ImageFilter.GaussianBlur(HS * 0.035)).point(lambda v: 255 if v > 120 else 0)   # rounder palm
-    parts.append((m, HS * 0.16))
-    alpha = np.zeros((WH, WW), np.float32); vol = np.zeros((WH, WW), np.float32)
-    for m, r in parts:
-        a = np.asarray(m.filter(ImageFilter.GaussianBlur(1.2)), np.float32) / 255
-        v = np.clip(np.asarray(m.filter(ImageFilter.GaussianBlur(r)), np.float32) / 255 * 2 - 1, 0, 1) * a
-        alpha = np.maximum(alpha, a); vol = np.maximum(vol, v ** 0.55)
-    cr = np.asarray(creases.filter(ImageFilter.GaussianBlur(3)), np.float32) / 255
-    vol = vol * (1 - 0.45 * cr) * (1 + 0.02 * _noise((WH, WW), 2.5, 13)) * (1 + 0.05 * _noise((WH, WW), 12, 14))
-    yy, xx = np.mgrid[0:WH, 0:WW].astype(np.float32)
-    lit = np.clip(0.5 + 0.5 * ((xx - HCX) * -0.6 + (yy - HCY) * -0.8) / (HS * 0.9), 0, 1)
-    hand_sh = (0.18 + 0.82 * vol) * (0.45 + 0.75 * lit ** 1.3)
-    # sleeve (pyjama), from the wrist off the right edge, over the palm's heel
-    ca, sa = math.cos(film.SLEEP_ROT), math.sin(film.SLEEP_ROT)
-    P = lambda x, y: (HCX + HS * (x * ca - y * sa), HCY + HS * (x * sa + y * ca))
-    sleeve = Image.new('L', (WW, WH), 0)
-    ImageDraw.Draw(sleeve).polygon([P(-0.62, 0.52), P(-0.95, 3.6), P(1.05, 3.6), P(0.70, 0.55), P(0.05, 0.62)], fill=255)
-    sleeve = np.asarray(sleeve.filter(ImageFilter.GaussianBlur(3)), np.float32) / 255
-    sl_sh = 0.30 + 0.45 * np.clip(np.sin((xx * 0.22 + yy * 0.97) / 60 + 1.2 * _noise((WH, WW), 80, 9)) * 0.5 + 0.5, 0, 1) ** 1.5
-    # contact shadow of hand+sleeve on the sheet (cast away from the moon, up-left -> down-right)
-    occ = np.maximum(alpha, sleeve)
-    sh = np.asarray(Image.fromarray((occ * 255).astype(np.uint8)).transform((WW, WH), Image.AFFINE, (1, 0, -34, 0, 1, -46))
-                    .filter(ImageFilter.GaussianBlur(22)), np.float32) / 255
-    # moonlight: a window (4 panes) thrown obliquely across the bed
-    win = Image.new('L', (WW, WH), 0); d = ImageDraw.Draw(win)
-    q0 = [(260, -200), (1500, -200), (2240, 1640), (900, 1640)]
-    d.polygon(q0, fill=255)
-    d.line([(880, -200), (1570, 1640)], fill=0, width=46)          # mullion
-    d.line([(380, 560), (1880, 560)], fill=0, width=40)           # transom
-    moon = np.asarray(win.filter(ImageFilter.GaussianBlur(26)), np.float32) / 255
-    noise = _noise((WH // 4, WW // 4), 3, 11)
-    noise = np.asarray(Image.fromarray(((np.tanh(noise * 0.8) * 0.5 + 0.5) * 255).astype(np.uint8)).resize((WW, WH), Image.BICUBIC), np.float32) / 255
-    w = dict(sheet=sheet, alpha=alpha, hand_sh=hand_sh, sleeve=sleeve, sl_sh=sl_sh, shadow=sh, moon=moon, tear=noise)
-    w = {k: (np.clip(v, 0, 1) * 255).astype(np.uint8) for k, v in w.items()}
-    np.savez(p, **w)
-    return w
+        d = np.load(p)
+        return d['g'], d['m'], d['sdf']
+    from scipy import ndimage as nd
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', _plate_src(), '-f', 'rawvideo', '-pix_fmt', 'gray', '-'],
+                         capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.uint8).reshape(-1, PH, PW).astype(np.float32) / 255
+    a = a[:-1]                                  # the last frame is the next shot
+    keep = [0] + [i for i in range(1, len(a)) if np.abs(a[i, 100:400, 100:500] - a[i - 1, 100:400, 100:500]).mean() > 0.004]
+    a = a[keep]
+    a[:, :, 596:] *= np.clip((606 - np.arange(596, PW)) / 10.0, 0, 1)   # the gate edge (a white strip) is cut away
+    # luminance key on the lit skin, soft, then temporally smoothed (sigma 1.2 frames) so it breathes, not boils
+    k = np.stack([np.clip((nd.gaussian_filter(f, 2.2) - 0.055) / 0.05, 0, 1) for f in a])
+    k = nd.gaussian_filter1d(k, 1.2, axis=0)
+    ms, sdfs = [], []
+    for f in k:
+        b = f > 0.5
+        lab, n = nd.label(b)
+        if n:
+            sz = nd.sum(b, lab, range(1, n + 1))
+            b = np.isin(lab, 1 + np.nonzero(sz > 2500)[0])
+        b = nd.binary_closing(b, iterations=3)
+        b = nd.binary_fill_holes(b)
+        sd = nd.distance_transform_edt(~b) - nd.distance_transform_edt(b)
+        sd = nd.gaussian_filter(sd.astype(np.float32), 1.5)
+        ms.append(np.clip(0.5 - sd / 1.6, 0, 1)); sdfs.append(sd)
+    g = (a * 255).astype(np.uint8); m = (np.array(ms) * 255).astype(np.uint8); sdf = np.array(sdfs).astype(np.float16)
+    np.savez(p, g=g, m=m, sdf=sdf)
+    return g, m, sdf
 
-WORLD = {k: Image.fromarray(v) for k, v in build_world().items()}
-CLOCK_W = (300, 290)                             # bedside clock, world coords (soft, out of focus)
+PLATE_G, PLATE_M, PLATE_SDF = build_plate()
+NPL = len(PLATE_G)
+PLATE_FPS = 24.0
+_pn = {}
+def plate_noise(name):
+    """Fixed noise in plate coordinates (it sticks to the hand): low = tear front, fib = paper fibres."""
+    if name not in _pn:
+        if name == 'low':
+            _pn[name] = (np.tanh(_noise((PH, PW), 9, 11) * 0.9) * 0.5 + 0.5).astype(np.float32)
+        else:
+            _pn[name] = (np.tanh((_noise((PH, PW), 0.8, 12) + 0.6 * _noise((PH, PW), 3, 13)) * 1.2) * 0.5 + 0.5).astype(np.float32)
+    return _pn[name]
 
-def wview(name, A, ox=0.0, oy=0.0):
-    return np.asarray(WORLD[name].transform((W, H), Image.AFFINE, A, resample=Image.BILINEAR), np.float32) / 255
+def plate_time(t):
+    """Global time -> plate frame (float). The 3.7 s take is played forward and back on a slow sine,
+    so the hand's own small movements read as sleep-breathing (no visible reversal: speed -> 0 there)."""
+    span = NPL - 1.0
+    return span * (0.5 - 0.5 * math.cos(2 * math.pi * t / 9.0 + 0.4))
 
-def world_affine(cam):
-    """cam: z (1 = whole world), cx, cy (world point at frame centre), rot."""
-    sc = W / WW * cam['z']
+def plate_affine(cam):
+    sc = W / PVIEW * cam['z']
     ca, sa = math.cos(cam.get('rot', 0)), math.sin(cam.get('rot', 0))
     a, b, d, e = ca / sc, sa / sc, -sa / sc, ca / sc
     x0, y0 = -W / 2 - cam.get('ox', 0), -H / 2 - cam.get('oy', 0)
     return (a, b, cam['cx'] + a * x0 + b * y0, d, e, cam['cy'] + d * x0 + e * y0), sc
 
 def to_screen(cam, x, y):
-    sc = W / WW * cam['z']
+    sc = W / PVIEW * cam['z']
     ca, sa = math.cos(cam.get('rot', 0)), math.sin(cam.get('rot', 0))
     dx, dy = x - cam['cx'], y - cam['cy']
     return (W / 2 + cam.get('ox', 0) + sc * (ca * dx - sa * dy), H / 2 + cam.get('oy', 0) + sc * (sa * dx + ca * dy)), sc
 
-def night(t, cam, gold=0.0, tenant=None, tear_amt=0.0, spill_gain=1.0):
-    """The sleeper's room through the camera. tenant = sodium RGB footage (H x W x 3) to show through the
-    hand's outline; tear_amt erodes the outline. Returns (rgb, hole) where hole is the tenant alpha."""
-    br = 3.0 * math.sin(2 * math.pi * t / 4.2)                     # the breath (the pilot's 4.2 s)
-    A, sc = world_affine(cam)
-    Ah, _ = world_affine(dict(cam, cy=cam['cy'] - br, cx=cam['cx'] + 0.4 * br))
-    sheet = wview('sheet', A)
-    curtain = 0.5 + 0.5 * math.sin(t * 0.9 + 0.6)                  # a breeze moves the curtain shadow
-    moon = wview('moon', world_affine(dict(cam, cx=cam['cx'] - 30 * curtain))[0])
+def _warp(arr, A, mode='L', res=Image.BICUBIC, fill=0):
+    if mode == 'F':
+        im = Image.fromarray(np.ascontiguousarray(arr, np.float32), 'F')
+        return np.asarray(im.transform((W, H), Image.AFFINE, A, resample=Image.BILINEAR, fillcolor=fill), np.float32)
+    im = Image.fromarray(np.ascontiguousarray(arr))
+    return np.asarray(im.transform((W, H), Image.AFFINE, A, resample=res, fillcolor=fill), np.float32) / 255
+
+def plate_frame(t):
+    """Blend of the two nearest film frames at plate time; returns grey, matte, sdf in plate px."""
+    ft = plate_time(t); i = int(ft); u = ft - i; j = min(i + 1, NPL - 1)
+    g = PLATE_G[i] * (1 - u) + PLATE_G[j] * u
+    m = PLATE_M[i] * (1 - u) + PLATE_M[j] * u
+    sd = PLATE_SDF[i].astype(np.float32) * (1 - u) + PLATE_SDF[j].astype(np.float32) * u
+    return g.astype(np.uint8), m.astype(np.uint8), sd
+
+MOON = np.array([0.60, 0.74, 1.02], np.float32)
+GILT = np.array([1.30, 0.90, 0.46], np.float32)
+
+def night(t, cam, gold=0.0, tenant=None, tear_amt=0.0, spill_gain=1.0, want_sdf=False):
+    """The photographed sleeping hand through the camera, toned as moonlit night. tenant = sodium
+    footage to show inside the hand's real outline; tear_amt frays the outline outward (ragged,
+    fibrous, along the matte edge). Returns (rgb, hole[, sdf_out in output px])."""
+    A, sc = plate_affine(cam)
+    g8, m8, sd = plate_frame(t)
+    g = _warp(g8, A)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    band = 0.55 + 0.45 * np.clip(np.sin((xx * 0.8 + yy * 0.6) / (260 * sc * 2) + t * 0.7), -1, 1)
-    moon = moon * band
-    shadow = wview('shadow', Ah)
-    alpha = wview('alpha', Ah); hsh = wview('hand_sh', Ah); sleeve = wview('sleeve', Ah); slsh = wview('sl_sh', Ah)
-    amb = np.array([0.08, 0.11, 0.20], np.float32)
-    mooncol = np.array([0.36, 0.48, 0.78], np.float32)
-    goldcol = np.array([1.25, 0.86, 0.42], np.float32)
-    (hx, hy), _ = to_screen(cam, HCX - 120, HCY)
-    r2 = ((xx - hx) / (W * 0.42 * cam['z'] ** 0.5)) ** 2 + ((yy - hy) / (H * 0.40 * cam['z'] ** 0.5)) ** 2
-    spot = np.exp(-r2 * 1.6) * gold
-    light = amb + moon[..., None] * mooncol + spot[..., None] * goldcol
-    lit_sheet = sheet[..., None] * light * (1 - 0.62 * shadow[..., None] * (0.4 + 0.6 * moon[..., None] + spot[..., None]))
-    skin = np.array([0.95, 0.93, 0.92], np.float32)
-    hand = hsh[..., None] * skin * (amb * 1.0 + moon[..., None] * mooncol * 1.15 + spot[..., None] * goldcol * 0.75 + 0.02)
-    sl = slsh[..., None] * np.array([0.30, 0.34, 0.48], np.float32) * (amb * 2 + moon[..., None] * mooncol + spot[..., None] * goldcol * 0.8)
-    img = lit_sheet * (1 - sleeve[..., None]) + sl * sleeve[..., None]
+    (hx, hy), _ = to_screen(cam, *HAND_C)
+    r2 = ((xx - hx) / (W * 0.55 * cam['z'] ** 0.4)) ** 2 + ((yy - hy) / (H * 0.6 * cam['z'] ** 0.4)) ** 2
+    spot = np.exp(-r2 * 1.4) * gold
+    # moonlight toning of the real B&W emulsion: blue-black shadows, cool silver skin
+    base = (g ** 1.08)[..., None] * MOON * 1.05 + np.array([0.010, 0.014, 0.028], np.float32)
+    gilt = (np.clip(g * 1.25, 0, 1.4) ** 0.85)[..., None] * GILT
+    img = base * (1 - spot[..., None]) + gilt * spot[..., None]
     hole = None
+    sdo = None
+    if tenant is not None or want_sdf:
+        sdo = _warp(sd, A, 'F', fill=60.0) * sc          # signed distance in OUTPUT px
     if tenant is not None:
-        tear = wview('tear', Ah)
-        hb = np.asarray(Image.fromarray((alpha * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5 + 3 * tear_amt)), np.float32) / 255
-        near = np.asarray(Image.fromarray((alpha * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(4 + 30 * tear_amt)), np.float32) / 255
-        hole = np.clip((hb - 0.3 + (tear - 0.5) * (0.2 + 0.9 * tear_amt) * np.clip(near * 3, 0, 1)) * 7 + 0.5, 0, 1)
-        hole *= (1 - sleeve * 0.98)
+        low = _warp((plate_noise('low') * 255).astype(np.uint8), A, res=Image.BILINEAR)
+        fib = _warp((plate_noise('fib') * 255).astype(np.uint8), A, res=Image.BILINEAR)
+        rim = 2.6 * sc                                   # a thin band of real skin stays at the edge
+        reach = tear_amt * sc * (5 + 30 * low ** 2) + tear_amt * sc * 4 * (fib - 0.5)
+        eff = sdo + rim - reach                          # < 0: the footage shows
+        hole = np.clip(0.5 - eff / (1.0 + 0.6 * sc), 0, 1)
+        # skin texture carried into the tenant: wrinkles and grain of the real hand
+        gb = np.asarray(Image.fromarray(g8).filter(ImageFilter.GaussianBlur(6)), np.float32) / 255
+        tex = _warp(np.clip((g8.astype(np.float32) / 255 + 0.03) / (gb + 0.03) * 128, 0, 255).astype(np.uint8), A, res=Image.BILINEAR) / 0.502
+        tex = np.clip(tex, 0.6, 1.5)
+        inside = tenant * (0.72 + 0.28 * tex[..., None]) * (0.85 + 0.35 * g[..., None])
         lum = float(tenant.mean())
-        spill = np.asarray(Image.fromarray((hole * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(70 * sc * 2)), np.float32) / 255
-        img = img + spill[..., None] * SODIUM * (0.25 + 1.6 * lum) * spill_gain * sheet[..., None] * 1.6
-        rim = np.clip(hole * (1 - hole) * 4, 0, 1)
-        inside = tenant * (0.62 + 0.5 * hsh[..., None])            # the hand's volume still shades its tenants
-        img = img * (1 - hole[..., None]) + inside * hole[..., None] + rim[..., None] * SODIUM * 0.9
-        a2 = alpha * (1 - hole)                                    # remnant skin where the outline holds
-        img = img * (1 - a2[..., None]) + hand * a2[..., None]
-    else:
-        img = img * (1 - alpha[..., None]) + hand * alpha[..., None]
-    # the bedside clock: 03:14 + t (one clock, the pilot's), out of focus
-    (cxs, cys), s2 = to_screen(cam, *CLOCK_W)
-    r = 64 * s2 * 2
-    if -2 * r < cxs < W + 2 * r and -2 * r < cys < H + 2 * r and r > 4:
-        lay = Image.new('RGB', (W, H), (0, 0, 0)); d = ImageDraw.Draw(lay)
-        film.draw_clock_face(d, cxs, cys, r, t, (52, 50, 46), (26, 30, 40), (170, 215, 180))
-        m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).ellipse([cxs - r - 6, cys - r - 6, cxs + r + 6, cys + r + 6], fill=255)
-        bl = 1.2 + 0.8 * cam['z']
-        lay = np.asarray(lay.filter(ImageFilter.GaussianBlur(bl)), np.float32) / 255
-        mm = np.asarray(m.filter(ImageFilter.GaussianBlur(bl)), np.float32)[..., None] / 255
-        glow = np.asarray(m.filter(ImageFilter.GaussianBlur(r * 0.9)), np.float32)[..., None] / 255
-        img = img * (1 - mm) + lay * mm * (0.9 + 0.4 * gold) + glow * np.array([0.04, 0.08, 0.07])
+        spill = np.asarray(Image.fromarray((hole * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(40 * sc ** 0.5)), np.float32) / 255
+        img = img + spill[..., None] * SODIUM * (0.10 + 0.9 * lum) * spill_gain * (0.25 + 0.9 * g[..., None])
+        img = img * (1 - hole[..., None]) + inside * hole[..., None]
+        # the seam: a burning, fibrous line where the outline gives (only while it frays)
+        seam = np.exp(-(eff / (0.8 + 0.5 * sc)) ** 2) * (0.35 + 0.65 * fib)
+        img = img + seam[..., None] * SODIUM * (0.25 + 2.6 * tear_amt)
+    if want_sdf:
+        return img, hole, sdo
     return img, hole
 
 # =========================================================================== the time card (diegetic type)
@@ -426,85 +414,46 @@ def card_view(t, cam, n_rows, rip, light_t):
     flick = 0.93 + 0.07 * math.sin(light_t * 37) * math.sin(light_t * 13)
     return a * (rake * sweep)[..., None] * SODIUM * 1.3 * flick
 
-# =========================================================================== shards (the night tears)
-_vor = {}
-def voronoi(key, center, n, seed):
-    if key in _vor:
-        return _vor[key]
-    from scipy.spatial import cKDTree
-    rng = np.random.default_rng(seed)
-    pts = []
-    while len(pts) < n:              # denser near the hand: the tear starts at the outline
-        p = rng.uniform([-60, -60], [W + 60, H + 60])
-        d = math.hypot(p[0] - center[0], p[1] - center[1])
-        if rng.uniform() < 0.25 + 0.75 * math.exp(-d / 420):
-            pts.append(p)
-    pts = np.array(pts)
-    yy, xx = np.mgrid[0:H, 0:W]
-    _, lab = cKDTree(pts).query(np.c_[xx.ravel(), yy.ravel()])
-    lab = lab.reshape(H, W).astype(np.int32)
-    edge = np.zeros((H, W), np.float32)
-    edge[:, 1:] += lab[:, 1:] != lab[:, :-1]; edge[1:, :] += lab[1:, :] != lab[:-1, :]
-    edge = np.clip(edge, 0, 1)
-    _vor[key] = (pts, lab, edge)
-    return _vor[key]
+# =========================================================================== the tear (the outline rips open)
+_tn = {}
+def _tear_noise():
+    if not _tn:
+        _tn['low'] = (np.tanh(_noise((H, W), 14, 71)) * 0.5 + 0.5).astype(np.float32)
+        _tn['fib'] = (np.tanh((_noise((H, W), 0.9, 72) + 0.7 * _noise((H, W), 2.5, 73)) * 1.3) * 0.5 + 0.5).astype(np.float32)
+        rng = np.random.default_rng(74)
+        _tn['rips'] = [(rng.uniform(-math.pi, math.pi), rng.uniform(0.5, 1.0), rng.uniform(0.02, 0.05)) for _ in range(7)]
+    return _tn
 
-def crack_glow(key, center, amount, seed=5):
-    pts, lab, edge = voronoi(key, center, 46, seed)
+def tear(base_rgb, frozen_rgb, sdo, center, dt, power=1.0):
+    """The frozen night (the last frame of the hand shot) tears open ALONG THE HAND'S OUTLINE:
+    sdo is that frame's signed distance to the real matte (output px). The rip starts at the edge
+    of the hand and runs outward with a ragged front and a few long tear lines, like paper or a film
+    emulsion burning in the gate: a white-hot fibrous lip, an amber burn just behind it, a char
+    margin on the paper side. Torn-away night reveals the new shot."""
+    n = _tear_noise()
+    cx, cy = center
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    near = np.exp(-(np.hypot(xx - center[0], yy - center[1]) / (140 + 380 * amount)) ** 1.5)   # cracks stay at the outline, no web
-    e = edge * near * amount
-    g = np.asarray(Image.fromarray((np.clip(e, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.5)), np.float32) / 255
-    return e[..., None] * SODIUM * 2.0 + g[..., None] * SODIUM * 1.5
-
-def shatter(base_rgb, frozen_rgb, frozen_keep, key, center, dt, seed=5, power=1.0):
-    """frozen_rgb: the night at the slam frame; frozen_keep: where it is night (not the hand window).
-    Cells fly outward from the hand, delayed by distance (the tear propagates), spin, fall."""
-    pts, lab, edge = voronoi(key, center, 46, seed)
-    rng = np.random.default_rng(seed + 100)
-    out = base_rgb.copy()
-    fz = Image.fromarray((np.clip(frozen_rgb, 0, 1) * 255).astype(np.uint8))
-    keepL = (np.clip(frozen_keep, 0, 1) * 255).astype(np.uint8)
-    order = np.argsort([-math.hypot(p[0] - center[0], p[1] - center[1]) for p in pts])
-    shadow = np.zeros((H, W), np.float32)
-    layers = []
-    for c in order:
-        p = pts[c]; d = math.hypot(p[0] - center[0], p[1] - center[1])
-        delay = 0.012 + d / 2600.0
-        tt = dt - delay
-        cm = (lab == c)
-        if tt <= 0:
-            layers.append((cm.astype(np.float32) * keepL / 255, None, c)); continue
-        dirx, diry = (p[0] - center[0]) / (d + 1e-3), (p[1] - center[1]) / (d + 1e-3)
-        v = (500 + 900 * rng.uniform()) * power
-        dx = dirx * v * tt; dy = diry * v * tt + 900 * tt * tt
-        ang = (rng.uniform() - 0.5) * 5 * tt
-        s = 1 + 1.3 * tt * power
-        if abs(dx) > W * 1.6 or abs(dy) > H * 1.8:
-            continue
-        # forward map: q = p + s*R(q0 - p) + (dx,dy)  -> inverse for PIL
-        ca, sa = math.cos(ang), math.sin(ang)
-        a, b, dd, e = ca / s, sa / s, -sa / s, ca / s
-        tx, ty = p[0] + dx, p[1] + dy
-        coeff = (a, b, p[0] - a * tx - b * ty, dd, e, p[1] - dd * tx - e * ty)
-        layers.append((None, coeff, c))
-    rgbacc = out
-    for m, coeff, c in layers:
-        if coeff is None:
-            m3 = m[..., None]
-            rgbacc = rgbacc * (1 - m3) + frozen_rgb * m3
-            continue
-        cm = Image.fromarray(((lab == c) * keepL).astype(np.uint8))
-        mm = np.asarray(cm.transform((W, H), Image.AFFINE, coeff, resample=Image.BILINEAR), np.float32) / 255
-        if mm.max() == 0:
-            continue
-        sh = np.asarray(Image.fromarray((mm * 255).astype(np.uint8)).transform((W, H), Image.AFFINE, (1, 0, -18, 0, 1, -26))
-                        .filter(ImageFilter.GaussianBlur(10)), np.float32) / 255
-        rgbacc = rgbacc * (1 - 0.55 * sh[..., None])
-        px = np.asarray(fz.transform((W, H), Image.AFFINE, coeff, resample=Image.BILINEAR), np.float32) / 255
-        edgeglow = np.clip(mm * (1 - mm) * 4, 0, 1)[..., None] * SODIUM * 1.4
-        rgbacc = rgbacc * (1 - mm[..., None]) + px * mm[..., None] + edgeglow
-    return rgbacc
+    th = np.arctan2(yy - cy, xx - cx)
+    k = max(0.0, dt - 0.01)
+    R = power * 1100 * (1 - math.exp(-k / 0.42)) + power * 140 * k     # front distance from the outline
+    rip = np.zeros((H, W), np.float32)
+    for a0, amp, wd in n['rips']:
+        d = np.angle(np.exp(1j * (th - a0)))
+        rip = np.maximum(rip, amp * np.exp(-(d / (wd * (1 + 2 * k))) ** 2))
+    rip_len = power * 900 * (1 - math.exp(-k / 0.16))                  # tear lines run ahead of the front
+    eff = sdo - R * (0.55 + 0.45 * n['low']) - rip * rip_len * (0.7 + 0.3 * n['fib']) - 10 * (n['fib'] - 0.5)
+    # a slight outward lift of the remaining paper near the front (it curls away)
+    s = 1 + 0.05 * min(1.0, k / 0.3)
+    A = (1 / s, 0, cx - cx / s, 0, 1 / s, cy - cy / s)
+    fz = np.asarray(Image.fromarray((np.clip(frozen_rgb, 0, 1) * 255).astype(np.uint8)).transform((W, H), Image.AFFINE, A, resample=Image.BILINEAR), np.float32) / 255
+    keep = np.clip(eff / 1.5, 0, 1)                                     # 1 = the night still there
+    char = np.exp(-(np.clip(eff, 0, None) / 9.0) ** 1.5) * keep            # scorched paper side
+    lip = np.clip(1 - np.abs(eff - 2.5) / (2.5 + 3 * n['fib']), 0, 1) * (n['fib'] > 0.42)
+    burn = np.exp(-(np.clip(-eff, 0, None) / 14.0)) * (1 - keep)          # glowing just inside the rip
+    out = base_rgb * (1 - keep[..., None]) + fz * (1 - 0.75 * char[..., None]) * keep[..., None]
+    out = out + burn[..., None] * SODIUM * 1.3 * math.exp(-k / 0.9)
+    out = out + lip[..., None] * np.array([1.25, 1.05, 0.80], np.float32) * (0.6 + 0.4 * math.exp(-k / 0.6))
+    return out
 
 # =========================================================================== the edit (all cut times measured)
 def lerp(a, b, x):
