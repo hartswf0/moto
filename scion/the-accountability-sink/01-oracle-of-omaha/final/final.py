@@ -1235,7 +1235,7 @@ CHECK = {k: 'repair pass: native frames every 0.5 s across the used window viewe
 CHECK['7ab1892c'] += '; a far utility pole at the left edge is cropped out of frame (c=0.62, z>=1.22)'
 CHECK['5d528b30'] += '; All My Babies (1953) documentary, used respectfully as the cold house'
 CHECK['fd923380'] += '; All My Babies (1953) documentary, the household basin'
-BRANDS = {'683d17db': 'Coca-Cola sign (verbatim mark) - clear before release', '8fc42ff9': 'Dairy Queen ad (verbatim mark) - clear before release',
+BRANDS = {'683d17db': 'Verkade branded chocolate box lid (verbatim mark)', '8fc42ff9': 'DRINK Coca-Cola sign (verbatim mark) - clear before release',
           'b60d2e57': 'Dairy Queen ad (verbatim mark) - clear before release', 'f036a407': 'NYSE signage (verbatim mark)',
           '2bb4feb2': 'generic BANK / SAVINGS signage (diegetic)'}
 

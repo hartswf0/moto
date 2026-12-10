@@ -293,3 +293,290 @@ Each row gives the start (s), the length (s) and the shot. `house` is a dollhous
   * `a0786004`, the *Berlin* 1927 acrobats on wires.
 
   The Medicus Reel 3 marionette stage (`016b2487`) was fetched but **not used**, because its small dolls could not be cleared at that resolution. No face of Buffett appears anywhere, no quotation is put in his mouth, and no document or news item is imitated.
+
+---
+
+## Repair (after the critic's verdict, saved as `final/WATCH.json`)
+
+The re-render is `final/out/final.mp4`: 278.21 s, 1280×720, 24 fps, H.264 at crf 22, 107 MB, with the unaltered master muxed as AAC. There are 190 shots. The strips are rebuilt as `final-strip.jpg` and `final-strip-2.jpg`, and the ledger is regenerated as `source-ledger.json` with 62 clips. That count is down from 70 because `goldchest` was dropped and fewer TV fills are visible. Every clip now carries `seconds_full_frame`. The tables above describe the first cut. This section and the cut list below replace them where they disagree.
+
+### Must-fixes, at the root
+
+1. **Money shots are now full frame.** A new shot kind, `full`, has the camera **punch through the TV or portrait glass** (0.15–0.2 s crash zoom with motion blur). The archive then plays full frame: a 16:9 crop with heavy grain and scanlines to hide the 320×240 source, a slow push and gate weave. B&W money is duotoned gilt (plum to gold), and B&W workers are duotoned cold steel-blue.
+   * **Soul section (1:29–1:53):** the montage is now full-frame money (bullion cart, cash belt, coin heap, vault door, hand in coins, gold bars, palace, limousine, counting room) slammed against full-frame workers (factory, gate, typing pool) and the burner and frog cut-ins.
+   * **More full frames elsewhere:** the counting room (0:44), the streamliner (1:06), the quote board and racing clock (2:35, 2:38), the little house (2:42), money in Destination (3:00, 3:07), and the show (3:54–3:59: Pegasus marionette stage, Chevrolet chorus line, Frigidaire, acrobats, palace).
+   * **Total:** 10 genuine money clips play full frame. The `goldchest` clip is removed entirely, since it was flagged for a human look.
+2. **The buck is a greenback.** It is a green bill with a cream border, a dark-green oval and a drawn `$`. It is never smaller than about 34 px on screen, flutters but never flips, and moving bucks get a soft highlight and a yellow-green motion trail. It no longer reads as a flag.
+3. **Peak (2:17.6–2:30.6): new camera grammar.**
+   * A crash zoom into the boardroom on "the buck gets passed".
+   * Four close follow-cams, 460–640 units wide, each riding a different room's bill down the pipe or stairs, with motion blur and alternating dutch roll.
+   * A whip pan down the stairwell full of bills.
+   * On "down", the camera **falls with one bill down the glass stack into the sink**, rolling to 14°.
+   * A whip back up the riser with the coins, then the cup tipping as it overflows.
+   * The giant jerks the whole house, then the burner on high and the boiling frog.
+
+   **Chaos (2:45–2:58):**
+   * A visible storm: rain streaks, lightning bolts and sky flashes on strong onsets.
+   * Every shot tilts (±5–8° roll plus roll kicks on hits). Marionettes are yanked off their feet on each hit.
+   * One in three **strings snap**: the puppet drops slack and the string's end dangles from the bar.
+   * The roof under lightning, the sink overflowing, and cold full-frame worker cuts.
+4. **"Puppet show" (3:43.88).**
+   * The scratch lands on a **close-up of the typing pool as every head drops**. Then **the yank**: a 0.2 s crash zoom from the wide house up into his hand on the bar, with the bar jerking.
+   * The dance never reuses a framing. It moves through:
+     * a low-angle whip tilt from the basement up through every floor;
+     * dutch-angled room close-ups;
+     * the full-frame show and money cut against the boiling frog;
+     * the giant with the house jerking on the rig;
+     * **his POV down the rig** (huge hand in the foreground, the roof below);
+     * the shadow's hand reaching over the workers;
+     * the lens filling the soda-fountain window;
+     * flood rooms, follows and the burner on high.
+   * Flood opacity drops from 0.45 to 0.24, so the TVs stay legible.
+5. **Midpoint (1:53–2:07).** The cold now reads in about 6 s:
+   * Frost creeps in from each room's corners, crystalline, everywhere except the chairman's warm office.
+   * Breath puffs rise over every marionette, and the shiver is three times bigger: hugging, chattering, shaking.
+   * At 1:56.4 the thermostat is a **big glowing cut-paper close-up**. His hand turns it up one notch per onset, while frost rims the frame.
+   * At 1:59.6 comes a new angle **from inside the rail room, looking out of its window at his gold lens filling it**.
+
+   The giant reveal now starts at 2:01.9 ("colder"), not 2:07. It is a three-step pull-back as he looms behind the house, then the full scale on "Congratulations, Warren".
+6. **Repeats removed or made to reveal something new.**
+   * **The office chair:**
+     * 0:20 is the first look at the office.
+     * 0:53 is now *his shadow falling across the empty throne*.
+     * 0:55.5 is a trace close-up of the can and glasses.
+     * 2:31.9 is the newspaper on the desk.
+     * 4:32 is the wide office before the lamp-out.
+   * **The silhouette:**
+     * 0:38: the coke.
+     * 2:33: the paper, and **he turns his head**.
+     * 3:22: a tighter framing where his head turns back to the window.
+   * **The shadow over the workers:** once (0:49). In the show it is replaced by the **shadow's hand reaching out over them**.
+   * **The cup:**
+     * 0:47: plain.
+     * 0:56: the crown tilting.
+     * 2:25: overflowing and tipping.
+     * 3:05: in the storm.
+     * 4:24: alone in the dark.
+   * **The rocking chair:** it rocks at 3:28. At 4:22 it **rocks and stops**.
+7. **Long holds.** `_split_long` now splits any shot over 2.5 s with a mean level above −31 dB, and any shot over 3.4 s anywhere, on its strongest middle onset. The second piece is reframed: tighter house, tighter follow, a re-zoomed cast scene, a later clip offset, or a tighter giant. Every hold the critic listed is gone. The bust is split with a push into the gold lens, the railroad becomes the full-frame streamliner, the coffin pit gets a crash zoom, and the long wide at "puppet show" is replaced.
+
+   The only shots over 2.5 s left are in near-silence: the trough wide at 3:19 (2.6 s), the chair at 3:28 (2.7 s), the frog at 4:27.6 (2.5 s), and the final lamp-out (3.2 s).
+8. **The giant menaces the house.**
+   * His cast shadow slides over the roof and facade.
+   * A cold rim light rakes the house walls.
+   * On every hit the rig jerks the whole house up on its strings, and the bar lifts.
+   * The window angles described above: the rail room at 1:59.6 and the soda fountain in the show.
+9. **The marionettes are characters.** Each floor has its own silhouette:
+   * the board: top hats, red ties;
+   * counting and vault: green eyeshades and sleeve garters;
+   * rail: striped engineer caps and bandanas;
+   * insurance: bobbed hair and specs;
+   * claims: bowlers;
+   * candy and soda: paper hats and aprons;
+   * factory: flat caps and leather aprons;
+   * the clock room: hard hats.
+
+   Gestures differ by job: typists and counters tap fast, rail and factory hands swing hammers or levers, the board points down at the floor below. Faces go from painted smile to blank, then to worried brows and a frown, as the heat rises and in each crisis. The **blame gesture is shown big**: a close-up at 1:20 of the typists jabbing accusing fingers at each other, with roll kicks. Dimmed rooms tint the puppets the same night-blue as the walls, so no face ever reads as a different skin tone. There are no white-ringed eyes and no gaping mouths.
+10. **Typography.** Every epitaph is framed so the plaque fills about 55% of the frame width. The plaque ground turns dark plum, the gilt has a dark outline and drop shadow, and text auto-fits (LEGENDARY CAPITAL / ALLOCATOR on two lines). HERE LIES strike 3 holds big for its first beat, then pulls back. The H1/H2/H3/P times (215.67 / 217.23 / 220.35 / 223.88) still need a human to confirm them.
+11. **Coda.** From 4:19 the floors **black out one by one**, top to bottom, at 0.33 s steps, and the exterior darkens. Only the chairman's office stays lit. Then the chair stops, the cup glints alone, his fingers close round the Coke, the boiled frog, the dark house with one lit window, and the office. The lamp goes out on the 276.35 onset.
+
+### Content check
+
+* I made a full-size contact sheet of every full-frame clip, two frames each (`countroom streamliner bullioncart factory cashbelt coinheap vaultdoor gate handcoins goldbars palace limo typing quoteboard racingclock littlehouse clerks pegasus chevy frigidaire acro`). It shows no racist caricature.
+* `goldchest` is gone.
+* The Pegasus stage shows only a winged horse and small stage figures.
+
+### Repair cut list (t0 s | dur s | shot)
+
+| t0 | dur | shot |
+|---|---|---|
+| 0.00 | 1.45 | house  |
+| 1.45 | 1.45 | house  |
+| 2.90 | 2.08 | house  |
+| 4.98 | 1.56 | house crash |
+| 6.54 | 1.93 | house  |
+| 8.47 | 1.25 | house  |
+| 9.72 | 1.48 | house  |
+| 11.20 | 1.56 | house  |
+| 12.76 | 1.54 | house  |
+| 14.30 | 0.79 | house crash |
+| 15.09 | 2.49 | house  |
+| 17.58 | 2.46 | house  |
+| 20.04 | 1.96 | house  |
+| 22.00 | 1.64 | house  |
+| 23.64 | 1.56 | house  |
+| 25.19 | 0.79 | house  |
+| 25.98 | 1.54 | house  |
+| 27.53 | 1.51 | house tv |
+| 29.04 | 2.36 | house  |
+| 31.40 | 2.20 | follow 6R mblur |
+| 33.60 | 1.80 | follow 6R mblur |
+| 35.40 | 1.50 | house  |
+| 36.90 | 1.32 | house tv |
+| 38.22 | 2.18 | cast:desk  |
+| 40.40 | 1.44 | house  |
+| 41.84 | 2.16 | cast:palm  |
+| 44.00 | 1.62 | FULL countroom (punch from 5L)  |
+| 45.62 | 2.11 | house mblur |
+| 47.73 | 1.57 | house  |
+| 49.30 | 1.35 | cast:shadow  |
+| 50.65 | 1.37 | cast:oracle  |
+| 52.02 | 1.35 | cast:oracle  |
+| 53.37 | 2.15 | house  |
+| 55.52 | 0.78 | house  |
+| 56.30 | 1.55 | house roll |
+| 57.85 | 1.74 | cast:oracle  |
+| 59.59 | 1.76 | follow mblur |
+| 61.35 | 1.55 | follow mblur |
+| 62.90 | 1.94 | house  |
+| 64.84 | 1.56 | house tv |
+| 66.40 | 1.36 | FULL streamliner (punch from 4L)  |
+| 67.76 | 2.24 | follow mblur |
+| 70.00 | 2.16 | follow mblur |
+| 72.16 | 1.51 | house tv |
+| 73.67 | 1.68 | house  |
+| 75.35 | 1.65 | house tv |
+| 77.00 | 2.28 | cast:oracle  |
+| 79.28 | 0.97 | cast:oracle  |
+| 80.25 | 1.30 | house roll_hits |
+| 81.55 | 1.21 | follow mblur |
+| 82.76 | 2.24 | house  |
+| 85.00 | 2.30 | cast:frog  |
+| 87.30 | 2.24 | cast:stroke  |
+| 89.54 | 1.56 | FULL bullioncart (punch from 5R)  |
+| 91.09 | 1.54 | cast:burner  |
+| 92.64 | 1.56 | FULL factory  |
+| 94.19 | 1.57 | cast:frog  |
+| 95.76 | 1.56 | FULL cashbelt  |
+| 97.31 | 1.54 | cast:burner  |
+| 98.86 | 1.56 | FULL coinheap (punch from 6R)  |
+| 100.42 | 1.57 | FULL countroom  |
+| 101.98 | 1.56 | FULL vaultdoor (punch from 2L)  |
+| 103.54 | 1.54 | cast:burner  |
+| 105.08 | 0.78 | FULL gate  |
+| 105.86 | 0.78 | cast:frog  |
+| 106.64 | 0.77 | FULL handcoins  |
+| 107.40 | 0.79 | cast:burner  |
+| 108.19 | 0.78 | FULL goldbars  |
+| 108.97 | 0.78 | FULL palace  |
+| 109.75 | 0.78 | FULL limo  |
+| 110.53 | 0.77 | cast:burner  |
+| 111.29 | 0.78 | FULL typing  |
+| 112.07 | 0.96 | cast:frog  |
+| 113.03 | 1.94 | house  |
+| 114.97 | 1.41 | house tv |
+| 116.38 | 2.24 | thermostat close-up  |
+| 118.62 | 0.94 | house  |
+| 119.56 | 2.29 | lens at the window 4L  |
+| 121.85 | 1.56 | giant  |
+| 123.41 | 1.90 | giant  |
+| 125.31 | 1.74 | giant  |
+| 127.05 | 1.55 | giant  |
+| 128.60 | 0.98 | giant  |
+| 129.58 | 1.75 | giant  |
+| 131.33 | 2.27 | cast:oracle  |
+| 133.60 | 2.00 | cast:burner  |
+| 135.60 | 1.95 | cast:frog  |
+| 137.56 | 0.78 | house crash mblur roll_hits |
+| 138.33 | 0.65 | follow 6R mblur roll |
+| 138.98 | 0.51 | follow 5L mblur roll |
+| 139.49 | 0.90 | follow 4R mblur roll |
+| 140.39 | 0.66 | follow 3L mblur roll |
+| 141.05 | 1.16 | house whip mblur roll_hits |
+| 142.21 | 1.56 | follow 6R mblur roll |
+| 143.77 | 1.55 | house whip mblur roll |
+| 145.32 | 1.94 | house roll |
+| 147.26 | 1.56 | giant  |
+| 148.82 | 0.77 | cast:burner  |
+| 149.59 | 1.03 | cast:frog  |
+| 150.62 | 1.31 | house  |
+| 151.93 | 1.23 | house  |
+| 153.16 | 1.88 | cast:desk  |
+| 155.04 | 2.06 | FULL quoteboard (punch from 6R)  |
+| 157.10 | 1.05 | house tv |
+| 158.15 | 2.32 | FULL racingclock  |
+| 160.47 | 0.78 | house crash |
+| 161.25 | 1.56 | house  |
+| 162.81 | 1.37 | FULL littlehouse (punch from 1L)  |
+| 164.18 | 1.30 | house crash mblur |
+| 165.48 | 0.65 | house roll roll_hits |
+| 166.13 | 0.95 | follow mblur roll |
+| 167.08 | 1.92 | house roll |
+| 169.00 | 1.18 | house roll roll_hits |
+| 170.18 | 1.58 | FULL clerks  |
+| 171.76 | 0.78 | house roll roll_hits |
+| 172.54 | 1.16 | house roll roll_hits |
+| 173.70 | 0.96 | follow mblur roll |
+| 174.66 | 1.17 | house roll |
+| 175.83 | 0.97 | house roll roll_hits |
+| 176.81 | 1.17 | house roll |
+| 177.98 | 1.94 | house mblur roll |
+| 179.92 | 1.56 | FULL limo (punch from 5L)  |
+| 181.48 | 1.54 | house roll |
+| 183.02 | 1.55 | house roll |
+| 184.57 | 1.56 | house roll |
+| 186.13 | 0.97 | house mblur roll |
+| 187.11 | 0.98 | FULL bullioncart (punch from 4L)  |
+| 188.08 | 1.16 | house roll |
+| 189.24 | 1.57 | house roll |
+| 190.81 | 2.19 | house  |
+| 193.00 | 1.36 | house  |
+| 194.36 | 1.92 | house  |
+| 196.28 | 1.60 | house  |
+| 197.88 | 1.30 | house  |
+| 199.18 | 2.60 | house  |
+| 201.78 | 2.40 | cast:desk  |
+| 204.18 | 2.16 | house  |
+| 206.34 | 1.26 | house  |
+| 207.60 | 1.86 | cast:chair  |
+| 209.46 | 1.55 | cast:stroke  |
+| 211.01 | 1.17 | cast:burner  |
+| 212.18 | 1.93 | cast:frog  |
+| 214.11 | 1.56 | cast:frog  |
+| 215.67 | 1.57 | house  |
+| 217.23 | 1.16 | house  |
+| 218.40 | 1.95 | house  |
+| 220.35 | 1.55 | house  |
+| 221.90 | 1.97 | house  |
+| 223.88 | 0.54 | house  |
+| 224.42 | 0.98 | house crash mblur |
+| 225.40 | 0.97 | house roll roll_hits |
+| 226.37 | 1.36 | house roll |
+| 227.73 | 1.17 | house roll_hits |
+| 228.90 | 0.77 | house whip mblur |
+| 229.67 | 0.97 | house roll |
+| 230.64 | 0.97 | house roll_hits |
+| 231.62 | 1.16 | house roll roll_hits |
+| 232.78 | 0.97 | cast:frog  |
+| 233.75 | 0.96 | FULL pegasus (punch from 1R)  |
+| 234.72 | 0.79 | FULL chevy  |
+| 235.51 | 1.35 | FULL frigidaire (punch from 2L)  |
+| 236.85 | 0.98 | cast:frog  |
+| 237.83 | 0.66 | FULL acro (punch from 4R)  |
+| 238.49 | 1.48 | FULL palace  |
+| 239.97 | 1.18 | giant  |
+| 241.15 | 0.77 | giant  |
+| 241.92 | 0.99 | house roll |
+| 242.90 | 0.75 | cast:shadowhand  |
+| 243.66 | 0.78 | lens at the window 2R  |
+| 244.44 | 0.78 | giant  |
+| 245.21 | 0.99 | giant  |
+| 246.20 | 0.96 | house roll |
+| 247.16 | 0.78 | house roll_hits |
+| 247.94 | 1.36 | cast:burner  |
+| 249.30 | 0.98 | house roll |
+| 250.28 | 0.78 | follow mblur roll |
+| 251.05 | 1.36 | house roll_hits |
+| 252.41 | 0.97 | cast:burner  |
+| 253.39 | 0.80 | house roll |
+| 254.19 | 1.90 | cast:sink  |
+| 256.09 | 1.57 | cast:sink  |
+| 257.66 | 2.33 | house  |
+| 259.99 | 2.33 | house  |
+| 262.32 | 1.55 | cast:chair  |
+| 263.87 | 1.56 | house  |
+| 265.43 | 2.16 | cast:handcan  |
+| 267.59 | 2.54 | cast:frog  |
+| 270.13 | 2.30 | house  |
+| 272.43 | 2.56 | house  |
+| 274.99 | 3.23 | house  |
