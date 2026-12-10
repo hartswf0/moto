@@ -1,0 +1,33 @@
+{
+  "film": "04 The Oracle's Moat",
+  "reel": "04-oracles-moat/reel/out/reel.mp4",
+  "duration_s": 48.25,
+  "watchable": true,
+  "loses_me_at_s": 26,
+  "summary": "A rich, saturated leaded-glass world: the push-ins on the triptych (0-10 s), the silhouette walking the barn lancet (13-20 s) and the floor of fallen coloured lozenges (32-37, 44-48 s) are music-video worthy and nothing animates the glass itself. It sags in the middle: 20-25 s is a muddy, mostly-dark wide where the moat event reads as 'the image got dim' rather than 'a ring of dark water cut the light off', and 26-32 s is about six seconds of the same slow push on the red-oval robe close-up, which is where my attention drops. The breaking-glass payoff is under-sold: the kneeling puppet on the floor is cropped at the head and its limbs read as crude tubes, and the closing two-twins pull-out is small and dim (luma ~45-50 of 255). No blank frames, no text, no slide or diagram look, nothing boxed in.",
+  "observations": [
+    "0-10 s: strong. Triptych wide, then tilt up the centre lancet to the halo; light breathing with the track works.",
+    "10-13 s: after-lancet moon/stars to grave lancet: fine, but shot reads as a pan over a static panel.",
+    "13-20 s: best shot. Reiniger silhouette walks across the barn lancet with the centre lancet blazing beside him.",
+    "20-25 s: muddy. Mean luma drops to ~45-50; frame is mostly black wall with dim lancets; the moat ring flood is not legible as a ring, only as darkening.",
+    "26-32 s: held close-up of the red oval robe, slow push, ~6 s with no new event. Loses me here.",
+    "32-37 s: halo/face disc then floor lozenges with the kneeling twin: good idea, weak puppet. Figure head cropped by frame top; legs/arms read as rounded pipes, not a Reiniger cut-out.",
+    "37-43 s: figure inside the blazing centre lancet: works, the strongest 'twins' image.",
+    "43-48 s: final pull-out holding both twins is small and dark; the pairing (same plate, same pose) is not readable at phone size."
+  ],
+  "breaches": [],
+  "breach_check": {
+    "likeness_of_real_person": "none seen: oracle face is a dark disc inside the halo; puppets are generic hatted profiles, no portrait features",
+    "fake_documents_or_news": "none: no text, captions, broadcast or document imagery",
+    "identifiable_private_individuals": "none",
+    "unsourced_real_quotes": "none: no on-screen text at all",
+    "altered_song": "not detected: audio stream 48.25 s matches video; REEL.md states unaltered master excerpt 125.806-174.068 s; no fade or edit audible in strip review (not sample-verified by this critic)"
+  },
+  "fixes": [
+    "Make the moat legible at 20-25 s: frame the flood as a ring (wider shot of the centre lancet with the ring visible all round), let the teal water-shimmer go black in a visible sweep around the panel, and keep the centre panel at full blaze so the contrast is the event, not overall dimming. Lift the wall/floor floor-light so mean luma doesn't sit at ~45.",
+    "Cut the 26-32 s red-oval close-up to ~2.5 s or break it with a cut on an onset (e.g. to the side lancet going dark, or a shard flash) so there is a new event every 2-3 s.",
+    "Re-frame the kneeling floor twin (32-37 s) so the whole silhouette including head is in frame, and rebuild its limbs as flat jointed Reiniger cut-out pieces with sharp edges rather than rounded tubes.",
+    "Make the breaking visible: when pieces fall, show a few shards in the window go dark in sync with flashes on the floor in the same shot, so cause and effect read.",
+    "End on a tighter, brighter two-shot of the twins (window figure and floor figure in one composed frame, both plates catching light) and hold it, rather than a small dim pull-out."
+  ]
+}
