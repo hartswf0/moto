@@ -120,7 +120,7 @@ PLAN = [
     (28.58, "17f3a803", 3.2, 1.0, "switch keys"),
     (29.66, "7c421a3a", 1.0, 1.0, "rushing water (accent 1.21)"),
     (30.56, "0198608c", 0.5, 1.0, "adding-machine keys (accent 1.58)"),
-    (31.09, "3b200206", 4.5, 1.0, "water channels (accent 1.62)"),
+    (31.09, "3b200206", 1.5, 1.0, "water channels (accent 1.62)"),
     (32.52, "b3ef2f32", 0.0, 1.0, "black pool spreads ('And you know, Warren Buffett')"),
     (33.95, "302f6306", 2.0, 1.0, "network map ('poster child')"),
     (35.38, "d0544d59", 0.5, 0.8, "a lever on a riveted panel"),
@@ -144,6 +144,7 @@ PLAN = [
     (66.28, "42430e14", 1.5, 0.7, "SLIT: echo 'machine...' -> the drain"),
 ]
 CROPS = {"4774c7f6": (0.25, 0.0, 1.0, 1.0)}
+GAIN = {"3b200206": 0.62, "4774c7f6": 1.6, "48efa02c": 1.3}  # set by eye from reel-strip.jpg
 VORTEX_ID, SLIT_START = 24, 30
 
 
@@ -213,7 +214,7 @@ def shot_frame(cut, t, zoom_extra=0.0):
     M = np.array([[s, 0, cx - sw / 2 + wob], [0, s, cy - sh / 2 + 0.6 * wob]], np.float32)
     out = cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP,
                          borderMode=cv2.BORDER_REFLECT)
-    return np.clip((out - lo) / max(30.0, hi - lo), 0, 1)
+    return np.clip((out - lo) / max(30.0, hi - lo) * GAIN.get(cut["clip"], 1.0), 0, 1)
 
 
 # ------------------------------------------------- the drip score and the wave field

@@ -131,7 +131,7 @@ def grade(f, k, warm=0.0, bw=False):
     f *= np.array([1.0 + warm, 1.0, 1.0 - warm], np.float32)
     fl = 1 + 0.035 * np.sin(k * 2.1) * np.cos(k * 0.7)  # projector flicker
     g = cv2.resize(GRAIN[k % 12], (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
-    f = f * fl * VIG + g * 7
+    f = f * fl * VIG + g * 5
     return np.clip(f, 0, 255)
 
 
@@ -268,12 +268,12 @@ def needle_frame(t, k):
     steps = sum(1 for o in t_open if t >= o)
     last = max([o for o in t_open if t >= o], default=209.212)
     u = min(1.0, (t - last) / 0.33)                          # linear 0.33 s slide per step
-    ew_steps = [70, 70, 150, 270, 430, 640]
+    ew_steps = [120, 120, 230, 390, 570, 780]
     ew = ew_steps[steps - 1] + (ew_steps[steps] - ew_steps[steps - 1]) * u
     ew += (t - 209.212) * 14                                 # and it keeps widening between hits
-    eh = min(560, 300 + ew * 0.55)
-    shaft = ew + 180 + (t - 209.212) * 6
-    cx, cy = W / 2 + 6 * np.sin(t * 1.3), H / 2 + 60 + 4 * np.cos(t * 1.1)
+    eh = min(600, 380 + ew * 0.5)
+    shaft = ew + 260 + (t - 209.212) * 8
+    cx, cy = W / 2 + 6 * np.sin(t * 1.3), H / 2 + 75 + 4 * np.cos(t * 1.1)
     # through the eye: the parade camel, walking
     ct = 21.0 + (t - 209.212) * 1.0
     inside = camel_frame(ct, t, k, int((t - 209.212) / 0.98) + 2, (t - 209.212) / 5.6, 0.25 - 0.18 * min(1, (t - 209.212) / 5.6))
@@ -327,7 +327,7 @@ def render(t, k):
         ct = 20.6 + (ct - 20.6) % 6.6
         f = camel_frame(ct, t, k, nret, u, push)
     elif name == "CARAVAN":
-        f = camel_frame(cin + (t - ts), t, k, 5, u, push, ya=0.42, zoom=1.7)
+        f = camel_frame(cin + (t - ts), t, k, 5, u, push, ya=0.17, zoom=1.9)
     elif name == "NEEDLE":
         f = needle_frame(t, k)
     else:
@@ -361,7 +361,12 @@ if __name__ == "__main__":
                 apply_tithe(np.zeros((H, W, 3), np.float32) + 128, T0 + kk / FPS)
             Image.fromarray(render(tt, int((tt - T0) * FPS))).save(os.path.join(HERE, "out", f"still_{s}.jpg"))
     else:
-        harness.write_reel(frames(), out, "02", T0, DUR)
+        raw = os.path.join(HERE, "out", "reel-crf23.mp4")
+        harness.write_reel(frames(), raw, "02", T0, DUR)
+        # size pass: re-encode picture only; the muxed master excerpt stream is copied untouched
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-c:v", "libx264", "-crf", "27", "-preset", "slow",
+                        "-pix_fmt", "yuv420p", "-c:a", "copy", out], check=True)
+        os.remove(raw)
         json.dump({"T0": T0, "T1": T1, "onsets_strong": STRONG, "cuts": [s[0] for s in SHOTS],
                    "tithes": len(HOLES)}, open(os.path.join(HERE, "out", "reel-meta.json"), "w"), indent=1)
         print("wrote", out)

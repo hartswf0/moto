@@ -1,0 +1,31 @@
+{
+  "film": "11 The Oracle's Empty Plate",
+  "reel": "11-empty-plate/reel/out/reel.mp4",
+  "duration_s": 44.29,
+  "watchable": true,
+  "loses_me_at_s": 28,
+  "breaches": [],
+  "notes": [
+    "No album-rule breach seen. Buffett is not shown or synthesised; the people on screen are workers in mid-century industrial and educational films, shown on the job and not made targets of the satire; the 'billionaire at breakfast' appears as hands only.",
+    "No fake documents, broadcasts or news. The only non-diegetic text is STEAK/STAKE, which is a lyric pun and not a quotation. The reel ends before the 'class warfare' line, so no source line is needed.",
+    "The 1942 Armour Star billboard is genuine archival signage (diegetic), not a fabricated ad.",
+    "Rule 4, not a content breach: every clip's rights are marked 'unchecked'. The 1966 (It Happens Every Noon) and 1973 (When You Grow Up) sources are the least likely to be public domain and must be cleared or swapped before release.",
+    "Audio: per REEL.md it is an unaltered master excerpt. I did not re-verify it against the master."
+  ],
+  "viewer_read": [
+    "0-4 s: the press opening is dark and grey, but it has real motion (a worker feeding a paper web, rollers). It holds me, but it is a slow open before the hook.",
+    "4-10 s: STEAK filled with moving meat is a strong hook. The E-leap to STAKE is fast and reads only for about half a second. The blue-pan fill on the first STEAK is busy and makes the letters muddy.",
+    "10-23 s: the labour relay (sheets, herd, knife, chef, fork, dining car, hands, coffee) is the best stretch. It cuts on the beat and every shot moves.",
+    "23-26 s: the pixel relay onto the plate is the standout image. The snatch leaves a clean CG plate on a flat brown field (frame at 26 s) that looks like a drawn diagram and does not match the grain of the footage around it. It is brief, but it is the one 'slide' moment.",
+    "26.6-32 s: the 'same' house loop is grey and nearly static. The zoom snapping back each 2 beats is all the movement there is, and it reads as a device. This is where my attention dips.",
+    "32-44 s: the halftone cups and toaster, the breakfast hands and the pour all revive it. The 1942 billboard turning to halftone is a good closing image. The final paper shot is soft."
+  ],
+  "fixes": [
+    "Empty plate 80.3-81.18 s (reel ~25.8-26.6 s): replace the code-drawn plate with real footage of an empty plate (the 76.24 s hand-sets-plate clip, frozen or looped), or composite the drawn plate under the same grain, weave and per-shot grade as the archive, plus a slow push, so it stops reading as a vector graphic.",
+    "'Same' loop (reel ~26.6-32 s): give each 'same' a different house, cup or toaster from the archive (a real repetition with a difference) instead of snapping one low-motion clip back to frame 1. Or bring the halftone in earlier, on the first 'same'. Either way, add camera weave or a slight drift so the street is not frozen.",
+    "STEAK/STAKE: start with the butcher's-steak fill, which is cleaner, instead of the busy blue pan. Slow the E-leap to about 0.7-0.8 s, and hold STAKE legible for at least 1 s before 64.134 s (take the time from the front of the STEAK hold).",
+    "Press opening 54.5-58.5 s: lift the grade (raise the mids, warm it slightly) so the first 4 s are not muddy grey. Consider an exposure accent on the 55.322 s onset (strength 1.04) so the open hits.",
+    "Before release, clear the rights for every source, or swap out the 1966/1973 titles for PD-marked equivalents (rule 4)."
+  ],
+  "summary": "Watchable, beat-locked archival montage with a strong hook (STEAK to STAKE) and a strong centrepiece (worker pixels flying onto the plate, then the meal snatched). There are no diagrams, panels or boxes and no blank frames. The two weak spots are the clean CG empty plate at about 26 s, which reads as a drawn slide, and the grey, near-static 'same' house loop at about 27-31 s, where attention dips before the halftone and breakfast cuts revive it. No breach of the BIBLE likeness, fake-document, private-individual, quotation or altered-song rules was found. Rights clearance (rule 4) is still open, especially for the 1966 and 1973 sources."
+}

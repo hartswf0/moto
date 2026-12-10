@@ -1,0 +1,22 @@
+{
+  "film": "10 The Unaccountability Machine (1)",
+  "file": "reel/out/reel.mp4",
+  "duration_s": 57.54,
+  "watchable": true,
+  "loses_me_at_s": 24.5,
+  "summary": "Mostly watchable. The archival texture (1937 machine footage, 1939 World's Fair marionettes, carver's hands) is strong, and the second half (31-57 s) cutting puppets against machines on the 4-beat grid is the best stretch. Two dead spots let it down. About 4.5-5.5 s is a blank grey stone with nothing on it. About 24.5-28 s is a near-blank, muddy grey slab with a smeared residue of the gilt words that you can't read at phone size. That second one is where I drift: three seconds of grey noise after a stone/type-card section that had already gone on for about 6 s (5-11 s). The stone cards read like typographic slides on a grey ground rather than an object in a world. 'HERE LIE[S]' is cropped by the frame edge on the tight strikes (around 31-33 s). That is fine as a punch-in, but it happens twice in a row and looks like a framing error. The ending (Pegasus stage, then HERE LIES lit by the stage) lands. No breaches of the album rules found: the name line stays empty, there is no portrait likeness or fabricated footage of a real person, and there are no quotation marks or fake news or documents. Archive rights are still unchecked, which REEL.md says honestly.",
+  "breaches": [],
+  "watch_items": [
+    "Archive clips (Precisely So, Master Hands, Medicus 1939 puppets, Willy Mullens carver, Berlin acrobats, Westerveld cemetery) are 'candidate, rights unchecked' per REEL.md. Under BIBLE rule 4 this is not a breach in a test reel, but it blocks release until each item is cleared.",
+    "Westerveld cemetery shots: make sure no real headstone name is legible, so no identifiable private individual's grave is used in a satirical epitaph film. None was legible in the frames I sampled.",
+    "Rule 5 (text diegetic or absent): the gilt epitaphs and HERE LIES are cut into stone, so they are diegetic and acceptable. Keep it that way: no floating lyric type."
+  ],
+  "fixes": [
+    "4.5-5.5 s: remove the empty-stone hold. Either cut straight from the carver's hands to GREAT INVESTOR gilding in, or keep the carver's hands in frame working on the blank stone.",
+    "24.5-28 s (quiet trough): the residue is illegible mud. Raise the raking light earlier and much harder (grazing angle, deep shadows) so the scraped ghost letters read clearly. Alternatively, intercut one slow archival shot (the carver's chisel or a still marionette) so the trough has a subject. Silence on audio does not need near-blank picture.",
+    "5-11 s: vary the three gilt cards. Put at least one on real archival stone, or show the carver's hand in frame, so they stop reading as title slides on a grey gradient.",
+    "HERE LIES strikes 2 and 3 (about 31-33 s): the tight framing crops the S twice. Keep the crop on one strike only, and frame the other fully, so it reads as deliberate.",
+    "Before release: complete the rights check for every archive clip, and confirm that no Westerveld headstone inscription is legible."
+  ],
+  "frames_checked": ["strip fps=2 tile 10x12", "4.8 s", "26.5 s", "31 s", "55.5 s"]
+}

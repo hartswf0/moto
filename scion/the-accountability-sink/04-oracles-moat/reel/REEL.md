@@ -85,7 +85,8 @@ Both are candidates; rights are unchecked.
 | stills v0 | the break shot was black | wider framing that takes in the centre lancet's edge; the crack flash now rings |
 | v1 (full) | the purple "after" shot was a flat 5 s field | wider, with the moat edge in frame and a deeper move |
 | v1 (full) | the hoard shot was 6.6 s of near-static white | bigger travel with pushes; softer highlight shoulder |
-| v1 (full) | the file was 26.4 MB | less grain |
+| v1 (full) | the file was 26.4 MB | less grain; v2 is 14.2 MB |
+| v2 (full, this file) | the purple shot now carries the centre lancet's edge and the hoard shot travels; shots 7–8 are still the darkest 3.7 s | left as is: the darkness is the cut-off; see weak points |
 
 ## Honest weak points
 
