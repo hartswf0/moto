@@ -33,7 +33,7 @@ cv2.setNumThreads(1)
 W, H, FPS = 1280, 720, 24
 DUR = 256.302
 MASTER = os.path.join(ROOT, '.masters', '09.ogg')
-VERSION = 'v2'
+VERSION = 'v3'
 for d in ('cache', 'chunks', 'stills'):
     os.makedirs(os.path.join(OUT, d), exist_ok=True)
 
@@ -202,7 +202,7 @@ def gold(img, keep=0.22, contrast=1.3, lift=0.0, auto=False):
     if auto:
         lo, hi = np.percentile(l[::4, ::4], (2, 98))
         l = np.clip((l - lo) / max(0.12, hi - lo), 0, 1)
-    l = np.clip((l - 0.5) * contrast + 0.5 + lift, 0, 1)
+    l = np.clip((l - 0.5) * contrast + 0.5 + lift, 0, 1) ** 0.85
     g = LUT[(l * 255).astype(np.uint8)]
     if keep > 0:
         warm = f * np.array([1.1, 0.8, 0.4], np.float32)
@@ -818,16 +818,16 @@ SCENES = [
                   MOS(['coin_hand', 'clerks'], n=24, seed=116, refr=18),
                   CALF(cam=cam((3.8, 3.3), (0.1, 0.2), (4.6, 4.0)), env='hundreds', bg='fire', bgsrc='gold_pour', lines=1.0,
                        spec=1.7, kick=0.15)]),
-    (234.0, 247.5, [CALF(cam=cam((0.8, 1.2), (0.08, 0.12), (4.8, 5.4)), leave=True, env='gold_pour', bg='fire', bgsrc='foundry',
+    (234.0, 247.5, [CALF(cam=cam((0.8, 1.2), (0.08, 0.12), (4.8, 5.4)), leave=True, env='gold_pour', bg='fire', bgsrc='foundry', bg_gain=0.7,
                          embers=1.2, lines=0.8, kick=0.12),
                     CAST('sink', things=('coin', 'coin', 'frog', 'coin'), level=(0.9, 0.2), speed=2.5),
-                    CALF(cam=cam((2.4, 2.0), (0.25, 0.1), (5.0, 4.4)), leave=True, env='coin_fall', bg='fire', bgsrc='gold_pour', embers=1.2),
+                    CALF(cam=cam((2.4, 2.0), (0.25, 0.1), (5.0, 4.4)), leave=True, env='coin_fall', bg='fire', bgsrc='gold_pour', bg_gain=0.7, embers=1.2),
                     MOS(['penstock'], n=12, seed=121, refr=14),
                     CAST('frog', heat=(1.0, 1.0), box=((250, 200, 750, 700), (320, 260, 680, 560))),
-                    CALF(cam=cam((4.0, 3.6), (0.0, 0.18), (4.0, 5.6)), leave=True, env='silver_pour', bg='fire', bgsrc='foundry', embers=1.4,
+                    CALF(cam=cam((4.0, 3.6), (0.0, 0.18), (4.0, 5.6)), leave=True, env='silver_pour', bg='fire', bgsrc='foundry', bg_gain=0.7, embers=1.4,
                          lines=0.6),
                     MOS(['outflow', 'gate'], n=20, seed=122, refr=16),
-                    CALF(cam=cam((1.0, 1.4), (0.1, 0.3), (5.2, 6.8)), leave=True, env='gold_pour', bg='fire', bgsrc='gold_pour', embers=1.6)]),
+                    CALF(cam=cam((1.0, 1.4), (0.1, 0.3), (5.2, 6.8)), leave=True, env='gold_pour', bg='fire', bgsrc='gold_pour', bg_gain=0.75, embers=1.6)]),
     (247.5, DUR, [CAST('chair', rock=1.0),
                   MOS(['silver_pour', 'gate'], n=20, seed=132, refr=14),
                   CAST('frog', heat=(1.0, 1.0), box=((300, 240, 700, 580), (340, 270, 660, 520))),
@@ -935,7 +935,7 @@ def render_frame(i):
         img *= ease(t / 1.2)
     if t > 253.3:
         img *= max(0.0, 1 - (t - 253.3) / (255.211 - 253.3))
-    img = img * VIG + 0.014 * _G[(i // 2) % 8][..., None] * (0.25 + img.mean(2, keepdims=True))
+    img = img * VIG + 0.012 * _G[(i // 2) % 8][..., None] * (0.25 + img.mean(2, keepdims=True))
     return (np.clip(img, 0, 1) * 255).astype(np.uint8)
 
 
@@ -958,7 +958,7 @@ def render_chunk(a, b, pool):
     if os.path.exists(path): return path
     tmp = path + '.tmp.mp4'
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
-                          '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '23', '-pix_fmt', 'yuv420p', tmp],
+                          '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '24', '-pix_fmt', 'yuv420p', tmp],
                          stdin=subprocess.PIPE)
     for f in pool.imap(render_frame, range(a, b), chunksize=2):
         p.stdin.write(f.tobytes())

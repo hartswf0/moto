@@ -157,6 +157,7 @@ def lights(t, room):
         k = (t - (L["trough"] + 1.5)) / 2.4
         return 1.0 - ss(i * 0.9, i * 0.9 + 0.8, k) * 0.85
     if L["groove_end"] < t:
+        if room == (6, "L"): return 1.0
         return 1.0 - 0.8 * ss(L["groove_end"] + 6, L["groove_end"] + 14, t)
     return 1.0
 
@@ -179,7 +180,8 @@ def water_level(t):
         base = HS.RB + 2.4 * HS.SH
         if t > L["P"]: base -= ss(L["P"] + 6, L["groove_end"], t) * 1.9 * HS.SH
         return base
-    return HS.RB + 0.5 * HS.SH - ss(L["groove_end"], L["groove_end"] + 8, t) * 900
+    lv = HS.RB + 0.5 * HS.SH + ss(L["groove_end"] + 1, L["groove_end"] + 9, t) * (HS.BY1 + 40 - HS.RB - 0.5 * HS.SH)
+    return None if lv >= HS.BY1 else lv
 
 def riser_flow(t):
     """0..1 coin traffic up the riser."""
@@ -635,7 +637,7 @@ def draw_house(t, cam, sk="day", opts=None):
         line(dyn, bar - [220 * s, 0], bar + [220 * s, 0], rgbf("#8a5a32"), max(2, 16 * s))
         line(dyn, bar - [0, 120 * s], bar + [0, 120 * s], rgbf("#8a5a32"), max(2, 16 * s))
         hs = opts.get("hand", True)
-        if hs: draw_hand_sprite(dyn, bar + [40 * s, -40 * s], s * 1.0)
+        if hs: draw_hand_sprite(dyn, bar + [200 * s, 0], s * opts.get("hand_k", 1.0))
     return dyn
 
 def frog_heat(t):
@@ -672,10 +674,10 @@ def draw_cup(img, cam, t):
 @functools.lru_cache(None)
 def hand_sprite():
     """the Oracle's old hand gripping the rig (cut paper), RGBA float."""
-    Wd, Hd = 600, 420
+    Wd, Hd = 600, 236
     cv = C.Canvas(Wd, Hd, bg=np.zeros((Hd, Wd, 3), np.float32))
-    parts = C.place(C.oracle_hand("pinch", 0.0, name="rig"), 0, 0, 1.0, -1.25)
-    C.render(cv, parts, "cutout", C.fit((-380, -560, 520, 260), Wd, Hd, 0.02), t=0.0)
+    parts = C.oracle_hand("pinch", 0.0, name="rig")
+    C.render(cv, parts, "cutout", (Wd / 1020.0, 460 * Wd / 1020.0, 200 * Wd / 1020.0), t=0.0)
     rgba = np.dstack([cv.rgb, cv.alpha])
     return np.clip(rgba, 0, 1).astype(np.float32)
 
@@ -684,7 +686,7 @@ def draw_hand_sprite(img, c, s):
     k = s * 1.3
     if k < 0.05: return
     sp2 = cv2.resize(sp, (max(2, int(sp.shape[1] * k)), max(2, int(sp.shape[0] * k))), interpolation=cv2.INTER_AREA)
-    paste_rgba(img, sp2, int(c[0] - sp2.shape[1] * 0.35), int(c[1] - sp2.shape[0] * 0.75))
+    paste_rgba(img, sp2, int(c[0] - 0.03 * sp2.shape[1]), int(c[1] - 0.35 * sp2.shape[0]))
 
 def paste_rgba(img, sp, x, y, a=1.0):
     h, w = sp.shape[:2]
@@ -842,15 +844,14 @@ def giant_oracle(t, lt, p, house_cam, sk="night"):
     o = dict(p.get("o", {}))
     if callable(o.get("flare")): o["flare"] = o["flare"](t)
     cv = C.Canvas(W, H, bg=bg)
-    box = p.get("box", (60, 120, 940, 1300))
     z = lerp(*p.get("zoom", (1.0, 1.0)), min(1, lt / max(0.1, p.get("dur", 2))))
-    s, tx, ty = C.fit(box, W, H, 0.0)
-    s *= z; tx = tx * z + W / 2 * (1 - z) + p.get("dx", 0); ty = ty * z + H / 2 * (1 - z) + p.get("dy", 0)
+    s = p.get("s", 1.15) * z
+    tx = 640 + p.get("dx", 0) - 500 * s; ty = 250 + p.get("dy", 0) - 480 * s
     C.render(cv, C.oracle(t, p.get("expr", "watch"), **o), "cutout", (s, tx, ty), t=t, pal=PASTEL)
     img = np.clip(cv.rgb, 0, 1)
     # underlight only on him
     img = img * (1 - cv.alpha[..., None]) + underlight(img, 0.9)[...] * cv.alpha[..., None]
-    return draw_house(t, house_cam, opts=dict(p.get("house", {}), bg=img))
+    return draw_house(t, house_cam, opts=dict(p.get("house", {}), bg=img, hand_k=5.0))
 
 # ======================================================================== the shot list
 SHOTS = []
@@ -867,7 +868,7 @@ def build_shots():
     H_(L["sink1"], L["ink"], (HS.HX0 + 150, 1300, 1500), (HS.HX0 + 250, 1500, 1350), sky="night", shadow=True)
     H_(L["ink"], L["sink2"], (HS.CX + 500, 1900, 2100), (HS.CX + 300, 1800, 1800), sky="night", shadow=True)
     H_(L["sink2"], 12.2, (HS.CX, 1650, 3500), (HS.CX, 1700, 3150), sky="night")
-    H_(12.2, L["parts"], (HS.CX, 300, 900), (HS.CX, 700, 1500), sky="night", bar=lambda t: -80 * ss(12.3, 13.6, t))
+    H_(12.2, L["parts"], (HS.CX, 160, 1000), (HS.CX, 560, 1700), sky="night", bar=lambda t: -80 * ss(12.3, 13.6, t))
     # ---------------------------------------------------------------- II. THREE HUNDRED THOUSAND MOVING PARTS (14.7 - 38.3)
     H_(L["parts"], L["sinkA"], (HS.CX, 1750, 3300), (HS.CX, 1780, 2900))
     H_(L["sinkA"], L["brother"], cam_room(R(1, "L"), 1.0, 0, 0), cam_room(R(1, "L"), 1.15, 40, 10))
@@ -891,11 +892,11 @@ def build_shots():
     H_(44.0, snap(45.6), cam_screen(R(5, "L"), 2.0), cam_screen(R(5, "L"), 1.6))
     H_(snap(45.6), L["comp"] + 3.4, (HS.RIS_X1 + 200, 1500, 1500), (HS.RIS_X1 + 400, 700, 1500))   # coins ride the riser up
     H_(L["comp"] + 3.4, L["king"], (HS.CX, HS.APEX - 60, 700), (HS.CX, HS.APEX - 80, 520))
-    shot(L["king"], L["throne"], "cast", c="oracle", p=dict(expr="watch", o=dict(low=1.0, menace=1.0, lens="gold", brow_up=30), box=(200, 250, 800, 1150), zoom=(1.0, 1.15), dur=2.6, under=0.85, paper="#e8c0d0"))
+    shot(L["king"], L["throne"], "cast", c="oracle", p=dict(expr="watch", o=dict(low=1.0, menace=1.0, lens="gold", brow_up=30), box=(200, 250, 800, 1150), zoom=(1.0, 1.15), dur=2.6, under=0.9, paper="#a0788f"))
     H_(L["throne"], snap(55.0), cam_room(R(6, "L"), 1.6, -90, 30), cam_room(R(6, "L"), 2.2, -90, 30))
     H_(snap(55.0), L["crown"], cam_screen(R(6, "L"), 2.0), cam_screen(R(6, "L"), 1.6), tv={R(6, "L"): "emptychair"})
     H_(L["crown"], L["crown"] + 1.6, (HS.CX, HS.APEX - 80, 650), (HS.CX, HS.APEX - 80, 420))
-    shot(L["crown"] + 1.6, L["crown"] + 3.0, "cast", c="oracle", p=dict(expr="flare", box=(230, 250, 770, 560), zoom=(1.0, 1.1), dur=1.4, under=0.6, paper="#e8c0d0"))
+    shot(L["crown"] + 1.6, L["crown"] + 3.0, "cast", c="oracle", p=dict(expr="flare", box=(230, 250, 770, 560), zoom=(1.0, 1.1), dur=1.4, under=0.8, paper="#a0788f"))
     shot(L["crown"] + 3.0, L["rail"], "follow", w0=1100, w1=1100, sky="day")
     # ---------------------------------------------------------------- IV. RAILROAD / GRIEVANCE / REPUTATION (62.8 - 82.8)
     H_(L["rail"], snap(64.8), cam_room(R(4, "L"), 1.0, 0, 0), cam_room(R(4, "L"), 1.3, -120, 20))
@@ -905,7 +906,7 @@ def build_shots():
     H_(snap(73.6), L["stock"], cam_room(R(1, "L"), 1.0, 0), cam_room(R(1, "L"), 1.2, 50))
     H_(L["stock"], snap(77.0), cam_screen(R(6, "R"), 2.0), cam_screen(R(6, "R"), 1.6), tv={R(6, "R"): "digits"})
     shot(snap(77.0), L["broke"], "cast", c="oracle", p=dict(expr="smile", zoom=(1.0, 1.25), dur=2.2, box=(150, 120, 850, 1050), paper="#fbe3ec"))  # the MASK (reputation)
-    shot(L["broke"], snap(80.8), "cast", c="oracle", p=dict(expr="oracle", o=dict(lens="ticker"), zoom=(1.2, 1.4), dur=1.6, under=0.9, paper="#d9b0c6"))
+    shot(L["broke"], snap(80.8), "cast", c="oracle", p=dict(expr="oracle", o=dict(lens="ticker"), zoom=(1.2, 1.4), dur=1.6, under=0.9, paper="#8f6a80"))
     shot(snap(80.8), L["quiet"], "follow", w0=1300, w1=1500, sky="day", start=L["broke"] + 0.2)
     # ---------------------------------------------------------------- V. THE HEATING POT (82.8 - 113.2)
     H_(L["quiet"], 85.0, (296 + HS.OX, HS.BY1 - 150, 900), (296 + HS.OX, HS.BY1 - 150, 560))
@@ -942,11 +943,11 @@ def build_shots():
     for i, (a, b) in enumerate(zip(cc[:-1], cc[1:])):
         rm = [R(1, "L"), R(4, "R"), R(2, "R")][i]
         H_(a, b, cam_room(rm, 1.05, -30), cam_room(rm, 1.15, 30), sky="cold")
-    shot(L["congrats"], L["maths"], "giant", p=dict(o=dict(low=1.0, menace=1.0, lens="ticker"), box=(0, 60, 1000, 1500), zoom=(0.9, 1.0), dur=2.6, dy=-60),
-         a=(HS.CX, 1600, 5200), b=(HS.CX, 1500, 6200), sky="night")
-    shot(L["maths"], snap(131.4), "giant", p=dict(o=dict(low=1.0, menace=1.0, lens="white", flare=lambda t: hit(t, 0.3) + 0.3), box=(0, 60, 1000, 1500), zoom=(1.0, 1.05), dur=1.9, dy=-60),
-         a=(HS.CX, 1500, 6200), b=(HS.CX, 1500, 6200), sky="night")
-    shot(snap(131.4), L["relax"], "cast", c="oracle", p=dict(expr="oracle", o=dict(lens="ticker", flare=lambda t: 0.6 * hit(t, 0.2)), box=(230, 250, 770, 560), zoom=(1.0, 1.25), dur=2.2, under=0.9, paper="#d9b0c6"))
+    shot(L["congrats"], L["maths"], "giant", p=dict(o=dict(low=1.0, menace=1.0, lens="ticker"), zoom=(0.9, 1.05), dur=2.6),
+         a=(HS.CX, 300, 6000), b=(HS.CX, 150, 7000), sky="night")
+    shot(L["maths"], snap(131.4), "giant", p=dict(o=dict(low=1.0, menace=1.0, lens="white", flare=lambda t: hit(t, 0.3) + 0.3), zoom=(1.05, 1.12), dur=1.9),
+         a=(HS.CX, 150, 7000), b=(HS.CX, 150, 7000), sky="night")
+    shot(snap(131.4), L["relax"], "cast", c="oracle", p=dict(expr="oracle", o=dict(lens="ticker", flare=lambda t: 0.6 * hit(t, 0.2)), box=(230, 250, 770, 560), zoom=(1.0, 1.25), dur=2.2, under=0.9, paper="#8f6a80"))
     shot(L["relax"], snap(135.6), "cast", c="burner", p=dict(box=(280, 860, 1120, 1260), turn=lambda t: 0.55 + 0.12 * ss(L["relax"] + 0.3, L["relax"] + 0.6, t) + 0.12 * ss(134.9, 135.2, t), zoom=(1.0, 1.05), dur=2.0, under=0.8, lamp=(640, 420, 600)))
     shot(snap(135.6), L["buck"], "cast", c="frog", p=dict(zoom=(1.2, 1.45), dur=2.1, under=0.4))
     # ---------------------------------------------------------------- VII. BUCK DOWN, BUCKS UP (137.7 - 150.7)  midpoint peak
@@ -955,8 +956,8 @@ def build_shots():
     H_(L["down"], snap(143.6), (HS.CX, 2900, 1500), (HS.CX, 2300, 1500))     # whip down with the bucks
     H_(snap(143.6), L["cup"], (HS.RIS_X1 + 300, 1900, 1400), (HS.RIS_X1 + 400, 700, 1400))  # up with the coins
     H_(L["cup"], snap(147.0), (HS.CX, HS.APEX - 80, 900), (HS.CX, HS.APEX - 80, 620))
-    shot(snap(147.0), L["cup"] + 3.5, "giant", p=dict(expr="gold", o=dict(low=1.0, menace=1.0, flare=lambda t: hit(t, 0.25)), box=(0, 60, 1000, 1500), zoom=(1.0, 1.08), dur=1.9, dy=-40),
-         a=(HS.CX, 1300, 5400), b=(HS.CX, 1300, 5400), sky="night")
+    shot(snap(147.0), L["cup"] + 3.5, "giant", p=dict(expr="gold", o=dict(low=1.0, menace=1.0, flare=lambda t: hit(t, 0.25)), zoom=(1.0, 1.08), dur=1.9),
+         a=(HS.CX, 200, 6400), b=(HS.CX, 150, 6600), sky="night")
     shot(L["cup"] + 3.5, L["forever"], "cast", c="burner", p=dict(turn=0.8, zoom=(1.0, 1.08), dur=1.9, under=0.8, lamp=(700, 600, 650)))
     # ---------------------------------------------------------------- VIII. FOREVER (150.7 - 177.8)
     H_(L["forever"], L["undertaker"], (HS.CX, 700, 1800), (HS.CX, 1200, 1800), sky="dusk")
@@ -1022,8 +1023,8 @@ def build_shots():
             if i % 4 == 3: SHOTS[-1].update(kind="cast", c="frog", p=dict(zoom=(1.2, 1.4), dur=b - a, under=0.4, heat=1.0))
         elif mv == 2:
             if i % 3 == 0:
-                shot(a, b, "giant", p=dict(expr=["oracle", "gold", "flare"][i % 3], o=dict(low=1.0, menace=1.0, flare=lambda t: hit(t, 0.2)), box=(0, 60, 1000, 1500), zoom=(1.0, 1.1), dur=b - a, dy=-60),
-                     a=(HS.CX, 1500, 6000), b=(HS.CX, 1500, 5600), sky="storm")
+                shot(a, b, "giant", p=dict(expr=["oracle", "gold", "flare"][i % 3], o=dict(low=1.0, menace=1.0, flare=lambda t: hit(t, 0.2)), zoom=(1.0, 1.1), dur=b - a),
+                     a=(HS.CX, 150, 7000), b=(HS.CX, 250, 6200), sky="storm")
             elif i % 3 == 1: shot(a, b, "cast", c="shadow", p=dict(grow=0.8))
             else: H_(a, b, (HS.CX, 2000, 2000), (HS.CX, 1600, 2000), sky="storm")
         else:
@@ -1142,7 +1143,7 @@ def big_here(img, cam, t):
     X0, Y0 = int(a[0][0]), int(a[0][1]); X1, Y1 = int(a[1][0]), int(a[1][1])
     w, h = X1 - X0, Y1 - Y0
     if w < 30: return
-    m = text_mask("HERE LIES", max(8, int(h * 0.5)), w, h)
+    m = text_mask("HERE LIES", max(8, int(min(h * 0.5, w / 6.4))), w, h)
     cx0, cy0, cx1, cy1 = max(0, X0), max(0, Y0), min(W, X1), min(H, Y1)
     mm = m[cy0 - Y0:cy1 - Y0, cx0 - X0:cx1 - X0][..., None]
     sub = img[cy0:cy1, cx0:cx1]
