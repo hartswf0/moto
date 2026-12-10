@@ -206,7 +206,8 @@ def lattice(seed=1, cell=30):
     f = cv2.resize(rng.normal(0, 1, (4, 7, 3)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)
     lab = d['lab'].ravel(); cnt = np.bincount(lab, minlength=d['n']) + 1e-6
     m = np.stack([np.bincount(lab, f[..., c].ravel(), d['n']) / cnt for c in range(3)], 1) + 0.4 * d['hue']
-    d['huef'] = (1 + 0.16 * m).astype(np.float32)
+    d['huef'] = (1 + 0.10 * m).astype(np.float32)
+    d['gain'] = (1 + 0.5 * (d['gain'] - 0.98)).astype(np.float32)
     d['cnt'] = cnt
     return d
 
@@ -216,14 +217,14 @@ def gradmap(l, pal):
     return np.stack([np.interp(l, x, st[:, c]) for c in range(3)], -1).astype(np.float32)
 
 
-def glassify(F, L, pal='gold', mix=0.30, keep=0.22, dead=None, flash=None, levels=None):
+def glassify(F, L, pal='gold', mix=0.10, keep=0.40, dead=None, flash=None, levels=None, gamma=1.0):
     """footage F (HxWx3 float 0..1) seen as light through leaded glass L."""
     lab = L['lab']; n = L['n']; lr = lab.ravel(); cnt = L['cnt']
     mean = np.stack([np.bincount(lr, F[..., c].ravel(), n) / cnt for c in range(3)], 1).astype(np.float32)
     img = F * (1 - mix) + mean[lab] * mix
     l = img.mean(2)
     lo, hi = levels if levels is not None else (np.percentile(l[::4, ::4], 1.5), np.percentile(l[::4, ::4], 98.5))
-    l = np.clip((l - lo) / (hi - lo + 1e-3), 0, 1)
+    l = np.clip((l - lo) / (hi - lo + 1e-3), 0, 1) ** gamma
     out = gradmap(l, pal) * (1 - keep) + img * keep
     g = L['gain'].copy()
     if dead is not None:
@@ -407,36 +408,56 @@ def cast_scene(p, T, u, tl):
 
 
 # ===================================================== Reiniger overlays ===
+def sil_mask(parts, view, T):
+    """coverage of a character as one black cut-out (1 = paper), and its holes (the lenses)."""
+    c = C()
+    tmp = c.Canvas(W, H, bg=np.ones((H, W, 3), np.float32))
+    c.render(tmp, parts, 'silhouette', view, t=T, pal={'ink': '#000000'}, opts={'rim_light': 0.0})
+    m = np.clip(1.0 - tmp.rgb.mean(2), 0, 1)
+    mb = (m > 0.5).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats((1 - mb).astype(np.uint8), connectivity=4)
+    keep = np.zeros(n, bool)
+    for i in range(1, n):
+        x, y, w, h, area = st[i]
+        keep[i] = x > 0 and y > 0 and x + w < W and y + h < H and 30 < area < W * H * 0.05   # enclosed: the lenses
+    holes = cv2.GaussianBlur(keep[lab].astype(np.float32), (0, 0), 1.2)
+    return m, holes
+
+
+def glint(img, holes, g):
+    if g <= 0.02 or holes.max() <= 0:
+        return img
+    core = holes * g * 1.6
+    halo = cv2.GaussianBlur(holes, (0, 0), 14) * g * 3 + cv2.GaussianBlur(holes, (0, 0), 50) * g * 3
+    return img + (core + halo)[..., None] * np.float32([1.0, 0.93, 0.78])
+
+
 def overlay(img, ov, T, u):
-    """Reiniger silhouettes in front of the lit glass: the Oracle from behind, or his shadow."""
+    """Reiniger silhouettes in front of the lit glass: the Oracle from behind, or his shadow on the wall."""
     c = C()
     kind = ov['kind']
-    cv = canvas_from(img)
+    g = flare_at(T, ov.get('glints', []), 0.13)
     if kind == 'back':
-        # he rises into the bottom of frame, huge, watching the workers; the lenses glint
+        # he rises into the bottom of frame, huge, watching the workers; his lenses catch the light
         rise = float(sm(u / 0.45))
         box = lerp_box(ov.get('b0', (-300, 600, 1300, 1500)), ov.get('b1', (-150, 330, 1150, 1060)), rise)
+        view = c.fit(box, W, H, 0.0)
         parts = c.oracle_back(T, turn=ov.get('turn', 0.25))
-        c.render(cv, parts, 'silhouette', c.fit(box, W, H, 0.0), t=T, pal={'ink': '#040203'})
-        g = flare_at(T, ov.get('glints', []), 0.12)
-        if g > 0.02:
-            yy = int(H * 0.52)
-            for sx in (0.10, 0.90):
-                cx = int(W * (0.5 + (sx - 0.5) * 1.05))
-                spot = np.zeros((H, W), np.float32)
-                cv2.circle(spot, (cx, yy), 14, 1.0, -1, cv2.LINE_AA)
-                spot = cv2.GaussianBlur(spot, (0, 0), 10) * 3 + cv2.GaussianBlur(spot, (0, 0), 40) * 2
-                cv.rgb += (g * spot)[..., None] * np.float32([1.0, 0.95, 0.8])
-    elif kind == 'shadow':
+        _, holes = sil_mask(parts, view, T)
+        cv = canvas_from(img)
+        c.render(cv, parts, 'silhouette', view, t=T, pal={'ink': '#040203'})
+        return glint(cv.rgb, holes, g)
+    if kind == 'shadow':
+        # his head thrown huge across the wall behind the workers; only the lenses stay lit
         grow = float(sm(u))
-        box = lerp_box(ov.get('b0', (-200, 100, 1300, 1300)), ov.get('b1', (0, 150, 1000, 1150)), grow)
+        box = lerp_box(ov.get('b0', (0, 150, 1100, 1250)), ov.get('b1', (120, 260, 980, 1100)), grow)
         o = c.oracle(T, ov.get('expr', 'watch'), blink=0.0, low=0.8, glare=0.0, flare=0.0)
-        c.cast_shadow(cv, o, c.fit(box, W, H, 0.0), k=0.80, blur=6.0, t=T)
-        g = flare_at(T, ov.get('glints', []), 0.14)
-        if g > 0.02:
-            fl = [pp for pp in c.oracle(T, ov.get('expr', 'watch'), blink=0.0, low=0.8, flare=g) if pp.name.startswith('flare')]
-            c.render(cv, fl, 'silhouette', c.fit(box, W, H, 0.0), t=T)
-    return cv.rgb
+        m, holes = sil_mask(o, c.fit(box, W, H, 0.0), T)
+        m = cv2.GaussianBlur(m, (0, 0), 5)
+        img = img * (1 - 0.86 * m[..., None]) + m[..., None] * np.float32([0.02, 0.01, 0.03])
+        img = img + holes[..., None] * 0.25 * img.mean()
+        return glint(img, holes, g)
+    return img
 
 
 # ================================================================== type ====
@@ -542,9 +563,9 @@ ACTS = [
 SHOTS = [
     # ---------------- I  THE READING ----------------
     Wn(0.0, (480, 262, 960), (480, 250, 860), pillars=1, lift=1.25),
-    X(0.86, 'THIS IS NOT A SONG', pal='ruby', size=118, rev=0.6),
+    X(0.86, 'THIS IS NOT\nA SONG', pal='ruby', size=190, rev=0.6),
     Wn(2.56, *CENTRE_UP),
-    A(4.80, '95873538', 'amber', z=(1.05, 1.25), c=((0.5, 0.45), (0.45, 0.4))),            # those who prefer to read
+    A(4.80, '95873538', 'amber', z=(1.0, 1.15), off=4.5),            # those who prefer to read
     Wn(7.00, (480, 238, 700), (480, 250, 940), pillars=1, lift=1.1),
     A(9.14, '2afc78a1', 'cobalt', z=(1.15, 1.0), c=((0.5, 0.5), (0.5, 0.5))),              # shareholders
     A(11.86, '1f856017', 'violet', z=(1.0, 1.15), cell=24),                                 # mourners
@@ -617,7 +638,7 @@ SHOTS = [
     A(103.80, '408b1444', 'violet', z=(1.0, 1.15)),                                         # delegated the question
     K(105.28, 'chair', pal='amber'),                                                        # what money was for
     A(106.64, '72581186', 'gold', z=(1.0, 1.15), cell=24, off=4),                           # king, no kingdom  $
-    A(108.76, 'c8187763', 'violet', z=(1.0, 1.1)),                                          # patron
+    A(108.76, '86990282', 'violet', z=(1.0, 1.15)),                                          # patron
     Wn(110.92, (480, 250, 960), (480, 230, 700), pillars=1),                                # a cathedral
     Wn(112.16, (480, 200, 420), (480, 160, 300)),
     A(113.56, '3e4c7c03', 'ruby', z=(1.0, 1.15)),                                           # orchestras
@@ -669,8 +690,8 @@ SHOTS = [
     A(166.64, '05242181', 'ruby', z=(1.0, 1.25), cell=22),                                  # refuses dessert
     A(167.14, '8ffeee5d', 'ruby', z=(1.0, 1.2), cell=22, crack=0.35),                       # mansion table  $
     K(168.36, 'lens', pal='gold', expr='gold', b0=(220, 250, 780, 900), b1=(260, 300, 740, 560), flares=[168.64]),
-    Wn(169.76, (400, 380, 420), (410, 360, 470), lift=1.45),                                # same empty plate
-    X(171.20, 'SAME EMPTY PLATE', pal='gold', size=110, rev=0.6),
+    Wn(169.76, (350, 418, 440), (350, 412, 400), lift=1.5),                                # same empty plate
+    X(171.20, 'SAME EMPTY\nPLATE', pal='gold', size=190, rev=0.6),
     K(172.68, 'frog', pal='ruby', h0=0.95, h1=1.0, b0=(200, 200, 800, 780), b1=(260, 260, 740, 640)),
     K(174.12, 'stroke', pal='violet', heat=1.0),                                            # that's how you save
     # ---------------- VII  THE LITTLE HOUSE ----------------
@@ -722,12 +743,12 @@ def arc_frames(p, f0, f1, t_cut):
     off = p.get('off', 0.0)
     speed = p.get('speed', 1.0)
     frames = read_frames(p['id'], int(off * FPS), n, speed)
-    L = lattice(p.get('seed', int(p['id'][:6], 16) % 997), p.get('cell', 30))
+    L = lattice(p.get('seed', int(p['id'][:6], 16) % 997), p.get('cell', 32) + 16)
     z0, z1 = p.get('z', (1.0, 1.1))
     (cx0, cy0), (cx1, cy1) = p.get('c', ((0.5, 0.5), (0.5, 0.5)))
     # levels fixed per shot (measured from the clip) so the light does not pump frame to frame
     smp = np.stack([f.mean(2) for f in frames[::max(1, n // 6)]]).astype(np.float32) / 255
-    levels = (float(np.percentile(smp, 1.5)), float(np.percentile(smp, 98.5)))
+    levels = (float(np.percentile(smp, 2.5)), float(np.percentile(smp, 99.5)))
     rng = np.random.default_rng(f0)
     crack = p.get('crack', 0.0)
     order = L['order']
@@ -748,8 +769,8 @@ def arc_frames(p, f0, f1, t_cut):
                 if 0 <= T - h < 0.5:
                     j = int(crack * L['n'] * (0.4 + 0.6 * (h * FPS - f0) / max(n - 1, 1)))
                     flash[order[max(0, j - 12):j]] = 1.6 * math.exp(-(T - h) / 0.12)
-        img = glassify(F, L, p['pal'], mix=p.get('mix', 0.30), keep=p.get('keep', 0.22), dead=dead, flash=flash, levels=levels)
-        img *= p.get('gain', 1.15)
+        img = glassify(F, L, p['pal'], mix=p.get('mix', 0.10), keep=p.get('keep', 0.40), dead=dead, flash=flash, levels=levels, gamma=1.15)
+        img *= p.get('gain', 1.0)
         if 'ov' in p:
             img = overlay(img, p['ov'], T, u)
         yield post(img, T, t_cut)
@@ -813,7 +834,7 @@ def main():
     ids = sorted({p['id'] for _, k, p in SHOTS if k == 'arc'})
     for cid in ids + ['creek']:
         fetch(cid)
-    for s, c in {(p.get('seed', int(p['id'][:6], 16) % 997) if k == 'arc' else p.get('seed', 7), p.get('cell', 30 if k == 'arc' else 34))
+    for s, c in {(p.get('seed', int(p['id'][:6], 16) % 997), p.get('cell', 32) + 16) if k == 'arc' else (p.get('seed', 7), p.get('cell', 34))
                  for _, k, p in SHOTS if k in ('arc', 'cast')}:
         lattice(s, c)
     todo = [i for i in range(len(SHOTS)) if not os.path.exists(os.path.join(SEG, f'{i:03d}_{shot_key(i)}.mp4'))]
@@ -909,7 +930,7 @@ def ledger():
                                           why=e.get('why'), used=[]))
         r['used'].append(dict(film_in=round(cf[i] / FPS, 3), film_out=round(cf[i + 1] / FPS, 3),
                               src_in=round(a, 2), src_out=round(a + n / FPS * p.get('speed', 1.0), 2),
-                              treatment=f"leaded glass, palette {p['pal']}, cell {p.get('cell', 30)}px"
+                              treatment=f"leaded glass, palette {p['pal']}, cell {p.get('cell', 32) + 16}px"
                                         + (f", Reiniger overlay: {p['ov']['kind']}" if 'ov' in p else '')
                                         + (', breaking' if p.get('crack') else '')))
     rows['creek'] = dict(id=CREEK['id'], url=CREEK['url'], page=CREEK['page'], title=CREEK['title'], year=CREEK['year'],

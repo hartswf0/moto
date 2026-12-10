@@ -385,6 +385,8 @@ def arch_frame(s, T):
     lo, hi = src_window(s)
     fr = frames_of(s['src'], round(lo, 2), round(hi, 2))
     st = s['i'] + s['sp'] * (T - s['t'])
+    r = srcs.resolve(s['src'])
+    st = min(max(st, r['rel_in']), r['rel_out'] - 1.0 / FPS)          # never leave the vetted window
     k = int(np.clip(round((st - max(0.0, round(lo, 2))) * FPS), 0, len(fr) - 1))
     return fr[k]
 
@@ -556,18 +558,20 @@ CH_SRCS = ['f2894ed0', '8a28a139', 'bbccfe44', '6bce1199', 'e0e5ab5a', '88b6baf2
 CH_IN = {'f2894ed0': 1.0, '8a28a139': 18.0, 'bbccfe44': 2.0, '6bce1199': 5.0, 'e0e5ab5a': 1.0, '88b6baf2': 1.0, 'd1a53bd9': 0.2, '14e40f67': 3.0}
 def chart_layout():
     boxes = []   # (level, i, cx, cy, w, h)
+    span = 230 * 16
     for lv in range(5):
-        n = 2 ** lv; span = 190 * 16
+        n = 2 ** lv
         for i in range(n):
             cx = (i + 0.5) * span / n - span / 2
-            cy = -1040 + lv * 260
-            w, h = (150, 95) if lv > 0 else (220, 140)
+            cy = -800 + lv * 200
+            w, h = (200, 125) if lv > 0 else (240, 150)
             boxes.append((lv, i, cx, cy, w, h))
     return boxes
 BOXES = chart_layout()
-# camera keys (time, centre x, centre y, px per unit) -- moves on measured onsets / sung words
-CAM = [(22.06, 95, 0, 3.0), (22.48, 95, 0, 3.0), (23.55, 0, -130, 1.15), (24.59, 0, -330, 0.42), (25.87, -300, -560, 0.62),
-       (27.04, -150, -800, 0.85), (28.24, -40, -980, 1.6), (28.79, 0, -1040, 4.6), (29.26, 0, -1040, 5.0)]
+# camera keys (time, centre x, centre y, px per unit): climbs one chain of command, bottom box -> top box,
+# moving on measured onsets / sung words
+CAM = [(22.06, -575, 0, 2.6), (22.48, -575, 0, 2.6), (23.55, -600, -100, 1.15), (24.59, -520, -150, 0.52), (25.36, -470, -300, 0.8),
+       (26.91, -900, -500, 1.0), (27.80, -760, -560, 1.05), (28.24, -420, -660, 0.72), (28.79, 0, -800, 4.2), (29.26, 0, -800, 4.5)]
 REVEAL = [(4, 22.06), (3, 23.55), (2, 25.36), (1, 26.58), (0, 27.80)]   # level appears on sung words box/name/boss/claim
 
 def chart_cam(T):
@@ -586,10 +590,10 @@ def chart_frame(T, s, fi):
     # connector lines (red), drawn growing
     for (lv, i, bx, by, w, h) in BOXES:
         if lv == 0 or shown.get(lv, 0) <= 0: continue
-        pbx = BOXES[(2 ** (lv - 1) - 1) + i // 2][2]; pby = -1040 + (lv - 1) * 260
+        pbx = BOXES[(2 ** (lv - 1) - 1) + i // 2][2]; pby = -800 + (lv - 1) * 200
         g = shown.get(lv - 1, 0) if lv - 1 >= 0 else 1
-        y_mid = by - 130
-        pts = [(X(bx), Y(by - h / 2)), (X(bx), Y(y_mid)), (X(pbx), Y(y_mid)), (X(pbx), Y(pby + 70))]
+        y_mid = by - 100
+        pts = [(X(bx), Y(by - h / 2)), (X(bx), Y(y_mid)), (X(pbx), Y(y_mid)), (X(pbx), Y(pby + (75 if lv == 1 else 62)))]
         th = max(1, int(round(4 * sc)))
         for a, b in zip(pts[:-1], pts[1:]):
             if g <= 0.01 and b == pts[-1]: continue
