@@ -111,10 +111,6 @@ def rack(t):
 
 
 # ================= LOOK A: ARMONICA =================
-def lam(i, t):
-    return smooth(Wc[i, fidx(t)] / THETA) if np.isfinite(LOCK_T[i]) or True else 0.0
-
-
 def shard_state_A(s, t):
     i = s.id; r = s.rnd
     l = smooth(Wc[i, fidx(t)] / THETA)
@@ -242,7 +238,7 @@ def daylight(t):
 def events_B(a, b):
     ev = [(k / G['marey_hz'], 'shutter', 0.12 * daylight(k / G['marey_hz'])) for k in range(int(np.ceil(a * G['marey_hz'])), int(np.ceil(b * G['marey_hz'])))
           if a <= k / G['marey_hz'] < b]
-    ev += [(t, 'flash', 2.2 * s) for t, s in ONS if a <= t < b]
+    ev += [(t, 'flash', 3.0 * s) for t, s in ONS if a <= t < b]
     return sorted(ev)
 
 
@@ -437,10 +433,71 @@ def test(code='A', t0=199.0, dur=12.0):
     p.stdin.close(); p.wait()
 
 
+def measure(t0=199.0, dur=12.0):
+    from scipy.stats import spearmanr
+    out = {}
+    # A: does a bowl lock because its pitch is in the music? pitch class of each bowl vs master chroma
+    pc = (np.round(12 * np.log2(FREQ / 440.0)) + 9) % 12
+    cents = 100 * np.abs(12 * np.log2(FREQ / 440.0) - np.round(12 * np.log2(FREQ / 440.0)))
+    chroma = D['chroma'] / D['chroma'].max()
+    r1 = spearmanr(Wc[:, -1], chroma[pc.astype(int)]); r2 = spearmanr(Wc[:, -1], -cents)
+    out['A'] = dict(n_bowls=N, theta=float(THETA), locked_by_drop=int((LOCK_T < QUIET[0]).sum()),
+                    never_locked=int(np.isinf(LOCK_T).sum()), median_lock_s=float(np.median(LOCK_T[np.isfinite(LOCK_T)])),
+                    spearman_energy_vs_chroma_of_pitch_class=[float(r1.correlation), float(r1.pvalue)],
+                    spearman_energy_vs_in_tune=[float(r2.correlation), float(r2.pvalue)])
+    # B: decode the ENCODED test and measure flash phase against the measured onsets (S020: test after encoding)
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{MUT}/mutation-test.mp4', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'],
+                         capture_output=True).stdout
+    V = np.frombuffer(raw, np.uint8).reshape(-1, H, W).astype(np.float32) / 255.
+    lum = V[:, :calf.GROUND].mean((1, 2)); dl = np.diff(lum, prepend=lum[0])
+    errs = []
+    for t, s_ in ONS:
+        if not (t0 + 0.2 < t < t0 + dur - 0.2): continue
+        f = (t - t0) * FPS; fi = int(np.ceil(f))         # first frame at or after the flash
+        win = range(max(1, fi - 3), min(len(dl), fi + 4))
+        iso = all(abs(t - u) * FPS > 4 for u, _ in ONS if u != t)
+        errs.append((int(max(win, key=lambda k: dl[k]) - fi), iso))
+    sil = calf.silhouette()
+    held = [k for k in range(len(V)) if QUIET[0] + 1.0 < t0 + k / FPS < t0 + dur]
+    cover = [float((V[k][sil] > 0.25).mean()) for k in held]
+    # resonant flash subsets: which shards a flash exposes (gain > half max) for consecutive flashes in the quiet
+    sets = []
+    for t, s_ in ONS:
+        if QUIET[0] < t < QUIET[1]:
+            g = 0.15 + np.minimum(Ec[:, fidx(t)], 2.0); sets.append(set(np.where(g > 0.5 * g.max())[0]))
+    jac = [len(a & b) / max(1, len(a | b)) for a, b in zip(sets, sets[1:])]
+    ie = [e for e, iso in errs if iso]
+    out['B'] = dict(flashes_in_test=len(errs), flash_phase_err_frames=[e for e, _ in errs],
+                    isolated_flashes=len(ie), isolated_abs_err_le_1_frame=float(np.mean(np.abs(ie) <= 1)) if ie else None,
+                    all_abs_err_le_1_frame=float(np.mean([abs(e) <= 1 for e, _ in errs])) if errs else None,
+                    held_silhouette_coverage_gt025=dict(max=max(cover), median=float(np.median(cover))),
+                    quiet_flashes=len(sets), consecutive_flash_jaccard_median=float(np.median(jac)) if jac else None,
+                    beauty_pass_in_B='never computed (structural: exposure_B calls specular only)')
+    # C: reverse-tour validity under the direct-edge rule, cut placement on the hemistich grid
+    seq = [(k, h % 4) for k, h, _ in HEMI]
+    bad = 0; restarts = 0
+    names = [STEP_IN.get(n, n) for n, _, _ in TOUR]
+    for (k1, s1), (k2, s2) in zip(seq, seq[1:]):
+        if k1 != k2 or s2 == 0: restarts += 1; continue
+        if (names[s2], names[s1]) not in EDGES: bad += 1
+    caes = sum(1 for k, h, _ in HEMI if h % 2 == 1)
+    off = sum(1 for s_ in SECS[1:] if (s_['beat0'] - SECS[0]['beat0']) % 12 > 0.5 and (s_['beat0'] - SECS[0]['beat0']) % 12 < 11.5)
+    fixture = dict(pass_case=[('finish', 'mold'), ('mold', 'pour'), ('pour', 'raw_stock')],
+                   fail_case=[('finish', 'raw_stock'), ('raw_stock', 'pour')])
+    ok = lambda chain: all((b, a) in EDGES for a, b in chain)
+    out['C'] = dict(hemistichs=len(HEMI), reverse_edge_violations=bad, tour_restarts=restarts, cuts_on_caesura=caes,
+                    section_cuts_off_the_12_beat_line=off, fixture_pass=ok(fixture['pass_case']), fixture_fail_detected=not ok(fixture['fail_case']))
+    out['genome'] = G
+    json.dump(out, open(f'{MUT}/out/measure.json', 'w'), indent=1, default=str)
+    print(json.dumps(out, indent=1, default=str))
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'sheet'
-    if cmd == 'sheet': sheet()
+    if cmd == 'all': sheet(); test('B'); measure()
+    elif cmd == 'sheet': sheet()
     elif cmd == 'test': test(sys.argv[2] if len(sys.argv) > 2 else 'A')
+    elif cmd == 'measure': measure()
     elif cmd == 'one':
         code, t = sys.argv[2], float(sys.argv[3])
         Image.fromarray((np.clip(render_look(code, t), 0, 1) * 255).astype(np.uint8)).save(f'{MUT}/out/one_{code}.png')

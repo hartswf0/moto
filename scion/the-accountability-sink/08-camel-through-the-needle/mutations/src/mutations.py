@@ -74,7 +74,7 @@ def camel_graph(g, phase=0.0, x0=0.0):
     L = lengths(g)
     T = camel_template(L) + np.array([x0, 0])
     leg = L['thigh'] + L['shin']
-    stride = 0.20 * leg
+    stride = 0.10 * leg
     def hoof(i, ph):
         s = math.sin(2 * math.pi * ph)
         return T[i, 0] + stride * s, 0.0
@@ -122,6 +122,8 @@ def camel_height(g):
     P, C = camel_graph(g, 0.0); P, r = solve(P, C, 40)
     return P[:, 1].max() - P[:, 1].min(), r, P
 
+def camel_length(P): return P[:, 0].max() - P[:, 0].min()
+
 # ---------------------------------------------------------------- IOW:S205 competitive coevolution (shared trace)
 def coevolve(seed=8, NP=24):
     rng = np.random.default_rng(seed)
@@ -133,12 +135,13 @@ def coevolve(seed=8, NP=24):
     for g in range(n):
         t = BEATS[g]
         frozen = t >= T_FINAL                                  # the camel stops growing: "inevitable ending"
-        hs, rs = np.zeros(NP), np.zeros(NP)
-        for i in range(NP): hs[i], rs[i], _ = camel_height(cam[i])
+        hs, rs, ls = np.zeros(NP), np.zeros(NP), np.zeros(NP)
+        for i in range(NP):
+            hs[i], rs[i], Pi = camel_height(cam[i]); ls[i] = camel_length(Pi)
         E = np.exp(eye)
         admit = (E[None, :] >= hs[:, None])                    # camel i passes needle j
         # camel fitness: valuation (size) plus a small wish to pass; unsolved linkages are culled
-        fc = 3 * np.log(hs) + .15 * admit.mean(1) - 50 * (rs > .03)
+        fc = 1.5 * np.log(hs * ls) + .15 * admit.mean(1) - 50 * (rs > .03)
         # needle fitness: camels it admits minus the cost of widening (a needle must stay a needle)
         fn = (E[None, :] / hs[:, None]).clip(0, 1).mean(0) + .1 * admit.mean(0) - 6.0 * (E / hs.mean() - .9).clip(0)
         ec, en = int(np.argmax(fc)), int(np.argmax(fn))
@@ -159,8 +162,12 @@ _TRACE = None
 def trace():
     global _TRACE
     if _TRACE is None:
-        cache = f'{OUT}/coevo.npz'
-        _TRACE = coevolve()
+        import pickle, inspect
+        key = hashlib.sha1((inspect.getsource(coevolve) + inspect.getsource(camel_graph) + inspect.getsource(camel_template) + inspect.getsource(solve) + repr(BASE)).encode()).hexdigest()[:12]
+        cache = f'{OUT}/coevo_{key}.pkl'
+        if os.path.exists(cache): _TRACE = pickle.load(open(cache, 'rb'))
+        else:
+            _TRACE = coevolve(); pickle.dump(_TRACE, open(cache, 'wb'))
     return _TRACE
 
 def gen_at(t):

@@ -160,6 +160,7 @@ def invariants(stats, counts):
 
 
 if __name__ == "__main__":
+    import fetch  # downloads any missing archive shot into out/ (no-op when present)
     p, counts = sheet()
     print("sheet", p)
     if "--sheet" in sys.argv:

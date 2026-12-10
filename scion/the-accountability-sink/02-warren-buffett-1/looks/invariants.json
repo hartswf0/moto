@@ -1,0 +1,256 @@
+{
+ "B_pixel_conservation": {
+  "claim": "hole pixels (exact paper RGB 241,233,214) == camel-filled pixels + offering-dish pixels",
+  "frames_measured": 225,
+  "frames_with_token_in_flight_excluded": 63,
+  "max_abs_diff_px": 0,
+  "hole_px_first_last": [
+   11232,
+   13410
+  ],
+  "status": "measured, pass"
+ },
+ "B_widow_zero": {
+  "coins": [
+   137.067,
+   137.509
+  ],
+  "offering_px_end": 882,
+  "status": "structural (ledger assert) + measured dish px"
+ },
+ "C_strip_heights_sum": {
+  "values_seen": [
+   540
+  ],
+  "status": "measured, pass"
+ },
+ "A_palette_count": {
+  "values_seen": [
+   4
+  ],
+  "status": "measured, pass"
+ },
+ "ledger": {
+  "tithes": 88,
+  "first_tithe": 34.157,
+  "last_tithe": 205.032,
+  "camel_starves_from": 207.006,
+  "coins": [
+   137.067,
+   137.509
+  ],
+  "titles": [
+   {
+    "noun": "camel",
+    "t0": 31.6,
+    "t1": 33.56,
+    "text": "Everybody relax. This a camel."
+   },
+   {
+    "noun": "ruler",
+    "t0": 87.02,
+    "t1": 88.9,
+    "text": "Everybody relax. This a ruler."
+   },
+   {
+    "noun": "ruler",
+    "t0": 89.48,
+    "t1": 91.24,
+    "text": "Everybody relax. This a ruler."
+   },
+   {
+    "noun": "capital",
+    "t0": 131.58,
+    "t1": 133.0,
+    "text": "Relax. This capital."
+   },
+   {
+    "noun": "sow",
+    "t0": 144.88,
+    "t1": 147.52,
+    "text": "Everybody relax. Watch me sow."
+   },
+   {
+    "noun": "sow",
+    "t0": 148.28,
+    "t1": 149.98,
+    "text": "Everybody relax. Watch me sow."
+   }
+  ],
+  "final_load": 88,
+  "total_tokens": 98
+ },
+ "sheet_cells": {
+  "A@33.0": {
+   "palette": 4
+  },
+  "A@88.0": {
+   "palette": 4
+  },
+  "A@137.6": {
+   "palette": 4
+  },
+  "B@33.0": {
+   "hole_px": 0,
+   "camel_px": 0,
+   "offering_px": 0,
+   "in_flight": 0,
+   "load": 0
+  },
+  "B@88.0": {
+   "hole_px": 6048,
+   "camel_px": 6048,
+   "offering_px": 0,
+   "in_flight": 0,
+   "load": 28
+  },
+  "B@137.6": {
+   "hole_px": 12128,
+   "camel_px": 11448,
+   "offering_px": 441,
+   "in_flight": 1,
+   "load": 53
+  },
+  "C@33.0": {
+   "h1": 220,
+   "h2": 220,
+   "h3": 100,
+   "sum": 540,
+   "insert": "camel",
+   "pluck": -0.6034789867331357
+  },
+  "C@88.0": {
+   "h1": 192,
+   "h2": 192,
+   "h3": 156,
+   "sum": 540,
+   "insert": "ruler",
+   "pluck": 0.18532883141563417
+  },
+  "C@137.6": {
+   "h1": 167,
+   "h2": 167,
+   "h3": 206,
+   "sum": 540,
+   "insert": "coins",
+   "pluck": -0.6762966863795031
+  },
+  "D@33.0": {
+   "layers": 1,
+   "mean_ink": 0.39984750747680664,
+   "camel_clean_px": 4203
+  },
+  "D@88.0": {
+   "layers": 3,
+   "mean_ink": 0.5279555916786194,
+   "camel_clean_px": 9983
+  },
+  "D@137.6": {
+   "layers": 5,
+   "mean_ink": 0.622381329536438,
+   "camel_clean_px": 16344
+  }
+ },
+ "insert_book": {
+  "tape": [
+   {
+    "t0": 11.02,
+    "line": "His valuation is $157 billion."
+   },
+   {
+    "t0": 47.9,
+    "line": "Warren, we ran the numbers, we consulted every analyst available\u2014"
+   },
+   {
+    "t0": 69.24,
+    "line": "157 billion, that's your final valuation."
+   },
+   {
+    "t0": 72.86,
+    "line": "96 years of financial calculation, six decades of corporate accumulation,"
+   },
+   {
+    "t0": 82.78,
+    "line": "A slightly larger number in the same Excel application."
+   },
+   {
+    "t0": 98.08,
+    "line": "Warren read that passage and requested a second-quarter review."
+   },
+   {
+    "t0": 105.58,
+    "line": "My brother, that's not humility\u2014that's a billionaire cosplaying as one of his blue-collars."
+   },
+   {
+    "t0": 187.44,
+    "line": "$100 billion and an ordinary little dresser."
+   }
+  ],
+  "banner": [
+   {
+    "t0": 23.58,
+    "line": "Dearly beloved, before we begin the corporate celebration,"
+   },
+   {
+    "t0": 169.08,
+    "line": "Michelangelo gave us the ceiling, Carnegie gave us libraries\u2014"
+   },
+   {
+    "t0": 172.44,
+    "line": "Warren gave us an annual meeting about the financial performance of his subsidiaries."
+   }
+  ],
+  "camel": [
+   {
+    "t0": 31.6,
+    "line": "Everybody relax. This a camel."
+   },
+   {
+    "t0": 55.36,
+    "line": "Jesus said, \"It is easier for a camel to go through the eye of a needle than for someone who is rich to enter the kingdom of God.\""
+   },
+   {
+    "t0": 209.06,
+    "line": "You spent 96 years increasing the size of the camel, making the needle and wider\u2014"
+   }
+  ],
+  "needle": [
+   {
+    "t0": 62.08,
+    "line": "Warren heard that passage and immediately began researching undervalued manufacturers of needles."
+   }
+  ],
+  "ruler": [
+   {
+    "t0": 87.02,
+    "line": "Everybody relax. This a ruler."
+   },
+   {
+    "t0": 89.48,
+    "line": "Everybody relax. This a ruler."
+   },
+   {
+    "t0": 91.24,
+    "line": "Jesus met a rich young ruler, told him what he needed to do:"
+   }
+  ],
+  "coins": [
+   {
+    "t0": 101.44,
+    "line": "They said you were humble because breakfast cost $3."
+   },
+   {
+    "t0": 134.0,
+    "line": "You donated billions; that deserves acknowledgment."
+   },
+   {
+    "t0": 136.8,
+    "line": "But the widow gave two coins and made an actual sacrifice."
+   },
+   {
+    "t0": 140.6,
+    "line": "You gave away billions without adjusting your lifestyle or your breakfast price."
+   }
+  ]
+ }
+}
