@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine import *                                   # noqa: F401,F403
 import engine as E                                     # noqa: E402
 
-VERSION = "v1"
+VERSION = "v2"
 
 # =====================================================================================
 # spec helpers
@@ -192,7 +192,7 @@ SCENES = [
                            K("oracle", expr="flare", view="lenses"),
                            K("frog", view="wide", bg="red"),
                            K("burner", view="close", n0=2, n1=3),
-                           X("caravan", ct=12.2, fill=5)]),
+                           X("camelfill", ct=25.0, fill=5)]),
     (S(204.78), S(209.21), [K("desk", pose="coke", bg="ember"),
                             K("chair", bg="cream"),
                             A("b4153531", 2.0, "full", push=0.1)]),
@@ -242,7 +242,7 @@ def shot_at(t):
 # =====================================================================================
 # archival shots
 # =====================================================================================
-SLIDE = {"l": (-1400, 0), "r": (1400, 0), "u": (0, -800), "d": (0, 800)}
+SLIDE = {"l": (-700, 0), "r": (700, 0), "u": (0, -420), "d": (0, 420)}
 
 
 def arch_layer(sp, t, w, h, k):
@@ -903,7 +903,7 @@ def render(t, k):
     f = apply_tithe(base_frame(t, k), t)
     i, sp = shot_at(t)
     paper = 0.07 if sp["k"] in ("a", "dip", "num", "brands", "camelfill", "caravan") else 0.03
-    return finish_frame(f, k, t, grain=4.5 if sp["k"] != "cast" else 2.5, paper=paper)
+    return finish_frame(f, k, t, grain=3.5 if sp["k"] != "cast" else 2.0, paper=paper)
 
 # =====================================================================================
 # pipeline: chunks keyed by the specs they depend on, rendered in parallel, concatenated, master muxed
@@ -929,7 +929,7 @@ def render_chunk(c):
     k0, k1 = c * CH, min(NF, (c + 1) * CH)
     tmp = p + ".part.mp4"
     pr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "25",
                            "-pix_fmt", "yuv420p", "-g", "48", tmp], stdin=subprocess.PIPE)
     for kk in range(k0, k1):
         pr.stdin.write(render(kk / FPS, kk).tobytes())
