@@ -277,7 +277,7 @@ def stage(t):
                           extra={'plate': 'n'}))
     if EV['relax_save'] <= tq < END:
         # at the foot, in the fallen light, holding the plate up
-        x = 318.0 if tq < 170 else 470.0
+        x = 236.0 if tq < 170 else 470.0
         k = smooth((tq - EV['relax_save']) / 0.8)
         pose = P.lerp_pose(SINK, KNEEL_UP, k)
         items.append(dict(kind='poor', pose=pose, x=x, y=528.0, face=1, plane='floor', extra={'plate': 'n'}))

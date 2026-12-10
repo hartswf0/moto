@@ -402,7 +402,7 @@ def render_A(W_, t, Wd, Hd):
             yy = y0 + int(gh * 0.04) + i * int(fs * 1.25)
             if 0 <= yy < Hd - fs: d.text((tx, yy), l, font=ff, fill=(60, 40, 25))
     if t >= T_H:
-        d.text((gx + 8, gy + gh - fs * 2 - 6), 'No.8 H  · no print · display_status: withheld', font=F(MONO, fs), fill=(240, 200, 150))
+        d.text((gx + 8, gy + gh - fs * 2 - 6), 'No.8 H · withheld', font=F(MONO, fs), fill=(240, 200, 150))
     return im
 
 # ================================================================= LOOK B: strata (x IOW:S184)

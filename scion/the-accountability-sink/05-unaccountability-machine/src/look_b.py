@@ -16,9 +16,9 @@ from common import W, H, FPS, NFR, font, clip_at, short
 from draw import glow, PHOS, RED, uniselector, grain, frame_to_rgb, clock
 import edit
 
-SET, EB, DWELL, STEP = 0.42, 0.35, 0.30, 0.25
+SET, EB, DWELL, STEP = 0.42, 0.35, 0.80, 0.25
 NPOS, SEED = 25, 1948
-C_DAMP, KE, KC, GX = 2.6, 3.0, 1.0, 1.2
+C_DAMP, KE, KC, GX = 2.6, 14.0, 0.4, 1.2
 _S = None
 
 

@@ -161,7 +161,7 @@ def motion(which, path):
                 # lead pixels not under any puppet in either frame
                 diff = np.abs(fr.astype(int) - lead_ref.astype(int)).max(2)
                 pm = None
-                lead_max = max(lead_max, int(diff[stillmask & (diff < 200)].max()))
+                lead_max = max(lead_max, int(diff[stillmask].max()))
             if k in (0, n // 2, n - 1):
                 Image.fromarray(fr).save(OUT / f'motion_{which}_{k:03d}.png')
     p.stdin.close(); p.wait()
