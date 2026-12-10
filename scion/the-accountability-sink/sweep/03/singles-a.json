@@ -1,0 +1,167 @@
+[
+ {
+  "id": "IOW:S004",
+  "title": "Sketchpad",
+  "family": "engineering",
+  "says": "A drawing is a constraint graph: master primitives, instance links, solver residual; edits propagate, never repainted.",
+  "mechanism_on_song": "One master BED primitive instanced five times (sleeper + 4 worker bunks) under a conserved-area constraint; each measured hit drags a bunk to 55 % and the solver grows the sleeper's bed to close the residual. Phosphor CRT, instances textured with plates.",
+  "measured_inputs": "HITS (cues.json slams) count before t; plates sleep#1, hands#0",
+  "t": 30.0,
+  "strength": 2,
+  "why": "The song's arithmetic (your rest is paid by their lost rest) becomes a literal solved constraint; residual printed is computed, not asserted. Reads partly as diagram."
+ },
+ {
+  "id": "IOW:S009",
+  "title": "Poemfields",
+  "family": "cinema",
+  "says": "Word-to-animation compiler: Knowlton glyph-cell mosaics plus separate optical colour passes, each traceable to a command.",
+  "mechanism_on_song": "The sleeper plate re-set as a mosaic whose characters come only from the last line of record; second optical pass prints REST IN PEACE in block cells offset by frame index; cells drop out by elapsed fraction of the voice-free hold.",
+  "measured_inputs": "lyric line 5 text; rest_frac(27.62->33.088); frame index int(t*24)",
+  "t": 30.0,
+  "strength": 1,
+  "why": "Mechanism is genuine (glyphs-only, two passes) but the sleeper image is barely legible at 480 px; text-as-image is native to Poemfields."
+ },
+ {
+  "id": "ALL:076",
+  "title": "Sacred — Distributed Witness, Local Ritual Logic",
+  "family": "Observational and collective documentaries",
+  "says": "Distributed witnesses: two sites each keep their own ritual order (prep/threshold/aftermath); bridges are comparison, never causation.",
+  "mechanism_on_song": "Worker site (time clock, night floor, mould) and sleeper site (made-up room, canopy bed, dark sleeper) as two rows in their own orders; no dissolve between them, each panel its own witness slug, a lone '≈' bridge; phase brightness = whether the song has reached it.",
+  "measured_inputs": "phase gates: t>=0, t>=hit1 11.633, t>=line-5 end 27.62",
+  "t": 30.0,
+  "strength": 1,
+  "why": "Structure is honoured but it is a 6-up grid; reads as layout more than film. Refuses to make worker and sleeper share one explanation, which suits the song."
+ },
+ {
+  "id": "IOW:S008",
+  "title": "Spacewar!",
+  "family": "world",
+  "says": "Same input trace replayed on different machine configurations; compare trajectories, keep discrepancies.",
+  "mechanism_on_song": "Sleeper needle and worker wedge orbit a central star; the only input is the measured Ow hits, each a retro-thrust that sheds 22 % of the worker's speed; replayed at 60 Hz and 15 Hz ticks. Needle orbits untouched; wedge spirals into the star.",
+  "measured_inputs": "HITS as input trace; beat_phase for star flicker; song seconds = game seconds from 4.226",
+  "t": 30.0,
+  "strength": 3,
+  "why": "Pure image, real simulation, and the song's claim falls out of physics: the one who sleeps stays in orbit, the one who gets hit falls in."
+ },
+ {
+  "id": "OUL:zazie-dans-le-metro",
+  "title": "Zazie dans le métro",
+  "family": "Potential media",
+  "says": "Translate a verbal ambiguity into a physical gag with setup, reversal and consequence.",
+  "mechanism_on_song": "'Losing sleep' taken literally: the worker's torn pillow sheds feathers (sleep) across a diagonal seam from the night floor into the sleeper's dark bed, where they heap. Feather count = measured onset peaks so far.",
+  "measured_inputs": "count of onset_curve>0.2 frames up to t; beat_index seed",
+  "t": 30.0,
+  "strength": 2,
+  "why": "The pun is physical and specific to this lyric; drawn pillow is crude."
+ },
+ {
+  "id": "PAE:012",
+  "title": "Alec Jacobson — Localized Deformation Weights",
+  "family": "Research Pioneers",
+  "says": "Automatic bounded, smooth weight falloff around concave shapes so a handle moves one region while the rest stays put.",
+  "mechanism_on_song": "Harmonic weights solved on the hand plate with the press tool as an anchored concave hole and the frame as anchor; during the voice-free hold the hand handle lifts 46 px x elapsed fraction; isolines of the weight field drawn on the plate.",
+  "measured_inputs": "rest_frac(t); plate hands#0",
+  "t": 30.0,
+  "strength": 2,
+  "why": "Real deformation on archive, press stays rigid while the hand rises: rest as the one region allowed to move. Subtle at t_def (frac 0.43)."
+ },
+ {
+  "id": "IOW:S018",
+  "title": "Digital Water Yam",
+  "family": "archive",
+  "says": "Score cards whose grouping and tags can be contested and recombined without losing card identity.",
+  "mechanism_on_song": "Each line of record plus three Ow cards is a Fluxus event card faced with an archive facsimile; arrangement seed = beat index at t (61); two editors' tags S/W; 'Your workers made money losing sleep.' is stamped S/W (contested).",
+  "measured_inputs": "beat_index; lyric lines; plates",
+  "t": 30.0,
+  "strength": 2,
+  "why": "Tactile, mostly image; contested tag lands exactly on the song's ambiguous line."
+ },
+ {
+  "id": "PAE:021",
+  "title": "Cartoon Animator — Photo-to-Actor Factory",
+  "family": "Studios & Software",
+  "says": "Photo-to-actor auto-rigging that detects where the face rig fails the source.",
+  "mechanism_on_song": "A face-landmark template is auto-placed on a ticker-tape plate (no person rigged); each landmark is confirmed only if gradient energy supports it, else red X; lids closed (made money in its sleep); mouth sprite opens by RMS at t.",
+  "measured_inputs": "rms at t (0.197); gradient energy of plate; landmark confidence 4/21",
+  "t": 30.0,
+  "strength": 2,
+  "why": "Makes the 'masterpiece' critic a machine and exposes its rig failing; refuses to rig any real face."
+ },
+ {
+  "id": "IOW:S040",
+  "title": "MMAudio",
+  "family": "cinema",
+  "says": "Generated synchrony implies a cause never observed; attribute onsets to sources with distance audibility.",
+  "mechanism_on_song": "Every measured onset peak emits a ring from both candidate sources (the slapping hand, the sleeping figure) with distance attenuation; synchrony is identical for both, so the frame cannot say who cried Ow.",
+  "measured_inputs": "onset_curve peaks >0.35 before t; ring radius = (t-peak)*70 px",
+  "t": 30.0,
+  "strength": 3,
+  "why": "Turns 'Tell me which one of you' into an attribution problem the image honestly cannot solve."
+ },
+ {
+  "id": "ALL:082",
+  "title": "First Position — Practice, Constraint, and Public Exposure",
+  "family": "Observational and collective documentaries",
+  "says": "A participant goal tested through intact attempts, corrections and constraints; no false continuous success.",
+  "mechanism_on_song": "Four intact attempts at rest, each cut by a measured hit (red splice); widths = measured inter-hit lengths from the 4.226 lamp strike; the current attempt is exposed only up to t, the rest unexposed leader.",
+  "measured_inputs": "edges [4.226, hits]; t exposure fraction",
+  "t": 30.0,
+  "strength": 2,
+  "why": "Attempts kept as separate units, outcome left open; filmstrip framing helps it read as film."
+ },
+ {
+  "id": "PAE:037",
+  "title": "Weighted Skinning — Mesh Attachment Laboratory",
+  "family": "Algorithms & Techniques",
+  "says": "Linear blend skinning: a textured mesh follows several joints while a printed ornament is held intact by a corrective region.",
+  "mechanism_on_song": "An archive sleeve (coil-spring plate) is skinned to a two-bone arm reaching into the time-clock plate; elbow angle = decay since the last hit; a punched '3:04' stamp on the sleeve is weighted rigidly to the forearm and survives the bend.",
+  "measured_inputs": "last hit 26.436 -> env exp(-(t-hit)/2); plate time-clock",
+  "t": 30.0,
+  "strength": 2,
+  "why": "Real per-vertex LBS with the ornament intact; arm silhouette is stiff."
+ },
+ {
+  "id": "IOW:S213",
+  "title": "Toward a History of Epistemic Things",
+  "family": "creative",
+  "says": "An uncertain object becomes an instrument only when its trace stabilises; prior instrument versions stay frozen.",
+  "mechanism_on_song": "Smoked-drum kymograph of the song's RMS scratched through soot over a time-clock ghost; the frozen prior version (onset) beneath; 'rest' is promoted to an instrument only where rolling std falls below threshold inside the voice-free hold (amber bracket).",
+  "measured_inputs": "rms_curve, onset_curve, rolling std<0.035 after 27.62 s",
+  "t": 30.0,
+  "strength": 2,
+  "why": "The measured stillness becomes the instrument; strong period image, though a plotted trace."
+ },
+ {
+  "id": "OUL:99-ways-template",
+  "title": "99 Ways to Tell a Story · Template",
+  "family": "Potential media",
+  "says": "A neutral baseline: compact incident recoverable without explanation, a score for later variations.",
+  "mechanism_on_song": "Six equal unstyled panels, one per event in song order, plates only; panel 6 is an empty canopy bed under 'Deserves to rest in peace.' The missed goal (rest) is recoverable.",
+  "measured_inputs": "lyric lines; plates",
+  "t": 30.0,
+  "strength": 1,
+  "why": "Correctly bland by design; useful as the comparison set for ensembles, not as a film image."
+ },
+ {
+  "id": "IOW:S087",
+  "title": "Smalltalk-72 / Learning Research Group",
+  "family": "engineering",
+  "says": "Live objects receive messages; methods change at runtime and dispatch differences stay observable.",
+  "mechanism_on_song": "Alto 1-bit windows: sleeper and worker objects are both sent 'rest'; the sleeper's method never changes (smooth spiral, one step per beat); the worker's method is re-edited at every measured hit, so its turtle path changes angle at each Ow.",
+  "measured_inputs": "beat_times up to beat_index 61; method version = hits before beat",
+  "t": 30.0,
+  "strength": 2,
+  "why": "Same message, different method, visible on the picture; dithered plates keep it image-first."
+ },
+ {
+  "id": "IOW:S112",
+  "title": "Machina speculatrix",
+  "family": "physical",
+  "says": "Simple sensor-motor couplings produce complex trajectories; separate measured path from attributed intention.",
+  "mechanism_on_song": "Three Grey Walter tortoises with candles (long exposure) on the dark night floor, steering toward moderate and away from bright light; the hutch is a lit bedroom whose brightness = RMS; each hit bumps them and drains battery; they circle but never dock to rest.",
+  "measured_inputs": "rms_curve for hutch light, HITS for bump/drain, simulated from 4.226 to t",
+  "t": 30.0,
+  "strength": 3,
+  "why": "Walter's own photographic idiom; the workers circling an occupied lit bed is the song with no words."
+ }
+]

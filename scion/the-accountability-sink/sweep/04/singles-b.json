@@ -1,0 +1,243 @@
+[
+ {
+  "id": "IOW:S113",
+  "title": "Learning Machines and Teaching Machines (SAKI) - ADAPTIVE TEACHING INSTRUMENT",
+  "family": "physical",
+  "says": "Apparatus adapts task selection and cue strength to the learner's responses; speed is not learning, test retention and transfer. Bland if: none stated.",
+  "mechanism_on_song": "Every \"Everybody relax, this a ...\" refrain is a drill item naming a lancet. Latency = line onset to strongest measured onset; fast answers halve that lancet's amber cue lamps. The coming item \"grave\" (never drilled) is a TRANSFER probe: its lancet gets no lamp, only the learner's own measured rms.",
+  "measured_inputs": [
+   "cues.json refrain lines",
+   "onset curve per refrain",
+   "rms at t",
+   "T.light(t)"
+  ],
+  "strength": 2,
+  "why": "The cue-fading policy is genuinely Pask (adaptive, response-driven, transfer probe), and the lamps act on the glass; but the \"learner\" is a conceit and the picture is lamps on glass more than a teaching scene.",
+  "t": 145.34
+ },
+ {
+  "id": "OUL:exercices-de-style",
+  "title": "Exercices de style - A grammar of retellings",
+  "family": "oulipo",
+  "says": "One ordinary incident retold under many formal operators; protected facts stay, each variant has one inferable rule.",
+  "mechanism_on_song": "Incident = the moat ring closing round the centre panel at t_def. Four panels, same leadwork and same moat pieces (protected): notation (as it happens), retrograde (time mirrored about the line onset, the flood un-happens), negativities (gains complemented), onomatopoeia (pieces lit by the measured RMS frames of the word, moat state protected).",
+  "measured_inputs": [
+   "T.light at t and at 2*t0-t",
+   "ASR word spans",
+   "rms frames of \"moat\""
+  ],
+  "strength": 2,
+  "why": "Rules are inferable and the protected facts hold, but four quarter-frames of the same window read as a contact sheet, not one shot; the operators are visual not narrative.",
+  "t": 145.34
+ },
+ {
+  "id": "PAE:047",
+  "title": "Sound-to-Action - Viseme and Gesture Swarm",
+  "family": "Algorithms & Techniques",
+  "says": "Dialogue/sound drive selective mouth and body action from phoneme timing; silence holds rather than flaps.",
+  "mechanism_on_song": "The moat ring IS the mouth. ASR word spans of \"economic mode(moat)\" give phoneme times; the viseme at t sets an elliptical aperture through which the centre panel's light passes, scaled by measured RMS; below rms 0.08 the last viseme holds. A tiny viseme track sits bottom-right.",
+  "measured_inputs": [
+   "src/asr.json word spans",
+   "rms at t"
+  ],
+  "strength": 2,
+  "why": "The moat literally mouths its own name and the dark lips cut the panel off - the thesis made into a lip; phoneme-to-viseme table is hand-written, and the icon face was deliberately NOT animated (real-person likeness rule).",
+  "t": 145.34
+ },
+ {
+  "id": "IOW:S244",
+  "title": "Towards a Philosophy of Photography - PLAY AGAINST APPARATUS",
+  "family": "creative",
+  "says": "Discover a programmed image instrument's permitted and unexpected behaviour by controlled out-of-program interventions; novelty is not freedom.",
+  "mechanism_on_song": "The film's own renderer (glass.cut, timeline.backlight, common.couple, look_a.render) is run with five out-of-program settings; the one kept is the measured max departure from the default (inset) that is still an image: lead lit from the nave - the cut-once came network becomes the picture.",
+  "measured_inputs": [
+   "look_a.render(t) default vs 5 trials, mean |diff|",
+   "T.light/backlight"
+  ],
+  "strength": 2,
+  "why": "A real intervention on a real program with a measured selection; finding: puppet-coupling constants barely matter at t_def (|diff| < 1), only the lead and light do - a usable fact for the film.",
+  "t": 145.34,
+  "trial_log": [
+   [
+    "HALO=-0.6 puppets drink light",
+    0.3
+   ],
+   [
+    "HALO=+3 puppets are lamps",
+    0.8
+   ],
+   [
+    "DEAD=0.9 glass refuses puppets",
+    0.1
+   ],
+   [
+    "lead lit from the nave (came = light)",
+    23.0
+   ],
+   [
+    "backlight inverted (sun where it is not)",
+    9.2
+   ]
+  ]
+ },
+ {
+  "id": "IOW:S140",
+  "title": "Dreams - SHARED CREATION MEDIUM",
+  "family": "world",
+  "says": "Playable components circulate with dependency and remix lineage; no unauthorized asset reuse.",
+  "mechanism_on_song": "The moat ring is rebuilt by importing components: each moat piece takes the barn-lancet piece closest in colour and size (\"replaced the barn with a balance sheet\"); where archival water from the castle plate would fit better, the import is refused (rights unchecked) and the hole stays clear grey.",
+  "measured_inputs": [
+   "glass piece rgb/area",
+   "plate castle with moat #1 mean colour",
+   "T.light(t)"
+  ],
+  "strength": 1,
+  "why": "Licence-refusal as visible holes is the lineage, but at frame scale the green/grey ring reads as a palette change, not as remix.",
+  "t": 145.34
+ },
+ {
+  "id": "IOW:S180",
+  "title": "glTF 2.0 - PORTABLE REALTIME ASSET CONTRACT",
+  "family": "engineering",
+  "says": "Scene assets cross renderers by explicit contract; materials are a restricted grammar, extensions and animation fidelity are where it breaks.",
+  "mechanism_on_song": "One window asset, two conformant viewers split through the icon: left = core pbrMetallicRoughness (no transmission, front key light, metallic lead) with animation sampled STEP at the last measured beat; right = KHR_materials_transmission + LINEAR at t.",
+  "measured_inputs": [
+   "beat_times",
+   "T.light at beat and at t"
+  ],
+  "strength": 2,
+  "why": "The restricted grammar is visible (glass as painted tile); STEP vs LINEAR difference at t_def is small because the moat already closed before the last beat.",
+  "t": 145.34
+ },
+ {
+  "id": "OUL:alamo",
+  "title": "ALAMO - Grammatical mold, donor lexicon",
+  "family": "oulipo",
+  "says": "Sentence shape from one text, words from another; mold and dictionary independently inspectable.",
+  "mechanism_on_song": "Mold = the leadwork + the sung sentence; lexicon = archival plates poured into the pieces (barn/stock-floor/church per lancet, castle water in the moat) + the parable's words slotted into the syntax: \"And whether the man of produce had a wealthy bigger soul.\"",
+  "measured_inputs": [
+   "cues.json line at t and Luke lines 19.96-26.4",
+   "plates x4",
+   "T.light gains"
+  ],
+  "strength": 2,
+  "why": "Both sources are separately legible (lead shape, plate material; syntax, donor words); the plate-in-glass picture is murky grey.",
+  "t": 145.34
+ },
+ {
+  "id": "OUL:ouhispo",
+  "title": "Ouhispo - Change one event in the record",
+  "family": "oulipo",
+  "says": "Change one historical event, keep the record as visible baseline, show what each conjecture depends on.",
+  "mechanism_on_song": "Changed event: \"You could have commissioned a cathedral\" (110.92 s) happens - the window exists. The baseline record (archival little house) stays around it; the moat, which depends on the money being kept, cannot be counterfactualised, so the ring is a hole showing the record.",
+  "measured_inputs": [
+   "cues.json 110.92 line",
+   "plate small modest suburban house #1",
+   "T.light(t)"
+  ],
+  "strength": 2,
+  "why": "A clean dependency claim performed on picture; the record inside the thin ring is small at this scale.",
+  "t": 145.34
+ },
+ {
+  "id": "IOW:S190",
+  "title": "AutoGPT - AUTONOMOUS TASK VERSION LAB",
+  "family": "engineering",
+  "says": "Autonomous delegation under budget and permission; a stable name hides transformation and resource exhaustion.",
+  "mechanism_on_song": "Delegation call = \"you handed the problem to Bill\" (92.44 s). Budget = integral of measured RMS since then; root task = the halo; each piece pays its area and splits the rest among neighbours; moat pieces cost x60 (no permission). Light is budget: it runs out down the robe and never crosses the moat.",
+  "measured_inputs": [
+   "rms integral 92.44 s -> t",
+   "glass adjacency/area"
+  ],
+  "strength": 2,
+  "why": "Exhaustion is legible as light draining from the halo; but the moat barrier is also enforced by geometry (lancets are not adjacent), so the x60 cost is partly decorative.",
+  "t": 145.34
+ },
+ {
+  "id": "IOW:S150",
+  "title": "Generative Agents - SOCIETY SIMULATION WORKBENCH",
+  "family": "world",
+  "says": "Simulated agents with perception, memory stream and plans; compare narrated memory with actual action.",
+  "mechanism_on_song": "Nine cut-paper agents tick on measured beats from 6 s before the line; perceive lit pieces within 70 px, store memories, walk toward the brightest remembered light. Grey ghosts stand where memory still narrates light the world has lost.",
+  "measured_inputs": [
+   "beat_times 136.6-145.34",
+   "T.light per tick"
+  ],
+  "strength": 1,
+  "why": "A real simulation, but at t_def few remembered pieces have gone dark yet, the agents cluster and the memory/action gap is barely visible.",
+  "t": 145.34
+ },
+ {
+  "id": "IOW:S120",
+  "title": "Mnemosyne Atlas - RECONFIGURABLE IMAGE ATLAS",
+  "family": "archive",
+  "says": "Images arranged on panels make claims by proximity; arrangements are versioned, never frozen.",
+  "mechanism_on_song": "Black panel; plates pinned when their line has been sung; the plate of the line at t (castle moat) goes centre; every other plate's distance = 1 - colour-histogram similarity to it; the film's own glass is pinned beside it; previous arrangement kept as pin-holes.",
+  "measured_inputs": [
+   "line times for 8 plate queries",
+   "colour histograms of plates",
+   "window(t)"
+  ],
+  "strength": 2,
+  "why": "Archival and structurally Warburg (proximity as claim, versions kept); proximity by colour is a weak claim and the panel is sparse.",
+  "t": 145.34
+ },
+ {
+  "id": "IOW:S198",
+  "title": "The Logic of Scientific Discovery - DISCRIMINATING EXPERIMENT ENGINE",
+  "family": "engineering",
+  "says": "Turn claims into preregistered tests that could count against them; inconclusive is not confirmation.",
+  "mechanism_on_song": "H = the lyric: the moat cuts the centre's light off from everyone else. Preregistered at the line onset: by the end of \"moat\" every side piece is >= 20% dimmer than at onset. Run on the film's own light; falsifiers burn white. Result: 48/205 far pieces not yet cut -> REFUTED at t_def.",
+  "measured_inputs": [
+   "T.light at 142.56 and 145.34"
+  ],
+  "strength": 3,
+  "why": "The test can fail and does: the film's light deliberately lags its lyric by distance, so the outer edges of both side lancets burn white as refutations - the cell shows the film arguing with its own claim.",
+  "t": 145.34
+ },
+ {
+  "id": "IOW:S183",
+  "title": "W3C PROV - DERIVATION LEDGER",
+  "family": "archive",
+  "says": "Every artifact traceable via entity/activity/agent edges, acyclic; reject missing sources and fabricated executions.",
+  "mechanism_on_song": "Derivation performed on picture: e0 archival \"stained glass window light\" frame -> crop e1 -> relit by the film's moat state (mask from glass.cut, gain from T.light) -> e2 = this frame; used entities nested top-right with their content hashes.",
+  "measured_inputs": [
+   "plate stained glass #0",
+   "moat mask + T.light(t)",
+   "sha1 of each entity"
+  ],
+  "strength": 1,
+  "why": "The lineage is honoured, but the nested-thumbnail chain is a near-diagram and the relit plate is blurry.",
+  "t": 145.34
+ },
+ {
+  "id": "IOW:S250",
+  "title": "1 the Road - SENSOR TO NARRATIVE",
+  "family": "archive",
+  "says": "Literary output conditioned on a documented situated journey; text is never a measurement; record sensor gaps.",
+  "mechanism_on_song": "The journey is the song: one printed line per measured beat since the line onset, grammar picks driven only by rms/onset at that beat, \"[no reading]\" where onset is below the floor; the tape runs over the archival ticker-tape plate.",
+  "measured_inputs": [
+   "beat_times",
+   "rms/onset per beat",
+   "plate stock ticker tape #0"
+  ],
+  "strength": 2,
+  "why": "Diegetic tape over a real plate; the generated phrases (\"the dark gold keeps\") are oddly on-thesis. Text ~18% of frame, borderline.",
+  "t": 145.34
+ },
+ {
+  "id": "IOW:S217",
+  "title": "The Possible and the Real - EMERGENT POSSIBILITY LAB",
+  "family": "world",
+  "says": "An enacted discovery changes the design space itself; precommit the option space, show what lies outside it.",
+  "mechanism_on_song": "Option space precommitted = the window's light at the three refrains before the moat (\"barn\", \"Berkshire\", \"will\"). The real state at t is least-squares projected onto that span; the explained part is a dim ghost, the residual burns: it is exactly the moat ring.",
+  "measured_inputs": [
+   "T.light at refrain onsets + 0.5",
+   "T.light(t)",
+   "lstsq residual"
+  ],
+  "strength": 3,
+  "why": "The measurement isolates the moat by itself (R2 0.74, top residual region = moat): the thing no preset made is literally what lights up.",
+  "t": 145.34
+ }
+]

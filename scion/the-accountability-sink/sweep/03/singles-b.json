@@ -1,0 +1,230 @@
+[
+ {
+  "id": "OUL:a-morning-stroll",
+  "title": "A Morning Stroll",
+  "family": "Potential media",
+  "says": "One protected gesture repeated across three eras and render systems; environment changes its consequence. Bland if versions feel like filters.",
+  "mechanism_on_song": "Protected beat = hand meets surface on hit 4. Era 1: the real Master Hands slap (archive). Era 2: the pilot's drawn glove (film.right_panel at same t). Era 3: flat glass; the same gesture is now a tap on a phone whose chart is the sleeper's own tape_left curve. One red impact line registers all three.",
+  "measured_inputs": [
+   "hit 4 33.088 (cues.json slams)",
+   "edl.json shot 1702537b frame",
+   "film.right_panel(t)",
+   "film.tape_left(0..t)",
+   "film.slam_env/recoil"
+  ],
+  "t": 33.15,
+  "strength": 2,
+  "why": "Third era earns the escalation: the worker's slap becomes the owner's tap (new affordance). Era 1 frame is motion-blurred at contact, so the shared gesture reads weakest exactly where it is real."
+ },
+ {
+  "id": "IOW:S128",
+  "title": "The Clock",
+  "family": "cinema",
+  "says": "Montage must be time-aligned: each clip's clock agrees with the present; unresolved minutes stay visible.",
+  "mechanism_on_song": "The pilot's declared present is 03:14:00 + t (03:14:33). The only archive clock (plate #7, Two Pay Days, reading ~8:45 by eye) disagrees, so it is admitted only inside the sector the present second hand has swept this minute; the rest stays an unresolved negative.",
+  "measured_inputs": [
+   "t",
+   "film.draw_clock_face / CLOCK0",
+   "plate #7 (Two Pay Days) crop to clock + time-clock"
+  ],
+  "t": 33.15,
+  "strength": 2,
+  "why": "Clock-alignment as a matte is genuinely Marclay's rule turned to refusal; but the archive clock reading is by eye, not measured, and the cell needs the rule explained."
+ },
+ {
+  "id": "IOW:S243",
+  "title": "From Work to Text",
+  "family": "creative",
+  "says": "The Work is a closed object; the Text is a woven field of fragments with kept lineage and permitted recomposition.",
+  "mechanism_on_song": "The pilot frame is unwoven into a 2/2 twill: warp threads = the drawn sleeper, weft = Master Hands at t, every 7th warp = plate #24 (a hand writing in a ledger, the 'reader'). Each thread's edge colour carries its source lineage.",
+  "measured_inputs": [
+   "sleeper(t) via film.left_panel",
+   "edl.json archive frame at t",
+   "plate #24"
+  ],
+  "t": 33.15,
+  "strength": 2,
+  "why": "Text-as-tissue is literal and lineage is visible per thread; the weave reads as texture more than meaning at 480 px."
+ },
+ {
+  "id": "IOW:S201",
+  "title": "A Pattern Language",
+  "family": "physical",
+  "says": "Interdependent patterns compile into a habitat and are tested against inhabitant needs, across scales.",
+  "mechanism_on_song": "One house in section. Upstairs compiles 188 Bed Alcove, 138 Sleeping to the East, 159 Light on Two Sides around the drawn sleeper. Downstairs the shop floor (live archive at t) violates 159 and gets one 252 Pool of Light over the bench. Inhabitant test is measured: hand motion 8.6 vs 0.041 per frame in the rest window.",
+  "measured_inputs": [
+   "sleeper(t)",
+   "workers(t)",
+   "measurements.json rest.workers_mean / sleeper_mean"
+  ],
+  "t": 33.15,
+  "strength": 2,
+  "why": "Alexander's patterns make the class split architectural; pattern names are the only text. Weak on cross-scale (one building only)."
+ },
+ {
+  "id": "IOW:S204",
+  "title": "Generator project",
+  "family": "physical",
+  "says": "A building proposes its own reconfiguration from measured use; a proposal is not authority without consent.",
+  "mechanism_on_song": "Top-down cube grid. Sleeper's wing (motion 0.041) is 'bored': its cubes emit ghost proposals (blue outlines) to move toward the workers. Workers' cubes are lit where measured frame-difference at t exceeds the 55th percentile (in use). No proposal is accepted: consent never arrives.",
+  "measured_inputs": [
+   "frame difference of edl archive at t vs t-1/24",
+   "sleeper(t)"
+  ],
+  "t": 33.15,
+  "strength": 1,
+  "why": "Mechanism is right (use -> proposal, consent gate) but the frame reads as a grid overlay on footage; outlines are fussy."
+ },
+ {
+  "id": "IOW:S069",
+  "title": "Muybridge foot-movement diagram",
+  "family": "archive",
+  "says": "A two-frame diagram abstracts movement; compare with photographs; mark absent phases; test cycle closure.",
+  "mechanism_on_song": "Muybridge sheet of six 2-frame phases around hit 4 from the real shot (grid backdrop on the dark), contact pane ringed red; the diagram row keeps only the moving part as edge trace. The cycle does not close: worker never returns to rest (stillest decile 1.27/frame).",
+  "measured_inputs": [
+   "hit 4",
+   "edl shots d74bbb01/1702537b frames at 2-frame steps",
+   "measurements.json stillest decile"
+  ],
+  "t": 33.15,
+  "strength": 3,
+  "why": "Most faithful single: photograph vs diagram is Muybridge's own comparison, and 'cycle closure' becomes the film's thesis (no rest)."
+ },
+ {
+  "id": "IOW:S229",
+  "title": "Intermedia",
+  "family": "cinema",
+  "says": "Media must produce one another (transfer of capability), not merely coexist.",
+  "mechanism_on_song": "Sound makes the paper: the ticker tape's edge is the song's RMS 0..t. Paper wounds the image: onsets > .30 punch holes through tape and archive to black. Image sets the paper: tape width = workers' measured frame difference at each sampled time.",
+  "measured_inputs": [
+   "rms_curve",
+   "onset_curve",
+   "frame-difference of archive edit over 0..t"
+  ],
+  "t": 33.15,
+  "strength": 2,
+  "why": "Three real transfers, all measured; visually the sine path is authored and the punches are few."
+ },
+ {
+  "id": "IOW:S242",
+  "title": "Image–Music–Text",
+  "family": "cinema",
+  "says": "Image, music and text produce distinct relations (anchorage/relay); do not force one timeline.",
+  "mechanism_on_song": "The hit-4 archive frame split on its diagonal; each half anchored by a different line of record ('in your sleep' cool / 'losing sleep' warm) lying on the bench. Each modality keeps its own clock: image at native frame 795, music owns the cut (beat 68), text fades by time since sung (+5.53 s).",
+  "measured_inputs": [
+   "edl frame",
+   "beat_index",
+   "cues.json line t1"
+  ],
+  "t": 33.15,
+  "strength": 2,
+  "why": "Anchorage visibly flips one image's reading; the three-clock rule is honest. Type on picture is close to the 15% limit."
+ },
+ {
+  "id": "IOW:S094",
+  "title": "Cahier des charges de La Vie mode d'emploi",
+  "family": "archive",
+  "says": "Preparatory constraint lists become an executable rulebook that keeps its ambiguities and deliberate omissions.",
+  "mechanism_on_song": "Perec's building with the facade removed: 6x6 rooms visited by a Warnsdorff knight's tour, one room per measured beat (wraps after 36). Each visited room holds the film frame of the beat it was entered (sleeper before lamp strike 4.226, workers after). Obligated item per room from a latin square; the manque: the room entered on hit 4 owes a bed and stays empty.",
+  "measured_inputs": [
+   "beat times (cues.json)",
+   "right_in 4.226",
+   "hit 4",
+   "edl frames"
+  ],
+  "t": 33.15,
+  "strength": 3,
+  "why": "Strong and specific: the knight's tour makes the building a record of the whole song at one glance, and the 'manque' lands on the bed the workers never get."
+ },
+ {
+  "id": "IOW:S194",
+  "title": "DOOM source release",
+  "family": "engineering",
+  "says": "Engine source is free but assets are not; keep data dependencies explicit; compare behaviour not just build.",
+  "mechanism_on_song": "A raycaster written here walks the factory corridor (input trace = song time, view bob = beat phase). Wall texture slots are filled only by PD-candidate archive (edl frame at t, plate #16 Master Hands night floor); unlicensed slots render magenta checker; weapon slot fires only on a measured hit; the HUD face slot is left empty (no likeness).",
+  "measured_inputs": [
+   "t",
+   "beat_phase",
+   "slam_env (hit 4)",
+   "edl frame",
+   "plate #16"
+  ],
+  "t": 33.15,
+  "strength": 2,
+  "why": "Asset/engine separation is visible in the picture; magenta checker only shows at certain angles. At t_def the magenta slot is not in view: the sheet does not yet show the missing-asset rule."
+ },
+ {
+  "id": "IOW:S154",
+  "title": "Dwarf Fortress",
+  "family": "world",
+  "says": "A deterministic tick-based world whose histories are inspectable; conservation; bugs reveal ontology.",
+  "mechanism_on_song": "Seeded tile fortress ticked once per beat (69 at t). Seven dwarves in the workshop fatigue per beat and make one coin each per hit (28 at t); haulers carry coins to the sleeping noble's chest; coins conserved. The ontology bug: the noble is tagged [EARNS_WHILE_ASLEEP].",
+  "measured_inputs": [
+   "beat count",
+   "hit count",
+   "slam_env"
+  ],
+  "t": 33.15,
+  "strength": 2,
+  "why": "The bug-reveals-ontology rule is the song's accusation in one tag. But the coin rule (1 per dwarf per hit) is authored, and the tile world is glyph-heavy."
+ },
+ {
+  "id": "IOW:S126",
+  "title": "Film in Which There Appear Edge Lettering, Sprocket Holes, Dirt Particles, Etc.",
+  "family": "archive",
+  "says": "The excluded material of film (edges, sprockets, dirt, frame line) is the content; never fake damage.",
+  "mechanism_on_song": "The strip is offset half a frame so the frame line between the hit-3 shot and the hit-4 shot (the cut) sits mid-screen. Perforations and edge numbers (footage = frame/16, 35 mm) are the subject; no dirt is added: real specks are detected in the scan as local outliers vs a 5-px median and ringed.",
+  "measured_inputs": [
+   "film frame index 796",
+   "edl frames either side of the hit-4 cut",
+   "median-outlier detection on the scan"
+  ],
+  "t": 33.15,
+  "strength": 3,
+  "why": "The 'never introduce defects' rule turns into measurement: the only dirt is the archive's own. The cut on hit 4 becomes a physical black bar."
+ },
+ {
+  "id": "IOW:S165",
+  "title": "DreamerV3",
+  "family": "world",
+  "says": "Plan through imagined latent trajectories and compare them with executed traces; the disagreement is the data.",
+  "mechanism_on_song": "A 24x14 latent with linear dynamics fitted on the 6 frames before hit 4 imagines the workers' next frames (cyan); the executed archive edit is red; agreement is grey. Hit 4 is a cut: the world model cannot imagine it (latent error 60). Inset: the same test on the sleeper differs by 1.40 grey levels per pixel, most of it the pilot film_surface grain (the sleeper itself moves 0.041/frame).",
+  "measured_inputs": [
+   "edl frames t-6..t",
+   "hit 4",
+   "sleeper(t), sleeper(t-1/24)"
+  ],
+  "t": 33.15,
+  "strength": 3,
+  "why": "The image is the imagination error; the accusation becomes predictability: the sleeper is a solved world, the workers are not."
+ },
+ {
+  "id": "IOW:S169",
+  "title": "Marble",
+  "family": "world",
+  "says": "Generated scenes exported to spatial assets; test what survives the substrate change (scale, collision, edit).",
+  "mechanism_on_song": "The hit-4 frame lifted to a splat cloud (depth = luminance, declared proxy) and viewed from a camera rotated by beat phase; disocclusions are left black; only the sleeper has an exported collider, the hands have none.",
+  "measured_inputs": [
+   "edl frame at t",
+   "beat_phase"
+  ],
+  "t": 33.15,
+  "strength": 1,
+  "why": "Depth is a proxy, not measured, so the 'what survives' test is half-staged; image is the most generic of the sheet."
+ },
+ {
+  "id": "IOW:S212",
+  "title": "Representing and Intervening",
+  "family": "world",
+  "says": "Rival models that fit the same observation are told apart by intervention, not by visual fit.",
+  "mechanism_on_song": "Observation: the sleeper's ticker grows. Intervene: erase the workers from the archive panel. The apparatus is the pilot's own code: tape_left(t) = 60 + 26t never reads SLAMS, so the tape keeps growing (922 px, white) where the song's model predicts it freezes (362 px, red).",
+  "measured_inputs": [
+   "film.tape_left",
+   "cues.json slams",
+   "edl frame with hands masked (82nd pct luminance)"
+  ],
+  "t": 33.15,
+  "strength": 3,
+  "why": "Most surprising: the intervention shows the pilot's representation encodes the sleeper as the cause, against its own lyric. A real finding about the film."
+ }
+]

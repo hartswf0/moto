@@ -47,7 +47,7 @@ LOOKS = [
      'each piece = a mel band by height; master energy held on the beat, thermal lag',
      ['MESA:M1 light as actor: the shouted line lights the upper registers',
       'moat as a gate: side lancets go deaf, only the centre still hears',
-      'piano-only registers through the glass that is left']),
+      'the registers still sounding, through the glass that is left']),
 ]
 
 

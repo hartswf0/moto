@@ -1,0 +1,167 @@
+[
+ {
+  "id": "IOW:S003",
+  "title": "AnyGameRenderer",
+  "family": "cinema",
+  "says": "Many cinematic manifestations of ONE authoritative execution; an invention ledger flags missing / changed / invented entities.",
+  "mechanism_on_song": "Authoritative trace = film 04's cut-once window + t_def gains + rich puppet. Three manifestations of the centre lancet (glass / engraving / archival stained-glass plate); per-piece ledger: amber=changed, magenta=invented, red=missing puppet.",
+  "measured_inputs": "glass.cut() label map; gain at t_def; plate(\"stained glass window light\" #0); per-piece luminance/hue deltas",
+  "t": 142.6,
+  "strength": 2,
+  "why": "The window is literally an execution that must not change (Tekle rule), so a renderer that may only restyle it, with every invention flagged, is the film's own law. Ledger is measured per piece."
+ },
+ {
+  "id": "OUL:les-lieux-dune-fugue",
+  "title": "Les Lieux d’une fugue",
+  "family": "Potential media",
+  "says": "A returning place orients the viewer while memory jumps; capture, remembered and screen time kept separate; inferred links stay visibly uncertain.",
+  "mechanism_on_song": "Same set-up of the window at 142.6 s; the barn lancet as lit during the Luke 12 reading (interval 19.96-25.0 s, rms-averaged) is laid over the centre doorway with a dashed, inferred edge.",
+  "measured_inputs": "rms 19.96-25.0 s; t_def gains; lancet masks",
+  "t": 142.6,
+  "strength": 2,
+  "why": "The window is the one place that returns all film long; laying the barn memory over the Berkshire panel says \"same biblical problem\" without a word. Remembered time kept as a range."
+ },
+ {
+  "id": "PAE:010",
+  "title": "Schaefer, McPhail & Warren — MLS Deformation",
+  "family": "Research Pioneers",
+  "says": "Drag landmark handles to reshape a historical image; compare affine / similarity / rigid MLS with features protected.",
+  "mechanism_on_song": "Identical handles on the centre lancet: moat-ring handles pushed INWARD by 25+140*rms(t_def) px, face/halo/jar protected; affine, similarity and rigid MLS side by side as a triptych.",
+  "measured_inputs": "rms at t_def (push 25+140*rms px inward); glass crop",
+  "t": 142.6,
+  "strength": 1,
+  "why": "Mechanism performed exactly (real MLS solver), but it bends the glass, which the film forbids (bland if the glass animates). Useful only as a counter-example or a dream insert."
+ },
+ {
+  "id": "IOW:S010",
+  "title": "Aspen Movie Map",
+  "family": "archive",
+  "says": "Make a recorded place navigable; every transition needs footage; missing edges are labelled, never fabricated.",
+  "mechanism_on_song": "Each lancet is a node with archival footage (barn / trading floor / church coffin); the moat ring is the one edge with no footage and renders as hatched void; arrows only where coverage exists.",
+  "measured_inputs": "plates: barn #1, stock exchange #0, coffin #5; moat region of the cut",
+  "t": 142.6,
+  "strength": 3,
+  "why": "\"Defensible moat\" becomes a coverage policy: the place you cannot get into is exactly the edge nobody recorded. The mechanism and the lyric are the same statement."
+ },
+ {
+  "id": "IOW:S026",
+  "title": "Drip Music (Drip Event)",
+  "family": "physical",
+  "says": "Realize a minimal score under material conditions; log actual vs predicted drops; instruction is not the event.",
+  "mechanism_on_song": "Score variant: water drips into the moat as vessel. Predicted drops = beats 135-145.12 s (whole moat line), actual drops so far drops = onset peaks; moat fills to actual/predicted; ripples age with time.",
+  "measured_inputs": "beat grid, onset peaks (thr 0.35) 135-142.6 s",
+  "t": 142.6,
+  "strength": 2,
+  "why": "The moat is literally filled by the song's own measured events, and the gap between score and event is visible as water level. Brecht wording paraphrased, not quoted."
+ },
+ {
+  "id": "PAE:052",
+  "title": "Gilliam Ephemera — Reconstruct the Method",
+  "family": "Archives & Provenance",
+  "says": "Reconstruct a physical cut-out workflow (cuts, pivots, frame interval, source prints) then make original scenes from usable fragments.",
+  "mechanism_on_song": "A castle-and-moat archival print scissored out with paper border and shadow; its drawbridge is a separate strip on a split pin, angle = beat phase, previous exposure on twos as onion skin.",
+  "measured_inputs": "plate(\"castle with moat and drawbridge\" #0); beat_phase, tempo",
+  "t": 142.6,
+  "strength": 2,
+  "why": "Cut-out with visible pivot fits film 04's Reiniger hinge grammar; the drawbridge is the moat made operable. Risk: reads as Python pastiche if the foot ever appears."
+ },
+ {
+  "id": "IOW:S035",
+  "title": "RoboNuggets Gauntlet Loop",
+  "family": "engineering",
+  "says": "Freeze an inspectable reference bar before delegating; compare before accept; a new bar voids earlier judgments.",
+  "mechanism_on_song": "Bar = the film's own window at t_def, hashed. Six archival stained-glass plates bid per piece; only pieces within colour tolerance accept a candidate; moat pieces outlined white = judgments voided by the bar changing at the line onset.",
+  "measured_inputs": "gain_tdef hash; 6 plates; per-piece mean colour distance (<0.28)",
+  "t": 142.6,
+  "strength": 1,
+  "why": "A quality gate is itself a moat, which is apt, but the frame reads as patchwork; the process is the interest, not the image."
+ },
+ {
+  "id": "ALL:060",
+  "title": "Losers — Social Position Through Montage",
+  "family": "Conceptual microfilms",
+  "says": "Apparent social position changes when surrounding responses become visible; group geometry and access to space, no invented motives.",
+  "mechanism_on_song": "Two identical cut-outs with the same empty plate; the crowd inside the moat faces the centre figure, the figures near the outsider turn their backs. The labels come from the song (161.4-170.7 s).",
+  "measured_inputs": "puppet rig; lyric \"irresponsible / visionary / same empty plate\" 161.44-170.7 s; t_def gains",
+  "t": 142.6,
+  "strength": 3,
+  "why": "\"Same empty plate\" is exactly the Losers theorem: the figure is identical, only the responses position it. Drawn figures, no documentary subjects."
+ },
+ {
+  "id": "OUL:la-mort-en-ce-jardin",
+  "title": "La Mort en ce jardin",
+  "family": "Potential media",
+  "says": "A surreal detail earns itself inside a survival/escape problem; resources conserved, it changes an allocation.",
+  "mechanism_on_song": "The poor man must cross the flooded moat. The icon's halo is taken out of the glass (pieces go dead) and floats as a ring-boat of equal pixel area carrying him.",
+  "measured_inputs": "halo area from the cut (px) = ring area; t_def gains",
+  "t": 142.6,
+  "strength": 3,
+  "why": "Conservation makes the joke: holiness is the only thing that can cross the moat, and the icon is visibly poorer for lending it. Changes an allocation, as the thesis demands."
+ },
+ {
+  "id": "IOW:S059",
+  "title": "ELIZA DOCTOR script",
+  "family": "world",
+  "says": "Rule-based dialogue: keyword rank, decomposition, reassembly, memory queue; responsiveness is not understanding.",
+  "mechanism_on_song": "DOCTOR rules run over every line up to t_def. The moat line has no DOCTOR keyword, so the fallback answers and the window holds the last fired state: the defining flood is refused.",
+  "measured_inputs": "cues.json lines to 142.56 s; DOCTOR subset; rms at last fired line",
+  "t": 142.6,
+  "strength": 2,
+  "why": "A machine that responds without understanding refuses the defining beat, which is a pointed reading of the \"Oracle\". Teletype strip is about 14% of the frame."
+ },
+ {
+  "id": "ALL:103",
+  "title": "We Feel Fine — Expressions and Aggregates",
+  "family": "Interactive and database media",
+  "says": "An aggregate of personal expressions where each mark returns to its wording; bounded corpus, explicit denominator, category never replaces words.",
+  "mechanism_on_song": "The song's own timed lines as shards cut from real pieces of the window (hash-chosen), coloured by hand-made category, sized by duration; the t_def line enlarged with its own words.",
+  "measured_inputs": "cues.json timed lines (n), durations; piece shapes from the cut",
+  "t": 142.6,
+  "strength": 1,
+  "why": "Corpus is one author's lyric, not first-person expressions of many; aggregate pleasure is real but the human claim of the lineage does not hold here."
+ },
+ {
+  "id": "IOW:S085",
+  "title": "Sword of Damocles",
+  "family": "physical",
+  "says": "A tracked scene re-projects coherently with head pose; validate reprojection, latency, comfort.",
+  "mechanism_on_song": "Lead cames as 3-D vectors (window plane z=0, puppet plane z=-1.6 m) re-projected for a head pose: yaw from beat phase, pitch up from rms; green vector light over a dim archival church (see-through).",
+  "measured_inputs": "beat_phase, rms at t_def; cut lead mask; plate(coffin church #2)",
+  "t": 142.6,
+  "strength": 2,
+  "why": "The window stays frozen while the viewer moves, so the Tekle rule survives; parallax between puppet and glass is real. The head pose is a stand-in for a viewer."
+ },
+ {
+  "id": "IOW:S106",
+  "title": "Pepsi Pavilion",
+  "family": "physical",
+  "says": "Atmosphere and visitor movement jointly shape a responsive space; outputs bounded, historic apparatus kept distinct from analogue.",
+  "mechanism_on_song": "Window light into fog (density = mean rms of the last 4 s) and onto a concave mirror dome that floats an inverted image of window and visitors; emitter clipped at 0.85.",
+  "measured_inputs": "rms 138.6-142.6 s; t_def gains; puppet rig",
+  "t": 142.6,
+  "strength": 2,
+  "why": "The dome turns the triptych upside down, so the kingdom reads as a reflection under the floor. Visitors are passive here: the occupancy loop is missing."
+ },
+ {
+  "id": "IOW:S122",
+  "title": "Man with a Movie Camera",
+  "family": "cinema",
+  "says": "A film that makes its own observation, editing and production available; source time and credits kept.",
+  "mechanism_on_song": "Backlight lamp bank revealed through the dead glass; archival camera superimposed over the window; edit strip of this film's own frames at the measured line onsets with source times.",
+  "measured_inputs": "cues line onsets 126-142.6 s; rms; plate(camera #2)",
+  "t": 142.6,
+  "strength": 2,
+  "why": "Exposes that the \"church window\" is a lit apparatus, which fits \"This is not a song\" (0.86 s). The camera plate shows an anonymous operator (archival, rights unchecked)."
+ },
+ {
+  "id": "IOW:S234",
+  "title": "Operative Ekphrasis",
+  "family": "creative",
+  "says": "Compare computational pathways by which a description produces an artifact; trace interpretation vs execution.",
+  "mechanism_on_song": "The lyric produces the moat twice: left = token \"moat\" maps to region id 19, exact flood; right = the archive's semantic search on the whole line returns plate #0 (a stack of bars), mapped into the same pieces.",
+  "measured_inputs": "lyric at t_def; glass region table; search(lyric) #0",
+  "t": 142.6,
+  "strength": 2,
+  "why": "Retrieval answered \"kingdom of God ... moat\" with a stack of gold bars, so the connectionist path says what the song says. Both paths actually run. But the moat ring is thin, so the bars are not legible at this scale."
+ }
+]

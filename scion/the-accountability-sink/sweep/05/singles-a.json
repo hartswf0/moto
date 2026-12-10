@@ -1,0 +1,167 @@
+[
+ {
+  "id": "OUL:la-machine-a-tuer-le-temps",
+  "title": "La Machine à tuer le temps",
+  "family": "Potential media",
+  "says": "Freeze one shot pool; only order/timing change, so identical raw images yield a different cause or motive.",
+  "mechanism_on_song": "Pool frozen = the film's 8 hands-only archive windows (hash shown). Two edits cut on the measured onsets 60.08/62.67/64.67 s; both END on the identical frame (hand on jacks at t_def). Row 1 network->wiring->hand reads as upkeep; row 2 accounting keys->clock dial->hand reads as a fix being put in. Pixels ungraded, uncropped.",
+  "measured_inputs": "cues line onsets; common.clip_motion (in-points = max motion); USABLE windows",
+  "t": 65.6,
+  "strength": 2,
+  "why": "The mechanism is real (same last frame, different meaning, nothing graded) and suits a film whose question is who acted. A still shows the edit only as two filmstrips; it needs playback to land."
+ },
+ {
+  "id": "IOW:S015",
+  "title": "Musicolour",
+  "family": "physical",
+  "says": "A sound-to-light instrument whose mapping habituates: repeated input stops lighting it, novelty does.",
+  "mechanism_on_song": "Six coloured light pools on the archival relay bank, one per mel band of the master. Each band habituates (leaky integral, tau 6 s); output = energy/habituation, capped 0.85. At t_def the voice bands, worn out by 25 s of questioning, have gone cold rims; only novel bands still light. Small lamps bottom-left = fixed mapping.",
+  "measured_inputs": "librosa mel (6 bands) of master over 0-65.6 s; habituation state; relay frame 0ad9d726",
+  "t": 65.6,
+  "strength": 3,
+  "why": "Habituation is the accountability sink in light: the machine literally stops responding to the repeated question. Measured, and it would look different under any other rule. The comparison lamps are tiny."
+ },
+ {
+  "id": "PAE:050",
+  "title": "Library of Congress — Historical Print Stage",
+  "family": "Archives & Provenance",
+  "says": "Animate public historical prints from their visible material, marking invented motion apart from sourced pixels, with item provenance.",
+  "mechanism_on_song": "The LoC engraving that exposed the Mechanical Turk (fig. 66, closed cabinet) is staged: its front door swings open by the measured fraction of the line \"Who is responsible...\" (0.22 at t_def). Behind it sits the hidden operator, collaged from fig. 71 of the same plate. Red = invented motion/collage; black = scan pixels in place; the plate is shown unanimated with item number and rights state.",
+  "measured_inputs": "LoC P&P 2024668075 scan; cue 64.67-68.92 s open fraction",
+  "t": 65.6,
+  "strength": 3,
+  "why": "Found the real 19th-c. print of the Turk's deception, so this is the BIBLE's Mechanical Turk reveal performed by the archive itself. The provenance panel takes ~25% of the frame, over the text limit."
+ },
+ {
+  "id": "IOW:S032",
+  "title": "AlayaRenderer",
+  "family": "engineering",
+  "says": "Recover candidate material/geometry buffers from video and reuse them to re-render; inferred maps never called measured truth.",
+  "mechanism_on_song": "The relay-bank archive frame is inverted into albedo (I / blurred illumination) and a shape-from-shading normal candidate, then relit by a new key light: azimuth = beat phase, elevation = rms. A corner wedge shows the inferred normal buffer, flagged as inferred; reconstruction error vs native is printed.",
+  "measured_inputs": "frame 0ad9d726 at t_def; beat_phase 0.x; rms",
+  "t": 65.6,
+  "strength": 2,
+  "why": "A real inverse-then-forward pass: the 1950s relays get relit by the song. Relighting archive is a strong film tool; the normals are crude (high-pass), so the relight reads partly as embossing."
+ },
+ {
+  "id": "IOW:S098",
+  "title": "Language-game inventory",
+  "family": "creative",
+  "says": "Each speech act (report, request, question...) is a distinct language game with its own operation; a report must not execute.",
+  "mechanism_on_song": "Every line since 40 s is classified by game (question / apology / demand / report). The archival accounting machine only plays one game: it books everything as a report. Its own paper tape types each line with an rms amount, and questions have their \"?\" replaced by \".\" (red). The question is entered in the ledger, not answered.",
+  "measured_inputs": "cues lines 40-65.6 s; rule classifier; rms per line; frame 4774c7f6",
+  "t": 65.6,
+  "strength": 2,
+  "why": "The category error (a question routed into the report game) is exactly the sink, and the tape is diegetic. The tape is still mostly text."
+ },
+ {
+  "id": "ALL:073",
+  "title": "A Walk Through H — Narrated Passage Between Maps",
+  "family": "Structural and found-footage cinema",
+  "says": "A narrated journey through maps of differing purpose and reliability; each transition has a stated relation, route constraints steer the camera.",
+  "mechanism_on_song": "Starting at Omaha on the archive network map, each lyric line moves the route east by its measured rms. Questions are unresolved links that cannot be travelled (red rings). At the last stall the camera irises through into the next map, the relay bank read as a map of jacks: the passage from geography to switching.",
+  "measured_inputs": "line rms; question classifier; map frame 302f6306; relay frame",
+  "t": 65.6,
+  "strength": 2,
+  "why": "The rule that questions stall the route is good (the passage never reaches anyone). The Omaha position is estimated by eye on an unlabelled 1950s map."
+ },
+ {
+  "id": "IOW:S100",
+  "title": "Information aesthetics / generative aesthetics",
+  "family": "creative",
+  "says": "Compute formal aesthetic measures and compare them with judgment; no proxy becomes truth; rejected outputs kept.",
+  "mechanism_on_song": "All 8 pool frames at t_def are scored by a Bense/Birkhoff measure M = redundancy/complexity (16-level entropy, gradient). The metric's winner fills the frame; the rejects stay on screen, dimmed by score. An amber frame marks the critic's pick (the frame with the most measured hand motion), and it disagrees.",
+  "measured_inputs": "grey frames at t_def; histogram entropy; gradient; clip_motion",
+  "t": 65.6,
+  "strength": 1,
+  "why": "The disagreement is real, but the image is a contact sheet. It suits this film only as a joke: the metric always prefers the frame with no person in it."
+ },
+ {
+  "id": "ALL:080",
+  "title": "Life in a Day — A Shared Date, Unequal Windows",
+  "family": "Observational and collective documentaries",
+  "says": "One bounded day seen through contributors self-chosen windows, showing who could record, who could not, and what the prompt failed to contain.",
+  "mechanism_on_song": "The shared prompt is \"where is responsibility?\" (42.92 s). Each of the 8 pool shots answers at a measured onset peak after it and records for its own window length. At t_def only contributors whose window still covers 65.6 s show footage; expired ones are black frames, and coverage bars show the spans. A ninth slot, the operator inside the machine, has no camera at all.",
+  "measured_inputs": "onset peaks 42.9-65.6 s; USABLE window lengths",
+  "t": 65.6,
+  "strength": 2,
+  "why": "The coverage gap is measured and points at the absent operator, so the shape of the hole says something. Slits are a sober image."
+ },
+ {
+  "id": "IOW:S063",
+  "title": "Reframing the House of Dust",
+  "family": "physical",
+  "says": "Re-instantiate a historical event score (Knowles' House of Dust) on a new site, documenting where the site forces new interpretation.",
+  "mechanism_on_song": "A House of Dust quatrain is drawn by measured values at t_def (material = rms, place = section, light = onset, inhabitants = beat index) and realised: the house is built of that material on the archive site that matches the place clause. Site constraint: the film admits hands only, so the inhabitants are the archive hands in its windows.",
+  "measured_inputs": "rms, onset, section, beat_index at t_def; site plate; hands clip b0d2b96c",
+  "t": 65.6,
+  "strength": 2,
+  "why": "The score works as a generator; the \"inhabited by\" clause bending to the hands-only rule is the instructive bit. Word lists are recalled, not copied (marked as uncertain)."
+ },
+ {
+  "id": "IOW:S027",
+  "title": "The Elastic Charles",
+  "family": "archive",
+  "says": "A documentary whose links (micons) are revisable contributions; deleted links stay auditable.",
+  "mechanism_on_song": "On the archival cord board, each question line authored a link from a jack (anchor) to another pool shot, shown as a moving-icon micon (3 superimposed successive frames). The 54.0 s link was deleted when the t_def question superseded it, and it stays as a dashed empty box. Cords become hyperlinks.",
+  "measured_inputs": "question line onsets; frames of target shots at t_def +0/0.25/0.5 s",
+  "t": 65.6,
+  "strength": 2,
+  "why": "The cord-board/hyperlink rhyme is strong, and the deleted link is the film's missing answer kept on record. Micons are tiny at 480 px."
+ },
+ {
+  "id": "PAE:025",
+  "title": "Rive — Interactive Puppet State Machines",
+  "family": "Studios & Software",
+  "says": "Animation as a responsive state machine: inputs, memory of world state, meaningful refusal.",
+  "mechanism_on_song": "The Turk cabinet as a paper rig driven by the lyric: trigger = question line, number = line rms, memory = question count. Q1 and Q2 OPEN the door. Q3 at 64.67 s exceeds patience, so the state is REFUSE: the door clamps at 35% open, shudders on the beat phase, and the operator's archival hands are glimpsed in the gap. Onion-skin ghosts = deterministic event trace.",
+  "measured_inputs": "cues; is_question; rms per line; beat_phase",
+  "t": 65.6,
+  "strength": 2,
+  "why": "Refusal is the film's answer, staged as a state. The paper rig is plain; it needs Rive-grade puppetry to sing."
+ },
+ {
+  "id": "IOW:S211",
+  "title": "Logic: The Theory of Inquiry",
+  "family": "creative",
+  "says": "Inquiry must transform an indeterminate situation by interventions; it closes only on evidence or declared inconclusiveness.",
+  "mechanism_on_song": "Each of the 3 questions is an intervention on the film's real homeostat sim. Test = did any uniselector change (situation changed) and did needles end inside bounds (absorbed)? Ripples mark each question at the needle where it hit. A gold sediment dot = the situation changed; a dashed red ring = still open. Needles show the sim state at t_def.",
+  "measured_inputs": "homeostat.simulate(\"auto\") x, v, pos; kicks; BOUND",
+  "t": 65.6,
+  "strength": 2,
+  "why": "Measured: the questions change the machine's wiring but the account stays the same (the sink). Reading this needs the caption; the troughs are a good physical image."
+ },
+ {
+  "id": "IOW:S214",
+  "title": "The Body Multiple",
+  "family": "creative",
+  "says": "Different practices enact different versions of one object; coordinate them rather than force a single canonical record.",
+  "mechanism_on_song": "The machine enacted by four practices in one frame: archive footage, acoustics (mel spectrogram of the last 9 s), simulation (needle traces) and the 19th-c. engraving. Regions are a Voronoi seeded at the four needle positions, so the sim decides how much frame each practice gets. Seams are stitched where both practices are active at t_def and torn where not.",
+  "measured_inputs": "needles x at t_def; mel spectrogram; rms; homeostat bound; LoC scan",
+  "t": 65.6,
+  "strength": 2,
+  "why": "No single ontology wins, and the territory moves with the needles. Visually busy; the stitched/torn seams are small."
+ },
+ {
+  "id": "OUL:99-ways-subjective",
+  "title": "99 Ways to Tell a Story · Subjective",
+  "family": "Potential media",
+  "says": "Same event sequence, restricted to one character's information: hands, gaze direction and offscreen speech carry it.",
+  "mechanism_on_song": "The reveal (cabinet door opens at 64.67 s) is shown from the hidden operator's eye pose inside. We see only the slit of light (width = measured opening fraction), what lies beyond it blurred, and his own archival hands at the keys lit by the slit. The question is offscreen speech, felt as slit light pulsing with rms.",
+  "measured_inputs": "cue 64.67-68.92 s opening fraction; rms; hands clip b0d2b96c",
+  "t": 65.6,
+  "strength": 3,
+  "why": "Inverts the BIBLE's Turk reveal: the accountable person is the one who cannot see who asks. Restricted information carries the film's point."
+ },
+ {
+  "id": "PAE:043",
+  "title": "Collage Graph Rewriting — Identity Change Swarm",
+  "family": "Algorithms & Techniques",
+  "says": "A typed graph grammar in which images become new actors/places via replace/enter rules, keeping one causal loop.",
+  "mechanism_on_song": "Rewrite chain from the lyric: machine -> (REPLACE on the \"round\" anchor, measured as the brightest blob in the relay frame) -> sink basin (archival WJR plate, drain registered on the anchor) -> (ENTER the drain-door) -> the maker: the operator's hands. Radii grow with the measured opening fraction of the t_def line.",
+  "measured_inputs": "relay frame blob anchor; sink plate #3; hands clip; cue opening fraction",
+  "t": 65.6,
+  "strength": 2,
+  "why": "\"He calls it a sink\" made literal and causal: the machine drains into a person. The archive registration is rough."
+ }
+]

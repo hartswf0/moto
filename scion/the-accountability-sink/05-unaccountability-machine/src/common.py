@@ -101,16 +101,17 @@ SHOT_META = {h["id"]: h for q in SHOTS for h in q["hits"]}
 # Hands-only, face-free usable windows (clip seconds) and crop boxes
 # (fractions of the 320x240 frame). Checked by eye on out/peek.jpg and
 # out/crops.jpg. Shots with readable faces (056939f6, 2b4d78be, 94b18a63,
-# e9c14b20) are never used. 9d994bbe has a face from 1.6 to 3.9 s: excluded.
+# e9c14b20) are never used. 9d994bbe has a face from 1.3 to 3.5 s and
+# 302f6306 cuts to men at desks from 14.3 s: both excluded (out/peek/full_*.png).
 USABLE = {
     "fb98eb71-ef18-5a08-be92-1458c20d46f2": dict(win=[(0.0, 14.5)], crop=(0, 0, 1, 1), what="hands lacing relay wiring"),
     "0ad9d726-c377-589e-b5ce-8262d75b2133": dict(win=[(0.0, 3.6)], crop=(0, 0, 1, 1), what="hand probing a relay bank"),
     "51f9f132-8978-570f-8d63-38b04dd63e49": dict(win=[(0.0, 5.8)], crop=(0, 0, 1, 1), what="hand at a lamp/jack panel"),
     "b0d2b96c-e38e-5b3a-8068-3e9764ffae65": dict(win=[(0.0, 5.5)], crop=(0, 0, 1, 1), what="hands at a switchboard keyset"),
-    "9d994bbe-990f-597b-b7d5-ae1586d1c348": dict(win=[(0.0, 1.5), (4.0, 6.7)], crop=(0, 0, 1, 1), what="clock-dial hand; hand on jacks"),
+    "9d994bbe-990f-597b-b7d5-ae1586d1c348": dict(win=[(0.0, 1.2), (3.6, 6.7)], crop=(0, 0, 1, 1), what="clock-dial hand; hand on jacks"),
     "4774c7f6-35e8-5071-8bb2-db151cc86de0": dict(win=[(0.0, 5.3)], crop=(0.25, 0, 1, 1), what="hands on an accounting machine keyboard"),
     "6b8a18e6-ce7c-5a9e-ab8c-f0a35fadd72c": dict(win=[(0.0, 3.3)], crop=(0, 0, 1, 1), what="arm reaching across a cord board"),
-    "302f6306-83b7-5821-b524-6de9d88c7430": dict(win=[(0.0, 25.5)], crop=(0, 0, 1, 1), what="network map of the USA (no people)"),
+    "302f6306-83b7-5821-b524-6de9d88c7430": dict(win=[(0.0, 14.2)], crop=(0, 0, 1, 1), what="network map of the USA (no people)"),
 }
 
 
@@ -154,7 +155,16 @@ def clip_at(shot_id, ct):
     return a[max(0, min(len(a) - 1, i))]
 
 
+_MOT = {}
+
+
 def clip_motion(shot_id):
+    if shot_id not in _MOT:
+        _MOT[shot_id] = _clip_motion(shot_id)
+    return _MOT[shot_id]
+
+
+def _clip_motion(shot_id):
     """Mean absolute frame difference per clip frame (grey levels 0..255), 4x downsampled."""
     a = clip_frames(shot_id)[:, ::4, ::4]
     d = np.abs(np.diff(a, axis=0)).mean(axis=(1, 2)) * 255

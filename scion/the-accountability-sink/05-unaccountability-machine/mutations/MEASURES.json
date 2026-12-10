@@ -1,0 +1,162 @@
+{
+ "conservation_max_abs": 1.9539925233402755e-14,
+ "steps": 95,
+ "drops": 88,
+ "sink_final": 11.26596778657893,
+ "dripped_total": 10.290127930641175,
+ "homeostat": {
+  "frac_frames_all_in_band": 0.6975524475524476,
+  "frac_unit_frames_in_band": 0.8843240093240093,
+  "frac_pinned": 0.007284382284382284,
+  "troughs_final": [
+   1.264,
+   0.609,
+   0.58,
+   0.571
+  ]
+ },
+ "control_no_steps_no_drain": {
+  "frac_frames_all_in_band": 0.3094405594405594,
+  "frac_unit_frames_in_band": 0.5630827505827506,
+  "frac_pinned": 0.24577505827505827,
+  "troughs_final": [
+   3.917,
+   3.891,
+   2.782,
+   3.701
+  ]
+ },
+ "question_recovery": [
+  {
+   "t": 42.94,
+   "line": "But we have to know: where is responsibility?",
+   "recovery_s": {
+    "homeostat": 8.792,
+    "control": 12.887
+   }
+  },
+  {
+   "t": 54.06,
+   "line": "Where does it go? Who is accountable for it?",
+   "recovery_s": {
+    "homeostat": 1.971,
+    "control": 1.767
+   }
+  },
+  {
+   "t": 64.7,
+   "line": "Who is responsible for the unaccountability machine? (machine... machine...)",
+   "recovery_s": {
+    "homeostat": null,
+    "control": null
+   }
+  }
+ ],
+ "strobe": {
+  "phase_ms": 30.833333333333336,
+  "cost_min": 0.9939011732223044,
+  "cost_max": 3.006098826777696,
+  "chatter_rms_true": 0.04365175763559136,
+  "chatter_exposure_to_exposure_rms_on_plate": 0.005025627774381362,
+  "chatter_offset_rms_on_plate_operator_phase": 0.03043020440282736,
+  "chatter_offset_rms_on_plate_worst_phase": 0.0537173274332985,
+  "hands_at_moments": [
+   {
+    "f": 372,
+    "t": 15.5,
+    "exposure_share": 0.9314349352775625,
+    "density_share": 0.093900824447814,
+    "hands_peak": 0.0632357133403895,
+    "hand_px_off_trace": 0,
+    "hand_gain_on_trace": 0.08072297000360093
+   },
+   {
+    "f": 1046,
+    "t": 43.583333333333336,
+    "exposure_share": 0.9215329275730819,
+    "density_share": 0.20721145718042872,
+    "hands_peak": 0.07133460998659182,
+    "hand_px_off_trace": 0,
+    "hand_gain_on_trace": 0.22389949336655743
+   },
+   {
+    "f": 1574,
+    "t": 65.58333333333333,
+    "exposure_share": 0.931849377437572,
+    "density_share": 0.17406224909968035,
+    "hands_peak": 0.06390858029903314,
+    "hand_px_off_trace": 0,
+    "hand_gain_on_trace": 0.19091875276523582
+   }
+  ]
+ },
+ "loom": {
+  "picks": 1575,
+  "red_block_picks": 59,
+  "steps_up_to": 59,
+  "picks_where_cloth_differs_from_card": 470
+ },
+ "genome": {
+  "I": {
+   "grid": "240x135 (4 px)",
+   "wave_c2": 0.22,
+   "damping": 0.006,
+   "steps_per_frame": 3,
+   "refraction_px_per_unit_depth": 7.0,
+   "drip_score": "tap every 2nd beat (0.035) + lyric drops",
+   "drain": "opens while a relay steps; q = 1.1 (L - 0.55) per s",
+   "band_B": 0.7
+  },
+  "II": {
+   "warps": 200,
+   "blocks": "4 x 50 hooks",
+   "rows_per_image": 140,
+   "weave": "damask: 5-end satin, warp-faced figure / weft-faced ground",
+   "max_float": 4,
+   "wiring": "cyclic shift 7*(pos - pos at tile start) mod 50 per block",
+   "dither": "4x4 Bayer",
+   "source": [
+    "fb98eb71",
+    "51f9f132"
+   ]
+  },
+  "III": {
+   "rate_hz": 12.0,
+   "plate_decay": 0.85,
+   "plate_sensitivity_rgb": [
+    0.02,
+    0.25,
+    1.0
+   ],
+   "safelight_rgb": [
+    0.95,
+    0.1,
+    0.02
+   ],
+   "chatter_hz": 12.0,
+   "viewer_blur_subsamples": 10,
+   "cut": "hands shot changes on each timed lyric onset"
+  },
+  "homeostat": {
+   "C": 2.0,
+   "K": 1.0,
+   "G": 1.6,
+   "A": 0.9,
+   "B": 0.7,
+   "DWELL": 0.35,
+   "STEP_S": 0.3,
+   "NPOS": 25,
+   "L0": 1.0,
+   "LMIN": 0.55,
+   "QDRAIN": 1.1,
+   "seed": 1948
+  }
+ },
+ "motion_test": {
+  "look": "I",
+  "t0": 56.958333333333336,
+  "dur": 12.0,
+  "sha": "03129465bb70c026"
+ },
+ "sheet_sha": "20680198040a0070"
+}

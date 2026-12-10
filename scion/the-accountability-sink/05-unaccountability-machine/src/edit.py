@@ -22,7 +22,7 @@ def ledger(hands_only=False):
     out = []; k = 0; mapin = 0.0
     for t0, txt, q in events():
         if q and not hands_only:
-            sid = MAP; cin = mapin; mapin += 6.0
+            sid = MAP; cin = mapin % 12.0; mapin += 4.0
             win = (cin, USABLE[MAP]["win"][0][1])
         else:
             sid = HANDS[k % len(HANDS)]; k += 1

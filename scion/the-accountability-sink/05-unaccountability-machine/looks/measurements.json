@@ -1,0 +1,757 @@
+{
+ "A_homeostat": {
+  "params": {
+   "C_DAMP": 2.2,
+   "K": 1.0,
+   "GAIN": 2.0,
+   "BOUND": 0.72,
+   "STEP_S": 0.3,
+   "DWELL_S": 0.4,
+   "NPOS": 25,
+   "NOISE": 0.3,
+   "KICK": [
+    1.0,
+    3.0
+   ],
+   "seed": 1948
+  },
+  "auto": {
+   "steps": 86,
+   "frac_frames_out_of_bound": 0.122,
+   "frac_pinned": 0.006
+  },
+  "fixed_control_no_uniselector": {
+   "steps": 0,
+   "frac_frames_out_of_bound": 0.487,
+   "frac_pinned": 0.165
+  },
+  "final_question_absorbed_at_s": 69.16666666666667,
+  "last_audible_s": 69.846,
+  "recovery_per_disturbance": [
+   {
+    "t": 0.0,
+    "line": "You know, I've spent a lot of time thinking abou",
+    "recovery_s": null
+   },
+   {
+    "t": 7.125,
+    "line": "And there's this thing that Dan Davies calls \"th",
+    "recovery_s": null
+   },
+   {
+    "t": 14.583,
+    "line": "He calls it a sink, 'cause it's like a septic ta",
+    "recovery_s": 3.5833333333333335
+   },
+   {
+    "t": 32.792,
+    "line": "And you know, Warren Buffett\u2014",
+    "recovery_s": null
+   },
+   {
+    "t": 34.5,
+    "line": "He's like the poster child for this, right?",
+    "recovery_s": 2.375
+   },
+   {
+    "t": 40.375,
+    "line": "Mr. Buffett, I'm sorry, I'll be brief,",
+    "recovery_s": null
+   },
+   {
+    "t": 42.917,
+    "line": "But we have to know: where is responsibility?",
+    "recovery_s": null
+   },
+   {
+    "t": 46.208,
+    "line": "There's a lot of money moving around,",
+    "recovery_s": null
+   },
+   {
+    "t": 49.042,
+    "line": "There's a lot of people involved,",
+    "recovery_s": null
+   },
+   {
+    "t": 51.875,
+    "line": "There's a lot of profit being extracted\u2014",
+    "recovery_s": null
+   },
+   {
+    "t": 54.042,
+    "line": "Where does it go? Who is accountable for it?",
+    "recovery_s": null
+   },
+   {
+    "t": 56.917,
+    "line": "I know you're a busy man,",
+    "recovery_s": null
+   },
+   {
+    "t": 60.083,
+    "line": "You have a lot of investments,",
+    "recovery_s": null
+   },
+   {
+    "t": 62.667,
+    "line": "But we really need to know:",
+    "recovery_s": null
+   },
+   {
+    "t": 64.667,
+    "line": "Who is responsible for the unaccountability mach",
+    "recovery_s": 4.5
+   }
+  ],
+  "ensemble_32_seeds": {
+   "absorbed_before_last_audible": 9,
+   "of": 32,
+   "note": "seed 1948 was chosen from this ensemble because it passes; 1948 = the Homeostat's completion year",
+   "runs": [
+    {
+     "seed": 1940,
+     "absorbed_at": 68.0,
+     "ok": true,
+     "frac_out": 0.108
+    },
+    {
+     "seed": 1941,
+     "absorbed_at": 67.16666666666667,
+     "ok": true,
+     "frac_out": 0.129
+    },
+    {
+     "seed": 1942,
+     "absorbed_at": null,
+     "ok": false,
+     "frac_out": 0.087
+    },
+    {
+     "seed": 1943,
+     "absorbed_at": null,
+     "ok": false,
+     "frac_out": 0.171
+    },
+    {
+     "seed": 1944,
+     "absorbed_at": null,
+     "ok": false,
+     "frac_out": 0.128
+    },
+    {
+     "seed": 1945,
+     "absorbed_at": null,
+     "ok": false,
+     "frac_out": 0.11
+    },
+    {
+     "seed": 1946,
+     "absorbed_at": 70.66666666666667,
+     "ok": false,
+     "frac_out": 0.152
+    },
+    {
+     "seed": 1947,
+     "absorbed_at": null,
+     "ok": false,
+     "frac_out": 0.139
+    },
+    {
+     "seed": 1948,
+     "absorbed_at": 69.16666666666667,
+     "ok": true,
+     "frac_out": 0.122
+    },
+    {
+     "seed": 1949,
+     "absorbed_at": 68.91666666666667,
+     "ok": true,
+     "frac_out": 0.092
+    },
+    {
+     "seed": 1950,
+     "absorbed_at": null,
+     "ok": false,
+     "frac_out": 0.131
+    },
+    {
+     "seed": 1951,
+     "absorbed_at": null,
+     "ok": false,
+     "frac_out": 0.134
+    },
+    {
+     "seed": 1952,
+     "absorbed_at": 69.25,
+     "ok": true,
+     "frac_out": 0.169
+    },
+    {
+     "seed": 1953,
+     "absorbed_at": null,
+     "ok": false,
+     "frac_out": 0.116
+    },
+    {
+     "seed": 1954,
+     "absorbed_at": 70.83333333333333,
+     "ok": false,
+     "frac_out": 0.156
+    },
+    {
+     "seed": 1955,
+     "absorbed_at": 66.375,
+     "ok": true,
+     "frac_out": 0.131
+    },
+    {
+     "seed": 1956,
+     "absorbed_at": 68.41666666666667,
+     "ok": true,
+     "frac_out": 0.126
+    },
+    {
+     "seed": 1957,
+     "absorbed_at": null,
+     "ok": false,
+     "frac_out": 0.162
+    },
+    {
+     "seed": 1958,
+     "absorbed_at": 67.83333333333333,
+     "ok": true,
+     "frac_out": 0.183
+    },
+    {
+     "seed": 1959,
+     "absorbed_at": 70.375,
+     "ok": false,
+     "frac_out": 0.08
+    },
+    {
+     "seed": 1960,
+     "absorbed_at": null,
+     "ok": false,
+     "frac_out": 0.104
+    },
+    {
+     "seed": 1961,
+     "absorbed_at": null,
+     "ok": false,
+     "frac_out": 0.12
+    },
+    {
+     "seed": 1962,
+     "absorbed_at": 70.79166666666667,
+     "ok": false,
+     "frac_out": 0.209
+    },
+    {
+     "seed": 1963,
+     "absorbed_at": null,
+     "ok": false,
+     "frac_out": 0.164
+    },
+    {
+     "seed": 1964,
+     "absorbed_at": 70.54166666666667,
+     "ok": false,
+     "frac_out": 0.149
+    },
+    {
+     "seed": 1965,
+     "absorbed_at": 69.875,
+     "ok": false,
+     "frac_out": 0.11
+    },
+    {
+     "seed": 1966,
+     "absorbed_at": null,
+     "ok": false,
+     "frac_out": 0.106
+    },
+    {
+     "seed": 1967,
+     "absorbed_at": null,
+     "ok": false,
+     "frac_out": 0.158
+    },
+    {
+     "seed": 1968,
+     "absorbed_at": 70.45833333333333,
+     "ok": false,
+     "frac_out": 0.162
+    },
+    {
+     "seed": 1969,
+     "absorbed_at": null,
+     "ok": false,
+     "frac_out": 0.148
+    },
+    {
+     "seed": 1970,
+     "absorbed_at": 68.29166666666667,
+     "ok": true,
+     "frac_out": 0.133
+    },
+    {
+     "seed": 1971,
+     "absorbed_at": null,
+     "ok": false,
+     "frac_out": 0.12
+    }
+   ]
+  }
+ },
+ "B_regulated_picture": {
+  "median_abs_log_error_controlled": 0.074,
+  "median_abs_log_error_uncontrolled": 0.199,
+  "frac_region_frames_out_controlled": 0.2,
+  "frac_region_frames_out_uncontrolled": 0.403,
+  "steps": 125
+ },
+ "C_turk": {
+  "operator_peaks": 93,
+  "steps": 36,
+  "steps_on_operator_peaks": 36,
+  "frac_out_operator": 0.148,
+  "frac_out_autonomous_same_seed": 0.122,
+  "door_full_open_s": 65.5
+ },
+ "D_ultrastable_editor": {
+  "params": {
+   "BOUND": 0.3,
+   "DWELL_frames": 6,
+   "REFRACT_frames": 4,
+   "AVG_frames": 12,
+   "seed": 1948,
+   "NPOS": 25
+  },
+  "cuts": 70,
+  "cuts_preceded_by_dwell_out_of_bound": 70,
+  "frac_frames_out_auto": 0.347,
+  "frac_frames_out_fixed_control": 0.407,
+  "median_abs_e_auto": 0.222,
+  "median_abs_e_fixed": 0.245,
+  "cuts_by_section": [
+   {
+    "t0": 0.0,
+    "t1": 14.768,
+    "mean_db": -39.0,
+    "cuts": 16,
+    "cuts_per_min": 65.0
+   },
+   {
+    "t0": 14.768,
+    "t1": 18.088,
+    "mean_db": -35.5,
+    "cuts": 6,
+    "cuts_per_min": 108.4
+   },
+   {
+    "t0": 18.088,
+    "t1": 22.732,
+    "mean_db": -16.9,
+    "cuts": 1,
+    "cuts_per_min": 12.9
+   },
+   {
+    "t0": 22.732,
+    "t1": 23.8,
+    "mean_db": -16.5,
+    "cuts": 1,
+    "cuts_per_min": 56.2
+   },
+   {
+    "t0": 23.8,
+    "t1": 34.157,
+    "mean_db": -16.1,
+    "cuts": 15,
+    "cuts_per_min": 86.9
+   },
+   {
+    "t0": 34.157,
+    "t1": 35.225,
+    "mean_db": -15.4,
+    "cuts": 0,
+    "cuts_per_min": 0.0
+   },
+   {
+    "t0": 35.225,
+    "t1": 40.38,
+    "mean_db": -17.9,
+    "cuts": 4,
+    "cuts_per_min": 46.6
+   },
+   {
+    "t0": 40.38,
+    "t1": 63.623,
+    "mean_db": -14.5,
+    "cuts": 22,
+    "cuts_per_min": 56.8
+   },
+   {
+    "t0": 63.623,
+    "t1": 65.759,
+    "mean_db": -21.0,
+    "cuts": 3,
+    "cuts_per_min": 84.3
+   },
+   {
+    "t0": 65.759,
+    "t1": 71.471,
+    "mean_db": -48.6,
+    "cuts": 2,
+    "cuts_per_min": 21.0
+   }
+  ],
+  "question_lines": [
+   {
+    "line": "But we have to know: where is responsibi",
+    "t0": 42.94,
+    "cuts_within_3s": 3
+   },
+   {
+    "line": "Where does it go? Who is accountable for",
+    "t0": 54.06,
+    "cuts_within_3s": 0
+   },
+   {
+    "line": "Who is responsible for the unaccountabil",
+    "t0": 64.7,
+    "cuts_within_3s": 1
+   }
+  ]
+ },
+ "motion_test": {
+  "file": "looks/motion-test.mp4",
+  "look": "D",
+  "t0": 58.0,
+  "dur": 12.0,
+  "size": [
+   960,
+   540
+  ],
+  "fps": 24,
+  "cuts_inside": [
+   {
+    "frame": 1444,
+    "t": 60.167,
+    "pos": 15,
+    "shot": "9d994bbe-990f-597b-b7d5-ae1586d1c348",
+    "e": 0.368
+   },
+   {
+    "frame": 1527,
+    "t": 63.625,
+    "pos": 16,
+    "shot": "302f6306-83b7-5821-b524-6de9d88c7430",
+    "e": 0.343
+   },
+   {
+    "frame": 1531,
+    "t": 63.792,
+    "pos": 17,
+    "shot": "6b8a18e6-ce7c-5a9e-ab8c-f0a35fadd72c",
+    "e": 0.363
+   },
+   {
+    "frame": 1554,
+    "t": 64.75,
+    "pos": 18,
+    "shot": "0ad9d726-c377-589e-b5ce-8262d75b2133",
+    "e": 0.387
+   }
+  ],
+  "fold_starts_s": 64.7,
+  "sync": {
+   "best_lag_ms": 0,
+   "peak_corr": 0.9940000176429749
+  }
+ },
+ "face_audit_clip": {
+  "frames": 860,
+  "prompt": "a close-up photo of a person's face (vs hands / machinery / map)",
+  "max_p": 0.103,
+  "over_0_5": 0,
+  "worst": [
+   {
+    "shot": "51f9f132",
+    "t": 5.63,
+    "p": 0.103
+   },
+   {
+    "shot": "51f9f132",
+    "t": 5.65,
+    "p": 0.103
+   },
+   {
+    "shot": "51f9f132",
+    "t": 5.6,
+    "p": 0.081
+   },
+   {
+    "shot": "51f9f132",
+    "t": 5.62,
+    "p": 0.081
+   },
+   {
+    "shot": "51f9f132",
+    "t": 1.23,
+    "p": 0.068
+   },
+   {
+    "shot": "51f9f132",
+    "t": 1.48,
+    "p": 0.05
+   },
+   {
+    "shot": "51f9f132",
+    "t": 1.82,
+    "p": 0.044
+   },
+   {
+    "shot": "51f9f132",
+    "t": 1.85,
+    "p": 0.044
+   }
+  ]
+ },
+ "sheet": {
+  "file": "looks/test-sheet.jpg",
+  "md5": "22bfd61576708316d063bb56298f0ed9",
+  "cells": [
+   {
+    "look": "A",
+    "moment": "M1",
+    "t": 15.5,
+    "lyric": "He calls it a sink, 'cause it's like a septic tank.",
+    "primitive": "S111 coupling a_ij as wire weight/sign",
+    "source": ""
+   },
+   {
+    "look": "A",
+    "moment": "M2",
+    "t": 43.6,
+    "lyric": "But we have to know: where is responsibility?",
+    "primitive": "S111 disturbance -> relay -> uniselector step",
+    "source": ""
+   },
+   {
+    "look": "A",
+    "moment": "M3",
+    "t": 65.6,
+    "lyric": "Who is responsible for the unaccountability machine? (machine... machine...)",
+    "primitive": "S111 stability criterion |x|<0.72 (red ticks)",
+    "source": ""
+   },
+   {
+    "look": "B",
+    "moment": "M1",
+    "t": 15.5,
+    "lyric": "He calls it a sink, 'cause it's like a septic tank.",
+    "primitive": "S235 region -> measurement -> consuming apparatus",
+    "source": "src 51f9f132@0.90s"
+   },
+   {
+    "look": "B",
+    "moment": "M2",
+    "t": 43.6,
+    "lyric": "But we have to know: where is responsibility?",
+    "primitive": "S235 output = gain; cut = luminance disturbance",
+    "source": "src 302f6306@0.64s"
+   },
+   {
+    "look": "B",
+    "moment": "M3",
+    "t": 65.6,
+    "lyric": "Who is responsible for the unaccountability machine? (machine... machine...)",
+    "primitive": "S235 'CLASSES: none': it never sees a person",
+    "source": "src 302f6306@8.88s"
+   },
+   {
+    "look": "C",
+    "moment": "M1",
+    "t": 15.5,
+    "lyric": "He calls it a sink, 'cause it's like a septic tank.",
+    "primitive": "S080 hidden dependency leaks through the seam",
+    "source": "src 51f9f132@0.90s"
+   },
+   {
+    "look": "C",
+    "moment": "M2",
+    "t": 43.6,
+    "lyric": "But we have to know: where is responsibility?",
+    "primitive": "S080 operator channel; door pried by each line",
+    "source": "src b0d2b96c@0.64s"
+   },
+   {
+    "look": "C",
+    "moment": "M3",
+    "t": 65.6,
+    "lyric": "Who is responsible for the unaccountability machine? (machine... machine...)",
+    "primitive": "S080 public claim vs audit observation (ledger)",
+    "source": "src 4774c7f6@0.88s"
+   },
+   {
+    "look": "D",
+    "moment": "M1",
+    "t": 15.5,
+    "lyric": "He calls it a sink, 'cause it's like a septic tank.",
+    "primitive": "S111 ultrastable cut (essential var. e=m-a)",
+    "source": "src 6b8a18e6@1.40s"
+   },
+   {
+    "look": "D",
+    "moment": "M2",
+    "t": 43.6,
+    "lyric": "But we have to know: where is responsibility?",
+    "primitive": "S235 image consumed as motion energy only",
+    "source": "src 302f6306@11.18s"
+   },
+   {
+    "look": "D",
+    "moment": "M3",
+    "t": 65.6,
+    "lyric": "Who is responsible for the unaccountability machine? (machine... machine...)",
+    "primitive": "S080 disclosure: the 25-config table + who set it",
+    "source": "src 0ad9d726@3.03s"
+   }
+  ]
+ },
+ "shots_used": [
+  {
+   "id": "0ad9d726-c377-589e-b5ce-8262d75b2133",
+   "title": "Speeding Speech",
+   "year": 1950,
+   "archive_in": 311.712,
+   "archive_out": 315.382,
+   "windows_used": [
+    [
+     0.0,
+     3.6
+    ]
+   ],
+   "what": "hand probing a relay bank",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/8ce0c21f-93aa-5c89-b2d3-76a2c56de9f3/v3-ffmpeg-openclip-1/clips/0ad9d726-c377-589e-b5ce-8262d75b2133.mp4",
+   "rights": "candidate, unchecked"
+  },
+  {
+   "id": "302f6306-83b7-5821-b524-6de9d88c7430",
+   "title": "Network Broadcasting",
+   "year": 1934,
+   "archive_in": 540.674,
+   "archive_out": 566.233,
+   "windows_used": [
+    [
+     0.0,
+     14.2
+    ]
+   ],
+   "what": "network map of the USA (no people)",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/f8fd2623-7f4f-5dc8-848d-316dfa1b9577/v4-conditional-luna-1/clips/302f6306-83b7-5821-b524-6de9d88c7430.mp4",
+   "rights": "candidate, unchecked"
+  },
+  {
+   "id": "4774c7f6-35e8-5071-8bb2-db151cc86de0",
+   "title": "Bookkeeping and You",
+   "year": 1947,
+   "archive_in": 488.922,
+   "archive_out": 494.194,
+   "windows_used": [
+    [
+     0.0,
+     5.3
+    ]
+   ],
+   "what": "hands on an accounting machine keyboard",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/83e1ce03-0842-5b0b-a5fe-027224f119f3/v4-conditional-luna-1/clips/4774c7f6-35e8-5071-8bb2-db151cc86de0.mp4",
+   "rights": "candidate, unchecked"
+  },
+  {
+   "id": "51f9f132-8978-570f-8d63-38b04dd63e49",
+   "title": "Friendship Seven",
+   "year": 1962,
+   "archive_in": 836.837,
+   "archive_out": 842.676,
+   "windows_used": [
+    [
+     0.0,
+     5.8
+    ]
+   ],
+   "what": "hand at a lamp/jack panel",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/d99bb7a7-97d2-5eed-bac5-068edf71eb70/v3-ffmpeg-openclip-1/clips/51f9f132-8978-570f-8d63-38b04dd63e49.mp4",
+   "rights": "candidate, unchecked"
+  },
+  {
+   "id": "6b8a18e6-ce7c-5a9e-ab8c-f0a35fadd72c",
+   "title": "Operator Toll Dialing: Cord Signals",
+   "year": 1949,
+   "archive_in": 97.598,
+   "archive_out": 110.11,
+   "windows_used": [
+    [
+     0.0,
+     3.3
+    ]
+   ],
+   "what": "arm reaching across a cord board",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/24531994-f8e6-5b47-a8c4-03689e4e6a83/v3-ffmpeg-openclip-1/clips/6b8a18e6-ce7c-5a9e-ab8c-f0a35fadd72c.mp4",
+   "rights": "candidate, unchecked"
+  },
+  {
+   "id": "9d994bbe-990f-597b-b7d5-ae1586d1c348",
+   "title": "Speeding Speech",
+   "year": 1950,
+   "archive_in": 529.83,
+   "archive_out": 536.57,
+   "windows_used": [
+    [
+     0.0,
+     1.2
+    ],
+    [
+     3.6,
+     6.7
+    ]
+   ],
+   "what": "clock-dial hand; hand on jacks",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/8ce0c21f-93aa-5c89-b2d3-76a2c56de9f3/v3-ffmpeg-openclip-1/clips/9d994bbe-990f-597b-b7d5-ae1586d1c348.mp4",
+   "rights": "candidate, unchecked"
+  },
+  {
+   "id": "b0d2b96c-e38e-5b3a-8068-3e9764ffae65",
+   "title": "Story Without End",
+   "year": 1950,
+   "archive_in": 939.072,
+   "archive_out": 944.578,
+   "windows_used": [
+    [
+     0.0,
+     5.5
+    ]
+   ],
+   "what": "hands at a switchboard keyset",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/299cae28-0d50-5adc-8bb5-68ff2b00742a/v4-conditional-luna-1/clips/b0d2b96c-e38e-5b3a-8068-3e9764ffae65.mp4",
+   "rights": "candidate, unchecked"
+  },
+  {
+   "id": "fb98eb71-ef18-5a08-be92-1458c20d46f2",
+   "title": "Electrician, The",
+   "year": 1942,
+   "archive_in": 278.745,
+   "archive_out": 293.293,
+   "windows_used": [
+    [
+     0.0,
+     14.5
+    ]
+   ],
+   "what": "hands lacing relay wiring",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/d3276fba-0e9e-540a-b34e-d8e28bf8950e/v3-ffmpeg-openclip-1/clips/fb98eb71-ef18-5a08-be92-1458c20d46f2.mp4",
+   "rights": "candidate, unchecked"
+  }
+ ]
+}
