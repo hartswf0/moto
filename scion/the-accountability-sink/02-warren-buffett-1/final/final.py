@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine import *                                   # noqa: F401,F403
 import engine as E                                     # noqa: E402
 
-VERSION = "v2"
+VERSION = "v3-repair"
 
 # =====================================================================================
 # spec helpers
@@ -61,8 +61,11 @@ SCENES = [
                        A("b3794af0", 6.0, "circle", "red", slide="u"),
                        A("933fd809", 9.0, "wide", "red", slide="l"),
                        K("camel_sil")]),
-    (S(31.05), S(33.03), [X("title", lines=["EVERYBODY", "RELAX."], obj=None, bg="red")]),
-    (S(33.03), S(34.98), [X("title", lines=["THIS A CAMEL."], obj="camel", bg="red")]),
+    # repair: the title sequence is four hard cuts now (type jumps scale and ground on the measured onsets)
+    (S(31.05), S(33.03), [X("title", lines=["EVERYBODY"], obj=None, bg="red", size=170),
+                          X("title", lines=["RELAX."], obj=None, bg="ox", size=260)]),
+    (S(33.03), S(34.98), [X("title", lines=["THIS A CAMEL."], obj="camel", bg="red"),
+                          X("title", lines=["THIS A CAMEL."], obj="camel_big", bg="cream")]),
     (S(34.98), S(43.12), [K("camel_parade", src="rex_arch", load=1),
                           A("camelsil", 21.0, "full", zoom=1.18, ay=0.0, push=0.06),
                           A("camelsil", 14.5, "rect", "cream", zoom=1.6, ay=0.25, slide="l"),
@@ -73,36 +76,44 @@ SCENES = [
                           K("frog", view="close", bg="cream"),
                           K("lid", bg="ox")]),
     # ---------------- ACT III  WE RAN THE NUMBERS (48.1 - 87.0): the office archive; the Oracle revealed ------
-    (S(48.09), S(55.36), [A("8287cff3", 0.0, "wide", "ink", duo="ink", slide="r"),
+    (S(48.09), S(52.02), [A("8287cff3", 0.0, "wide", "ink", duo="ink", slide="r"),
                           A("f2894ed0", 1.0, "rect", "red", slide="l"),
                           A("221ee09a", 0.5, "full"),
-                          A("9af58e95", 3.0, "full", push=0.12),
-                          A("e3d16032", 2.0, "circle", "red", slide="u"),
-                          A("c8e6dab7", 4.0, "rect", "ox", slide="r"),
-                          A("4ac66a9f", 0.5, "tall", "red", slide="d")]),
-    (S(55.36), S(62.08), [K("needle_camel", eye=0.05),
-                          A("camelsil", 25.5, "circle", "ox", zoom=1.7, ay=0.1, slide="u"),
-                          A("c8187763", 0.0, "full", push=0.18, ay=0.2),
-                          A("86990282", 0.5, "arch", "ox", slide="u")]),
-    (S(62.08), S(69.24), [K("oracle", expr="smile", view="bust", bg="cream"),
-                          K("oracle", expr="watch", view="low", lens=None, slip=True),
+                          A("9af58e95", 3.0, "full", push=0.12)]),
+    # repair: the 52-62 s lull is now an accelerating onset-cut run of counting rooms, boards, pours and vaults
+    (S(52.02), S(56.0), [A("054c001e", 1.0, "full", push=0.16),
+                         A("165014b7", 0.5, "full", push=0.12),
+                         A("88b6baf2", 2.0, "full", push=0.2),
+                         A("a27c3714", 0.3, "rect", "red", slide="r")]),
+    (S(56.0), S(59.5), [A("3b9d2889", 2.0, "full", push=0.18),
+                        A("a725e070", 3.0, "full", push=0.22),
+                        A("c33d39ad", 0.5, "full", push=0.15),
+                        A("1dccd3c3", 1.0, "full", push=0.2),
+                        A("97cda27d", 2.0, "full", push=0.18)]),
+    (S(59.5), S(62.08), [A("47af3fa7", 0.5, "full", push=0.25, duo="ink"),
+                         A("64da8189", 1.5, "full", push=0.22),
+                         A("4c951b23", 2.0, "full", push=0.3)]),
+    # repair: the reveal is sinister from frame one (below, 3/4, brow up, underlit, gold lenses); the kind mask
+    # flickers in for 6 frames only, then the ticker-lens slip comes at once
+    (S(62.08), S(69.24), [K("oracle", expr="gold", view="low", bg="under", flicker=True, yaw=0.42, low=1.0),
+                          K("oracle", expr="oracle", view="lenses", bg="under"),
                           A("18d9bf16", 1.0, "full", push=0.1),
-                          K("oracle", expr="oracle", view="lenses"),
+                          K("oracle", expr="sly", view="low", bg="under"),
                           A("f6433334", 0.5, "rect", "red", slide="r"),
                           A("b5bb1c4f", 1.5, "circle", "ox", slide="l")]),
     (S(69.24), S(87.02), [A("db558592", 10.0, "full"),
                           A("b7c2d9ea", 0.5, "full", push=0.12, duo="ink"),
-                          A("c7589243", 0.3, "full"),
-                          A("ac2008e0", 2.0, "circle", "ox", slide="d"),
+                          A("c7589243", 0.0, "full"),
+                          A("7a6ff37f", 0.5, "full", push=0.2),
                           A("91eea98b", 0.5, "full", duo="ink"),
                           K("frog", view="wide", bg="red"),
-                          A("43c87583", 1.0, "full"),
+                          A("e8288b13", 3.0, "full", push=0.14),
                           A("f221f77a", 1.5, "rect", "red", duo="force", slide="r"),
                           A("c20c3729", 0.5, "full"),
-                          A("ed6c2a94", 0.5, "full"),
+                          A("623e9711", 0.5, "full", push=0.2),
                           K("palm", n=9, close_at=0.8),
                           A("221ee09a", 3.0, "rect", "red", slide="l"),
-                          A("d480d9ba", 1.0, "full")]),
+                          A("50c3bced", 2.0, "full", push=0.15)]),
     # ---------------- ACT IV  THE RULER (87.0 - 127.8): mansions vs blue-collars; the shadow; the burner ------
     (S(87.02), S(89.29), [X("title", lines=["EVERYBODY RELAX.", "THIS A RULER."], obj="ruler", bg="ox")]),
     (S(89.29), S(91.24), [X("title", lines=["THIS A RULER."], obj="ruler2", bg="red")]),
@@ -113,33 +124,38 @@ SCENES = [
                            A("d2ed8576", 1.0, "circle", "cream", duo="ink", slide="u"),
                            K("oracle_back", src="d2ed8576", ct=3.0),
                            A("7c8cecb3", 1.0, "rect", "red", slide="l")]),
-    (S(101.42), S(111.24), [K("bag"),
+    (S(101.42), S(111.24), [K("bag", worse=True),
                             A("96beebf8", 1.5, "full", push=0.12),
                             A("b58f0372", 0.5, "full"),
                             K("shadow", g0=0.0, g1=0.5),
                             A("97e9dfbc", 2.0, "full"),
                             K("shadow", g0=0.5, g1=1.0)]),
-    (S(111.24), S(117.14), [A("7a4f7c1d", 8.0, "full", duo="ink"),
-                            A("325aa49a", 1.0, "wide", "red", duo="teal", slide="l"),
-                            A("1e13e74d", 1.0, "full", duo="force"),
-                            A("99084d6e", 2.0, "wide", "ink", slide="r")]),
+    # repair: the money shots run full-bleed with a push, cut against the bank-run crowd and the clerks' pool
+    (S(111.24), S(117.14), [A("7a4f7c1d", 8.0, "full", push=0.2),
+                            A("d7f40e3b", 0.3, "full", duo="force", push=0.1),
+                            A("325aa49a", 1.0, "full", push=0.24),
+                            A("bbccfe44", 5.0, "full", push=0.1),
+                            A("1e13e74d", 1.0, "full", push=0.22),
+                            A("99084d6e", 2.0, "full", push=0.24)]),
     (S(117.14), S(121.6), [K("burner", view="close", n0=0, n1=1),
                            K("frog", view="close", bg="ox"),
                            K("burner", view="close", n0=1, n1=2),
                            K("frog", view="wide", bg="ox"),
-                           K("oracle", expr="gold", view="low")]),
+                           K("oracle", expr="gold", view="low", bg="under")]),
     (S(121.6), S(127.76), [K("sink"),
                            A("f79b2427", 0.5, "full", push=0.2),
                            A("1f05d828", 1.0, "rect", "cream", slide="u"),
                            A("7346d01a", 0.5, "full"),
-                           A("rex_crowd", 0.0, "full", retell=True)]),
+                           A("c3be0375", 0.3, "full", push=0.16)]),
     # ---------------- ACT V  CAPITAL / THE WIDOW / SOW (127.8 - 158.0) ---------------------------------------
-    (S(127.76), S(131.58), [A("rex_palm", 0.0, "full", retell=True),
-                            A("rex_cart", 0.0, "circle", "red", slide="l"),
-                            A("rex_red", 0.3, "full", retell=True)]),
-    (S(131.58), S(134.0), [X("title", lines=["RELAX.", "THIS CAPITAL."], obj="capital", bg="ox")]),
+    # repair: no rewind of the opener; the parade has become the crowd outside the exchange and the bank
+    (S(127.76), S(131.58), [A("d7f5da90", 0.2, "full", push=0.16),
+                            A("4e8420ad", 0.3, "circle", "red", slide="l"),
+                            A("9259a269", 0.5, "full", push=0.18)]),
+    (S(131.58), S(134.0), [X("title", lines=["RELAX."], obj=None, bg="ox", size=260),
+                           X("title", lines=["THIS CAPITAL."], obj="capital", bg="red")]),
     (S(134.0), S(136.84), [A("8654fdf2", 0.5, "full", push=0.1),
-                           A("2afc78a1", 8.0, "full")]),
+                           A("32d6cbbc", 3.0, "full", push=0.16)]),
     (S(136.84), S(140.6), [K("widow", mode="offer"),
                            K("widow", mode="drop")]),
     (S(140.6), S(144.88), [K("palm", n=12, close_at=0.6),
@@ -152,37 +168,40 @@ SCENES = [
                             A("b63bf343", 1.0, "full"),
                             K("frog", view="wide", bg="red"),
                             A("221ee09a", 4.5, "full"),
-                            K("oracle", expr="lean", view="low", lens="gold"),
-                            A("db558592", 18.0, "full")]),
+                            K("oracle", expr="lean", view="low", lens="gold", bg="under"),
+                            A("988e2d32", 1.0, "full", push=0.2)]),
     # ---------------- ACT VI  THE ANNUAL MEETING (158.0 - 193.0): loudest; the tithe camel; brands parade -----
     (S(157.97), S(168.04), [A("c8187763", 4.0, "full", push=0.16),
                             A("72581186", 6.0, "circle", "red", slide="u"),
                             A("47caf0ed", 3.0, "full"),
-                            A("rex_arch", 0.2, "full", retell=True),
-                            A("c7589243", 1.0, "tall", "ox", slide="d"),
-                            A("e9b6df36", 6.0, "full"),
-                            A("8ffeee5d", 8.0, "rect", "ink", slide="l"),
-                            A("bbccfe44", 6.0, "full"),
-                            A("rex_cart", 0.0, "full", retell=True)]),
+                            A("8fa2b113", 1.0, "full", push=0.16),
+                            A("c7589243", 0.0, "tall", "ox", slide="d"),
+                            A("e9b6df36", 6.0, "full", push=0.22),
+                            A("925ae363", 1.0, "rect", "ink", slide="l"),
+                            A("e0e5ab5a", 2.0, "full", push=0.12),
+                            A("33e35faa", 1.0, "full", push=0.18)]),
     (S(168.04), S(172.44), [A("86990282", 2.5, "full", push=0.16, ay=0.3),
-                            A("d0efafc1", 2.0, "circle", "ox", slide="r"),
+                            A("d0efafc1", 2.0, "full", push=0.24),
                             A("eaf16419", 2.0, "rect", "red", slide="r"),
                             A("dc821998", 4.0, "full")]),
+    # repair: the brand parade is broken by full-bleed factory/brand inserts so no composition holds
     (S(172.44), S(178.9), [X("brands", bgsrc="rex_flower", i0=0),
+                           A("683d17db", 2.0, "full", push=0.2),
                            X("brands", bgsrc="rex_teal", i0=4),
-                           X("brands", bgsrc="rex_crowd", i0=8),
-                           X("brands", bgsrc="rex_palm", i0=11)]),
+                           A("30f21f82", 0.5, "full", push=0.18),
+                           X("brands", bgsrc="rex_palm", i0=8),
+                           A("10c52146", 2.0, "full", push=0.2)]),
     (S(178.9), S(183.61), [K("needle_camel", eye=0.05, big=True),
                            A("408b1444", 1.0, "full", push=0.1),
                            K("chair", bg="glow")]),
     (S(183.61), S(193.0), [A("coffee", 0.0, "full", gain=1.45),
-                           K("oracle", expr="flare", view="bust"),
+                           K("oracle", expr="flare", view="low", bg="under", yaw=0.4, roll=0.08, brow_up=30),
                            A("6f4290de", 0.5, "circle", "red", slide="l"),
                            A("27650769", 1.0, "full"),
                            A("coffee", 9.0, "full", gain=1.45),
-                           A("db558592", 14.0, "wide", "ox", duo="ink", slide="r"),
+                           A("fae13ae5", 1.0, "full", push=0.2),
                            K("palm", n=14, close_at=0.45),
-                           A("rex_teal", 0.0, "full")]),
+                           A("98fd564a", 2.0, "full", push=0.16)]),
     # ---------------- ACT VII  THE INEVITABLE ENDING (193.0 - 214.738) ---------------------------------------
     (S(193.0), S(204.78), [X("camelfill", ct=20.6, fill=0),
                            K("frog", view="close", bg="ox"),
@@ -196,11 +215,18 @@ SCENES = [
     (S(204.78), S(209.21), [K("desk", pose="coke", bg="ember"),
                             K("chair", bg="cream"),
                             A("b4153531", 2.0, "full", push=0.1)]),
-    (S(209.21), T_END, [X("needle", z=0), X("needle", z=1), X("needle", z=2)]),
+    # repair: the needle ending -- a steel needle seen from below, the parade camel's head and forelegs through a
+    # bevelled eye that stretches on the onsets; cut every 0.85-1.1 s; hard cut on the last sample
+    (S(209.21), T_END, [X("needle2", cam="wide"),
+                        K("oracle", expr="gold", view="lenses", bg="under"),
+                        X("needle2", cam="head"),
+                        X("point"),
+                        X("needle2", cam="eye"),
+                        X("needle2", cam="wide2")]),
 ]
 
 # fixed internal cuts where a scene must cut on a specific measured onset
-PIN = {(S(209.21), T_END): [211.255, 212.973]}
+PIN = {(S(209.21), T_END): [210.303, 211.255, 212.126, 212.973, 213.844]}
 
 
 def cut_scene(a, b, n):
@@ -305,12 +331,27 @@ def flare_at(t, ts):
     return max(0.0, 1 - d / 0.28) if t - d >= ts - 1e-6 else 0.0
 
 
+UNDER = ("#f06a2c", "#070102")   # hard underlight: a single warm source below the frame, black above
+
+
 def cs_oracle(sp, t, k):
     ts, te = sp["ts"], sp["te"]; u = (t - ts) / (te - ts)
-    bg = ground("cream") if sp.get("bg") == "cream" else glow("#b8202a", "#1c0306", cy=0.75, r=0.9)
+    if sp.get("flicker"):   # the kind mask flickers in for 6 frames on the first strong onset, then is gone
+        on = [o for o, s_ in onsets_in(ts + 0.35, te - 0.2) if s_ >= 0.3]
+        if on and 0 <= t - on[0] < 6 / FPS:
+            cv = cast_canvas(ground("cream"))
+            C.render(cv, C.oracle(t, "smile"), "cutout", C.fit(C.ORACLE_BOX, W, H, 0.02), t=t)
+            return cast_out(cv)
+    bgk = sp.get("bg")
+    if bgk == "cream":
+        bg = ground("cream")
+    elif bgk == "under":
+        bg = glow(UNDER[0], UNDER[1], cx=0.5, cy=1.08, r=0.95)
+    else:
+        bg = glow("#b8202a", "#1c0306", cy=0.75, r=0.9)
     cv = cast_canvas(bg)
     expr = sp.get("expr", "watch")
-    over = {}
+    over = {kk: sp[kk] for kk in ("yaw", "low", "roll", "brow_up", "menace") if kk in sp}
     if sp.get("lens") is not None: over["lens"] = sp["lens"]
     if expr not in ("smile",):
         fl = flare_at(t, ts)
@@ -321,10 +362,30 @@ def cs_oracle(sp, t, k):
     parts = C.oracle(t, expr, **over)
     views = {"bust": C.fit(C.ORACLE_BOX, W, H, 0.02), "low": C.fit((200, 250, 800, 1150), W, H, 0.0),
              "lenses": C.fit((230, 250, 770, 560), W, H, 0.0)}
+    views["low"] = C.fit((170, 120, 830, 1000), W, H, 0.0, anchor=(0.5, 0.56)) if bgk == "under" else views["low"]
     v0 = views[sp.get("view", "bust")]
     v = (v0[0] * (1 + 0.08 * u), v0[1] - v0[0] * 0.08 * u * 500, v0[2] - v0[0] * 0.08 * u * 420)
     C.render(cv, parts, "cutout", v, t=t)
-    return cast_out(cv)
+    out = cast_out(cv)
+    if bgk == "under":
+        out = menace(out, roll=sp.get("droll", 5.5 if sp.get("view") == "low" else 2.5), key=0.2 if sp.get("view") == "low" else 0.08)
+    return out
+
+
+def menace(img, roll=5.0, key=0.2):
+    """camera below him: keystone (the crown recedes, the chest looms), a dutch tilt, and a hard underlight
+    (black above, a hot single source below)."""
+    src = np.float32([[0, 0], [W, 0], [W, H], [0, H]])
+    d = key * W
+    dst = np.float32([[d, -0.04 * H], [W - d, -0.04 * H], [W + 0.06 * W, H], [-0.06 * W, H]])
+    M = cv2.getPerspectiveTransform(src, dst)
+    R = np.vstack([cv2.getRotationMatrix2D((W / 2, H / 2), roll, 1.12), [0, 0, 1]])
+    out = cv2.warpPerspective(img, (R @ M).astype(np.float32), (W, H), borderMode=cv2.BORDER_CONSTANT,
+                              borderValue=(10, 2, 3))
+    g = np.clip((yy - H * 0.05) / (H * 0.95), 0, 1)[..., None]
+    light = 0.32 + 0.95 * g ** 1.4
+    warm = np.array([1.0, 0.86, 0.72], np.float32)[None, None, :] * g + (1 - g)
+    return out * light * warm
 
 
 def cs_oracle_back(sp, t, k):
@@ -372,9 +433,15 @@ def cs_traces(sp, t, k):
 
 def cs_bag(sp, t, k):
     u = (t - sp["ts"]) / (sp["te"] - sp["ts"])
-    cv = cast_canvas(ground("red"))
-    parts = C.stack(C.burger_bag(500, 520, 420, 520, crumple=0.2 + 0.2 * u), C.cherry_can(780, 640, 0.9, rot=-0.1, t=t))
-    v0 = C.fit((150, 200, 900, 860), W, H, 0.04)
+    worse = sp.get("worse", False)
+    cv = cast_canvas(glow(UNDER[0], UNDER[1], cy=1.05, r=0.9) if worse else ground("red"))
+    if worse:   # the recurrence is worse: the bag crushed flat, the empties piling up around it
+        parts = C.stack(C.burger_bag(500, 540, 420, 520, crumple=0.65 + 0.3 * u),
+                        C.cherry_can(760, 650, 0.9, rot=-0.1, t=t, name="c1"), C.cherry_can(300, 690, 0.8, rot=1.45, t=t, name="c2"),
+                        C.cherry_can(860, 700, 0.75, rot=1.3, t=t, name="c3"), C.cherry_can(180, 640, 0.7, rot=0.3, t=t, name="c4"))
+    else:
+        parts = C.stack(C.burger_bag(500, 520, 420, 520, crumple=0.2 + 0.2 * u), C.cherry_can(780, 640, 0.9, rot=-0.1, t=t))
+    v0 = C.fit((80 if worse else 150, 200, 980 if worse else 900, 860), W, H, 0.04)
     C.render(cv, parts, "cutout", (v0[0] * (1 + 0.12 * u), v0[1] - 60 * u, v0[2] - 40 * u), t=t)
     return cast_out(cv)
 
@@ -472,8 +539,33 @@ def cs_widow(sp, t, k):
     else:
         parts = C.widows_coins(t, offer=1.0, drop=min(1, u * 1.15))
     v0 = C.fit(C.COINS_BOX, W, H, 0.03)
-    C.render(cv, parts, "cutout", (v0[0] * (1 + 0.06 * u), v0[1] - 30 * u, v0[2] - 20 * u), t=t)
-    return cast_out(cv)
+    # a slow push-in toward the two coins across both shots (the proof scene keeps its stillness)
+    g = 0.5 * u + (0.5 if sp["mode"] == "drop" else 0.0)
+    z = 1 + 0.22 * g
+    fx, fy = 380.0, 800.0                       # the coins, in cast units
+    sx = v0[0] * z
+    v = (sx, v0[1] + (v0[0] - sx) * fx + 40 * g, v0[2] + (v0[0] - sx) * fy + 60 * g)
+    C.render(cv, parts, "cutout", v, t=t)
+    out = cast_out(cv)
+    gl = flare_at(t, ts)
+    if gl > 0:                                  # coin glint: a four-point star flashes off each coin face
+        for p in parts:
+            if p.name.endswith("_face") and p.name.startswith("coin") and isinstance(p.geom, np.ndarray):
+                c = p.geom.mean(0); X0, Y0 = c[0] * v[0] + v[1] - 10, c[1] * v[0] + v[2] - 12
+                star(out, X0, Y0, 70 * gl, gl)
+    return out
+
+
+def star(img, x, y, r, a):
+    """a four-point glint: two thin cream spikes and a soft core."""
+    if r < 2: return
+    m = np.zeros((H, W), np.float32)
+    x, y = int(x), int(y)
+    for (dx, dy) in ((1, 0), (0, 1)):
+        cv2.line(m, (int(x - dx * r), int(y - dy * r)), (int(x + dx * r), int(y + dy * r)), 1.0, 3, cv2.LINE_AA)
+    cv2.circle(m, (x, y), max(2, int(r * 0.12)), 1.0, -1, cv2.LINE_AA)
+    m = cv2.GaussianBlur(m, (0, 0), 1.6) * 1.6 + cv2.GaussianBlur(m, (0, 0), 7) * 0.8
+    img[:] = img + (np.array([255, 246, 220], np.float32) - img) * np.clip(m * a, 0, 1)[..., None]
 
 
 def cs_chair(sp, t, k):
@@ -560,11 +652,15 @@ def r_title(sp, t, k):
     obj = sp.get("obj")
     lines = sp["lines"]
     ys = [H * 0.3, H * 0.52] if len(lines) == 2 else [H * 0.3]
-    if obj is None: ys = [H * 0.36, H * 0.6]
+    if obj is None: ys = [H * 0.36, H * 0.6] if len(lines) == 2 else [H * 0.5]
     # objects behind/below the type
     if obj == "camel":
         cv = cast_canvas(base)
         C.render(cv, C.camel(t, walk=True, speed=1.6, load=0), "cutout", camel_view(0.12 + 0.55 * u, 0.62, 0.74), t=t)
+        base = cast_out(cv)
+    elif obj == "camel_big":   # jump-cut closer: the camel fills the frame under the type
+        cv = cast_canvas(base)
+        C.render(cv, C.camel(t, walk=True, speed=1.6, load=0), "cutout", camel_view(0.42 + 0.22 * u, 1.25, 0.86), t=t)
         base = cast_out(cv)
     elif obj == "ruler":
         x = -400 + (W / 2 + 400) * min(1, d / 0.16)
@@ -606,7 +702,7 @@ def r_title(sp, t, k):
         t0 = 0.0 if li == 0 else min(0.55, (te - ts) * 0.35)
         if d < t0: continue
         q = min(1.0, (d - t0) / 0.25)
-        size = 128 if len(txt) <= 14 else 104
+        size = sp.get("size") or (128 if len(txt) <= 14 else 104)
         col = CREAM if sp["bg"] in ("red", "ox", "ink") else INK
         if li == len(lines) - 1 and len(lines) > 1: col = MUST if sp["bg"] == "ox" else INK
         put_type(base, txt, size, W / 2, y, col, seed=li + len(txt), appear=q)
@@ -671,8 +767,13 @@ def camel_mask():
 FILLS = ["rex_arch", "rex_cart", "rex_crowd", "rex_palm", "rex_red", "rex_flower", "rex_teal"]
 
 
-def parade_fill(t, k, i, w=W, h=H):
-    img, mono = frame(FILLS[i % len(FILLS)], t * 0.9)
+# repair: inside the Act VII camels the parade alternates with the money it paid in (each recurrence is worse)
+CAMEL_FILLS = ["rex_flower", "623e9711", "rex_cart", "6f4290de", "rex_palm", "c20c3729", "rex_arch", "47af3fa7"]
+
+
+def parade_fill(t, k, i, w=W, h=H, pool=None):
+    pool = pool or FILLS
+    img, mono = frame(pool[i % len(pool)], t * 0.9)
     f = grade(cover(img, w, h, 0.5, 0.1, seed=k + 7), mono, sat=1.6)
     return f
 
@@ -691,7 +792,7 @@ def r_camelfill(sp, t, k, caravan=False):
     sky = grade(base, False, sat=1.4) * np.array([1.05, 0.95, 0.9], np.float32)
     L = base.astype(np.float32).mean(2)
     body = cv2.GaussianBlur((L < 70).astype(np.float32), (0, 0), 1.2)[..., None]
-    return sky * (1 - body) + parade_fill(t, k, sp["fill"] + nret) * body
+    return sky * (1 - body) + parade_fill(t, k, sp["fill"] + nret, pool=CAMEL_FILLS) * body
 
 
 NEEDLE_ON = [209.212, 209.676, 211.255, 212.126, 212.973]
@@ -747,6 +848,152 @@ def r_needle(sp, t, k):
     return cv2.warpAffine(out, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
 
+# ------------------------------------------------------------------ repair: the needle ending
+# Steel needle seen from below, towering; the parade camel (cast.py camel, its body filled with the parade and the
+# money) has its head and forelegs through the bevelled eye; the eye stretches on the measured onsets.
+N_ON = [209.212, 209.676, 210.303, 211.255, 212.126, 212.973, 213.589, 214.1]
+STEEL_D, STEEL_L, EMBER = np.array([34, 38, 48], np.float32), np.array([236, 238, 244], np.float32), np.array([255, 150, 84], np.float32)
+THREAD = np.array([200, 26, 40], np.float32)
+
+
+def needle_level(t):
+    st = sum(1 for o in N_ON if t >= o); last = max([o for o in N_ON if t >= o] or [N_ON[0]])
+    return max(0.0, (st - 1) + min(1.0, (t - last) / (3 / FPS)))      # each stretch lands in 3 frames
+
+
+def camel_sil_mask(t, view):
+    cv = C.Canvas(W, H, bg=np.ones((H, W, 3), np.float32))
+    C.render(cv, C.camel(t, walk=True, speed=1.1, load=0, chew=False), "silhouette", view, t=t)
+    m = 1 - cv.rgb.mean(2)
+    return np.clip((m - 0.25) / 0.5, 0, 1).astype(np.float32)
+
+
+def sky_ground(t, k, cam, horizon=560):
+    """ember dusk sky from below; the bank-run crowd as a dark band at the bottom of the world."""
+    s, fx, fy = cam
+    wy = (yy - H / 2) / s + fy
+    q = np.clip(wy / horizon, 0, 1)[..., None]
+    top, hor = np.array([40, 4, 8], np.float32), np.array([255, 150, 70], np.float32)
+    bg = top + (hor - top) * q ** 1.6
+    img, mono = frame("d7f40e3b", 0.3 + (t - N_ON[0]) * 0.33, "clamp")
+    crowd = grade(cover(img, W, H, 0.0, 0.0, 1.0 + 0.6 * (s - 1), seed=k), mono, duo="force") * 0.7
+    band = np.clip((wy - horizon + 30) / 90, 0, 1)[..., None]
+    return bg * (1 - band) + crowd * band
+
+
+def steel(hw_fn, cx, y_min, s, fx, fy, eye=None):
+    """returns (rgb, alpha) of a needle shaft in screen space. hw_fn(world_y) -> half width (world px).
+    eye = (ey, ew, eh) world: a stadium hole with a bevelled chamfer."""
+    wx = (xx - W / 2) / s + fx; wy = (yy - H / 2) / s + fy
+    hw = np.maximum(1e-3, hw_fn(wy))
+    u = (wx - cx) / hw
+    a = np.clip((1 - np.abs(u)) * hw * s / 1.3, 0, 1) * (wy >= y_min)
+    f = 0.30 + 0.62 * np.exp(-((u + 0.38) / 0.16) ** 2) + 0.18 * np.exp(-((u + 0.05) / 0.5) ** 2) - 0.22 * u ** 4
+    col = STEEL_D + (STEEL_L - STEEL_D) * np.clip(f, 0, 1)[..., None]
+    col = col + (EMBER - col) * (0.35 * np.exp(-((u - 0.62) / 0.16) ** 2))[..., None]     # the sky in the steel
+    col = col * (1 + 0.035 * PAPERTEX[..., None])
+    if eye is not None:
+        ey, ew, eh = eye; r = ew / 2
+        c0, c1 = ey - eh / 2 + r, ey + eh / 2 - r
+        dy = wy - np.clip(wy, c0, c1); d = np.sqrt((wx - cx) ** 2 + dy ** 2)        # distance to the slot spine
+        hole = np.clip((r - d) * s / 1.2 + 0.5, 0, 1)
+        bev = np.clip(1 - (d - r) / (16 + 0.08 * r), 0, 1) * (1 - hole)
+        nx, ny = (wx - cx) / np.maximum(d, 1e-3), dy / np.maximum(d, 1e-3)
+        lit = np.clip(0.5 - 0.5 * (nx * -0.55 + ny * -0.83), 0, 1)        # the chamfer faces into the hole
+        bcol = STEEL_D * 0.6 + (STEEL_L - STEEL_D * 0.6) * lit[..., None]
+        col = col * (1 - bev[..., None] * 0.85) + bcol * bev[..., None] * 0.85
+        # the long groove running down from the eye
+        g = np.exp(-((wx - cx + 0.12 * hw) / (0.07 * hw + 1)) ** 2) * (wy > c1 + r) * np.clip(1 - (wy - c1 - r) / 380, 0, 1)
+        col = col * (1 - 0.35 * g[..., None])
+        a = a * (1 - hole)
+    return col, a
+
+
+def bez_pts(p0, p1, p2, p3, n=40):
+    u = np.linspace(0, 1, n)[:, None]
+    return (1 - u) ** 3 * p0 + 3 * (1 - u) ** 2 * u * p1 + 3 * (1 - u) * u ** 2 * p2 + u ** 3 * p3
+
+
+def draw_thread(img, pts, s, fx, fy, width=5.0):
+    sp = np.array([((x - fx) * s + W / 2, (y - fy) * s + H / 2) for x, y in pts], np.int32)
+    m = np.zeros((H, W), np.float32)
+    cv2.polylines(m, [sp], False, 1.0, max(2, int(width * s)), cv2.LINE_AA)
+    sh = cv2.GaussianBlur(np.roll(np.roll(m, int(6 * s), 0), int(5 * s), 1), (0, 0), 3)
+    img[:] = img * (1 - 0.35 * sh[..., None])
+    hi = cv2.GaussianBlur(m, (0, 0), 0.8)
+    img[:] = img * (1 - m[..., None]) + THREAD * (0.85 + 0.25 * hi[..., None]) * m[..., None]
+
+
+CAM = {"wide": (1.0, 640, 360), "head": (1.85, 780, 300), "eye": (1.55, 600, 330), "wide2": (0.86, 640, 380)}
+
+
+def r_needle2(sp, t, k):
+    ts, te = sp["ts"], sp["te"]; u = (t - ts) / (te - ts)
+    lv = needle_level(t)
+    cx = 600.0
+    ey = 300 + 14 * lv; ew = 74 + 30 * lv; eh = 190 + 66 * lv            # the eye stretches on every onset
+    s0, fx, fy = CAM[sp["cam"]]
+    if sp["cam"] == "head":                                                 # follow the head out of the eye
+        fx = cx + 150 + 20 * lv; fy = ey - 40
+    if sp["cam"] == "eye":
+        fx = cx; fy = ey + 40
+    s = s0 * (1 + 0.05 * u)                                               # creeping push inside every shot
+    out = sky_ground(t, k, (s, fx, fy))
+    # thread back half (behind the needle): out of the eye and down the far side
+    sw = 14 * math.sin(t * 2.3)
+    back = bez_pts(np.array([cx, ey]), np.array([cx + 90, ey + 30]), np.array([cx + 150 + sw, ey + 260]), np.array([cx + 120 + sw, 900.0]))
+    draw_thread(out, back, s, fx, fy)
+    # the camel: head and neck through the eye, forelegs following; body behind the needle plane
+    sc = (0.5 + 0.05 * lv) * s
+    p = min(1.0, lv / 7)
+    nwx, nwy = 730 - 190 * p, 330 + 50 * p                                   # camel-world point that sits in the eye
+    view = (sc, (cx - fx) * s + W / 2 - sc * nwx, (ey - fy) * s + H / 2 - sc * nwy)
+    cm = camel_sil_mask(t, view)
+    fill = parade_fill(t, k, 2 + int(lv), pool=CAMEL_FILLS)
+    rim = np.clip(cv2.dilate(cm, np.ones((7, 7), np.uint8)), 0, 1)
+    sh = cv2.GaussianBlur(np.roll(np.roll(rim, 12, 0), 10, 1), (0, 0), 7)[..., None]
+    out = out * (1 - 0.4 * sh)
+    out = out * (1 - rim[..., None]) + CREAM * 0.95 * rim[..., None]
+    out = out * (1 - cm[..., None]) + fill * cm[..., None]
+    # the needle
+    top = ey - eh / 2 - 60 - ew * 0.25
+    def hw_fn(wy):
+        base = 26 + 0.13 * np.maximum(0, wy - top)
+        bul = (ew / 2 + 38) * np.sqrt(np.clip(1 - ((wy - ey) / (eh / 2 + 70 + ew * 0.25)) ** 2, 0, 1))
+        return np.maximum(np.where(wy < ey, 0, base), bul) + np.where(wy >= ey, 0, 0)
+    col, a = steel(hw_fn, cx, top, s, fx, fy, eye=(ey, ew, eh))
+    nsh = cv2.GaussianBlur(np.roll(np.roll(a, 14, 0), 12, 1), (0, 0), 8)
+    out = out * (1 - 0.45 * (nsh * (1 - a))[..., None])
+    out = out * (1 - a[..., None]) + col * a[..., None]
+    # thread front half: comes down from above the frame, over the needle, into the eye
+    front = bez_pts(np.array([cx - 420 - sw, -200.0]), np.array([cx - 300, ey - 260]), np.array([cx - 80, ey - 40]), np.array([cx, ey]))
+    draw_thread(out, front, s, fx, fy)
+    gl = flare_at(t, ts)                                                   # the steel glints on the strong onsets
+    if gl > 0:
+        star(out, (cx - 0.38 * (ew / 2 + 38) - fx) * s + W / 2, (ey - eh / 2 - 30 - fy) * s + H / 2, 120 * gl * s, gl)
+    return out
+
+
+def r_point(sp, t, k):
+    """the needle's point, from below: it drops toward the crowd on the onsets; a glint runs to the tip."""
+    ts, te = sp["ts"], sp["te"]; u = (t - ts) / (te - ts)
+    hits = [o for o, s_ in onsets_in(ts, te) if s_ >= 0.2]
+    drop = sum(min(1.0, max(0.0, (t - o) / (2 / FPS))) for o in hits)
+    s, fx, fy = 1.0 + 0.06 * u, 640.0, 360.0
+    out = sky_ground(t, k, (s, fx, fy), horizon=600)
+    cx = 640.0; tip = 300 + 90 * drop
+    def hw_fn(wy):
+        return np.clip((tip - wy) * 0.3, 0, 500) + 0.2
+    col, a = steel(hw_fn, cx, -2000, s, fx, fy)
+    a = a * ((yy - H / 2) / s + fy <= tip)
+    nsh = cv2.GaussianBlur(np.roll(np.roll(a, 16, 0), 14, 1), (0, 0), 9)
+    out = out * (1 - 0.5 * (nsh * (1 - a))[..., None])
+    out = out * (1 - a[..., None]) + col * a[..., None]
+    gl = max(flare_at(t, ts), max([max(0.0, 1 - (t - o) / 0.3) for o in hits if t >= o] or [0.0]))
+    star(out, (cx - fx) * s + W / 2, (tip - 6 - fy) * s + H / 2, 150 * max(0.35, gl), max(0.5, gl))
+    return out
+
+
 def r_opener(sp, t, k):
     """Bass opener: cream paper bars slap onto oxblood on the measured onsets and build a proscenium;
     the 1941 parade is already passing inside it."""
@@ -771,6 +1018,7 @@ def r_opener(sp, t, k):
 
 
 RENDER = dict(a=r_arch, dip=r_dip, num=r_num, title=r_title, brands=r_brands, opener=r_opener, needle=r_needle,
+              needle2=r_needle2, point=r_point,
               camelfill=r_camelfill, caravan=lambda sp, t, k: r_camelfill(sp, t, k, caravan=True),
               cast=lambda sp, t, k: CAST[sp["fn"]](sp, t, k))
 
@@ -780,26 +1028,18 @@ RENDER = dict(a=r_arch, dip=r_dip, num=r_num, title=r_title, brands=r_brands, op
 # =====================================================================================
 TITHE_A, TITHE_B = 162.72, 193.0
 TITHE_T = [float(b) for b in BEATS if TITHE_A <= b < TITHE_B][::2]
-TW, TH = 52, 72
-FLIGHT = 0.45
+TR = 44                      # coin radius (px) of a token punched out of the picture
+FLIGHT = 0.5
+LC_W = 520                   # the ledger camel is built at this width and scaled down for display
 
-
-def _slots(n_want):
-    cm = camel_mask(); CMH, CMW = cm.shape
-    for c in range(60, 8, -2):
-        cells = [(y0, x0, cm[y0:y0 + c, x0:x0 + c].mean()) for y0 in range(0, CMH - c // 2, c)
-                 for x0 in range(0, CMW - c // 2, c)]
-        cells = [q for q in cells if q[2] > 0.45]
-        if len(cells) >= n_want:
-            cells.sort(key=lambda q: -q[2]); cells = cells[:n_want]; cells.sort(key=lambda q: (-q[0], q[1]))
-            return [(x0 / CMW, y0 / CMH, (x0 + c) / CMW, (y0 + c) / CMH) for y0, x0, _ in cells]
-    raise RuntimeError
-
-
-_TS = {}
-def slots():
-    if "s" not in _TS: _TS["s"] = _slots(len(TITHE_T))
-    return _TS["s"]
+# repair: the tithe is a coin punched out of the moving picture (a dark hole that closes in 6 frames), flying on a
+# visible arc with a gold trail into the ledger camel; the camel is assembled bottom-up from torn ledger strips and
+# brand-label scraps, so it reads as paper. No token or hole lingers in the frame.
+BRAND_SCRAPS = [("SEE'S", (236, 228, 214), (24, 20, 18)), ("COCA-COLA", (196, 24, 36), (245, 238, 225)),
+                ("DQ", (198, 30, 40), (240, 240, 240)), ("DURACELL", (34, 30, 28), (214, 140, 60)),
+                ("HEINZ 57", (232, 226, 210), (178, 24, 30)), ("BNSF", (224, 110, 30), (250, 245, 235)),
+                ("GEICO", (30, 70, 140), (250, 245, 235)), ("NETJETS", (24, 24, 30), (220, 220, 220)),
+                ("BORSHEIMS", (40, 36, 60), (220, 190, 120)), ("BENJAMIN MOORE", (180, 30, 40), (240, 235, 225))]
 
 
 def holes():
@@ -807,28 +1047,86 @@ def holes():
     r = np.random.default_rng(5); out = []
     for t in TITHE_T:
         i = shot_at(t)[0]
-        for _ in range(400):
-            x = r.uniform(120, W - 120 - TW); y = r.uniform(80, H - 100 - TH)
-            if x > 820 and y > 330: continue
-            if all(abs(x - px) > TW + 40 or abs(y - py) > TH + 40 for tt, ii, px, py in out if ii == i): break
+        x = r.uniform(140, 760); y = r.uniform(110, 520)
         out.append((t, i, x, y))
     _TS["h"] = out
     return out
 
 
+_TS = {}
+def ledger_tex():
+    """(rgb, alpha, owner) of the finished ledger camel at LC_W wide: torn ledger-paper scraps and brand-label
+    scraps glued bottom-up in overlapping courses; owner[y, x] = the tithe (token index) that glued that pixel."""
+    if "tex" in _TS: return _TS["tex"]
+    cv = C.Canvas(1280, 900, bg=np.ones((900, 1280, 3), np.float32))
+    C.render(cv, C.camel(0.0, walk=False, load=0, chew=False), "silhouette", C.fit(C.CAMEL_BOX, 1280, 900, 0.02), t=0.0)
+    m = np.clip((1 - cv.rgb.mean(2) - 0.25) / 0.5, 0, 1)
+    ys, xs = np.where(m > 0.5); m = m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    h = int(round(m.shape[0] * LC_W / m.shape[1])); m = cv2.resize(m, (LC_W, h), interpolation=cv2.INTER_AREA)
+    n = len(TITHE_T); rng = np.random.default_rng(11)
+    # courses of scraps, bottom-up; keep only scraps that land on the camel
+    cells = []
+    rows = 9; rh = h / rows
+    for r in range(rows):
+        y1 = h - r * rh; y0 = y1 - rh
+        x = -rng.uniform(0, 40)
+        while x < LC_W:
+            w = rng.uniform(0.8, 1.5) * rh * 1.5
+            cov = m[int(max(0, y0)):int(y1), int(max(0, x)):int(min(LC_W, x + w))]
+            if cov.size and cov.mean() > 0.12:
+                cells.append((x, y0, w, rh))
+            x += w * 0.9
+    owner_of = [min(n - 1, int(c * n / len(cells))) for c in range(len(cells))]
+    rgb = np.empty((h, LC_W, 3), np.float32); rgb[:] = (236, 229, 204)
+    own = np.full((h, LC_W), 10 ** 6, np.int32)
+    for c, (x, y0, w, hh) in enumerate(cells):
+        j = owner_of[c]
+        pad = 5
+        cx, cy = x + w / 2, y0 + hh / 2
+        ang = rng.uniform(-0.09, 0.09); ca, sa = math.cos(ang), math.sin(ang)
+        corners = [(-w / 2 - pad, -hh / 2 - pad), (w / 2 + pad, -hh / 2 - pad), (w / 2 + pad, hh / 2 + pad), (-w / 2 - pad, hh / 2 + pad)]
+        pts = deckle([(cx + px * ca - py * sa, cy + px * sa + py * ca) for px, py in corners], 2.2, 100 + c, step=7)
+        pm = np.zeros((h, LC_W), np.uint8); cv2.fillPoly(pm, [np.array(pts, np.int32)], 1)
+        sel = pm.astype(bool)
+        tile = np.zeros((h, LC_W, 3), np.uint8)
+        if c % 3 != 1:            # ledger paper: ruled lines, red margin, an ink sum
+            base = np.clip(np.array([236, 229, 204]) * (1 + 0.05 * rng.normal()), 0, 255)
+            tile[:] = base.astype(np.uint8)
+            for yl in range(int(y0) - 6, int(y0 + hh) + 6, 7): tile[max(0, yl):max(0, yl) + 1] = (120, 150, 196)
+            mx = int(x + w * 0.2); tile[:, max(0, mx):max(0, mx) + 2] = (200, 50, 50)
+            txt = f"{rng.integers(1, 99):d},{rng.integers(0, 999):03d}"
+            cv2.putText(tile, txt, (mx + 6, int(y0 + hh * 0.7)), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (36, 30, 60), 1, cv2.LINE_AA)
+        else:                     # a brand-label scrap
+            name, bgc, fgc = BRAND_SCRAPS[(c // 3) % len(BRAND_SCRAPS)]
+            tile[:] = bgc
+            sc = 0.55 if len(name) < 8 else 0.42
+            cv2.putText(tile, name, (int(x + 4), int(y0 + hh * 0.66)), cv2.FONT_HERSHEY_DUPLEX, sc, fgc, 1, cv2.LINE_AA)
+        # shadow cast by this scrap onto whatever is below it, then the scrap with a torn white fibre edge
+        shm = cv2.GaussianBlur(np.roll(np.roll(pm.astype(np.float32), 3, 0), 2, 1), (0, 0), 2.0)
+        rgb *= (1 - 0.35 * shm * (1 - pm))[..., None]
+        edge = (cv2.dilate(pm, np.ones((3, 3), np.uint8)) - pm).astype(bool)
+        rgb[sel] = tile[sel]; rgb[edge] = (250, 247, 238)
+        own[sel | edge] = j
+    rgb *= (1 + 0.04 * cv2.resize(PAPERTEX, (LC_W, h))[..., None])
+    _TS["tex"] = (rgb, m.astype(np.float32), own)
+    return _TS["tex"]
+
+
 def ledger_geom(t):
     n = sum(1 for tc in TITHE_T if tc + FLIGHT <= t)
-    landing = [tc for tc in TITHE_T if tc + FLIGHT <= t < tc + FLIGHT + 0.33]
-    grow = 1 - (t - landing[-1] - FLIGHT) / 0.33 if landing else 0.0
-    cm = camel_mask()
-    cw = 170 + 190 * (n - grow) / len(TITHE_T); ch = cw * cm.shape[0] / cm.shape[1]
+    rgb, m, lab = ledger_tex()
+    cw = 230 + 170 * n / len(TITHE_T); ch = cw * m.shape[0] / m.shape[1]
     sway = 2.0 * math.sin(t * 2 * math.pi / 0.978)
-    return 1240 + sway - cw, 700 - ch + abs(sway) * 0.6, cw, ch, n
+    return 1250 + sway - cw, 708 - ch, cw, ch, n
 
 
-def slot_rect(j, g):
-    x0, y0, cw, ch, _ = g; a, b, c, d = slots()[j]
-    return x0 + a * cw, y0 + b * ch, (c - a) * cw, (d - b) * ch
+def strip_target(j, g):
+    """screen point where strip j is glued (its centre, on the camel's body)."""
+    x0, y0, cw, ch, _ = g; rgb, m, lab = ledger_tex()
+    ys, xs = np.where(lab == j)
+    if len(xs) == 0: return x0 + cw / 2, y0 + ch / 2
+    sx = cw / m.shape[1]
+    return x0 + xs.mean() * sx, y0 + ys.mean() * sx
 
 
 _TOK = {}
@@ -837,59 +1135,76 @@ def token(j):
         tc, i, x, y = holes()[j]
         kk = int(math.ceil(tc * FPS - 1e-6))
         f = base_frame(kk / FPS, kk)
-        _TOK[j] = f[int(y):int(y) + TH, int(x):int(x) + TW].copy()
+        _TOK[j] = f[int(y) - TR:int(y) + TR, int(x) - TR:int(x) + TR].copy()
     return _TOK[j]
 
 
-def paste(out, img, x, y, w, h, a=1.0):
-    w, h = max(2, int(round(w))), max(2, int(round(h))); x, y = int(round(x)), int(round(y))
-    im = cv2.resize(img, (w, h), interpolation=cv2.INTER_AREA)
-    x0, x1 = max(0, x), min(W, x + w); y0, y1 = max(0, y), min(H, y + h)
+def paste_coin(out, img, cx, cy, r, squash=1.0, a=1.0):
+    """paste a round token (with a gold milled rim) centred at cx, cy, radius r; squash < 1 = spinning edge-on."""
+    rw, rh = max(2, int(r * abs(squash))), max(2, int(r))
+    im = cv2.resize(img, (2 * rw, 2 * rh), interpolation=cv2.INTER_AREA)
+    mk = np.zeros((2 * rh, 2 * rw), np.float32)
+    cv2.ellipse(mk, (rw, rh), (max(1, rw - 1), max(1, rh - 1)), 0, 0, 360, 1.0, -1, cv2.LINE_AA)
+    rim = np.zeros_like(mk); cv2.ellipse(rim, (rw, rh), (max(1, rw - 1), max(1, rh - 1)), 0, 0, 360, 1.0, max(2, int(r * 0.16)), cv2.LINE_AA)
+    lay = im * (1 - rim[..., None]) + MUST * 1.1 * rim[..., None]
+    x, y = int(cx - rw), int(cy - rh)
+    x0, x1 = max(0, x), min(W, x + 2 * rw); y0, y1 = max(0, y), min(H, y + 2 * rh)
     if x1 <= x0 or y1 <= y0: return
-    out[y0:y1, x0:x1] = out[y0:y1, x0:x1] * (1 - a) + im[y0 - y:y1 - y, x0 - x:x1 - x] * a
+    mm = (mk * a)[y0 - y:y1 - y, x0 - x:x1 - x, None]
+    out[y0:y1, x0:x1] = out[y0:y1, x0:x1] * (1 - mm) + lay[y0 - y:y1 - y, x0 - x:x1 - x] * mm
 
 
 def apply_tithe(f, t):
     if not (TITHE_A <= t < TITHE_B): return f
     out = f.copy()
     i_now = shot_at(t)[0]
-    for j, (tc, i, x, y) in enumerate(holes()):
-        if i == i_now and tc <= t:            # the hole stays in the picture until the cut
-            m = poly_mask(deckle([(x, y), (x + TW, y), (x + TW, y + TH), (x, y + TH)], 1.6, j, 9), W, H)[..., None]
-            sh = cv2.GaussianBlur(np.roll(np.roll(m[..., 0], 4, 0), 3, 1), (0, 0), 3)[..., None]
-            out = out * (1 - 0.45 * sh * (1 - m)); out = out * (1 - m) + CREAM * 0.95 * m
+    for j, (tc, i, x, y) in enumerate(holes()):       # the punched hole closes in 6 frames
+        if i == i_now and 0 <= t - tc < 0.25:
+            a = 1 - (t - tc) / 0.25
+            m = np.zeros((H, W), np.float32); cv2.circle(m, (int(x), int(y)), TR, 1.0, -1, cv2.LINE_AA)
+            ring = np.zeros((H, W), np.float32); cv2.circle(ring, (int(x), int(y)), TR + 2, 1.0, 4, cv2.LINE_AA)
+            out = out * (1 - (m * a)[..., None]) + INK * 0.6 * (m * a)[..., None]
+            out = out * (1 - (ring * a)[..., None]) + CREAM * (ring * a)[..., None]
     g = ledger_geom(t); x0, y0, cw, ch, n = g
-    cm = camel_mask()
+    rgb, m, lab = ledger_tex()
     cwi, chi = int(round(cw)), int(round(ch))
-    m = cv2.resize(cm, (cwi, chi), interpolation=cv2.INTER_AREA)
-    layer = np.empty((chi, cwi, 3), np.float32); layer[:] = CREAM * 0.96
-    for j in range(n):
-        sx, sy, sw, sh_ = slot_rect(j, (0, 0, cw, ch, n)); e = 0.22 * sw
-        tk = token(j).astype(np.float32)
-        ww, hh = max(2, int(sw + 2 * e)), max(2, int(sh_ + 2.6 * e)); xx_, yy_ = int(sx - e), int(sy - e * 1.3)
-        im = cv2.resize(tk, (ww, hh), interpolation=cv2.INTER_AREA)
-        a0, a1 = max(0, xx_), min(cwi, xx_ + ww); b0, b1 = max(0, yy_), min(chi, yy_ + hh)
-        if a1 > a0 and b1 > b0: layer[b0:b1, a0:a1] = im[b0 - yy_:b1 - yy_, a0 - xx_:a1 - xx_]
+    mk = cv2.resize(m, (cwi, chi), interpolation=cv2.INTER_AREA)
+    col = cv2.resize(rgb, (cwi, chi), interpolation=cv2.INTER_AREA)
+    lb = cv2.resize(lab, (cwi, chi), interpolation=cv2.INTER_NEAREST)
+    filled = (lb < n).astype(np.float32)
+    landing = [tc for tc in TITHE_T if tc + FLIGHT <= t < tc + FLIGHT + 0.125]
+    if landing:                                     # the newest strip flashes as it is glued down
+        jn = n - 1; col = col + (CREAM - col) * ((lb == jn) * 0.7)[..., None]
     xi, yi = int(round(x0)), int(round(y0))
     def full(src):
         o = np.zeros((H, W) + src.shape[2:], np.float32)
         a0, a1 = max(0, xi), min(W, xi + cwi); b0, b1 = max(0, yi), min(H, yi + chi)
         o[b0:b1, a0:a1] = src[b0 - yi:b1 - yi, a0 - xi:a1 - xi]; return o
-    body = full(m)
-    sh = cv2.GaussianBlur(np.roll(np.roll(body, 9, 0), 7, 1), (0, 0), 5)[..., None]
+    body = full(mk); fb = full(mk * filled)
+    edge = np.clip(cv2.dilate(body, np.ones((3, 3), np.uint8)) - cv2.erode(body, np.ones((3, 3), np.uint8)), 0, 1)
+    sh = cv2.GaussianBlur(np.roll(np.roll(fb, 9, 0), 7, 1), (0, 0), 5)[..., None]
     out = out * (1 - 0.5 * sh)
-    rim = np.clip(cv2.dilate(body, np.ones((5, 5), np.uint8)), 0, 1)[..., None]
+    out = out * (1 - 0.22 * body[..., None]) + CREAM * 0.22 * body[..., None]       # the unglued outline: tracing paper
+    out = out * (1 - 0.8 * edge[..., None]) + INK * 0.8 * edge[..., None]           # pencil outline
+    rim = np.clip(cv2.dilate(fb, np.ones((5, 5), np.uint8)), 0, 1)[..., None]
     out = out * (1 - rim) + CREAM * 0.97 * rim
-    out = out * (1 - body[..., None]) + full(layer) * body[..., None]
+    out = out * (1 - fb[..., None]) + full(col) * fb[..., None]
     for j, (tc, i, x, y) in enumerate(holes()):
         if tc <= t < tc + FLIGHT:
-            u = (t - tc) / FLIGHT
-            gl = ledger_geom(tc + FLIGHT + 1e-3); sx, sy, sw, sh_ = slot_rect(j, gl)
-            px, py = x + (sx - x) * u, y + (sy - y) * u
-            pw, ph = TW + (sw - TW) * u, TH + (sh_ - TH) * u
-            paste(out, np.full((8, 8, 3), 40, np.float32), px + 5, py + 7, pw, ph, a=0.35)
-            paste(out, token(j).astype(np.float32), px, py, pw, ph)
+            gl = ledger_geom(tc + FLIGHT + 1e-3); tx, ty = strip_target(j, gl)
+            cx_, cy_ = (x + tx) / 2, min(y, ty) - 200
+            for gk in range(5, -1, -1):              # gold trail of ghosts, then the coin itself
+                u = (t - tc) / FLIGHT - 0.05 * gk
+                if u < 0: continue
+                px = (1 - u) ** 2 * x + 2 * (1 - u) * u * cx_ + u * u * tx
+                py = (1 - u) ** 2 * y + 2 * (1 - u) * u * cy_ + u * u * ty
+                r = TR * (1 - 0.55 * u)
+                if gk:
+                    cv2.circle(out, (int(px), int(py)), max(2, int(r * 0.35)), tuple(float(c) for c in MUST), -1, cv2.LINE_AA)
+                else:
+                    paste_coin(out, token(j).astype(np.float32), px, py, r, squash=math.cos(u * 2 * math.pi * 1.5))
     return out
+
 
 # =====================================================================================
 # frames
@@ -929,7 +1244,7 @@ def render_chunk(c):
     k0, k1 = c * CH, min(NF, (c + 1) * CH)
     tmp = p + ".part.mp4"
     pr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "25",
+                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "21",
                            "-pix_fmt", "yuv420p", "-g", "48", tmp], stdin=subprocess.PIPE)
     for kk in range(k0, k1):
         pr.stdin.write(render(kk / FPS, kk).tobytes())
