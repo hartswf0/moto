@@ -224,9 +224,9 @@ S = lambda a, b, src, scale=None, burn=(0.45, 'spiral', (0.5, 0.55)), under=None
 NB = None
 SHOTS = [
     # ---------------- ACT I  THE ASK: prints laid on the hotplate, one per ~2 beats; the print grows ----------------
-    S(0.00, 1.45, TXT('YOU CANNOT', 'MAKE A KING.'), 0.70, (0.50, 'spots', (0.5, 0.5)), under=TXT('YOU CAN', 'ONLY ASK.'), ig=0.55),
+    S(0.00, 1.45, TXT('YOU CANNOT', 'MAKE A KING.'), 0.70, (0.50, 'spots', (0.5, 0.5)), under=PL, ig=0.55),
     S(1.45, 2.76, TXT('YOU CAN', 'ONLY ASK.'), 0.73, (0.80, 'spots', (0.5, 0.5)), under=PL, ig=1.9),
-    S(2.76, 4.20, CST('knob', k0=0.0, k1=0.18, box=(120, 860, 1180, 1290)), None, NB),
+    S(2.76, 4.20, CST('knob', k0=0.0, k1=0.18, box=(260, 900, 1120, 1290)), None, NB),
     S(4.20, 5.53, A('hallhd', 0.3, 0.9), 0.64, (0.42, 'spiral', (0.5, 0.62))),
     S(5.53, 6.80, A('chairB', 0.0), 0.66, (0.45, 'edge', (0.15, 1.0))),
     S(6.80, 8.03, A('tophats', 0.0), 0.67, (0.45, 'spots', (0.5, 0.5))),
@@ -235,7 +235,7 @@ SHOTS = [
     S(10.70, 12.03, CST('frog', z0=0.0, z1=0.25), None, (0.35, 'edge', (0.5, 1.0))),
     S(12.03, 13.24, A('house', 0.3), 0.71, (0.5, 'spots', (0.5, 0.5))),
     S(13.24, 14.58, A('tap', 0.2), 0.72, (0.5, 'edge', (0.0, 0.5))),
-    S(14.58, 15.91, A('window', 0.3), 0.73, (0.5, 'spiral', (0.5, 0.4))),
+    S(14.58, 15.91, A('freight', 0.3), 0.73, (0.5, 'spiral', (0.5, 0.4))),
     S(15.91, 17.21, A('saucepan', 0.5), 0.75, (0.5, 'spiral', (0.6, 0.55))),
     S(17.21, 17.90, A('frogeye', 0.6), 0.76, NB),
     S(17.90, 19.81, CST('burner', k0=0.18, k1=0.34, box0=(40, 120, 1160, 1260), box1=(140, 300, 1060, 1180)), None, (0.3, 'edge', (0.5, 0.0))),
@@ -251,7 +251,7 @@ SHOTS = [
     S(27.42, 28.05, A('sheets', 0.3, 1.0, 'gild'), None, (0.30, 'edge', (1.0, 0.5))),
     S(28.05, 29.35, A('bullion', 0.0, 1.0, 'gild'), None, (0.45, 'spiral', (0.5, 0.6))),
     S(29.35, 30.02, A('railgang', 0.5), None, (0.35, 'edge', (0.0, 0.0))),
-    S(30.02, 30.65, A('outflow', 0.4), None, NB),
+    S(30.02, 30.65, A('outflow', 1.3), None, NB),
     S(30.65, 32.65, CST('portrait'), None, NB),
     S(32.65, 33.27, A('bars', 0.5, 1.0, 'gild'), None, (0.25, 'spots', (0.5, 0.5))),
     S(33.27, 34.57, A('molten', 0.0, 1.0, 'hotbw'), None, (0.40, 'edge', (0.5, 1.0))),
@@ -284,7 +284,7 @@ SHOTS = [
     S(51.87, 52.20, CST('palm'), None, NB),
     S(52.20, 52.52, A('choc', 0.5), None, (0.3, 'spots', (0.5, 0.5))),
     S(52.52, 52.83, A('goldcoins', 0.2, 1.0, 'gild'), None, NB),
-    S(52.83, 53.17, A('panflame', 0.3, 1.0, 'hot'), None, NB),
+    S(52.83, 53.17, A('panflame', 1.6, 1.0, 'hot'), None, NB),
     S(53.17, 53.50, A('burger', 0.5), None, (0.3, 'spots', (0.5, 0.5))),
     S(53.50, 53.87, CST('can', lift0=0.0, lift1=0.6), None, NB),
     S(53.87, 54.15, A('cmachine', 0.4, 1.0, 'gild'), None, NB),
@@ -361,9 +361,9 @@ def grade(f, mode):
     if mode == 'gild':      # money: monochrome, but its highlights glow like embers / molten gold
         l2 = scurve(lum)
         mono = np.stack([l2 * 0.96, l2 * 0.99, l2 * 1.03], 2)
-        hi = np.clip((l2 - 0.50) / 0.45, 0, 1) ** 1.2
-        gold = blackbody(0.42 + 0.5 * hi) * (0.55 + 0.75 * l2[..., None])
-        return mono * (1 - 0.85 * hi[..., None]) + gold * 0.85 * hi[..., None]
+        hi = np.clip((l2 - 0.62) / 0.36, 0, 1) ** 1.6
+        gold = blackbody(0.40 + 0.55 * hi) * (0.6 + 0.7 * l2[..., None])
+        return mono * (1 - 0.75 * hi[..., None]) + gold * 0.8 * hi[..., None]
     if mode == 'hot':       # colour fire footage: keep it, push it
         g = np.clip(f * 1.2, 0, 1)
         return g
