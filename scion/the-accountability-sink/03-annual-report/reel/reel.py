@@ -452,7 +452,7 @@ def voronoi(key, center, n, seed):
 def crack_glow(key, center, amount, seed=5):
     pts, lab, edge = voronoi(key, center, 46, seed)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    near = np.exp(-np.hypot(xx - center[0], yy - center[1]) / (180 + 900 * amount))
+    near = np.exp(-(np.hypot(xx - center[0], yy - center[1]) / (140 + 380 * amount)) ** 1.5)   # cracks stay at the outline, no web
     e = edge * near * amount
     g = np.asarray(Image.fromarray((np.clip(e, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.5)), np.float32) / 255
     return e[..., None] * SODIUM * 2.0 + g[..., None] * SODIUM * 1.5
@@ -517,7 +517,7 @@ T_LAMP = CUES['right_in']                         # 4.226 s: section boundary (b
 assert abs(T_LAMP - on(4.226)) < 1e-6
 # each entry: (t_in, kind, spec). t_in is measured (on() asserts it) or a slam attack.
 EDL = [
-    (0.0,        'night',  dict(name='N1 wide: you, asleep',              cam0=dict(z=1.05, cx=1240, cy=760), cam1=dict(z=1.16, cx=1180, cy=770), gold=(0, 0))),
+    (0.0,        'night',  dict(name='N1 wide: you, asleep',              cam0=dict(z=1.0, cx=1260, cy=760), cam1=dict(z=1.32, cx=1150, cy=760), gold=(0, 0))),
     (on(2.357),  'night',  dict(name='N2 "masterpiece": the spot comes on', cam0=dict(z=1.75, cx=1080, cy=760), cam1=dict(z=1.86, cx=1040, cy=745), gold=(1.0, 1.0), snap=True)),
     (on(3.262),  'night',  dict(name='N3 gilt fingers, ECU',               cam0=dict(z=2.2, cx=900, cy=720, rot=-0.04), cam1=dict(z=2.4, cx=870, cy=705, rot=-0.035), dof=True, gold=(1.15, 1.0))),
     (T_LAMP,     'foot',   dict(name='F pour: the lamp strikes',          key='pour', c0=0.2, z=(1.04, 1.16), p0=(0.4, 0.1), p1=(0.1, 0.2), lamp=True)),
@@ -531,7 +531,7 @@ EDL = [
     (on(12.365), 'foot',   dict(name='F sand moulds',                     key='sand', c0=8.0, z=(1.1, 1.22), p0=(-0.4, 0.2), p1=(0.3, 0.0))),
     (on(14.118), 'foot',   dict(name='F a hand in the mould',             key='slap', c0=1.0, z=(1.2, 1.08), p0=(0.0, -0.3), p1=(0.0, 0.3))),
     (on(15.720), 'foot',   dict(name='F pour again',                      key='pour', c0=3.6, z=(1.3, 1.45), p0=(0.6, 0.2), p1=(0.7, 0.1))),
-    (on(16.672), 'card',   dict(name='C the time card (one stamp)',       rows=1, rip=False, cam0=dict(z=1.05, cx=760, cy=820, rot=-0.10, ox=0, oy=0), cam1=dict(z=1.30, cx=780, cy=760, rot=-0.08, ox=0, oy=0))),
+    (on(16.672), 'card',   dict(name='C the time card (one stamp)',       rows=1, rip=False, cam0=dict(z=1.0, cx=700, cy=900, rot=-0.12, ox=0, oy=0), cam1=dict(z=1.85, cx=1000, cy=700, rot=-0.05, ox=0, oy=0))),
     (SL[1],      'foot',   dict(name='SLAM 2: sparks',                    key='spring', c0=12.19 + (SL[1] - 19.25), z=(1.05, 1.2), p0=(0.2, 0.0), p1=(0.0, 0.2), slam=1)),
     (on(20.968), 'night',  dict(name='D1 you (gilt, still)',              cam0=dict(z=1.6, cx=1100, cy=760), cam1=dict(z=1.66, cx=1090, cy=760), gold=(0.9, 0.9))),
     (on(22.384), 'foot',   dict(name='D2 pour',                           key='pour', c0=1.6, z=(1.3, 1.4), p0=(0.2, 0.4), p1=(0.0, 0.3))),
@@ -541,7 +541,7 @@ EDL = [
     (on(25.252), 'foot',   dict(name='D6 spring',                         key='spring', c0=6.0, z=(1.4, 1.5), p0=(0.0, 0.0), p1=(0.1, 0.0))),
     (on(25.414), 'tenant', dict(name='T4 the push: sparks inside you',     key='spring', c0=16.4, cam0=dict(z=1.5, cx=1100, cy=760), cam1=dict(z=3.4, cx=960, cy=750), fz=(1.1, 1.2), gold=(0.6, 0.2), crack=(0.0, 0.9))),
     (SL[2],      'card',   dict(name='SLAM 3: REST IN PEACE stamped',     rows=2, rip=True, cam0=dict(z=1.12, cx=760, cy=1080, rot=0.05, ox=0, oy=0), cam1=dict(z=1.22, cx=760, cy=1070, rot=0.045, ox=0, oy=0), slam=2)),
-    (on(27.620), 'tenant', dict(name='HOLD: voice-free; you sleep, they work', key='liners', c0=0.9, cam0=dict(z=1.02, cx=1240, cy=740), cam1=dict(z=2.6, cx=1000, cy=760), fz=(1.35, 1.6), fp=(-0.6, 1.0), hold=True)),
+    (on(27.620), 'tenant', dict(name='HOLD: voice-free; you sleep, they work', key='liners', c0=0.9, cam0=dict(z=1.15, cx=1200, cy=750), cam1=dict(z=3.7, cx=1010, cy=770), fz=(1.3, 1.7), fp=(-0.6, 1.0), hold=True)),
     (SL[3],      'foot',   dict(name='SLAM 4: sand slapped; the night shatters; hard cut', key='slap', c0=8.92 + (SL[3] - 33.083), z=(1.05, 1.16), p0=(0, 0), p1=(0, 0.1), slam=3, shatter=True)),
 ]
 SEGS = []
