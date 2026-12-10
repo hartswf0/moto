@@ -61,6 +61,14 @@ ORDER = [
     ("13-eulogy", "Eulogy for Warren Buffett"),
 ]
 
+# Song titles of record, used for chapters.txt (must match RELEASE.md / chapters.py).
+RECORD_TITLE = {
+    "10-unaccountability-machine-1": "The Unaccountability Machine (1)",
+    "02-warren-buffett-1": "Warren Buffett (1)",
+    "12-warren-buffett": "Warren Buffett",
+    "13-eulogy": "Eulogy For Warren Buffett",
+}
+
 FONT_SLAB = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 FONT_ENGR = "/usr/share/fonts/X11/Type1/c0632bt_.pfb"  # Bitstream Charter Bold
 FONT_ITAL = "/usr/share/fonts/truetype/crosextra/Caladea-Italic.ttf"
@@ -254,6 +262,11 @@ def x264_args():
             "-video_track_timescale", "12288", "-f", "mp4"]
 
 
+def extradata_md5(seg):
+    return subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_data_hash", "MD5",
+                                    "-show_entries", "stream=extradata_hash", "-of", "csv=p=0", seg]).decode().strip()
+
+
 def count_frames(seg):
     out = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets",
                                    "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", seg])
@@ -261,7 +274,7 @@ def count_frames(seg):
 
 
 def enc_card(png, nframes, out, fade_in=0, fade_out=0):
-    vf = ["format=yuv420p"]
+    vf = ["format=yuv420p", "setsar=1"]  # same SAR/VUI as the films -> identical SPS
     if fade_in:
         vf.append(f"fade=t=in:s=0:n={fade_in}")
     if fade_out:
@@ -312,6 +325,12 @@ def build():
         got = count_frames(out)
         assert got == n, (out, got, n)
         open(out + ".ok", "w").write(str(n))
+    # stream-copy concat is only glitch-free if every segment carries the same SPS/PPS
+    hashes = {p: extradata_md5(p) for p in parts}
+    with open(os.path.join(OUT, "sps-hashes.txt"), "w") as w:
+        for p, h in hashes.items():
+            w.write(f"{os.path.basename(p)} {h}\n")
+    assert len(set(hashes.values())) == 1, "segments differ in SPS/PPS: " + str(set(hashes.values()))
     video = os.path.join(TMP, "concat.txt")
     with open(video, "w") as w:
         for p in parts:
@@ -346,10 +365,14 @@ def build():
 
 
 def write_meta(films, total, total_frames):
+    # YouTube: first chapter must be 00:00 and >= 10 s, so the 4 s album card heads chapter 1;
+    # others are floored to the second, i.e. they land inside the card that names the track.
     lines = []
     for f in films:
-        t = 0 if f["n"] == 1 else int(f["T"])  # YouTube: first chapter must be 0:00; floor others
-        lines.append(f"{fmt_tc(t, frac=False)} {f['n']:02d}. {f['title']}")
+        t = 0 if f["n"] == 1 else int(f["T"])
+        title = RECORD_TITLE.get(f["folder"], f["title"])
+        label = f"Album card + 1. {title}" if f["n"] == 1 else f"{f['n']}. {title}"
+        lines.append(f"{t // 60:02d}:{t % 60:02d} {label}")
     open(os.path.join(OUT, "chapters.txt"), "w").write("\n".join(lines) + "\n")
     json.dump(dict(total_formula_s=total, total_frames=total_frames, total_s=total_frames / FPS,
                    films=[{k: v for k, v in f.items()} for f in films]),
@@ -460,7 +483,9 @@ def show_layout():
 
 
 if __name__ == "__main__":
-    if "--layout" in sys.argv:
+    if "--meta" in sys.argv:
+        write_meta(*layout())
+    elif "--layout" in sys.argv:
         show_layout()
     elif "--cards" in sys.argv:
         films, _, _ = layout()
