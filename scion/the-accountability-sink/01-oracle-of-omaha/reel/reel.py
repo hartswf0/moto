@@ -42,7 +42,6 @@ SRC = {  # name: (file, start s in file, length s)
     'factory':  (f'{FO}/599b1a2e-2db9-5559-a652-c28e602bb11a.mp4', 0.0, 6.1),   # Cities How They Grow (1952)
     'pylons':   (f'{FO}/c2682a79-b54a-5e92-ac4e-505f18acb538.mp4', 0.0, 3.5),   # Principles of Electricity (1945)
     'rail':     (f'{FO}/f0fa9f44-3b22-57b1-a9c8-6a56833b407a.mp4', 0.0, 9.5),   # The Big Train (1950) boxcars
-    'street':   (f'{FO}/6978baee-c0ad-50fa-ae18-7fd0c628b1f8.mp4', 3.0, 8.0),   # (Family Life 1949 reel) street
     'yard':     (f'{FO}/f0fa9f44-3b22-57b1-a9c8-6a56833b407a.mp4', 14.2, 6.4),  # The Big Train -- aerial yard
     'city':     (f'{FO}/0c0f4cbf-b7fa-56fd-9cff-3abdb18c416e.mp4', 7.0, 2.6),   # California Is Climate (1958)
 }
