@@ -40,9 +40,8 @@ ARTIST = "Cool Radio"
 
 DISCLAIMER = ("Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and "
               "commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from "
-              "behind; no footage, photograph or recording of him is used, and no words are put in his mouth "
-              "beyond his published quotes. Not affiliated with or endorsed by Berkshire Hathaway, his family, "
-              "or any brand shown.")
+              "behind; no footage, photograph or recording of him is used. Not affiliated with or endorsed by "
+              "Berkshire Hathaway, his family, or any brand shown.")
 
 SHORT_DISCLAIMER = ("Warren Buffett died on December 1, 2026, at 96. This is satire and commentary, a counter-eulogy: "
                     "drawn caricature only, no footage of him. Not affiliated with or endorsed by Berkshire Hathaway or his family.")
@@ -528,7 +527,8 @@ def description(v, chapter_t):
     parts = [v["logline"]] + v["open"] + [""]
     for p in v["body"]:
         parts += [p, ""]
-    parts += ["On screen: " + v["screen"], ""]
+    scr = v["screen"] if v["screen"].split()[0] in ("Luke", "Saul") else v["screen"][0].lower() + v["screen"][1:]
+    parts += ["On screen: " + scr, ""]
     parts += [f"Track {track_no(v['folder'])} of {ALBUM} by {ARTIST}. In the full album film at {chapter_t}: {LONGCUT_URL}",
               f"All 13 films in service order (playlist): {PLAYLIST_URL}",
               f"How it was made: {MAKING_OF_URL}", "",
@@ -716,7 +716,7 @@ def markdown(d):
           "- **Quotes.** Every string in double quotation marks is verbatim from `lyrics.md`, or one of Buffett's four published lines that the songs quote, "
           "named with its source. `check_quotes.py` enforces this on this file and `release.json`. Thumbnail text is a tagline and is never set in quotation marks.",
           "- **Satire after his death.** Warren Buffett died on December 1, 2026, at 96, and the album is released as a satirical counter-eulogy. Every description ends with the same line: "
-          "the date and age, satire and commentary, drawn caricature or stand-in only, no words put in his mouth beyond his published quotes, no affiliation with Berkshire Hathaway or his family. "
+          "the date and age, satire and commentary, drawn caricature or stand-in only, no affiliation with Berkshire Hathaway or his family. "
           "The roast stays on the wealth, the machine and the myth: nothing mocks his family's grief, the burial or his body (the undertaker / six-feet lines of Track 10 are not quoted), "
           "nothing speculates about his death, and nothing is styled as a news report or an official obituary. "
           "The two death-themed videos (Tracks 10 and 13) carry satire or counter-eulogy in the title and both alternates, and Track 10 also on its thumbnail.",
@@ -774,7 +774,7 @@ REPAIR = [
  "- **Quotes.** Every quoted string is verbatim from `lyrics.md` or one of Buffett's four published lines, which are listed with their source under QUOTED IN THIS SONG. The Graeber and Davies lines are named as the song's own wording, not as quotes from the books. The thumbnail tagline about the dividend is not used anywhere in the copy.",
  "- **Track numbers.** Track N is the album's number everywhere (the Shorts said Track 1 for The Oracle's Annual Report and track 9 for The Unaccountability Machine (1); both now give the album numbers 3 and 10). Long-cut chapters carry no numbers; running-order positions appear only as ordinals in these notes.",
  "- **Archive counts.** Per-film clip and source counts now come from `rights-pass.json`, so they add up to the 1,071 clips from 236 source films in `RIGHTS.md` (the old per-film credit for Track 6 said 69 clips; the rights pass counts 72).",
- "- **Disclaimer (after his death on 1 December 2026).** One line on every video, from the coordinator's pattern: he died on December 1, 2026, at 96; the album is satire and commentary, a counter-eulogy; drawn caricature or stand-in only; no words put in his mouth beyond his published quotes; no affiliation with Berkshire Hathaway, his family or any brand. Every earlier line saying he was living is gone.", "",
+ "- **Disclaimer (after his death on 1 December 2026).** One line on every video, exactly as given: he died on December 1, 2026, at 96; the album is satire and commentary, a counter-eulogy; drawn caricature or stand-in only; no affiliation with Berkshire Hathaway, his family or any brand. Every earlier line saying he was living is gone.", "",
  "### Publishing gates (still open: do not publish until each one is closed)", "",
  "| gate | status | what closes it |", "|---|---|---|",
 ] + [f"| {g} | {st} | {w} |" for g, st, w in GATES] + [""]

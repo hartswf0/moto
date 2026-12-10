@@ -22,7 +22,7 @@ The films play in service order, not album order. The accusation (Track 3) opens
 
 The whole service in one sitting, with chapters (36:44): [LINK: full album film]
 
-Songs by Cool Radio. Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used, and no words are put in his mouth beyond his published quotes. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
+Songs by Cool Radio. Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
 ```
 
 ## Running order and why
@@ -75,7 +75,7 @@ Every Short caption links the full film, and every Short's description carries t
 
 - **Voice (`VOICE.md`).** Every description opens with the song's own lines, then says what the song says in its own register (funeral, sermon, roast), and only then what is on screen, in one sentence. The long cut uses the model description from `VOICE.md`, tightened.
 - **Quotes.** Every string in double quotation marks is verbatim from `lyrics.md`, or one of Buffett's four published lines that the songs quote, named with its source. `check_quotes.py` enforces this on this file and `release.json`. Thumbnail text is a tagline and is never set in quotation marks.
-- **Satire after his death.** Warren Buffett died on December 1, 2026, at 96, and the album is released as a satirical counter-eulogy. Every description ends with the same line: the date and age, satire and commentary, drawn caricature or stand-in only, no words put in his mouth beyond his published quotes, no affiliation with Berkshire Hathaway or his family. The roast stays on the wealth, the machine and the myth: nothing mocks his family's grief, the burial or his body (the undertaker / six-feet lines of Track 10 are not quoted), nothing speculates about his death, and nothing is styled as a news report or an official obituary. The two death-themed videos (Tracks 10 and 13) carry satire or counter-eulogy in the title and both alternates, and Track 10 also on its thumbnail.
+- **Satire after his death.** Warren Buffett died on December 1, 2026, at 96, and the album is released as a satirical counter-eulogy. Every description ends with the same line: the date and age, satire and commentary, drawn caricature or stand-in only, no affiliation with Berkshire Hathaway or his family. The roast stays on the wealth, the machine and the myth: nothing mocks his family's grief, the burial or his body (the undertaker / six-feet lines of Track 10 are not quoted), nothing speculates about his death, and nothing is styled as a news report or an official obituary. The two death-themed videos (Tracks 10 and 13) carry satire or counter-eulogy in the title and both alternates, and Track 10 also on its thumbnail.
 - **Numbers.** Clip and source-film counts come from `rights-pass.json` (the figures in `RIGHTS.md`: 1,071 clips from 236 source films across the album); the runtime comes from `chapters.py`; $157 billion, 96 years, $31,500 and 1958 are the lyrics' own figures.
 - **Rights.** Descriptions credit the archive but do **not** claim public domain. Human sign-off on the remaining sources is still a publishing gate (below).
 
@@ -149,7 +149,7 @@ Songs and direction: Cool Radio. Animation, design and edit: the SCION film unit
 Archive: Moving Image Archive / Internet Archive, 1,071 clips from 236 source films, including The Money Story (2000), Golden Gate City, Inside the Fed (1994), Using the Bank (1947), Master Hands (1936), Berlin: Symphony of a Great City (1927), This Is My Railroad (1940), and a 1941 home movie of the Krewe of Rex parade. Full shot ledger: [LINK: shot ledger]
 The lyrics quote Luke 12, Matthew 19, Mark 8 and Mark 12; Dan Davies, The Unaccountability Machine; David Graeber; and Warren Buffett's published words (Berkshire shareholder letters; the 2010 Giving Pledge letter; The New York Times, 2006).
 
-Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used, and no words are put in his mouth beyond his published quotes. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
+Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
 
 #TheAccountabilitySink #CoolRadio #WarrenBuffett #Satire
 ```
@@ -182,7 +182,7 @@ The service opens with the charge sheet. Four lines, three slams, no hymn. One o
 
 This is the cold open of the funeral. The same four lines come back at the end, slowed into the eulogy (Track 13).
 
-On screen: A ringed hand asleep in moonlight and a vault door opening for a man seen only from behind, cut hard against the foundry night shift under sodium lamps; a hand turns the burner up one notch under a frog who thinks the water's fine; the time card clocks 03:14, and the stamp comes down: REST IN PEACE.
+On screen: a ringed hand asleep in moonlight and a vault door opening for a man seen only from behind, cut hard against the foundry night shift under sodium lamps; a hand turns the burner up one notch under a frog who thinks the water's fine; the time card clocks 03:14, and the stamp comes down: REST IN PEACE.
 
 Track 3 of THE ACCOUNTABILITY SINK by Cool Radio. In the full album film at 00:00: [LINK: full album film]
 All 13 films in service order (playlist): [LINK: playlist]
@@ -193,7 +193,7 @@ Song: The Oracle's Annual Report, by Cool Radio, from the album THE ACCOUNTABILI
 Animation, design and edit: the SCION film unit for Cool Radio.
 Archive: 27 clips from 21 source films, 1926–2007 (Moving Image Archive / Internet Archive), including Master Hands (1936); Hi Diddle Diddle (1943); Look to Lockheed for Leadership (Part I) (1940); Letter From an Airline Pilot (Part I); The Money Story (2000). Full shot ledger: [LINK: shot ledger]
 
-Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used, and no words are put in his mouth beyond his published quotes. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
+Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
 
 #TheAccountabilitySink #CoolRadio #WarrenBuffett #Satire #Shorts
 ```
@@ -240,7 +240,7 @@ QUOTED IN THIS SONG
 - Luke 12:16-21, the rich fool who tears down his barns to build bigger ones.
 - Mark 8:36 (KJV): "For what shall it profit a man, if he shall gain the whole world, and lose his own soul?"
 
-Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used, and no words are put in his mouth beyond his published quotes. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
+Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
 
 #TheAccountabilitySink #CoolRadio #WarrenBuffett #Satire #OracleOfOmaha
 ```
@@ -287,7 +287,7 @@ QUOTED IN THIS SONG
 - Matthew 19:16-22, the rich young ruler told to sell what he has and give to the poor.
 - Mark 12:41-44, the widow's two coins.
 
-Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used, and no words are put in his mouth beyond his published quotes. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
+Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
 
 #TheAccountabilitySink #CoolRadio #WarrenBuffett #Satire #CamelThroughTheNeedle
 ```
@@ -319,7 +319,7 @@ The sermon from Warren Buffett (1), reset as minimal electro-funk, with one vers
 
 Matthew 19 again. The analysts ran the numbers: "Even with a leveraged buyout, this transaction ain't mathematically feasible." The camel keeps growing, the needle never does, and the tape slows down on the last word.
 
-On screen: One green vector screen draws a needle, then a camel, then a spreadsheet cell reading 157,000,000,000 that ticks up by one; the workers come through in phosphor green and the wealth in desert gold; a vector ruler measures the camel, then the eye, and the camel never fits.
+On screen: one green vector screen draws a needle, then a camel, then a spreadsheet cell reading 157,000,000,000 that ticks up by one; the workers come through in phosphor green and the wealth in desert gold; a vector ruler measures the camel, then the eye, and the camel never fits.
 
 Track 8 of THE ACCOUNTABILITY SINK by Cool Radio. In the full album film at 09:04: [LINK: full album film]
 All 13 films in service order (playlist): [LINK: playlist]
@@ -336,7 +336,7 @@ QUOTED IN THIS SONG
 - Matthew 19:16-22, the rich young ruler told to sell what he has and give to the poor.
 - Mark 12:41-44, the widow's two coins.
 
-Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used, and no words are put in his mouth beyond his published quotes. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
+Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
 
 #TheAccountabilitySink #CoolRadio #WarrenBuffett #Satire #GivingPledge
 ```
@@ -365,7 +365,7 @@ I'm finna face it.
 
 The shortest sermon on the album, and the coldest. After the Giving Pledge comes the giving that changes nothing about who wears the crown. You can petition. You can apply to the foundation. You can only ask. Then a filtered voice on a telephone line answers back, to the fade.
 
-On screen: Index cards, photographs and archive prints on a hotplate, each burning through to the next; the only colour is fire and what fire touches (gold on money, molten metal, a cherry can, ember numbers in his lenses); a gilt portrait gets a brass plaque, and a long-fingered hand turns the knob up one notch per act.
+On screen: index cards, photographs and archive prints on a hotplate, each burning through to the next; the only colour is fire and what fire touches (gold on money, molten metal, a cherry can, ember numbers in his lenses); a gilt portrait gets a brass plaque, and a long-fingered hand turns the knob up one notch per act.
 
 Track 7 of THE ACCOUNTABILITY SINK by Cool Radio. In the full album film at 12:55: [LINK: full album film]
 All 13 films in service order (playlist): [LINK: playlist]
@@ -376,7 +376,7 @@ Song: The Charitable Trust, by Cool Radio, from the album THE ACCOUNTABILITY SIN
 Animation, design and edit: the SCION film unit for Cool Radio.
 Archive: 53 clips from 45 source films, 1920–2010 (Moving Image Archive / Internet Archive), including Look to Lockheed for Leadership (Part I) (1940); Two Pay Days (Part I) (1927); Something New From Something Old (1958); Golden Gate City; Onthulling van de Gijselaarsbank (1923). Full shot ledger: [LINK: shot ledger]
 
-Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used, and no words are put in his mouth beyond his published quotes. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
+Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
 
 #TheAccountabilitySink #CoolRadio #WarrenBuffett #Satire #BoomBap
 ```
@@ -408,7 +408,7 @@ The radio-play version of The Oracle of Omaha (Track 1): several voices, an alte
 
 It ends where the voice gives out, mid-sentence: "Imagine evaluating the Roman Empire by how reasonably priced..." The piano plays on alone.
 
-On screen: The whole sermon staged in leaded glass, a church window cut once that never moves, only the light through it; silhouette players act the reading, the Oracle stands in the glass as a saint with dark glasses and a halo, and on the moat a ring of dark glass floods round the centre panel and cuts its light off from everyone else.
+On screen: the whole sermon staged in leaded glass, a church window cut once that never moves, only the light through it; silhouette players act the reading, the Oracle stands in the glass as a saint with dark glasses and a halo, and on the moat a ring of dark glass floods round the centre panel and cuts its light off from everyone else.
 
 Track 4 of THE ACCOUNTABILITY SINK by Cool Radio. In the full album film at 14:18: [LINK: full album film]
 All 13 films in service order (playlist): [LINK: playlist]
@@ -423,7 +423,7 @@ QUOTED IN THIS SONG
 - Luke 12:16-21, the rich fool who tears down his barns to build bigger ones.
 - Mark 8:36 (KJV): "For what shall it profit a man, if he shall gain the whole world, and lose his own soul?"
 
-Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used, and no words are put in his mouth beyond his published quotes. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
+Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
 
 #TheAccountabilitySink #CoolRadio #WarrenBuffett #Satire #StainedGlass
 ```
@@ -451,7 +451,7 @@ The only track without words. The sermon stops, and the congregation builds the 
 
 Exodus 32 with no reading: four minutes of synth-boogie, chorus guitar and a dark modular arpeggio, and the calf assembles itself. Wages, the widow's two coins, a time clock and molten silver go into the fire; the idol comes out of the other side, hoof by hoof, one beat at a time.
 
-On screen: A calf of glowing glass shards builds itself from the hooves up, walks the trading floor and a parade of brands, towers over a town of little glass houses and splits into a stampede, while the Oracle watches from his window with the idol in his glasses and turns the burner up; at the one quiet stretch it stands lit by nothing, then ignites, sheds its shards and goes down the drain.
+On screen: a calf of glowing glass shards builds itself from the hooves up, walks the trading floor and a parade of brands, towers over a town of little glass houses and splits into a stampede, while the Oracle watches from his window with the idol in his glasses and turns the burner up; at the one quiet stretch it stands lit by nothing, then ignites, sheds its shards and goes down the drain.
 
 Track 9 of THE ACCOUNTABILITY SINK by Cool Radio. In the full album film at 17:46: [LINK: full album film]
 All 13 films in service order (playlist): [LINK: playlist]
@@ -465,7 +465,7 @@ Archive: 61 clips from 50 source films, 1921–2009 (Moving Image Archive / Inte
 QUOTED IN THIS SONG
 - Exodus 32, the golden calf.
 
-Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used, and no words are put in his mouth beyond his published quotes. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
+Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
 
 #TheAccountabilitySink #CoolRadio #WarrenBuffett #Satire #GoldenCalf
 ```
@@ -499,7 +499,7 @@ The machine gets named at the graveside. Dan Davies calls it "the unaccountabili
 
 Seventy-one seconds, one question, asked politely of a busy man with a lot of investments. Nobody answers. The machine just echoes it back.
 
-On screen: The machine itself, filling a wall: switchboard intake, a conveyor of tiny workers, clicking relays and four gauges that always settle back to centre over a riveted septic tank; workers go into the hopper and coins come out of the spout, a card reading WHERE IS RESPONSIBILITY? goes in the slot, and the camera pulls back to find the whole thing running inside the Oracle's glasses.
+On screen: the machine itself, filling a wall: switchboard intake, a conveyor of tiny workers, clicking relays and four gauges that always settle back to centre over a riveted septic tank; workers go into the hopper and coins come out of the spout, a card reading WHERE IS RESPONSIBILITY? goes in the slot, and the camera pulls back to find the whole thing running inside the Oracle's glasses.
 
 Track 5 of THE ACCOUNTABILITY SINK by Cool Radio. In the full album film at 22:05: [LINK: full album film]
 All 13 films in service order (playlist): [LINK: playlist]
@@ -513,7 +513,7 @@ Archive: 42 clips from 33 source films, 1927–2009 (Moving Image Archive / Inte
 QUOTED IN THIS SONG
 - Dan Davies, The Unaccountability Machine (2024), where the accountability sink comes from. The septic tank is the song's own gloss, not a line from the book.
 
-Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used, and no words are put in his mouth beyond his published quotes. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
+Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
 
 #TheAccountabilitySink #CoolRadio #WarrenBuffett #Satire #UnaccountabilityMachine
 ```
@@ -547,7 +547,7 @@ The machine at full size, on turntables. Davies' sink, read the way only this so
 
 What should we write? Great Investor? Financial Innovator? Legendary Capital Allocator? No. The counter-eulogy is for the machine as much as the man: "They say the chairman passed away, the managers passed the blame, / The subsidiaries passed the cash, the machine remained the same."
 
-On screen: A pink six-storey cutaway dollhouse of marionettes: a red buck handed down floor by floor to the basement sink while coins ride a riser up to a gold cup on the roof, every puppet pointing at the next, the house going cold while only the chairman's thermostat glows gold, the camera pulling back to the Oracle holding the strings, and the facade turning into a headstone with the name line left blank. Then, "Ev-ev-everybody needs a puppet show."
+On screen: a pink six-storey cutaway dollhouse of marionettes: a red buck handed down floor by floor to the basement sink while coins ride a riser up to a gold cup on the roof, every puppet pointing at the next, the house going cold while only the chairman's thermostat glows gold, the camera pulling back to the Oracle holding the strings, and the facade turning into a headstone with the name line left blank. Then, "Ev-ev-everybody needs a puppet show."
 
 Track 10 of THE ACCOUNTABILITY SINK by Cool Radio. In the full album film at 23:18: [LINK: full album film]
 All 13 films in service order (playlist): [LINK: playlist]
@@ -562,7 +562,7 @@ QUOTED IN THIS SONG
 - Warren Buffett, Berkshire Hathaway shareholder letter: "We delegate almost to the point of abdication."
 - Dan Davies, The Unaccountability Machine (2024), where the accountability sink comes from. The septic tank is the song's own gloss, not a line from the book.
 
-Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used, and no words are put in his mouth beyond his published quotes. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
+Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
 
 #TheAccountabilitySink #CoolRadio #WarrenBuffett #Satire #Turntablism
 ```
@@ -595,7 +595,7 @@ The funeral gets its paperwork. The chorus is the verdict: "The buck stops nowhe
 
 "A moment of silence for the greatest investor of our age— / Make it quick, make it quick: / The people who made his fortune are still getting paid an hourly wage."
 
-On screen: Grey office archive from the 1920s to the 1950s where only a few reds survive, and a red spot of lamplight, the buck, hops desk to desk on the beat; rubber stamps land on the sung words; an org chart builds itself out of live clerks and climbs to a top box with no name in it, only his face with the lenses gone white.
+On screen: grey office archive from the 1920s to the 1950s where only a few reds survive, and a red spot of lamplight, the buck, hops desk to desk on the beat; rubber stamps land on the sung words; an org chart builds itself out of live clerks and climbs to a top box with no name in it, only his face with the lenses gone white.
 
 Track 6 of THE ACCOUNTABILITY SINK by Cool Radio. In the full album film at 27:58: [LINK: full album film]
 All 13 films in service order (playlist): [LINK: playlist]
@@ -606,7 +606,7 @@ Song: The Buck Stops Nowhere, by Cool Radio, from the album THE ACCOUNTABILITY S
 Animation, design and edit: the SCION film unit for Cool Radio.
 Archive: 72 clips from 61 source films, 1920–2011 (Moving Image Archive / Internet Archive), including The Money Story (2000); What Is Money? (1947); Golden Gate City; Basic Typing, Part I: Methods (Part I) (1944); Berlin: Symphony of a Great City. Full shot ledger: [LINK: shot ledger]
 
-Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used, and no words are put in his mouth beyond his published quotes. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
+Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
 
 #TheAccountabilitySink #CoolRadio #WarrenBuffett #Satire #TheBuckStopsNowhere
 ```
@@ -640,7 +640,7 @@ Somehow, the richest man was the one who brought an empty plate.
 
 Then the confession, his own words to The New York Times: "There's class warfare, all right, but it's my class, the rich class, that's making war, and we're winning." "You confessed to class warfare, and they gave you a standing ovation." The gospel choir comes in. And what does the Oracle manufacture? "Another annual report about why the annual report was great."
 
-On screen: A funeral banquet laid in red with an empty carved chair at the head of the table; PROFIT turns into PROPHET and STEAK into STAKE; the farmer, the butcher and the chef hand the meal down the line and dissolve into pixels that land on a real archival empty plate; one ad per beat (Coca-Cola, Dairy Queen, Heinz, a breakfast bag beside the cherry can); and printing presses running off the annual report.
+On screen: a funeral banquet laid in red with an empty carved chair at the head of the table; PROFIT turns into PROPHET and STEAK into STAKE; the farmer, the butcher and the chef hand the meal down the line and dissolve into pixels that land on a real archival empty plate; one ad per beat (Coca-Cola, Dairy Queen, Heinz, a breakfast bag beside the cherry can); and printing presses running off the annual report.
 
 Track 11 of THE ACCOUNTABILITY SINK by Cool Radio. In the full album film at 30:28: [LINK: full album film]
 All 13 films in service order (playlist): [LINK: playlist]
@@ -655,7 +655,7 @@ QUOTED IN THIS SONG
 - Warren Buffett, quoted in The New York Times (Ben Stein, 26 November 2006): "There's class warfare, all right, but it's my class, the rich class, that's making war, and we're winning."
 - David Graeber, Bullshit Jobs (2018), on why the more useful work pays less. The song paraphrases him; the line quoted above is the lyric.
 
-Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used, and no words are put in his mouth beyond his published quotes. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
+Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
 
 #TheAccountabilitySink #CoolRadio #WarrenBuffett #Satire #ClassWarfare
 ```
@@ -685,7 +685,7 @@ But we have to know: where's the responsibility?
 
 The question from The Unaccountability Machine (Track 5) comes back as a soul-guitar boom-bap reprise, and this time the press is waiting at the door. Same monologue, same septic tank, same poster child: "There's a lot of money moving around. / There's a lot of people involved. / There's a lot of profit being extracted." "Where does it go? Who is accountable for it?" Nobody comes out.
 
-On screen: Newsreel cameras and flash guns trained on a drawn revolving door that turns and turns with nobody in it (each pass carries a cherry can, a burger bag, a frog in a pot, his shadow); MONEY, PEOPLE and PROFIT cut out of vault and counting-room footage; the questions stacked into a wall of type, one word per beat, until it closes to white. A staged, drawn ambush of an empty door: nothing on screen is a real news report.
+On screen: newsreel cameras and flash guns trained on a drawn revolving door that turns and turns with nobody in it (each pass carries a cherry can, a burger bag, a frog in a pot, his shadow); MONEY, PEOPLE and PROFIT cut out of vault and counting-room footage; the questions stacked into a wall of type, one word per beat, until it closes to white. A staged, drawn ambush of an empty door: nothing on screen is a real news report.
 
 Track 12 of THE ACCOUNTABILITY SINK by Cool Radio. In the full album film at 32:55: [LINK: full album film]
 All 13 films in service order (playlist): [LINK: playlist]
@@ -699,7 +699,7 @@ Archive: 72 clips from 61 source films, 1917–2019 (Moving Image Archive / Inte
 QUOTED IN THIS SONG
 - Dan Davies, The Unaccountability Machine (2024), where the accountability sink comes from. The septic tank is the song's own gloss, not a line from the book.
 
-Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used, and no words are put in his mouth beyond his published quotes. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
+Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
 
 #TheAccountabilitySink #CoolRadio #WarrenBuffett #Satire #BoomBap
 ```
@@ -730,7 +730,7 @@ Your workers made money... losing sleep.
 
 The service ends where it began. The four lines that opened the album (The Oracle's Annual Report, Track 3) come back slowed into a lament, and the last one is sung until the room empties. No verdict on the man; just the question, put to the fortune and to the people who made it.
 
-On screen: The mint and the counting room at night cut against the foundry, the switchboard and the time clock; his shadow growing across the workers; the line set as an inscription over an empty hall; then the satire set down: a night-shift worker carries his crate home, first light comes up over a misty field, and a cherry can stands on an empty red seat. REST IN PEACE.
+On screen: the mint and the counting room at night cut against the foundry, the switchboard and the time clock; his shadow growing across the workers; the line set as an inscription over an empty hall; then the satire set down: a night-shift worker carries his crate home, first light comes up over a misty field, and a cherry can stands on an empty red seat. REST IN PEACE.
 
 Track 13 of THE ACCOUNTABILITY SINK by Cool Radio. In the full album film at 34:50: [LINK: full album film]
 All 13 films in service order (playlist): [LINK: playlist]
@@ -741,7 +741,7 @@ Song: Eulogy For Warren Buffett, by Cool Radio, from the album THE ACCOUNTABILIT
 Animation, design and edit: the SCION film unit for Cool Radio.
 Archive: 122 clips from 90 source films, 1919–2019 (Moving Image Archive / Internet Archive), including The Money Story (2000); Small Steps...Giant Strides (1973); Money Connection (1997); Golden Gate City; Inside the Fed (1994). Full shot ledger: [LINK: shot ledger]
 
-Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used, and no words are put in his mouth beyond his published quotes. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
+Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satire and commentary: a counter-eulogy. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown.
 
 #TheAccountabilitySink #CoolRadio #WarrenBuffett #Satire #NeoSoul
 ```
@@ -759,7 +759,7 @@ Warren Buffett died on December 1, 2026, at 96. THE ACCOUNTABILITY SINK is satir
 - **Quotes.** Every quoted string is verbatim from `lyrics.md` or one of Buffett's four published lines, which are listed with their source under QUOTED IN THIS SONG. The Graeber and Davies lines are named as the song's own wording, not as quotes from the books. The thumbnail tagline about the dividend is not used anywhere in the copy.
 - **Track numbers.** Track N is the album's number everywhere (the Shorts said Track 1 for The Oracle's Annual Report and track 9 for The Unaccountability Machine (1); both now give the album numbers 3 and 10). Long-cut chapters carry no numbers; running-order positions appear only as ordinals in these notes.
 - **Archive counts.** Per-film clip and source counts now come from `rights-pass.json`, so they add up to the 1,071 clips from 236 source films in `RIGHTS.md` (the old per-film credit for Track 6 said 69 clips; the rights pass counts 72).
-- **Disclaimer (after his death on 1 December 2026).** One line on every video, from the coordinator's pattern: he died on December 1, 2026, at 96; the album is satire and commentary, a counter-eulogy; drawn caricature or stand-in only; no words put in his mouth beyond his published quotes; no affiliation with Berkshire Hathaway, his family or any brand. Every earlier line saying he was living is gone.
+- **Disclaimer (after his death on 1 December 2026).** One line on every video, exactly as given: he died on December 1, 2026, at 96; the album is satire and commentary, a counter-eulogy; drawn caricature or stand-in only; no affiliation with Berkshire Hathaway, his family or any brand. Every earlier line saying he was living is gone.
 
 ### Publishing gates (still open: do not publish until each one is closed)
 
