@@ -33,7 +33,7 @@ cv2.setNumThreads(1)
 W, H, FPS = 1280, 720, 24
 DUR = 256.302
 MASTER = os.path.join(ROOT, '.masters', '09.ogg')
-VERSION = 'v1'
+VERSION = 'v2'
 for d in ('cache', 'chunks', 'stills'):
     os.makedirs(os.path.join(OUT, d), exist_ok=True)
 
@@ -194,10 +194,14 @@ RAMP_C = np.array([[0.0, 0.0, 0.0], [0.035, 0.008, 0.0], [0.42, 0.12, 0.01], [0.
 LUT = np.stack([np.interp(np.linspace(0, 1, 256), RAMP_X, RAMP_C[:, c]) for c in range(3)], 1).astype(np.float32)
 
 
-def gold(img, keep=0.22, contrast=1.3, lift=0.0):
-    """uint8/float RGB -> float gold grade.  keep = fraction of the source's own colour (warmed) kept."""
+def gold(img, keep=0.22, contrast=1.3, lift=0.0, auto=False):
+    """uint8/float RGB -> float gold grade.  keep = fraction of the source's own colour (warmed) kept.
+    auto: stretch the frame's 2-98 percentile luminance first (flat 1940s prints and pale video read as metal)."""
     f = img.astype(np.float32) / 255.0 if img.dtype == np.uint8 else img
     l = f @ np.array([0.3, 0.59, 0.11], np.float32)
+    if auto:
+        lo, hi = np.percentile(l[::4, ::4], (2, 98))
+        l = np.clip((l - lo) / max(0.12, hi - lo), 0, 1)
     l = np.clip((l - 0.5) * contrast + 0.5 + lift, 0, 1)
     g = LUT[(l * 255).astype(np.uint8)]
     if keep > 0:
@@ -250,7 +254,7 @@ def mosaic(t, sp, u, ts):
     which = (np.arange(n) % len(srcs)) if sp.get('split', 'alt') == 'alt' else (rnd[:, 5] * len(srcs)).astype(int)
     for k, key in enumerate(srcs):
         fr = sframe(key, sp.get('ct', 0.0) + (ts * sp.get('sp', 1.0)) + 0.37 * k * (len(srcs) > 1))
-        g = gold(fr, sp.get('keep', 0.22), sp.get('contrast', 1.15))
+        g = gold(fr, sp.get('keep', 0.22), sp.get('contrast', 1.15), auto=True)
         sh, sw = g.shape[:2]
         s0 = max(W / sw, H / sh) * zoom
         sc = s0 * kz[lab]
@@ -409,7 +413,7 @@ def calf_scene(t, sp, u, ts):
     env = None
     if sp.get('env'):
         e = sframe(sp['env'], sp.get('env_ct', 0.0) + ts)
-        env = cv2.resize(gold(e, 0.3), (320, 180))
+        env = cv2.resize(gold(e, 0.3, auto=True), (320, 180))
     houses = HOUSES if sp.get('houses') else ()
     L = sp.get('light', (0.4, -0.8, 0.6))
     rgb, a, _ = C3.render(MODEL, insts, cam, W, H, env=env, light=L, f=fl, houses=houses,
@@ -474,6 +478,25 @@ def calf_thumb(t, yaw, dist=5.2, heat=0.0, env='gold_pour', bgk='void'):
     return img
 
 
+def lens_content(t, kind, env, u, ts):
+    """what the Oracle's lenses hold: a different revelation each time he appears."""
+    if kind == 'herd':
+        img, _ = calf_scene(t, dict(cam=cam((0.5, 0.5), (0.05, 0.05), (8.0, 8.0)), walk=2.4, gait=1.5, herd=3, herd_n=9,
+                                    heading=-0.5, env=env, reflect=False, glow=0.4), 0.0, ts)
+        return img
+    if kind == 'houses':
+        img, _ = calf_scene(t, dict(cam=cam((0.3, 0.3), (0.0, 0.0), (2.2, 2.2), ((-1.2, 0.35, 1.4), (-1.2, 0.35, 1.4)), f=0.85),
+                                    walk=0.6, houses=True, env=env, reflect=False, glow=0.4), 0.0, ts)
+        return img
+    if kind == 'mos':
+        return mosaic(t, dict(src=[env], n=10, seed=7, refr=8, dark=0.0), u, ts) * 0.9
+    if kind == 'frog':
+        cv = _cv(CA.bg_glow(W, H, inner='#5a2606', outer='#040201'))
+        CA.render(cv, CA.frog(t, heat=heat_of(t), pot='glass'), 'cutout', CA.fit((150, 160, 850, 900), W, H), t=t)
+        return gold(np.clip(cv.rgb, 0, 1), 0.5, 1.15)
+    return calf_thumb(t, 0.9 + 0.5 * math.sin(t * 0.7), 5.4, 0.25, env)
+
+
 def cast_scene(t, sp, u, ts):
     fn = sp['fn']
     keep = sp.get('keep', 0.3)
@@ -489,10 +512,10 @@ def cast_scene(t, sp, u, ts):
         view = CA.fit(bx, W, H, 0.0)
         cv = _cv(CA.bg_glow(W, H, inner='#3a1404', outer='#020101', cx=0.5, cy=1.0, r=0.9))
         CA.render(cv, parts, 'cutout', view, t=t)
-        img = gold(np.clip(cv.rgb, 0, 1), keep, 1.25)
+        img = gold(np.clip(cv.rgb, 0, 1), 0.15, 1.35)
         lms = lens_masks(parts, view)
         if lms:   # the idol stands in each lens: a dark bronze mirror holding its reflection
-            th = calf_thumb(t, 0.9 + 0.5 * math.sin(t * 0.7), 5.4, 0.25, sp.get('env', 'gold_pour'))
+            th = lens_content(t, sp.get('lens', 'calf'), sp.get('env', 'gold_pour'), u, ts)
             for lm in lms:
                 ys, xs = np.nonzero(lm > 0.5)
                 x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
@@ -502,7 +525,7 @@ def cast_scene(t, sp, u, ts):
                 streak = np.clip(1 - np.abs((XX - x0) / max(1, x1 - x0) - 0.35 - 0.35 * (YY - y0) / max(1, y1 - y0)) * 9, 0, 1)
                 lens = np.array([0.16, 0.07, 0.015], np.float32) + tw * 1.7 + streak[..., None] * np.array([1.0, 0.8, 0.45]) * 0.35
                 img = img * (1 - lm[..., None]) + lens * lm[..., None]
-                img += lm[..., None] * fl * 0.55 * np.clip(1.2 - (YY - y0) / max(1, y1 - y0), 0, 1)[..., None]
+                img += lm[..., None] * fl * 0.55 * sp.get('flare_k', 1.0) * np.clip(1.2 - (YY - y0) / max(1, y1 - y0), 0, 1)[..., None]
         # hard underlight wash from below
         img *= (0.22 + 1.0 * (YY / H) ** 1.8)[..., None]
         return img
@@ -533,14 +556,16 @@ def cast_scene(t, sp, u, ts):
         # his back at the window: the idol stands huge outside, over the town
         cv = _cv(CA.bg_glow(W, H, inner='#ffffff', outer='#ffffff'))
         CA.render(cv, CA.oracle_desk(t, pose=sp.get('pose', 'coke'), turn=sp.get('turn', 0.0)), 'silhouette',
-                  CA.fit(lerp(CA.DESK_BOX, (300, 120, 1620, 1000), ease(u) * 0.5), W, H, 0.0), t=t,
+                  CA.fit(lerp((470, 60, 1430, 600), (560, 110, 1360, 560), ease(u)), W, H, 0.0), t=t,
                   opts={'rim_light': 0.0})
         lum = np.clip(cv.rgb.mean(2), 0, 1)
         win = np.clip((lum - 0.35) / 0.5, 0, 1)
-        sc, _ = calf_scene(t, dict(cam=dict(yaw=(1.25, 1.0), dist=(6.5, 6.0), pitch=(-0.05, -0.02), f=1.15),
+        sc, _ = calf_scene(t, dict(cam=dict(yaw=(1.25, 0.95), dist=(4.6, 4.2), pitch=(-0.08, -0.04), f=1.15, tgt=((0.2, 1.4, 0), (0.2, 1.4, 0))),
                                    env=sp.get('env', 'gold_pour'), bg='fire', bgsrc='foundry', bg_gain=0.5,
                                    walk=0.0, embers=0.6), u, ts)
-        img = sc * win[..., None] + gold(cv.rgb * 0.25, 0.0) * (1 - win[..., None])
+        sc = cv2.warpAffine(sc, np.float32([[1.15, 0, 0.27 * W - 0.075 * W], [0, 1.15, -0.04 * H]]), (W, H))
+        spill = cv2.GaussianBlur(cv2.resize(sc, (W // 8, H // 8)), (0, 0), 6)
+        img = sc * win[..., None] + cv2.resize(spill, (W, H)) * 0.15 * (1 - win[..., None])
         # glint of the glasses arm on the beat
         return img
     if fn == 'back':
@@ -674,7 +699,7 @@ SCENES = [
                      CAST('palm', kk=(0.05, 1.0), close=(0.0, 0.7)),
                      MOS(['rotary'], n=14, seed=56, refr=12),
                      MOS(['gate', 'restaurant'], n=20, seed=57, refr=12),
-                     CAST('oracle', box=((180, 220, 820, 1200), (200, 250, 800, 1100)), yaw=(-0.3, 0.2), env='banquet_table'),
+                     CAST('oracle', box=((180, 220, 820, 1200), (200, 250, 800, 1100)), yaw=(-0.3, 0.2), env='desks', lens='mos'),
                      CALF(cam=cam((2.4, 1.8), (0.05, 0.25), (4.6, 5.6)), walk=1.0, env='rotary', embers=0.5)]),
     # ====== ACT IV  THE GIANT (103.4 - 131.8): MIDPOINT -- the scale breaks: the idol towers over the little houses
     (103.352, 117.6, [CALF(cam=cam((0.25, 0.45), (-0.02, 0.05), (2.4, 2.1), ((-1.4, 0.3, 1.6), (-1.0, 0.45, 1.2)), f=0.85), walk=0.6,
@@ -691,7 +716,7 @@ SCENES = [
     (117.6, 131.773, [CALF(cam=cam((0.0, 0.0), (-0.1, -0.08), (1.6, 1.3), ((2.0, 0.2, 0), (2.4, 0.22, 0)), f=0.75), walk=0.9,
                            heading=0.0, houses=True, env='ingot_racks', kick=0.2, track=False, pos=(-1.5, 0, 0)),
                       MOS(['ingot_racks'], n=12, seed=65, refr=10),
-                      CAST('oracle', box=((150, 200, 850, 1250), (250, 300, 750, 600)), yaw=(0.4, -0.1), low=1.0, env='ingot_racks'),
+                      CAST('oracle', box=((150, 200, 850, 1250), (250, 300, 750, 600)), yaw=(0.4, -0.1), low=1.0, env='ingot_racks', lens='houses'),
                       MOS(['machines'], n=14, seed=66, refr=12),
                       CALF(cam=cam((2.8, 3.4), (0.05, -0.04), (2.3, 2.0), ((-0.5, 0.4, -0.6), (0.2, 0.6, -0.4)), f=0.85), walk=0.8,
                            houses=True, env='machines', kick=0.15),
@@ -708,7 +733,7 @@ SCENES = [
                              env='limo', lines=1.0, kick=0.1),
                         MOS(['jet'], n=12, seed=73, refr=12),
                         MOS(['liner'], n=8, seed=74, refr=8, push=0.12)]),
-    (140.504, 144.846, [CAST('oracle', box=((260, 300, 740, 580), (320, 340, 680, 520)), yaw=(0.0, 0.05), env='yacht'),
+    (140.504, 144.846, [CAST('oracle', box=((260, 300, 740, 580), (320, 340, 680, 520)), yaw=(0.0, 0.05), env='yacht', lens='herd'),
                         CALF(cam=cam((SIDE, SIDE), (0.02, 0.02), (6.5, 5.5)), walk=2.8, gait=1.6, dip=0.5, herd=3, herd_n=9,
                              env='gold_coins', lines=1.2, kick=0.1)]),
     # ====== ACT V  THE BOIL (144.8 - 201.7): everything at once, faster; the frog at full boil; the idol rears
@@ -735,7 +760,7 @@ SCENES = [
                          bgsrc='foundry', lines=0.7, kick=0.14, heat=(0.0, 0.5)),
                     MOS(['flood'], n=12, seed=90, refr=12),
                     MOS(['silver_pour', 'machines'], n=22, seed=91, refr=16),
-                    CAST('oracle', box=((230, 260, 770, 620), (280, 330, 720, 540)), yaw=(-0.2, -0.05), env='gold_pour'),
+                    CAST('oracle', box=((230, 260, 770, 620), (280, 330, 720, 540)), yaw=(-0.2, -0.05), env='gold_pour', lens='frog'),
                     MOS(['penstock'], n=10, seed=92, refr=10, push=0.15),
                     CALF(cam=cam((2.2, 2.6), (0.1, 0.0), (5.0, 4.0)), walk=2.6, gait=1.5, herd=3, herd_n=9, heading=-0.4,
                          env='coin_hand', lines=1.2, kick=0.12),
@@ -752,18 +777,18 @@ SCENES = [
                     MOS(['shovel', 'gate'], n=24, seed=98, refr=16),
                     CALF(cam=cam((1.3, 0.9), (0.3, 0.15), (7.5, 6.0), ((0, 1.0, 0), (0, 1.0, 0))), walk=2.8, gait=1.5, herd=4, herd_n=12,
                          heading=-0.3, env='shovel', lines=1.2, kick=0.12),
-                    MOS(['boil'], n=16, seed=99, refr=16),
+                    MOS(['pan_fire', 'boil_top'], n=16, seed=99, refr=16),
                     CAST('palm', kk=(0.3, 1.0), close=(0.2, 1.0))]),
     (187.0, 201.665, [MOS(['coin_fall', 'desks'], n=28, seed=101, refr=18, eye=0.25),
                       CALF(cam=cam((0.2, -0.2), (-0.12, -0.06), (3.0, 2.6)), rear=(0.0, 1.0), env='gold_pour', bg='fire', bgsrc='gold_pour',
                            lines=1.0, kick=0.18, heat=(0.2, 0.8)),
                       MOS(['hatch'], n=10, seed=102, refr=10, push=0.15),
-                      CAST('oracle', box=((300, 330, 700, 540), (360, 360, 640, 500)), yaw=(0.0, 0.0), env='coin_fall'),
+                      CAST('oracle', box=((300, 330, 700, 540), (360, 360, 640, 500)), yaw=(0.0, 0.0), env='coin_fall', lens='calf', flare_k=2.2),
                       MOS(['boil_top', 'line'], n=26, seed=103, refr=18),
                       CALF(cam=cam((0.0, 0.0), (0.0, 0.0), (4.0, 2.2), ((0, 1.2, 0), (0, 1.5, 0))), walk=3.0, gait=1.6, dip=0.8, heading=-SIDE,
                            env='hundreds', lines=1.5, kick=0.2),
                       MOS(['vault', 'gate'], n=26, seed=104, refr=18),
-                      CAST('wall', grow=(1.0, 1.0)),
+                      CAST('desk', pose='paper', env='coin_fall'),
                       MOS(['silver_bin', 'boil'], n=24, seed=105, refr=18),
                       CALF(cam=cam((0.4, 0.2), (-0.15, -0.1), (2.8, 2.4)), rear=(0.3, 1.0), env='gold_pour', bg='fire', bgsrc='foundry',
                            lines=1.2, kick=0.2, heat=(0.5, 1.1))]),
@@ -785,11 +810,11 @@ SCENES = [
                   MOS(['gate', 'hundreds'], n=26, seed=112, refr=18),
                   CALF(cam=cam((2.6, 2.1), (0.15, 0.05), (3.6, 3.2)), env='coin_fall', lines=1.2, spec=1.6, kick=0.15, walk=1.0),
                   MOS(['silver_pour'], n=14, seed=113, refr=16),
-                  CAST('oracle', box=((230, 280, 770, 620), (300, 330, 700, 540)), yaw=(0.25, 0.05), env='gold_pour'),
+                  CAST('oracle', box=((230, 280, 770, 620), (300, 330, 700, 540)), yaw=(0.25, 0.05), env='gate', lens='mos'),
                   MOS(['conveyor', 'timeclock'], n=24, seed=114, refr=18),
                   CALF(cam=cam((0.0, 0.0), (0.0, 0.0), (5.0, 2.8)), walk=3.0, gait=1.6, dip=0.7, heading=-SIDE, env='vault',
                        lines=1.5, kick=0.18),
-                  MOS(['boil'], n=14, seed=115, refr=16),
+                  MOS(['boil_top'], n=14, seed=115, refr=16),
                   MOS(['coin_hand', 'clerks'], n=24, seed=116, refr=18),
                   CALF(cam=cam((3.8, 3.3), (0.1, 0.2), (4.6, 4.0)), env='hundreds', bg='fire', bgsrc='gold_pour', lines=1.0,
                        spec=1.7, kick=0.15)]),
@@ -849,7 +874,7 @@ def build_shots():
     shots = []
     j = 0
     for (a, b, lst) in SCENES:
-        if a >= 37.8:
+        if 37.8 <= a < 234.0:
             nl = []
             for sp in lst:
                 if sp['k'] == 'mos':
@@ -910,7 +935,7 @@ def render_frame(i):
         img *= ease(t / 1.2)
     if t > 253.3:
         img *= max(0.0, 1 - (t - 253.3) / (255.211 - 253.3))
-    img = img * VIG + 0.022 * _G[(i // 2) % 8][..., None] * (0.25 + img.mean(2, keepdims=True))
+    img = img * VIG + 0.014 * _G[(i // 2) % 8][..., None] * (0.25 + img.mean(2, keepdims=True))
     return (np.clip(img, 0, 1) * 255).astype(np.uint8)
 
 
@@ -933,7 +958,7 @@ def render_chunk(a, b, pool):
     if os.path.exists(path): return path
     tmp = path + '.tmp.mp4'
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
-                          '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', tmp],
+                          '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '23', '-pix_fmt', 'yuv420p', tmp],
                          stdin=subprocess.PIPE)
     for f in pool.imap(render_frame, range(a, b), chunksize=2):
         p.stdin.write(f.tobytes())
