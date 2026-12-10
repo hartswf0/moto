@@ -41,7 +41,7 @@ report or official obituary. Rule 5 below is superseded by this paragraph.
 2. Never present a tagline as a lyric or as Buffett's words. Taglines (thumbnail text) stay unquoted.
 3. Describe what the *song says* first, the picture second, in one breath.
 4. Short, punchy, second person where the songs are ("You spent your whole life…").
-5. Keep the guard-rails: he is alive; the funeral is the bit; drawn caricature / stand-in only;
+5. Guard-rails: superseded by the Context change paragraph at the top (he died Dec 1, 2026; counter-eulogy); drawn caricature / stand-in only;
    no affiliation or endorsement.
 6. Numbers must be sourced: 1,071 ledger clip entries from 236 source films (`RIGHTS.md`),
    36:44 runtime (`LONGCUT.md`), $157 billion / 96 years / $31,500 / 1958 (lyrics).
