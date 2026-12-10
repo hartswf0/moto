@@ -23,7 +23,7 @@ SHOTS = {
  'e2da5e75-aac3-567c-84c8-0b7e570ed647': dict(title='Master Hands', year=None, a_in=356.25, a_out=386.75,
     url=R2 + 'master-hands/clips/0000356250-0000386750.mp4', valid=(15.30, 30.40), crop=(0.20, 0.00, 0.80, 1.00), role='night foundry floor (establishing)'),
  'd9d31df6-318a-513c-a6f1-fe2891ed3355': dict(title='Telegram for America', year=1956, a_in=905.173, a_out=939.439,
-    url=R2 + '62d5ee7e-placeholder', valid=(0.0, 8.0), crop=(0.0, 0.0, 1.0, 1.0), role='teleprinter printing with nobody present'),
+    url=R2 + '190fa1d7-4225-532d-a62f-7a121952917c/v5-windowed-clip-split-1/clips/d9d31df6-318a-513c-a6f1-fe2891ed3355.mp4', valid=(0.0, 8.0), crop=(0.0, 0.0, 1.0, 1.0), role='teleprinter printing with nobody present'),
 }
 
 def path(sid):
