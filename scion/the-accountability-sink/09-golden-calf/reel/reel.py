@@ -181,6 +181,7 @@ SRC = {   # key: (loader, colour?, start offset s)
 FOOT = {}
 
 
+
 def load_all():
     for k, (fn, col, off) in SRC.items():
         FOOT[k] = fn()
@@ -363,9 +364,9 @@ def shade(s, t, mode, fsm, e, light, heat=0.0, flash=0.0, spec_gain=1.0, lens_ga
     dif = np.clip(n @ Lv, 0, 1)
     col = np.zeros(n.shape, np.float32)
     if mode in ('blaze', 'forge'):
-        base = s.tint * (0.10 + 0.32 * dif[..., None])
-        lens = fsm[s.lsy, s.lsx] * (lens_gain * (0.55 + 0.6 * e))
-        sp = (nd ** 70)[..., None] * np.array([1.0, 0.95, 0.82]) * spec_gain * (0.5 + 1.1 * e)
+        base = s.tint * (0.20 + 0.50 * dif[..., None] ** 1.5)
+        lens = np.clip(fsm[s.lsy, s.lsx] * 1.5, 0, 1.2) ** 1.25 * (lens_gain * (0.75 + 0.8 * e))
+        sp = (nd ** 50)[..., None] * np.array([1.0, 0.92, 0.72]) * spec_gain * (0.8 + 1.4 * e)
         col = base + lens + sp
     if heat > 0:
         col = col + blackbody(heat * (0.35 + 0.65 * s.nz ** 6))
