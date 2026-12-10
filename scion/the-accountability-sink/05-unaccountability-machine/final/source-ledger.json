@@ -1,6 +1,6 @@
 {
- "film": "05 The Unaccountability Machine (final)",
- "note": "clip_in/out = seconds in the archive clip file at url; source_in = seconds in the parent film. All movingimagearchive.com candidates; rights unverified.",
+ "film": "05 The Unaccountability Machine (final, repaired)",
+ "note": "clip_in/out = seconds in the archive clip file at url; source_in = seconds in the parent film. All movingimagearchive.com candidates; rights unverified. 'clearance' marks trademarks on screen.",
  "clips": [
   {
    "id": "693dc5be-2f34-5edc-ba21-54f1de4b096e",
@@ -12,14 +12,15 @@
    "origin": "library",
    "file_offset_in_source_s": 104.84,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "viewed in this film's 1 fps strip and debug frames: no caricature",
    "uses": [
     {
      "role": "inside machine porthole p1",
      "clip_in": 1.0,
-     "clip_out": 2.65,
+     "clip_out": 2.25,
      "source_in": 105.84,
      "song_t0": 3.6,
-     "song_t1": 5.25
+     "song_t1": 4.85
     },
     {
      "role": "inside machine porthole p1",
@@ -28,6 +29,14 @@
      "source_in": 107.84,
      "song_t0": 7.43,
      "song_t1": 9.07
+    },
+    {
+     "role": "inside machine porthole p1",
+     "clip_in": 5.0,
+     "clip_out": 6.58,
+     "source_in": 109.84,
+     "song_t0": 64.7,
+     "song_t1": 66.28
     }
    ]
   },
@@ -41,14 +50,23 @@
    "origin": "library",
    "file_offset_in_source_s": 623.02,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "viewed in this film's 1 fps strip and debug frames: no caricature",
    "uses": [
     {
      "role": "full frame",
      "clip_in": 0.4,
-     "clip_out": 2.58,
+     "clip_out": 1.5,
      "source_in": 623.42,
-     "song_t0": 5.25,
-     "song_t1": 7.43
+     "song_t0": 4.85,
+     "song_t1": 5.96
+    },
+    {
+     "role": "full frame",
+     "clip_in": 2.4,
+     "clip_out": 2.76,
+     "source_in": 625.42,
+     "song_t0": 28.58,
+     "song_t1": 28.94
     }
    ]
   },
@@ -62,6 +80,7 @@
    "origin": "library",
    "file_offset_in_source_s": 1118.08,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
    "uses": [
     {
      "role": "inside machine porthole p2",
@@ -73,11 +92,19 @@
     },
     {
      "role": "inside machine porthole p2",
+     "clip_in": 2.0,
+     "clip_out": 2.72,
+     "source_in": 1120.08,
+     "song_t0": 20.21,
+     "song_t1": 20.93
+    },
+    {
+     "role": "inside machine porthole p2",
      "clip_in": 1.0,
-     "clip_out": 1.89,
+     "clip_out": 1.55,
      "source_in": 1119.08,
      "song_t0": 29.66,
-     "song_t1": 30.56
+     "song_t1": 30.21
     }
    ]
   },
@@ -91,6 +118,7 @@
    "origin": "library",
    "file_offset_in_source_s": 113.78,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "viewed in this film's 1 fps strip and debug frames: no caricature",
    "uses": [
     {
      "role": "inside machine porthole p1",
@@ -99,6 +127,14 @@
      "source_in": 114.78,
      "song_t0": 9.07,
      "song_t1": 11.39
+    },
+    {
+     "role": "inside machine porthole p1",
+     "clip_in": 6.0,
+     "clip_out": 6.72,
+     "source_in": 119.78,
+     "song_t0": 27.18,
+     "song_t1": 27.9
     },
     {
      "role": "inside machine porthole p1",
@@ -120,6 +156,7 @@
    "origin": "reel",
    "file_offset_in_source_s": 278.745,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "viewed in this film's 1 fps strip and debug frames: no caricature",
    "uses": [
     {
      "role": "full frame",
@@ -141,6 +178,7 @@
    "origin": "library",
    "file_offset_in_source_s": 597.5,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "viewed in this film's 1 fps strip and debug frames: no caricature",
    "uses": [
     {
      "role": "full frame",
@@ -162,14 +200,15 @@
    "origin": "library",
    "file_offset_in_source_s": 106.41,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "viewed in this film's 1 fps strip and debug frames: no caricature",
    "uses": [
     {
      "role": "inside machine porthole p1",
      "clip_in": 0.5,
-     "clip_out": 2.1,
+     "clip_out": 1.05,
      "source_in": 106.91,
      "song_t0": 18.08,
-     "song_t1": 19.68
+     "song_t1": 18.62
     }
    ]
   },
@@ -183,14 +222,15 @@
    "origin": "library",
    "file_offset_in_source_s": 539.27,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "viewed in this film's 1 fps strip and debug frames: no caricature",
    "uses": [
     {
      "role": "full frame",
      "clip_in": 1.2,
-     "clip_out": 2.72,
+     "clip_out": 1.9,
      "source_in": 540.47,
-     "song_t0": 19.68,
-     "song_t1": 21.2
+     "song_t0": 18.62,
+     "song_t1": 19.32
     }
    ]
   },
@@ -204,14 +244,15 @@
    "origin": "library",
    "file_offset_in_source_s": 73.04,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "viewed in this film's 1 fps strip and debug frames: no caricature",
    "uses": [
     {
      "role": "full frame",
      "clip_in": 0.8,
-     "clip_out": 2.07,
+     "clip_out": 1.33,
      "source_in": 73.84,
-     "song_t0": 22.52,
-     "song_t1": 23.79
+     "song_t0": 19.68,
+     "song_t1": 20.21
     }
    ]
   },
@@ -225,14 +266,15 @@
    "origin": "library",
    "file_offset_in_source_s": 149.12,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
    "uses": [
     {
      "role": "full frame",
      "clip_in": 2.0,
-     "clip_out": 3.61,
+     "clip_out": 2.53,
      "source_in": 151.12,
-     "song_t0": 25.03,
-     "song_t1": 26.64
+     "song_t0": 20.93,
+     "song_t1": 21.47
     }
    ]
   },
@@ -246,14 +288,171 @@
    "origin": "reel",
    "file_offset_in_source_s": 311.712,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "viewed in this film's 1 fps strip and debug frames: no caricature",
    "uses": [
     {
      "role": "full frame",
      "clip_in": 0.3,
-     "clip_out": 1.73,
+     "clip_out": 0.64,
      "source_in": 312.01,
-     "song_t0": 28.24,
-     "song_t1": 29.66
+     "song_t0": 22.19,
+     "song_t1": 22.52
+    }
+   ]
+  },
+  {
+   "id": "78d2eed8-9946-5e2c-9a5f-189571816b4e",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/c6ede672-e09d-5af5-8b37-ed2056fb03cf/v4-conditional-luna-1/clips/78d2eed8-9946-5e2c-9a5f-189571816b4e.mp4",
+   "page": "https://www.movingimagearchive.com/sources/where-the-bankers-bank-c6ede672",
+   "title": "Where the Bankers Bank",
+   "year": 1989,
+   "resolution": "320x240",
+   "origin": "library",
+   "file_offset_in_source_s": 274.24,
+   "rights": "unverified - candidate, clear per use",
+   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "uses": [
+    {
+     "role": "full frame (money)",
+     "clip_in": 9.9,
+     "clip_out": 10.61,
+     "source_in": 284.14,
+     "song_t0": 23.08,
+     "song_t1": 23.79
+    }
+   ]
+  },
+  {
+   "id": "2293f718-a174-525d-b557-01d970cd2038",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/190a13f2-ffa7-5d9f-8834-4a600171b286/v3-ffmpeg-openclip-1/clips/2293f718-a174-525d-b557-01d970cd2038.mp4",
+   "page": "https://www.movingimagearchive.com/sources/story-of-television-the-190a13f2",
+   "title": "Story of Television, The",
+   "year": 1956,
+   "resolution": "320x240",
+   "origin": "library",
+   "file_offset_in_source_s": 797.26,
+   "rights": "unverified - candidate, clear per use",
+   "caricature_check": "viewed in this film's 1 fps strip and debug frames: no caricature",
+   "uses": [
+    {
+     "role": "full frame",
+     "clip_in": 0.5,
+     "clip_out": 1.21,
+     "source_in": 797.76,
+     "song_t0": 24.32,
+     "song_t1": 25.03
+    },
+    {
+     "role": "full frame",
+     "clip_in": 2.0,
+     "clip_out": 2.53,
+     "source_in": 799.26,
+     "song_t0": 50.39,
+     "song_t1": 50.92
+    }
+   ]
+  },
+  {
+   "id": "c2a64396-35f2-5689-b9e7-7e73ca25524f",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/1f1664ea-dd71-5e69-819f-06ee8b66c146/v4-conditional-luna-1/clips/c2a64396-35f2-5689-b9e7-7e73ca25524f.mp4",
+   "page": "https://www.movingimagearchive.com/sources/letter-from-an-airline-pilot-part-i-1f1664ea",
+   "title": "Letter From an Airline Pilot (Part I)",
+   "year": null,
+   "resolution": "320x240",
+   "origin": "library",
+   "file_offset_in_source_s": 731.97,
+   "rights": "unverified - candidate, clear per use",
+   "caricature_check": "viewed in this film's 1 fps strip and debug frames: no caricature",
+   "uses": [
+    {
+     "role": "full frame",
+     "clip_in": 0.5,
+     "clip_out": 1.02,
+     "source_in": 732.47,
+     "song_t0": 25.58,
+     "song_t1": 26.1
+    },
+    {
+     "role": "full frame",
+     "clip_in": 2.0,
+     "clip_out": 2.55,
+     "source_in": 733.97,
+     "song_t0": 49.31,
+     "song_t1": 49.85
+    }
+   ]
+  },
+  {
+   "id": "d1a53bd9-0034-513b-8b1c-26eaf69abc22",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/telephone-and-telegraph/clips/0000327060-0000330797.mp4",
+   "page": "https://www.movingimagearchive.com/sources/telephone-and-telegraph",
+   "title": "Telephone and Telegraph",
+   "year": 1946,
+   "resolution": "640x480",
+   "origin": "library",
+   "file_offset_in_source_s": 327.06,
+   "rights": "unverified - candidate, clear per use",
+   "caricature_check": "viewed in this film's 1 fps strip and debug frames: no caricature",
+   "uses": [
+    {
+     "role": "full frame",
+     "clip_in": 2.5,
+     "clip_out": 3.03,
+     "source_in": 329.56,
+     "song_t0": 26.64,
+     "song_t1": 27.18
+    },
+    {
+     "role": "full frame",
+     "clip_in": 0.5,
+     "clip_out": 1.03,
+     "source_in": 327.56,
+     "song_t0": 50.92,
+     "song_t1": 51.46
+    }
+   ]
+  },
+  {
+   "id": "43c87583-10fb-523e-b0df-8c110700d4f4",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/c6ede672-e09d-5af5-8b37-ed2056fb03cf/v4-conditional-luna-1/clips/43c87583-10fb-523e-b0df-8c110700d4f4.mp4",
+   "page": "https://www.movingimagearchive.com/sources/where-the-bankers-bank-c6ede672",
+   "title": "Where the Bankers Bank",
+   "year": 1989,
+   "resolution": "320x240",
+   "origin": "library",
+   "file_offset_in_source_s": 462.66,
+   "rights": "unverified - candidate, clear per use",
+   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "uses": [
+    {
+     "role": "full frame",
+     "clip_in": 2.0,
+     "clip_out": 2.34,
+     "source_in": 464.66,
+     "song_t0": 27.9,
+     "song_t1": 28.24
+    }
+   ]
+  },
+  {
+   "id": "f22b6dc8-5446-57f6-9e07-dadd0e018898",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/c6ede672-e09d-5af5-8b37-ed2056fb03cf/v4-conditional-luna-1/clips/f22b6dc8-5446-57f6-9e07-dadd0e018898.mp4",
+   "page": "https://www.movingimagearchive.com/sources/where-the-bankers-bank-c6ede672",
+   "title": "Where the Bankers Bank",
+   "year": 1989,
+   "resolution": "320x240",
+   "origin": "library",
+   "file_offset_in_source_s": 73.81,
+   "rights": "unverified - candidate, clear per use",
+   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "uses": [
+    {
+     "role": "full frame (money)",
+     "clip_in": 2.0,
+     "clip_out": 2.35,
+     "source_in": 75.81,
+     "song_t0": 30.21,
+     "song_t1": 30.56
     }
    ]
   },
@@ -267,9 +466,10 @@
    "origin": "library",
    "file_offset_in_source_s": 270.67,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
    "uses": [
     {
-     "role": "full frame (money shot)",
+     "role": "full frame (money)",
      "clip_in": 0.3,
      "clip_out": 0.83,
      "source_in": 270.97,
@@ -277,6 +477,51 @@
      "song_t1": 31.09
     }
    ]
+  },
+  {
+   "id": "c7589243-44c3-58d7-9e27-f3ea4b2fa306",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/3a0274ef-f7fd-53ad-b2ce-59715cfbb4e7/v5-windowed-clip-split-1/clips/c7589243-44c3-58d7-9e27-f3ea4b2fa306.mp4",
+   "page": "https://www.movingimagearchive.com/sources/spanish-empire-in-the-new-world-3a0274ef",
+   "title": "Spanish Empire in the New World",
+   "year": 1992,
+   "resolution": "320x240",
+   "origin": "library",
+   "file_offset_in_source_s": 1054.29,
+   "rights": "unverified - candidate, clear per use",
+   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
+   "uses": [
+    {
+     "role": "full frame (money)",
+     "clip_in": 25.25,
+     "clip_out": 25.61,
+     "source_in": 1079.54,
+     "song_t0": 31.09,
+     "song_t1": 31.45
+    }
+   ]
+  },
+  {
+   "id": "c40401a6-4cbf-5e9a-a379-361f4bbef174",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5c65e8a3-2840-5ca8-8026-76270d59a89f/v4-conditional-luna-1/clips/c40401a6-4cbf-5e9a-a379-361f4bbef174.mp4",
+   "page": "https://www.movingimagearchive.com/sources/money-connection-5c65e8a3",
+   "title": "Money Connection",
+   "year": 1997,
+   "resolution": "320x240",
+   "origin": "library",
+   "file_offset_in_source_s": 745.78,
+   "rights": "unverified - candidate, clear per use",
+   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "uses": [
+    {
+     "role": "full frame (money)",
+     "clip_in": 10.2,
+     "clip_out": 10.56,
+     "source_in": 755.98,
+     "song_t0": 31.45,
+     "song_t1": 31.81
+    }
+   ],
+   "clearance": "armoured truck at the Fed loading dock; vehicle lettering not legible at 0.36 s"
   },
   {
    "id": "5b5fe38d-fd13-5b24-8228-3526b3d98aee",
@@ -288,13 +533,36 @@
    "origin": "library",
    "file_offset_in_source_s": 1205.97,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
    "uses": [
     {
-     "role": "full frame (money shot)",
+     "role": "full frame (money)",
      "clip_in": 0.3,
-     "clip_out": 1.01,
+     "clip_out": 0.66,
      "source_in": 1206.27,
      "song_t0": 31.81,
+     "song_t1": 32.17
+    }
+   ]
+  },
+  {
+   "id": "8ffeee5d-a822-54b8-a738-16ad94a53982",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/9e0d88f7-fc9a-5399-a0cf-7f7e56a30a73/v4-conditional-luna-1/clips/8ffeee5d-a822-54b8-a738-16ad94a53982.mp4",
+   "page": "https://www.movingimagearchive.com/sources/belmont-woman-s-club-tour-2009-9e0d88f7",
+   "title": "Belmont Woman's Club Tour 2009",
+   "year": 2009,
+   "resolution": "640x480",
+   "origin": "library",
+   "file_offset_in_source_s": 561.77,
+   "rights": "unverified - candidate, clear per use",
+   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
+   "uses": [
+    {
+     "role": "full frame (money)",
+     "clip_in": 26.0,
+     "clip_out": 26.35,
+     "source_in": 587.77,
+     "song_t0": 32.17,
      "song_t1": 32.52
     }
    ]
@@ -309,9 +577,10 @@
    "origin": "library",
    "file_offset_in_source_s": 159.99,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
    "uses": [
     {
-     "role": "full frame (money shot)",
+     "role": "full frame (money)",
      "clip_in": 1.0,
      "clip_out": 1.72,
      "source_in": 160.99,
@@ -330,14 +599,15 @@
    "origin": "library",
    "file_offset_in_source_s": 693.26,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
    "uses": [
     {
-     "role": "full frame",
-     "clip_in": 1.5,
-     "clip_out": 3.12,
-     "source_in": 694.76,
+     "role": "full frame, his back-view silhouette composited in front",
+     "clip_in": 3.0,
+     "clip_out": 4.02,
+     "source_in": 696.26,
      "song_t0": 37.18,
-     "song_t1": 38.8
+     "song_t1": 38.2
     }
    ]
   },
@@ -351,14 +621,15 @@
    "origin": "library",
    "file_offset_in_source_s": 504.47,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
    "uses": [
     {
-     "role": "full frame",
+     "role": "full frame crop (0.08, 0.02, 0.68, 0.62)",
      "clip_in": 1.6,
-     "clip_out": 3.17,
+     "clip_out": 2.7,
      "source_in": 506.07,
-     "song_t0": 38.8,
-     "song_t1": 40.37
+     "song_t0": 38.2,
+     "song_t1": 39.3
     }
    ]
   },
@@ -372,6 +643,7 @@
    "origin": "reel",
    "file_offset_in_source_s": 215.315,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "viewed in this film's 1 fps strip and debug frames: no caricature",
    "uses": [
     {
      "role": "full frame",
@@ -393,9 +665,10 @@
    "origin": "library",
    "file_offset_in_source_s": 231.2,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
    "uses": [
     {
-     "role": "full frame (money shot)",
+     "role": "full frame (money)",
      "clip_in": 0.5,
      "clip_out": 1.02,
      "source_in": 231.7,
@@ -414,6 +687,7 @@
    "origin": "library",
    "file_offset_in_source_s": 741.94,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
    "uses": [
     {
      "role": "inside machine porthole p2",
@@ -424,12 +698,20 @@
      "song_t1": 47.69
     },
     {
-     "role": "full frame (money shot)",
+     "role": "full frame (money)",
      "clip_in": 1.0,
      "clip_out": 1.71,
      "source_in": 742.94,
      "song_t0": 53.24,
      "song_t1": 53.95
+    },
+    {
+     "role": "inside machine porthole p2",
+     "clip_in": 1.5,
+     "clip_out": 3.08,
+     "source_in": 743.44,
+     "song_t0": 64.7,
+     "song_t1": 66.28
     }
    ]
   },
@@ -443,9 +725,10 @@
    "origin": "library",
    "file_offset_in_source_s": 251.62,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
    "uses": [
     {
-     "role": "full frame (money shot)",
+     "role": "full frame (money)",
      "clip_in": 0.5,
      "clip_out": 0.87,
      "source_in": 252.12,
@@ -464,9 +747,10 @@
    "origin": "library",
    "file_offset_in_source_s": 583.28,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
    "uses": [
     {
-     "role": "full frame (money shot)",
+     "role": "full frame (money)",
      "clip_in": 3.0,
      "clip_out": 3.71,
      "source_in": 586.28,
@@ -485,77 +769,15 @@
    "origin": "library",
    "file_offset_in_source_s": 15.68,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
    "uses": [
     {
-     "role": "full frame (money shot)",
+     "role": "full frame (money)",
      "clip_in": 3.0,
      "clip_out": 3.53,
      "source_in": 18.68,
      "song_t0": 48.77,
      "song_t1": 49.31
-    }
-   ]
-  },
-  {
-   "id": "c2a64396-35f2-5689-b9e7-7e73ca25524f",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/1f1664ea-dd71-5e69-819f-06ee8b66c146/v4-conditional-luna-1/clips/c2a64396-35f2-5689-b9e7-7e73ca25524f.mp4",
-   "page": "https://www.movingimagearchive.com/sources/letter-from-an-airline-pilot-part-i-1f1664ea",
-   "title": "Letter From an Airline Pilot (Part I)",
-   "year": null,
-   "resolution": "320x240",
-   "origin": "library",
-   "file_offset_in_source_s": 731.97,
-   "rights": "unverified - candidate, clear per use",
-   "uses": [
-    {
-     "role": "full frame",
-     "clip_in": 2.0,
-     "clip_out": 2.55,
-     "source_in": 733.97,
-     "song_t0": 49.31,
-     "song_t1": 49.85
-    }
-   ]
-  },
-  {
-   "id": "2293f718-a174-525d-b557-01d970cd2038",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/190a13f2-ffa7-5d9f-8834-4a600171b286/v3-ffmpeg-openclip-1/clips/2293f718-a174-525d-b557-01d970cd2038.mp4",
-   "page": "https://www.movingimagearchive.com/sources/story-of-television-the-190a13f2",
-   "title": "Story of Television, The",
-   "year": 1956,
-   "resolution": "320x240",
-   "origin": "library",
-   "file_offset_in_source_s": 797.26,
-   "rights": "unverified - candidate, clear per use",
-   "uses": [
-    {
-     "role": "full frame",
-     "clip_in": 2.0,
-     "clip_out": 2.53,
-     "source_in": 799.26,
-     "song_t0": 50.39,
-     "song_t1": 50.92
-    }
-   ]
-  },
-  {
-   "id": "d1a53bd9-0034-513b-8b1c-26eaf69abc22",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/telephone-and-telegraph/clips/0000327060-0000330797.mp4",
-   "page": "https://www.movingimagearchive.com/sources/telephone-and-telegraph",
-   "title": "Telephone and Telegraph",
-   "year": 1946,
-   "resolution": "640x480",
-   "origin": "library",
-   "file_offset_in_source_s": 327.06,
-   "rights": "unverified - candidate, clear per use",
-   "uses": [
-    {
-     "role": "full frame",
-     "clip_in": 0.5,
-     "clip_out": 1.03,
-     "source_in": 327.56,
-     "song_t0": 50.92,
-     "song_t1": 51.46
     }
    ]
   },
@@ -569,9 +791,10 @@
    "origin": "library",
    "file_offset_in_source_s": 263.26,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
    "uses": [
     {
-     "role": "full frame (money shot)",
+     "role": "full frame (money)",
      "clip_in": 0.5,
      "clip_out": 1.02,
      "source_in": 263.76,
@@ -590,6 +813,7 @@
    "origin": "library",
    "file_offset_in_source_s": 1742.51,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "viewed in this film's 1 fps strip and debug frames: no caricature",
    "uses": [
     {
      "role": "full frame",
@@ -611,6 +835,7 @@
    "origin": "library",
    "file_offset_in_source_s": 322.46,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "viewed in this film's 1 fps strip and debug frames: no caricature",
    "uses": [
     {
      "role": "full frame",
@@ -632,6 +857,7 @@
    "origin": "library",
    "file_offset_in_source_s": 171.07,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
    "uses": [
     {
      "role": "full frame (brand)",
@@ -641,7 +867,8 @@
      "song_t0": 60.02,
      "song_t1": 60.38
     }
-   ]
+   ],
+   "clearance": "trademark on screen: DAIRY QUEEN logo (cone ad) - clear before release"
   },
   {
    "id": "8fc42ff9-39f7-56be-b459-789c0b67dabe",
@@ -653,6 +880,7 @@
    "origin": "library",
    "file_offset_in_source_s": 733.87,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
    "uses": [
     {
      "role": "full frame (brand)",
@@ -662,7 +890,8 @@
      "song_t0": 60.38,
      "song_t1": 60.73
     }
-   ]
+   ],
+   "clearance": "trademark on screen: 'DRINK Coca-Cola' sign - clear before release"
   },
   {
    "id": "96beebf8-e38c-5f1b-8c67-28e9be3d6790",
@@ -674,6 +903,7 @@
    "origin": "library",
    "file_offset_in_source_s": 166.9,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
    "uses": [
     {
      "role": "full frame (brand)",
@@ -683,7 +913,8 @@
      "song_t0": 60.73,
      "song_t1": 61.09
     }
-   ]
+   ],
+   "clearance": "drive-in hamburger ad (category stand-in for McDonald's; no McDonald's mark shown)"
   },
   {
    "id": "f942c683-5ba0-5d59-a4ab-f877f3106e6c",
@@ -695,6 +926,7 @@
    "origin": "library",
    "file_offset_in_source_s": 590.99,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
    "uses": [
     {
      "role": "full frame (brand)",
@@ -704,7 +936,8 @@
      "song_t0": 61.09,
      "song_t1": 61.45
     }
-   ]
+   ],
+   "clearance": "Southern Pacific streamliner (category stand-in for BNSF; railroad livery visible)"
   },
   {
    "id": "edfe5b00-f5ac-5313-a72f-3d7cfddd6e74",
@@ -716,6 +949,7 @@
    "origin": "library",
    "file_offset_in_source_s": 1316.98,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
    "uses": [
     {
      "role": "full frame (brand)",
@@ -725,7 +959,8 @@
      "song_t0": 61.45,
      "song_t1": 61.81
     }
-   ]
+   ],
+   "clearance": "Auto-Lite battery ad (category stand-in for Duracell; Auto-Lite name may be legible)"
   },
   {
    "id": "ef293afc-53db-5e5c-92a7-830b093bb34c",
@@ -737,6 +972,7 @@
    "origin": "library",
    "file_offset_in_source_s": 1038.1,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
    "uses": [
     {
      "role": "full frame (brand)",
@@ -746,7 +982,8 @@
      "song_t0": 61.81,
      "song_t1": 62.16
     }
-   ]
+   ],
+   "clearance": "shop-window chocolate box (category stand-in for See's; no See's mark)"
   },
   {
    "id": "c511aae4-e0a8-5020-bfa4-7b3555848bb5",
@@ -758,6 +995,7 @@
    "origin": "library",
    "file_offset_in_source_s": 284.99,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
    "uses": [
     {
      "role": "full frame (brand)",
@@ -767,7 +1005,8 @@
      "song_t0": 62.16,
      "song_t1": 62.52
     }
-   ]
+   ],
+   "clearance": "freight train aerial (category stand-in for BNSF)"
   },
   {
    "id": "35524093-a584-53c3-b759-6d8d4808359a",
@@ -779,12 +1018,13 @@
    "origin": "library",
    "file_offset_in_source_s": 453.89,
    "rights": "unverified - candidate, clear per use",
+   "caricature_check": "viewed in this film's 1 fps strip and debug frames: no caricature",
    "uses": [
     {
      "role": "full frame",
-     "clip_in": 0.6,
-     "clip_out": 1.06,
-     "source_in": 454.49,
+     "clip_in": 1.25,
+     "clip_out": 1.71,
+     "source_in": 455.14,
      "song_t0": 63.04,
      "song_t1": 63.51
     }

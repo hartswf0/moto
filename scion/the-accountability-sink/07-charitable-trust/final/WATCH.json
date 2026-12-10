@@ -1,0 +1,42 @@
+{
+ "film": "07 The Charitable Trust - FINAL",
+ "file": "07-charitable-trust/final/out/final.mp4",
+ "critic": "independent viewer-critic (pre-repair cut, 81.54 s)",
+ "watchable": true,
+ "lost_interest_at_s": 14,
+ "best_moments": [
+  "40.0-42.4: push into the bust, the lenses go opaque with ticker numbers, then his vast glasses-shadow on the wall over the little walking workers. This is the most sinister image in the film.",
+  "48.9-54.2: the Act III snare run really is cut on onsets (scene cuts every ~0.3 s from 49.0 to 52.2: lava, gold coins, burning Heinz billboard, vault wheel, chocolate packers, $100 Franklin, burger). This is the energy peak.",
+  "63.9-66.6: the ticker lenses burn out from the glass into the Dutch 1925 crematorium intertitle ('Kamer waarin de asch aan de familie wordt overgedragen'), which burns into the empty room. A genuinely chilling chain, and the best idea in the film.",
+  "69.0-70.4: the frog boiled red, steam pouring off, eyes strained, still grinning. A strong payoff to the heat curve.",
+  "52.0 (full frame): a long-fingered cutout hand catching coins as they slide off a rail. Good, cold, on-brief.",
+  "30.5-32.2: the gilt frame brightens and the lenses turn gold on 'I saw my frame get refined'. A good lyric-to-image sync, though the face is too friendly (see must_fix).",
+  "77.3-78.6: the coil cools from red to grey to black on the last sound. A clean, earned ending."
+ ],
+ "dead_spots": [
+  "4.0-24.5 (Act I): every shot is the same object, a cream-bordered print tilted a few degrees on a black field with the faint coil behind it, and every cut uses the same orange-edged blob burn-hole. The prints grow only 0.64x to 0.85x, which a viewer can't perceive. By ~14 s it reads as one effect on loop.",
+  "7.0-8.5: the top-hats-from-behind and factory-gate prints are so dark they read as black rectangles with sparks.",
+  "43.0: the banquet money shot is nearly black and unreadable.",
+  "55.4-60.0: the breakdown returns to the shadow wall already used at 41-42.4.",
+  "66.5-68.6 and 72.9-76.4: Act IV plays as a recap reel.",
+  "78.6-81.5: 3 s of pure black. Acceptable, since the audio is silent from ~78 s."
+ ],
+ "content_flags": [
+  "No racist caricature seen in any fill or background (2 fps sheets + full-size crowd/worker frames).",
+  "The Oracle stays drawn and stylized throughout; archival from-behind stand-ins are not presented as him by any text.",
+  "On-screen text is lyric-of-record cards, real archival signage, the 1925 Dutch crematorium intertitle, and invented ticker numbers in the lenses; no fabricated quotes or documents.",
+  "Rights: all clips are logged but unchecked; release is blocked per the maker."
+ ],
+ "must_fix": [
+  "ACT I PRESET FATIGUE (4.0-24.5): break the 'tilted print on black + blob burn' loop at least 3 times (emulsion ECU, wide top-down hotplate with several prints, edge-curl); grow 0.5x to full frame; brighten/replace the near-black prints at 7.0-8.5.",
+  "LYRIC OF RECORD UNDER-USED: a card per repetition of 'You cannot make a king. / You can only ask.' (8x loop); typeset 'I saw my frame get refined, me' and 'I fall in love in this side of me'.",
+  "ORACLE FACE IS STILL A FRIENDLY GRANDPA: hard underlight, real low angle, head tilted, lenses opaque or glinting in every face shot.",
+  "CHERRY-CAN HAND IS BROKEN AND DUPLICATED (53.4-53.9 and 73.3-74.4): fix z-order, saturated cherry red, make the second use different.",
+  "ACT IV RECYCLES INSTEAD OF ESCALATING: keep 2-3 memory flashes, replace the rest with new climactic images; vary the 55.5-60 breakdown (e.g. he folds the newspaper and the workers vanish).",
+  "MUSH ON THE MONEY HITS: molten pour 33.3, flame wall 42.5, night lava 74.5, coins 50.5 clipped; sharper sources or less clipping plus grain.",
+  "FROG CONTINUITY: green-spotted frog at 49.5 breaks the yellow->orange->red ramp.",
+  "WINDOW SILHOUETTE POSE (56.6-57.2): shrugging two-cup pose reads comic.",
+  "BURN TRANSITION SAMENESS ACROSS THE WHOLE FILM: vary letter-first, spiral, from-the-lenses, edge-curl, flash-ignite.",
+  "MINOR: banquet at 43.0 too dark; check 63.96-67.85 that the card does not sit static >1.5 s."
+ ]
+}

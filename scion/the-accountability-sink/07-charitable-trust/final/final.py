@@ -226,99 +226,127 @@ def TXT(*lines, st='serif', size=None):
 
 PL = ('plate', {})
 # shot: a, b, src, scale (None = full frame; <1 = a print lying on the hotplate), burn (bmax, mode, centre) or None,
-# under (None = the next shot's source), act
+# under (None = the next shot's source), act.  burn modes: spiral edge spots line lens letter (ink first) curl (the
+# print rolls up off the coil) flash (white-hot ignition in a few frames; bmax = seconds) bleach (over-exposes into
+# the next image; bmax = seconds).  brand= the lyric scorched into the print; LYR = lyric typography in the fire.
 S = lambda a, b, src, scale=None, burn=(0.45, 'spiral', (0.5, 0.55)), under=None, **k: dict(a=a, b=b, src=src, scale=scale, burn=burn, under=under, **k)
 NB = None
+FL = (0.14, 'flash', (0.5, 0.5))
+WALL_OPEN = ('wall', dict(zoom0=0.66, zoom1=0.80, prints=[
+    (A('hallhd', 0.3, 0.9), 0.27, 0.30, 0.30, -7, None, 0),
+    (A('chairB', 0.0), 0.73, 0.27, 0.28, 5, None, 0),
+    (A('tophats', 0.0), 0.30, 0.74, 0.30, 4, 4.45, 0.85),
+    (A('clock', 0.0), 0.74, 0.73, 0.27, -6, None, 0),
+    (TXT('YOU CAN', 'ONLY ASK.'), 0.52, 0.50, 0.19, 12, None, 0)]))
+_WG = [(cx, cy) for cy in (0.19, 0.50, 0.81) for cx in (0.13, 0.38, 0.63, 0.88)]
+_WS = [A('hallhd', 1.0), TXT('YOU CANNOT', 'MAKE A KING.'), A('tophats', 1.0), A('gate', 1.0), A('house', 0.5),
+       A('chairB', 1.0), TXT('YOU CAN', 'ONLY ASK.', st='stencil'), A('tap', 1.0), A('freight', 1.0), A('hearing', 0.5),
+       A('tclock', 1.0), A('driver', 1.0)]
+WALL_ALL = ('wall', dict(zoom0=0.80, zoom1=1.05, prints=[
+    (src, cx, cy, 0.235, float(np.random.default_rng(k).uniform(-9, 9)), 67.85 + 0.035 * ((k * 5) % 12), 0.80)
+    for k, (src, (cx, cy)) in enumerate(zip(_WS, _WG))]))
 SHOTS = [
-    # ---------------- ACT I  THE ASK: prints laid on the hotplate, one per ~2 beats; the print grows ----------------
-    S(0.00, 1.45, TXT('YOU CANNOT', 'MAKE A KING.'), 0.70, (0.50, 'spots', (0.5, 0.5)), under=PL, ig=0.55),
-    S(1.45, 2.76, TXT('YOU CAN', 'ONLY ASK.'), 0.73, (0.80, 'spots', (0.5, 0.5)), under=PL, ig=1.9),
-    S(2.76, 4.20, CST('knob', k0=0.0, k1=0.18, box=(260, 900, 1120, 1290)), None, NB),
-    S(4.20, 5.53, A('hallhd', 0.3, 0.9), 0.64, (0.42, 'spiral', (0.5, 0.62))),
-    S(5.53, 6.80, A('chairB', 0.0), 0.66, (0.45, 'edge', (0.15, 1.0))),
-    S(6.80, 8.03, A('tophats', 0.0), 0.67, (0.45, 'spots', (0.5, 0.5))),
-    S(8.03, 9.36, A('gate', 0.4), 0.68, (0.48, 'edge', (1.0, 0.2))),
-    S(9.36, 10.70, A('clock', 0.0, 1.0, 'mono'), 0.69, (0.5, 'spiral', (0.5, 0.5))),
-    S(10.70, 12.03, CST('frog', z0=0.0, z1=0.25), None, (0.35, 'edge', (0.5, 1.0))),
-    S(12.03, 13.24, A('house', 0.3), 0.71, (0.5, 'spots', (0.5, 0.5))),
-    S(13.24, 14.58, A('tap', 0.2), 0.72, (0.5, 'edge', (0.0, 0.5))),
-    S(14.58, 15.91, A('freight', 0.3), 0.73, (0.5, 'spiral', (0.5, 0.4))),
-    S(15.91, 17.21, A('saucepan', 0.5), 0.75, (0.5, 'spiral', (0.6, 0.55))),
-    S(17.21, 17.90, A('frogeye', 0.6), 0.76, NB),
-    S(17.90, 19.81, CST('burner', k0=0.18, k1=0.34, box0=(40, 120, 1160, 1260), box1=(140, 300, 1060, 1180)), None, (0.3, 'edge', (0.5, 0.0))),
-    S(19.81, 21.13, A('hearing', 0.0), 0.77, (0.5, 'spots', (0.5, 0.5))),
-    S(21.13, 22.43, A('tclock', 0.0), 0.78, (0.5, 'edge', (1.0, 1.0))),
-    S(22.43, 23.66, A('driver', 0.2), 0.80, (0.55, 'spiral', (0.5, 0.5))),
-    S(23.66, 24.29, A('vault', 2.0, 1.0, 'gild'), 0.82, (0.3, 'spots', (0.5, 0.5))),
-    S(24.29, 24.80, A('chairW', 0.5), 0.85, (0.3, 'spots', (0.5, 0.5)), under=PL),
-    S(24.80, 25.45, ('plate', {'dive': True}), None, NB),
+    # ---------------- ACT I  THE ASK: the loop is 8 repetitions; every repetition gets its own type ----------------
+    S(0.00, 1.45, TXT('YOU CANNOT', 'MAKE A KING.'), 0.50, (0.55, 'letter', (0.5, 0.5)), under=PL, ig=0.55),
+    S(1.45, 2.76, TXT('YOU CAN', 'ONLY ASK.'), 0.52, (0.85, 'letter', (0.5, 0.5)), under=PL, ig=1.9),
+    S(2.76, 3.95, CST('knob', k0=0.0, k1=0.18, td=0.77, box=(260, 900, 1120, 1290)), None, NB),
+    S(3.95, 5.34, WALL_OPEN, None, NB),                                                         # the whole hotplate
+    S(5.34, 6.39, TXT('YOU CANNOT', 'MAKE A KING.', st='type'), 0.54, (1.0, 'curl', (0.0, 1.0))),   # rep 1
+    S(6.39, 7.48, A('hallhd', 0.3, 0.9), 0.57, (0.5, 'spots', (0.5, 0.6))),
+    S(7.48, 8.64, A('chairB', 0.0), 0.60, (0.55, 'line', (1.0, 0.3)),                              # rep 2
+      brand=dict(lines=('YOU CAN ONLY ASK.',), t0=7.58, dur=0.55, st='stencil', size=112, pos=(0.5, 0.80))),
+    S(8.64, 10.05, ('blister', A('tophats', 0.4), dict(zoom=1.55, c=(0.42, 0.42))), None, NB),       # extreme close-up
+    S(10.05, 11.01, TXT('YOU CANNOT', 'MAKE A KING.', st='huge'), None, (0.95, 'letter', (0.5, 0.5)), ig=10.30),  # rep 3
+    S(11.01, 12.70, CST('frog', z0=0.0, z1=0.25, fh=0.2), None, (0.4, 'edge', (0.5, 1.0))),
+    S(12.70, 13.86, A('gate', 0.4), 0.64, (1.0, 'curl', (1.0, 0.0)),                               # rep 4
+      brand=dict(lines=('YOU CAN', 'ONLY ASK.'), t0=12.78, dur=0.5, st='stencil', size=150, pos=(0.5, 0.5))),
+    S(13.86, 14.58, A('house', 0.3), 0.67, NB),
+    S(14.58, 15.30, A('tap', 0.2), 0.69, (0.45, 'bleach', (0.5, 0.5))),
+    S(15.30, 16.51, TXT('You cannot make a king.', 'You can only ask.', st='italic'), 0.72, FL),      # rep 5
+    S(16.51, 17.21, A('freight', 0.3), 0.75, (0.5, 'spiral', (0.5, 0.4))),
+    S(17.21, 17.90, A('saucepan', 0.5), 0.77, NB),
+    S(17.90, 19.71, CST('burner', k0=0.18, k1=0.34, fh=0.35, box0=(40, 120, 1160, 1260), box1=(140, 300, 1060, 1180)), None,
+      (0.3, 'edge', (0.5, 0.0))),                                                               # rep 6 (LYR)
+    S(19.71, 20.50, A('hearing', 0.0), 0.81, (0.75, 'curl', (1.0, 1.0))),
+    S(20.50, 21.34, TXT('YOU CAN', 'ONLY ASK.', st='stencil'), 0.85, (0.6, 'spots', (0.5, 0.5))),      # rep 7
+    S(21.34, 22.22, A('tclock', 0.0), 0.88, (0.55, 'line', (0.0, 0.5))),
+    S(22.22, 23.10, A('driver', 0.2), 0.93, FL),
+    S(23.10, 24.29, A('chairW', 0.3), None, (0.9, 'spots', (0.5, 0.5)), under=PL,                    # rep 8: full frame
+      brand=dict(lines=('YOU CANNOT', 'MAKE A KING.'), t0=23.18, dur=0.6, st='stencil', size=150, pos=(0.5, 0.5))),
+    S(24.29, 25.45, ('plate', {'dive': True}), None, NB),
     # ---------------- ACT II  THE TRUST: full frame; money against workers; each burn shows the next ----------------
     S(25.45, 26.75, A('vault', 0.0, 1.0, 'gild'), None, (0.45, 'spiral', (0.45, 0.5))),
-    S(26.75, 27.42, A('hangar', 0.5), None, (0.30, 'spots', (0.5, 0.5))),
-    S(27.42, 28.05, A('sheets', 0.3, 1.0, 'gild'), None, (0.30, 'edge', (1.0, 0.5))),
-    S(28.05, 29.35, A('bullion', 0.0, 1.0, 'gild'), None, (0.45, 'spiral', (0.5, 0.6))),
-    S(29.35, 30.02, A('railgang', 0.5), None, (0.35, 'edge', (0.0, 0.0))),
+    S(26.75, 27.42, A('hangar', 0.5), None, NB),
+    S(27.42, 28.05, A('sheets', 0.3, 1.0, 'gild'), None, FL),
+    S(28.05, 29.35, A('bullion', 0.0, 1.0, 'gild'), None, (0.7, 'curl', (0.0, 0.5))),
+    S(29.35, 30.02, A('railgang', 0.5), None, (0.45, 'line', (1.0, 0.5))),
     S(30.02, 30.65, A('outflow', 1.3), None, NB),
     S(30.65, 32.65, CST('portrait'), None, NB),
     S(32.65, 33.27, A('bars', 0.5, 1.0, 'gild'), None, (0.25, 'spots', (0.5, 0.5))),
     S(33.27, 34.57, A('molten', 0.0, 1.0, 'hotbw'), None, (0.40, 'edge', (0.5, 1.0))),
-    S(34.57, 35.87, CST('lid'), None, (0.35, 'spiral', (0.5, 0.35))),
-    S(35.87, 36.55, A('coinhand', 0.6, 1.0, 'gild'), None, (0.3, 'spots', (0.5, 0.5))),
+    S(34.57, 35.87, CST('lid'), None, (0.45, 'bleach', (0.5, 0.5))),
+    S(35.87, 36.55, A('coinhand', 0.6, 1.0, 'gild'), None, NB),
     S(36.55, 37.18, A('typing', 0.3), None, (0.4, 'edge', (0.0, 0.5))),
-    S(37.18, 37.85, A('counting', 0.4, 1.0, 'gild'), None, (0.35, 'spiral', (0.5, 0.5))),
+    S(37.18, 37.85, A('counting', 0.4, 1.0, 'gild'), None, FL),
     S(37.85, 38.48, A('coke', 0.3), None, (0.4, 'spots', (0.5, 0.5))),
     S(38.48, 39.78, A('palace', 0.0, 1.0, 'gild'), None, (0.5, 'spiral', (0.5, 0.7))),
     S(39.78, 41.08, CST('glare'), None, NB),
-    S(41.08, 42.40, CST('shadow', g0=0.0, g1=0.8), None, (0.30, 'edge', (0.5, 1.0))),
+    S(41.08, 42.40, CST('shadow', g0=0.0, g1=0.8, glint=(41.77,)), None, (0.30, 'edge', (0.5, 1.0))),
     S(42.40, 43.07, A('wild', 0.0, 1.0, 'hot'), None, NB),
     S(43.07, 43.70, A('banquet', 0.5, 1.0, 'gild'), None, (0.35, 'spots', (0.5, 0.5))),
     S(43.70, 45.00, A('nyse', 0.5), None, (0.5, 'spiral', (0.5, 0.5)), under=A('ticker', 0.2, 1.0, 'gild')),
-    S(45.00, 45.67, A('dq', 2.0, 1.0, 'mono'), None, (0.35, 'edge', (0.5, 0.0))),
+    S(45.00, 45.67, A('dq', 2.0, 1.0, 'mono'), None, (0.45, 'line', (0.5, 0.0))),
     S(45.67, 46.97, A('hatch', 0.0, 1.0, 'gild'), None, (0.45, 'spiral', (0.5, 0.45))),
-    S(46.97, 47.62, A('tclock', 2.4), None, (0.4, 'spots', (0.5, 0.5))),
+    S(46.97, 47.62, A('jewels', 0.2, 1.0, 'gild'), None, FL),
     S(47.62, 48.30, A('conveyor', 0.5, 1.0, 'gild'), None, (0.4, 'edge', (1.0, 0.5))),
-    S(48.30, 48.92, CST('knob', k0=0.50, k1=0.72, box=(120, 860, 1180, 1290)), None, NB),
+    S(48.30, 48.92, CST('knob', k0=0.50, k1=0.72, td=0.32, box=(120, 860, 1180, 1290)), None, NB),
     # ---------------- ACT III  FIRESTORM: the snare run, a cut on every onset and half-beat ----------------
     S(48.92, 49.27, A('lava', 0.0, 1.0, 'hot'), None, NB),
     S(49.27, 49.60, A('goldchest', 0.3, 1.0, 'gild'), None, (0.25, 'spots', (0.5, 0.5))),
-    S(49.60, 49.93, CST('frog', z0=0.55, z1=0.7), None, NB),
+    S(49.60, 49.93, CST('frog', z0=0.55, z1=0.7, fh=0.75), None, NB),
     S(49.93, 50.22, A('whitehot', 0.5, 1.0, 'hot'), None, NB),
     S(50.22, 50.56, A('battery', 1.0), None, (0.3, 'edge', (0.0, 0.5))),
     S(50.56, 50.90, A('dollars', 0.3, 1.0, 'gild'), None, NB),
     S(50.90, 51.21, A('heinz', 0.5), None, (0.3, 'spots', (0.5, 0.5))),
     S(51.21, 51.53, A('forge', 0.0, 1.0, 'hotbw'), None, NB),
-    S(51.53, 51.87, A('safe', 0.5), None, (0.3, 'edge', (1.0, 0.5))),
+    S(51.53, 51.87, A('safe', 0.5), None, (0.5, 'line', (1.0, 0.5))),
     S(51.87, 52.20, CST('palm'), None, NB),
     S(52.20, 52.52, A('choc', 0.5), None, (0.3, 'spots', (0.5, 0.5))),
     S(52.52, 52.83, A('goldcoins', 0.2, 1.0, 'gild'), None, NB),
     S(52.83, 53.17, A('panflame', 1.6, 1.0, 'hot'), None, NB),
-    S(53.17, 53.50, A('burger', 0.5), None, (0.3, 'spots', (0.5, 0.5))),
+    S(53.17, 53.50, A('burger', 0.5), None, (0.10, 'flash', (0.5, 0.5))),
     S(53.50, 53.87, CST('can', lift0=0.0, lift1=0.6), None, NB),
     S(53.87, 54.15, A('cmachine', 0.4, 1.0, 'gild'), None, NB),
-    S(54.15, 55.43, CST('burner', k0=0.72, k1=1.0, box0=(140, 300, 1060, 1180), box1=(180, 160, 1020, 1000)), None, (0.3, 'edge', (0.5, 0.0))),
-    S(55.43, 56.60, CST('shadow', g0=0.3, g1=1.0, glint=(55.95,)), None, NB),
-    S(56.60, 57.70, CST('desk', pose='paper'), None, (0.3, 'edge', (0.5, 1.0)), under=CST('shadow', g0=1.0, g1=1.0, workers=6)),
-    S(57.70, 60.02, CST('shadow', g0=1.0, g1=1.0, glint=(59.0,)), None, (1.05, 'edge', (0.5, 1.0)),
-      under=CST('shadow', g0=1.0, g1=1.0, workers=0, glint=(59.0,)), ig=57.70, slowburn=True),
-    # ---------------- ACT IV  I'M FINNA FACE IT: the face we never see, the coil, the empty chair ----------------
-    S(60.02, 61.35, TXT("I'M FINNA", 'FACE IT.'), None, (0.75, 'spots', (0.5, 0.5)), ig=60.4),
-    S(61.35, 62.93, CST('face', expr='watch', box0=(120, 70, 880, 1100), box1=(200, 200, 800, 900)), None, (0.25, 'edge', (0.5, 1.0))),
-    S(62.93, 63.95, CST('face', expr='flare', box0=(230, 260, 770, 640), box1=(270, 300, 730, 600)), None, NB),
-    S(63.95, 65.53, CST('face', expr='oracle', box0=(250, 280, 750, 600), box1=(300, 330, 700, 560)), None, (1.0, 'spiral', (0.5, 0.45)), ig=64.3),
+    S(54.15, 55.43, CST('burner', k0=0.72, k1=1.0, fh=0.9, box0=(140, 300, 1060, 1180), box1=(180, 160, 1020, 1000)), None, (0.3, 'edge', (0.5, 0.0))),
+    # the breakdown: he folds the newspaper and the workers vanish; he sets the can down and taps it on the beat
+    S(55.43, 57.70, CST('paper', fold=(0.69, 1.40)), None, NB),
+    S(57.70, 60.02, CST('cantap', taps=(57.96, 58.72, 59.40)), None, (0.12, 'flash', (0.5, 0.5))),
+    # ---------------- ACT IV  I'M FINNA FACE IT: the face from below, the wall of prints, the empty chair ----------------
+    S(60.02, 61.35, TXT("I'M FINNA", 'FACE IT.'), None, (0.75, 'letter', (0.5, 0.5)), ig=60.4),
+    S(61.35, 62.93, CST('face', expr='watch', lens='white', box0=(170, 230, 830, 1150), box1=(230, 300, 770, 1000), roll=-7, droll=3,
+                        glint=(61.35, 62.0, 62.65)), None, (0.25, 'edge', (0.5, 1.0))),
+    S(62.93, 63.95, CST('face', expr='sly', lens='white', box0=(240, 290, 760, 820), box1=(280, 330, 720, 740), roll=6, glint=(62.93,), tau=0.45), None, NB),
+    S(63.95, 65.53, CST('face', expr='oracle', lens='ticker', box0=(250, 330, 750, 800), box1=(300, 360, 700, 700), roll=-3), None,
+      (1.0, 'lens', ((0.40, 0.36), (0.60, 0.36))), ig=64.3),
     S(65.53, 66.55, A('card', 0.0, 0.7, 'card'), None, (0.9, 'spiral', (0.5, 0.5)), ig=65.9),
-    S(66.55, 67.85, A('room', 3.2, 1.0, 'mono'), None, (1.05, 'spots', (0.5, 0.5)), under=PL),
-    S(67.85, 69.17, ('plate', {'close': True}), None, NB),
-    S(69.17, 70.70, CST('frog', z0=0.6, z1=0.9), None, (0.3, 'edge', (0.5, 0.0))),
+    S(66.55, 67.85, A('room', 3.2, 1.0, 'mono'), None, (1.05, 'spots', (0.5, 0.5)), under=WALL_ALL),
+    S(67.85, 69.17, WALL_ALL, None, NB),                                  # every print of Act I ignites at once
+    S(69.17, 70.70, CST('frogshadow', z0=0.6, z1=0.9, glint=(69.17, 70.36)), None, (0.3, 'edge', (0.5, 0.0))),
     S(70.70, 71.77, CST('chair'), None, NB),
     S(71.77, 73.33, CST('sink'), None, (0.35, 'spiral', (0.5, 0.55))),
-    S(73.33, 74.40, CST('can', lift0=0.7, lift1=0.0), None, NB),
-    S(74.40, 75.95, A('lavan', 1.0, 1.0, 'hot'), None, NB),
+    S(73.33, 73.89, A('manor', 0.5, 1.0, 'gild'), None, (0.7, 'curl', (1.0, 0.5))),
+    S(73.89, 74.40, A('limo', 1.0, 1.0, 'gild'), None, FL),
+    S(74.40, 75.17, A('yacht', 0.5, 1.0, 'mono'), None, (0.5, 'line', (0.0, 0.5))),
+    S(75.17, 75.95, A('chand', 0.0, 1.0, 'gild'), None, (0.5, 'spots', (0.5, 0.5))),
     S(75.95, 77.30, CST('desk', pose='coke'), None, NB),
     S(77.30, 78.623, ('plate', {'close': True, 'cool': True}), None, NB),
 ]
-# full-strength memory flashes (4 frames) on measured onsets in the tail: the money, the workers, the seats
-FLASHES = [(68.13, 4, A('vault', 0.5, 1.0, 'gild')), (70.36, 3, A('gate', 1.0)), (71.24, 3, A('sheets', 1.0, 1.0, 'gild')),
-           (73.07, 4, A('hallhd', 1.0)), (76.21, 4, A('palace', 2.0, 1.0, 'gild')), (76.51, 3, A('tclock', 1.0))]
+# three deliberate memory flashes on tail onsets: the workers, the lyric of record, the time clock
+FLASHES = [(70.36, 3, A('gate', 1.0)), (73.07, 5, TXT('(YOU CAN', 'ONLY ASK.)', st='type')), (76.51, 3, A('tclock', 1.0))]
+# lyric-of-record typography in the fire (the lines with no card of their own)
+LYR = [dict(t0=17.95, t1=18.92, lines=('YOU CANNOT MAKE A KING.',), pos=(0.5, 0.88), size=66),
+       dict(t0=18.95, t1=19.71, lines=('YOU CAN ONLY ASK.',), pos=(0.5, 0.88), size=66),
+       dict(t0=32.70, t1=35.72, lines=('I FALL IN LOVE', 'IN THIS SIDE OF ME.'), pos=(0.5, 0.78), size=84)]
 ACTS = [('I  THE ASK', 0.0, 24.80), ('II  THE TRUST', 24.80, 48.92), ('III  FIRESTORM', 48.92, 60.02),
         ('IV  I\'M FINNA FACE IT', 60.02, SONG)]
 
@@ -382,7 +410,7 @@ def grade(f, mode):
     return f
 
 
-def castgrade(rgb, under=0.6, keep=False):
+def castgrade(rgb, under=0.6, keep=False, keepred=False):
     """cast frames -> monochrome; only fire-coloured pixels (flame, gold, boiled skin, cherry can) keep colour;
     the green ticker in the lenses becomes ember numbers.  under = hard underlight from the burner below."""
     f = rgb.astype(np.float32) / 255.0 if rgb.dtype == np.uint8 else rgb
@@ -399,6 +427,10 @@ def castgrade(rgb, under=0.6, keep=False):
     mono = mono * lift * warm
     out = mono * (1 - fire[..., None]) + f * 1.15 * fire[..., None]
     out = out * (1 - grn[..., None]) + blackbody(np.clip(lum * 1.7, 0, 1)) * 1.3 * grn[..., None]
+    if keepred:   # the cherry can: the one colour accent that is not fire -- saturated cherry red
+        red = np.clip((r - np.maximum(g, b) - 0.06) * 5, 0, 1) * np.clip((sat - 0.58) * 5, 0, 1)
+        cherry = np.stack([0.35 + 0.95 * lum, 0.02 + 0.10 * lum, 0.06 + 0.16 * lum], 2) * (0.75 + 0.5 * VY ** 1.5)
+        out = out * (1 - red[..., None]) + cherry * red[..., None]
     return out
 
 
@@ -634,43 +666,63 @@ def ember_bg(t, k=1.0):
     return (blackbody(v * 0.75) * 0.9).astype(np.float32)
 
 
+def glint_at(t, times, tau=0.22):
+    g = 0.0
+    for tg in times:
+        if t >= tg: g = max(g, math.exp(-(t - tg) / tau))
+    return g
+
+
 def cast_frame(name, kw, t_in, d, t):
     u = float(np.clip(t_in / max(d, 1e-3), 0, 1))
     if name == 'knob':
-        tk = kw['k0'] + (kw['k1'] - kw['k0']) * ease((t_in - 0.25) / 0.35)
+        tk = kw['k0'] + (kw['k1'] - kw['k0']) * ease((t_in - kw.get('td', 0.25)) / 0.35)
         im = draw(C.oracle_burner(t, turn=float(tk), heat=heat(t)), 'cutout', kw['box'], t)
         return castgrade(im, under=1.0)
     if name == 'burner':
         tk = kw['k0'] + (kw['k1'] - kw['k0']) * ease((t_in - 0.5) / 0.4)
         box = lerp_box(kw['box0'], kw['box1'], ease(u))
-        im = draw(C.oracle_burner(t, turn=float(tk), heat=heat(t)), 'cutout', box, t)
+        im = draw(C.oracle_burner(t, turn=float(tk), heat=kw.get('fh', heat(t))), 'cutout', box, t)
         return castgrade(im, under=0.9)
-    if name == 'frog':
+    if name == 'frog':   # the heat ramp reads in the skin: pale gold -> orange -> boiled red (fh pins the step)
         z = kw['z0'] + (kw['z1'] - kw['z0']) * u
         box = lerp_box(C.FROG_BOX, (260, 230, 740, 660), z)
-        im = draw(C.frog(t, heat=heat(t)), 'cutout', box, t)
+        im = draw(C.frog(t, heat=kw.get('fh', heat(t))), 'cutout', box, t)
         return castgrade(im, under=0.7)
+    if name == 'frogshadow':   # his vast shadow slides over the boiling pot; the lenses stay lit, and flare
+        z = kw['z0'] + (kw['z1'] - kw['z0']) * u
+        box = lerp_box(C.FROG_BOX, (260, 230, 740, 660), z)
+        im = castgrade(draw(C.frog(t, heat=1.0), 'cutout', box, t), under=0.7)
+        bx = lerp_box((60, 520, 640, 1250), (250, 300, 750, 860), ease(min(1.0, u * 1.6)))
+        al, lens = oracle_alpha_lens(t, bx)
+        shd = cv2.GaussianBlur(al * (1 - lens), (0, 0), 7)
+        gl = glint_at(t, kw.get('glint', ()), 0.25)
+        im = im * (1 - 0.9 * shd[..., None])
+        lit = cv2.GaussianBlur(lens, (0, 0), 3)
+        return im * (1 - lit[..., None] * 0.5) + blackbody(np.full((H, W), 0.62 + 0.35 * gl, np.float32)) * (lit * (0.6 + 1.8 * gl))[..., None] \
+            + cv2.GaussianBlur(lit, (0, 0), 24)[..., None] * gl * np.array([1.4, 1.0, 0.7], np.float32)
     if name == 'lid':
         box = lerp_box(C.STROKE_BOX, (140, 140, 1100, 900), u)
         im = draw(C.oracle_stroke_lid(t, heat=heat(t)), 'cutout', box, t)
         return castgrade(im, under=0.8)
-    if name == 'glare':   # the midpoint: from the bust into the lenses; the lenses flare on 40.82
-        box = lerp_box(C.ORACLE_BOX, (250, 290, 750, 590), ease(u) ** 0.8)
-        fl = float(np.exp(-max(0.0, t - 40.82) / 0.18) * (t >= 40.82)) + float(np.exp(-max(0.0, t - 41.08) / 0.12) * (t >= 41.08)) * 0.6
-        expr = 'watch' if t < 40.25 else 'oracle'
-        im = draw(C.oracle(t, expr, flare=min(1.0, fl)), 'cutout', box, t)
-        return castgrade(im, under=1.0)
+    if name == 'glare':   # the midpoint: from below into the lenses; ticker in the glass; white flare on 40.82
+        box = lerp_box((170, 260, 830, 1150), (250, 290, 750, 590), ease(u) ** 0.8)
+        fl = glint_at(t, (40.82,), 0.18) + 0.6 * glint_at(t, (41.08,), 0.12)
+        if t < 40.25:
+            return oracle_sinister(t, 'watch', box, 'gold', roll=-5 + 3 * u, glint=0.35 * glint_at(t, (39.78,), 0.3))
+        if t < 40.82:
+            return oracle_sinister(t, 'oracle', box, 'ticker', roll=-2 + 3 * u)
+        return oracle_sinister(t, 'oracle', box, 'white', roll=1 + 2 * u, glint=min(1.2, fl))
     if name == 'face':
         box = lerp_box(kw['box0'], kw['box1'], ease(u))
-        im = draw(C.oracle(t, kw['expr']), 'cutout', box, t)
-        return castgrade(im, under=1.0)
+        gl = glint_at(t, kw.get('glint', ()), kw.get('tau', 0.22))
+        return oracle_sinister(t, kw['expr'], box, kw.get('lens'), roll=kw.get('roll', 0.0) + kw.get('droll', 0.0) * u, glint=gl,
+                               **kw.get('over', {}))
     if name == 'portrait':   # "I saw my frame get refined": his portrait in a gilt frame; the frame refines, the world burns
         return portrait(t_in, d, t)
     if name == 'shadow':
         g = kw.get('g0', 0) + (kw.get('g1', 1) - kw.get('g0', 0)) * ease(u)
-        gl = 0.0
-        for tg in kw.get('glint', ()):
-            if t >= tg: gl = max(gl, math.exp(-(t - tg) / 0.25))
+        gl = glint_at(t, kw.get('glint', ()), 0.25)
         cv = C.Canvas(W, H, bg=np.full((H, W, 3), 0.55, np.float32))
         C.render_shadow_wall(cv, t, C.fit(C.SHADOW_BOX, W, H, 0.0), grow=g, workers=kw.get('workers', 6), glint=gl)
         return castgrade(cv.array(), under=0.7)
@@ -684,10 +736,14 @@ def cast_frame(name, kw, t_in, d, t):
     if name == 'palm':
         im = draw(C.coins_to_palm(t, k=0.15 + 0.85 * u, close=max(0.0, u - 0.8) * 3), 'cutout', C.PALM_BOX, t)
         return castgrade(im, under=0.8)
-    if name == 'can':
+    if name == 'can':   # long fingers wrapped round the can, lifting it to an unseen mouth; the can the one cherry red
         lift = kw['lift0'] + (kw['lift1'] - kw['lift0']) * ease(u)
-        im = draw(C.oracle_hand_can(t, lift=lift), 'cutout', C.HAND_BOX, t)
-        return castgrade(im, under=1.0)
+        im = draw(C.oracle_hand_can(t, lift=lift), 'cutout', C.HAND_BOX, t, bg=dark_bg(3, 0.03))
+        return castgrade(im, under=1.0, keepred=True)
+    if name == 'paper':
+        return paper_fold(t_in, d, t, kw)
+    if name == 'cantap':
+        return can_tap(t_in, d, t, kw)
     if name == 'chair':   # the empty throne, still rocking, against the fire
         im = draw(C.empty_chair(t + 0.6), 'silhouette', lerp_box(C.CHAIR_BOX, (200, 160, 920, 900), u), t, margin=0.04,
                   bg=ember_bg(t, 1.1))
@@ -699,37 +755,190 @@ def cast_frame(name, kw, t_in, d, t):
     raise KeyError(name)
 
 
+def oracle_alpha_lens(t, box, expr='watch'):
+    """the bust's coverage and its (opaque, white) lenses -- for shadows in which only the glasses stay lit"""
+    _, al = cast_rgba(C.oracle(t, expr, lens='white', low=0.8, breathe=False), 'cutout', box, t)
+    im = draw(C.oracle(t, expr, lens='white', low=0.8, breathe=False), 'cutout', box, t, bg=np.zeros((H, W, 3), np.float32))
+    im2 = draw(C.oracle(t, expr, lens=None, eyes='closed', low=0.8, breathe=False), 'cutout', box, t, bg=np.zeros((H, W, 3), np.float32))
+    lens = (np.abs(im.astype(np.float32) - im2.astype(np.float32)).max(2) > 25).astype(np.float32)
+    lens = cv2.morphologyEx(lens, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    return al, lens
+
+
 def portrait(t_in, d, t):
+    """the gilt frame: his portrait from below, underlit, lenses opaque; a brass plaque engraves the line"""
     u = t_in / d
-    # backdrop: the flame wall, burning behind the frame
     bk = clip('wild')
     f = bk[min(int((1.0 + t_in) * FPS), len(bk) - 1)].astype(np.float32) / 255
-    f = grade(cv2.resize(f, (W, H), interpolation=cv2.INTER_CUBIC), 'hot') * (0.55 + 0.3 * u)
-    # the portrait: inner opening of the frame
-    x0, y0, x1, y1 = 400, 70, 880, 650
+    f = grade(cv2.resize(cv2.GaussianBlur(f, (0, 0), 1.0), (W, H), interpolation=cv2.INTER_CUBIC), 'hot') * (0.45 + 0.3 * u)
+    x0, y0, x1, y1 = 470, 72, 810, 500
     pw, ph = x1 - x0, y1 - y0
-    expr = 'watch' if t < 31.95 else 'gold'
-    cv = C.Canvas(pw, ph, bg=np.full((ph, pw, 3), 0.10, np.float32))
-    fl = float(np.exp(-max(0.0, t - 32.65) / 0.15) * (t >= 32.65))
-    C.render(cv, C.oracle(t, expr, flare=fl), 'cutout', C.fit((140, 120, 860, 1100), pw, ph, 0.02), t=t)
+    lk = 'white' if t < 31.30 else 'gold'
+    gl = glint_at(t, (30.65, 31.95), 0.3)
+    face = oracle_sinister(t, 'watch' if t < 31.95 else 'gold', (170, 230, 830, 1130), lk, roll=-4, glint=gl)
+    cw = int(H * pw / ph)
+    crop = face[:, (W - cw) // 2:(W - cw) // 2 + cw]
     img = f.copy()
-    img[y0:y1, x0:x1] = cv2.resize(castgrade_local(cv.array(), 1.0), (pw, ph))
-    # the gilt frame: bevelled rings; it gets brighter ("refined") as everything around it burns
+    img[y0:y1, x0:x1] = cv2.resize(crop, (pw, ph), interpolation=cv2.INTER_AREA)
     ring = np.zeros((H, W), np.float32)
-    for k, (pad, v) in enumerate([(70, 0.55), (52, 0.9), (34, 0.45), (18, 1.0), (6, 0.35)]):
+    for k, (pad, v) in enumerate([(58, 0.55), (44, 0.9), (29, 0.45), (15, 1.0), (5, 0.35)]):
         m = np.zeros((H, W), np.uint8)
         cv2.rectangle(m, (x0 - pad, y0 - pad), (x1 + pad, y1 + pad), 255, -1)
         ring = np.where(m > 0, v, ring)
     inner = np.zeros((H, W), np.uint8); cv2.rectangle(inner, (x0, y0), (x1, y1), 255, -1)
-    outer = np.zeros((H, W), np.uint8); cv2.rectangle(outer, (x0 - 70, y0 - 70), (x1 + 70, y1 + 70), 255, -1)
+    outer = np.zeros((H, W), np.uint8); cv2.rectangle(outer, (x0 - 58, y0 - 58), (x1 + 58, y1 + 58), 255, -1)
     fm = ((outer > 0) & (inner == 0)).astype(np.float32)
     orn = cv2.resize(fbm(404, 4, 12), (W, H))
-    gl = 0.35 + 0.65 * ease(u * 1.3)
-    gold = blackbody(np.clip(0.35 + 0.35 * ring * (0.7 + 0.5 * orn) * gl + 0.1 * np.sin(t * 9 + GX / 90), 0, 1)) * (0.7 + 0.5 * gl)
+    gl2 = 0.35 + 0.65 * ease(u * 1.3)
+    gv = np.clip(0.26 + 0.30 * ring * (0.7 + 0.5 * orn) * gl2 + 0.06 * np.sin(t * 9 + GX / 90), 0, 1)
+    gold = (blackbody(gv) * 0.55 + np.stack([gv, gv * 0.82, gv * 0.45], 2) * 0.9) * (0.45 + 0.5 * ring[..., None]) * (0.75 + 0.45 * gl2)
     sh = cv2.GaussianBlur(fm, (0, 0), 14)
     img = img * (1 - 0.7 * sh[..., None])
     img = img * (1 - fm[..., None]) + gold * fm[..., None]
+    # the brass plaque under the frame: the lyric of record engraves itself, then catches the light
+    px0, py0, px1, py1 = 380, 588, 900, 668
+    pm = np.zeros((H, W), np.float32); cv2.rectangle(pm, (px0, py0), (px1, py1), 1.0, -1)
+    pm = cv2.GaussianBlur(pm, (0, 0), 1.0)
+    bv = 0.42 + 0.10 * orn + 0.12 * gl2
+    brass = np.stack([bv, bv * 0.78, bv * 0.42], 2) * 1.1
+    img = img * (1 - 0.8 * cv2.GaussianBlur(pm, (0, 0), 10)[..., None])
+    img = img * (1 - pm[..., None]) + brass * pm[..., None]
+    tm = text_mask(('I SAW MY FRAME GET REFINED, ME,',), 'plaque', 34, pos=(0.5, (py0 + py1) / 2 / H))
+    rev = np.clip((ease((t - 30.48) / 1.2) * 1.15 - (GX - px0) / (px1 - px0)) / 0.05, 0, 1)
+    eng = tm * rev
+    img = img * (1 - 0.92 * eng[..., None]) + blackbody(np.full((H, W), 0.55, np.float32)) * (eng * 0.35 * gl)[..., None]
     return img
+
+
+def desk_bg(t, lamp=(0.62, 0.18)):
+    """a dark desk under a single lamp, the coil's glow from below"""
+    n = dark_bg(11, 1.0)[..., 0]
+    r = np.sqrt(((GX - W * lamp[0]) / W) ** 2 + ((GY - H * lamp[1]) / H) ** 2)
+    v = np.clip(0.42 - 0.75 * r, 0, 1) * (0.85 + 0.3 * n)
+    wood = np.stack([v * 1.0, v * 0.86, v * 0.70], 2) * 0.55
+    return wood + ember_bg(t, 0.35) * np.clip(VY - 0.55, 0, 1) * 1.2
+
+
+def halftone(img, cell=7):
+    """newspaper halftone of a monochrome image (the photo in the paper)"""
+    h, w = img.shape[:2]
+    lum = img.mean(2)
+    small = cv2.resize(lum, (w // cell, h // cell), interpolation=cv2.INTER_AREA)
+    up = cv2.resize(small, (w, h), interpolation=cv2.INTER_NEAREST)
+    yy_, xx_ = np.mgrid[0:h, 0:w].astype(np.float32)
+    d = np.hypot((xx_ % cell) - cell / 2, (yy_ % cell) - cell / 2) / (cell * 0.72)
+    dot = np.clip((np.sqrt(1 - np.clip(up, 0, 1)) - d) * 6, 0, 1)
+    return 0.84 - 0.78 * dot
+
+
+_PG = {}
+
+
+def newspaper_page(t_in, pw=880, ph=600, photo=True):
+    """a broadsheet: black rules, illegible grey columns, and a halftone photo of the workers (the archive, moving)"""
+    if 'base' not in _PG:
+        r = np.random.default_rng(12)
+        pg = np.full((ph, pw), 0.80, np.float32) + 0.05 * cv2.resize(fbm(31, 4, 6), (pw, ph))
+        cv2.rectangle(pg, (24, 18), (pw - 24, 62), 0.10, -1)                  # masthead bar, no words
+        cv2.rectangle(pg, (24, 70), (pw - 24, 74), 0.15, -1)
+        for col in range(4):
+            cx0 = 24 + col * (pw - 48) // 4 + 6; cx1 = 24 + (col + 1) * (pw - 48) // 4 - 6
+            for y in range(90, ph - 20, 11):
+                if y < 300: continue
+                cv2.rectangle(pg, (cx0, y), (int(cx1 - r.uniform(0, 60) * (r.random() < 0.2)), y + 4), 0.45, -1)
+        back = np.full((ph, pw), 0.78, np.float32) + 0.04 * cv2.resize(fbm(32, 4, 6), (pw, ph))
+        for y in range(40, ph - 20, 11):   # show-through on the back
+            cv2.rectangle(back, (30, y), (pw - 30, y + 4), 0.72, -1)
+        _PG['base'] = pg; _PG['back'] = back
+    pg = _PG['base'].copy()
+    if photo:
+        a = arc_frame('gate', 0.4, 1.0, 'mono', t_in)
+        ph_w, ph_h = pw - 60, 210
+        im = cv2.resize(a, (ph_w, ph_h), interpolation=cv2.INTER_AREA)
+        pg[84:84 + ph_h, 30:30 + ph_w] = halftone(im, 5)
+    return pg, _PG['back']
+
+
+def paper_fold(t_in, d, t, kw):
+    """he folds the newspaper and the workers vanish: the top half (the workers' photo) folds down over the
+    bottom; his long fingers carry the edge."""
+    pw, ph = 880, 600
+    front, back = newspaper_page(t_in, pw, ph)
+    t0, t1 = kw.get('fold', (0.65, 1.35))
+    th = math.pi * ease((t_in - t0) / (t1 - t0))
+    c = math.cos(th)
+    hh = ph // 2
+    page = np.zeros((ph, pw), np.float32); al = np.zeros((ph, pw), np.float32)
+    page[hh:] = front[hh:]; al[hh:] = 1
+    if c > 0.02:
+        fh = max(1, int(hh * c))
+        flap = cv2.resize(front[:hh], (pw, fh), interpolation=cv2.INTER_AREA) * (0.75 + 0.25 * c)
+        page[hh - fh:hh] = flap; al[hh - fh:hh] = 1
+        edge_y = hh - fh
+    elif c < -0.02:
+        fh = max(1, int(hh * -c))
+        flap = cv2.resize(back[:hh][::-1], (pw, fh), interpolation=cv2.INTER_AREA) * (0.70 + 0.3 * -c)
+        sh = np.linspace(0.55, 1.0, hh)[:, None] if fh < hh else 1.0
+        page[hh:] = page[hh:] * (np.clip(1 - 0.5 * (1 + c), 0.5, 1))
+        page[hh:hh + fh] = flap; edge_y = hh + fh
+    else:
+        edge_y = hh
+    # place the page on the desk, slightly rotated, lit by the lamp
+    out = desk_bg(t)
+    fk = ease((t_in - t0) / (t1 - t0 + 0.35))
+    zz = 1.22 + 0.45 * fk
+    M = cv2.getRotationMatrix2D((pw / 2, ph / 2), -3 + 1.5 * ease(t_in / d), zz)
+    M[:, 2] += ((W - pw) / 2, (H - ph) / 2 + 70 - 300 * fk)
+    pgw = cv2.warpAffine(page, M, (W, H)); alw = cv2.warpAffine(al, M, (W, H))
+    shad = cv2.GaussianBlur(alw, (0, 0), 14); shad = cv2.warpAffine(shad, np.float32([[1, 0, 12], [0, 1, 16]]), (W, H))
+    out = out * (1 - 0.7 * shad[..., None])
+    lamp = np.clip(1.15 - 0.9 * np.sqrt(((GX - W * 0.62) / W) ** 2 + ((GY - H * 0.2) / H) ** 2), 0.3, 1.1)
+    paper = np.stack([pgw, pgw * 0.97, pgw * 0.90], 2) * lamp[..., None]
+    out = out * (1 - alw[..., None]) + paper * alw[..., None]
+    # his hands carry the folding edge (right hand pinching the corner; left hand flat, holding the bottom)
+    ey = H / 2 + 70 - 300 * fk + (edge_y - ph / 2) * zz
+    hx = min(W - 40, W / 2 + pw / 2 * zz - 30)
+    for parts, box in ((C.place(C.oracle_hand('pinch', t, name='rh'), hx * 1.5, ey * 1.5, 0.95, 0.25 * c), (0, 0, 1920, 1080)),
+                       (C.place(C.oracle_hand('flat', t, name='lh'), 330 * 1.5, 640 * 1.5, 0.9, math.pi), (0, 0, 1920, 1080))):
+        rgb, a = cast_rgba(parts, 'cutout', box, t)
+        g = castgrade(np.clip(rgb * 255, 0, 255).astype(np.uint8), under=0.8)
+        out = out * (1 - a[..., None]) + g * a[..., None]
+    return out
+
+
+def can_tap(t_in, d, t, kw):
+    """the can set down on the folded paper, sweating; one long finger taps the rim on the beat"""
+    out = desk_bg(t, lamp=(0.5, 0.1))
+    pw, ph = 880, 600
+    _, back = newspaper_page(0, pw, ph, photo=False)
+    fold = back[:ph // 2]
+    pgw = np.zeros((H, W), np.float32); al = np.zeros((H, W), np.float32)
+    M = cv2.getRotationMatrix2D((pw / 2, ph / 4), 8, 1.25); M[:, 2] += (60, 430)
+    pgw = cv2.warpAffine(fold, M, (W, H)); al = cv2.warpAffine(np.ones_like(fold), M, (W, H))
+    out = out * (1 - al[..., None]) + np.stack([pgw, pgw * 0.97, pgw * 0.9], 2)[..., :] * 0.7 * al[..., None]
+    push = 1.0 + 0.10 * ease(t_in / d)
+    cx, cy = 900, 640
+    rgb, a = cast_rgba(C.cherry_can(cx, cy, 1.75 * push, 0.0, t=t), 'cutout', (0, 0, 1920, 1080), t)
+    can = castgrade(np.clip(rgb * 255, 0, 255).astype(np.uint8), under=0.8, keepred=True)
+    # sweat: beads that slide down the can
+    rr = np.random.default_rng(5)
+    beads = np.zeros((H, W), np.float32)
+    for k in range(40):
+        x = rr.uniform(0.39, 0.55) * W; y0 = rr.uniform(0.25, 0.85) * H
+        y = y0 + ((t_in * rr.uniform(10, 50)) % 120)
+        cv2.circle(beads, (int(x), int(y)), int(rr.uniform(2, 5)), 1.0, -1)
+    beads = cv2.GaussianBlur(beads, (0, 0), 1.0) * a
+    can = can + beads[..., None] * 0.45
+    out = out * (1 - a[..., None]) + can * a[..., None]
+    # the tapping finger: the hand comes in from the top right, the index finger dips on each beat
+    tap = sum(math.exp(-((t - tb) / 0.07) ** 2) for tb in kw.get('taps', ()))
+    hx, hy = kw.get('wrist', (1250, 90))
+    hy += 45 * tap
+    parts = C.place(C.oracle_hand('flat', t, name='th'), hx, hy, 1.15, kw.get('rot', -0.93))
+    rgb, a = cast_rgba(parts, 'cutout', (0, 0, 1920, 1080), t)
+    g = castgrade(np.clip(rgb * 255, 0, 255).astype(np.uint8), under=1.0)
+    out = out * (1 - a[..., None]) + g * a[..., None]
+    return out
 
 
 def castgrade_local(rgb, under):
@@ -806,7 +1015,121 @@ def src_frame(src, t_in, d, t, seed=0):
             ht = heat(t) if not o.get('cool') else heat(t)
             return plate_img(t, ht, zoom=2.3 + 0.5 * (t_in / d), cx=0.5, cy=0.52)
         return plate_img(t, heat(t))
+    if kind == 'wall':
+        return wall_frame(src[1], t_in, d, t)
+    if kind == 'blister':
+        return blister_frame(src[1], src[2], t_in, d, t)
     raise KeyError(kind)
+
+
+LAST_RIM = [None]      # rim of the last wall/blister frame, for the ember and smoke systems
+
+
+def small_burn(img, A, p, si):
+    """burn a small print in place: (rgb, alpha, rim) -- the reel engine at print resolution"""
+    h, w = A.shape
+    x = A - p
+    nw = cv2.resize(HF(si, 1), (w, h))
+    rw = 0.008 + 0.02 * nw
+    toast = np.clip(1 - x / (0.12 + 0.12 * nw), 0, 1)
+    charm = np.clip(-x / (0.02 + 0.04 * nw), 0, 1)
+    hole = np.clip((-x - 0.045 - 0.03 * nw) / 0.03, 0, 1)
+    rim = np.exp(-(x / rw) ** 2) * (p > -0.05)
+    tt = (toast ** 2)[..., None] * 0.7
+    out = img * (1 - tt) + img * np.array([0.42, 0.24, 0.10], np.float32) * 1.4 * tt
+    out = out * (1 - charm[..., None]) + charm[..., None] * 0.05
+    out = out + blackbody(np.clip(0.5 + rim * 0.45, 0, 1)) * (rim * 1.4)[..., None]
+    return out, 1 - hole, rim
+
+
+_WA = {}
+
+
+def wall_frame(o, t_in, d, t):
+    """top-down on the whole hotplate: several prints lie on the coil; the ones in o['ig'] ignite"""
+    zoom = o.get('zoom0', 0.75) + (o.get('zoom1', 0.85) - o.get('zoom0', 0.75)) * ease(t_in / d)
+    img = plate_img(t, heat(t), zoom=zoom)
+    rim_all = np.zeros((H, W), np.float32)
+    for k, (src, cx, cy, sc, rot, ig, bd) in enumerate(o['prints']):
+        pw_, ph_ = int(W * sc), int(H * sc)
+        pr = src_frame(src, t_in, d, t, 60 + k)
+        pr = cv2.resize(with_border(pr), (pw_, ph_), interpolation=cv2.INTER_AREA)
+        al = np.ones((ph_, pw_), np.float32); rim = np.zeros_like(al)
+        if ig is not None and t >= ig - 0.3:
+            key = (id(o), k)
+            if key not in _WA:
+                r = np.random.default_rng(800 + k)
+                pnt = r.uniform(0.2, 0.8, 2)
+                yy_, xx_ = np.mgrid[0:ph_, 0:pw_].astype(np.float32)
+                dd = np.hypot(xx_ / pw_ - pnt[0], (yy_ / ph_ - pnt[1]) * 0.7)
+                A = 0.6 * dd / dd.max() + 0.4 * cv2.resize(fbm(820 + k, 4, 4), (pw_, ph_))
+                rk = np.empty(A.size, np.float32); rk[np.argsort(A.ravel())] = np.linspace(0, 1, A.size, dtype=np.float32)
+                _WA[key] = rk.reshape(A.shape)
+            p = -0.25 + 0.2 * ease((t - ig + 0.3) / 0.3) if t < ig else -0.05 + 1.15 * ease((t - ig) / bd) ** 0.8
+            pr, al, rim = small_burn(pr, _WA[(id(o), k)], p, 40 + k)
+        M = cv2.getRotationMatrix2D((pw_ / 2, ph_ / 2), rot + 0.6 * math.sin(t * 0.7 + k), 1.0)
+        M[:, 2] += (W * cx - pw_ / 2, H * cy - ph_ / 2)
+        wp = cv2.warpAffine(pr, M, (W, H), flags=cv2.INTER_LINEAR)
+        wa = cv2.warpAffine(al, M, (W, H), flags=cv2.INTER_LINEAR)
+        wr = cv2.warpAffine(rim, M, (W, H), flags=cv2.INTER_LINEAR)
+        sh = cv2.warpAffine(cv2.GaussianBlur(wa, (0, 0), 10), np.float32([[1, 0, 10], [0, 1, 14]]), (W, H))
+        img = img * (1 - 0.7 * sh[..., None])
+        img = img * (1 - wa[..., None]) + wp * wa[..., None]
+        rim_all = np.maximum(rim_all, wr)
+    LAST_RIM[0] = rim_all
+    return img
+
+
+_BL = {}
+
+
+def blister_frame(src, o, t_in, d, t):
+    """extreme close-up: the emulsion of a print blisters and pops off the coil"""
+    base = src_frame(src, t_in, d, t, 77)
+    z = o.get('zoom', 1.45) + 0.12 * t_in / d
+    cx, cy = o.get('c', (0.5, 0.45))
+    M = np.float32([[z, 0, (1 - z) * W * cx], [0, z, (1 - z) * H * cy]])
+    base = cv2.warpAffine(base, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    fib = cv2.resize(fbm(901, 5, 30), (W, H))
+    base = base * (0.9 + 0.18 * fib[..., None])
+    if 'b' not in _BL:
+        r = np.random.default_rng(4)
+        n = 70
+        _BL['b'] = (r.uniform(0, 1, n), r.uniform(0, 1, n), r.uniform(0.02, 0.08, n), r.uniform(0.0, 0.75, n))
+        _BL['n'] = 0.55 + 0.9 * fbm(905, 3, 6)
+    bx, by, br, bs = _BL['b']
+    nz = _BL['n']
+    u = t_in / d
+    hgt = np.zeros((SH, SW), np.float32); hole = np.zeros((SH, SW), np.float32); char = np.zeros((SH, SW), np.float32)
+    for x0, y0, r0, s0 in zip(bx, by, br, bs):
+        g = ease((u - s0) / 0.22)
+        if g <= 0: continue
+        rr = r0 * (0.5 + 0.7 * g)
+        dd = ((xx / SW - x0) ** 2 + ((yy / SH - y0) * 0.5625) ** 2) / rr ** 2 * nz
+        hgt += g * np.exp(-dd * 1.6)
+        pop = ease((u - s0 - 0.25) / 0.2)
+        if pop > 0:
+            hole = np.maximum(hole, (dd < (0.55 * pop) ** 2).astype(np.float32))
+            char = np.maximum(char, np.exp(-np.maximum(dd - (0.55 * pop) ** 2, 0) * 3) * pop)
+    hgt = cv2.resize(cv2.GaussianBlur(hgt, (0, 0), 1.0), (W, H), interpolation=cv2.INTER_CUBIC)
+    hole = cv2.resize(cv2.GaussianBlur(hole, (0, 0), 0.8), (W, H), interpolation=cv2.INTER_LINEAR)
+    char = cv2.resize(char, (W, H), interpolation=cv2.INTER_LINEAR)
+    gx = cv2.Sobel(hgt, cv2.CV_32F, 1, 0, ksize=5) / 40; gy = cv2.Sobel(hgt, cv2.CV_32F, 0, 1, ksize=5) / 40
+    img = cv2.remap(base.astype(np.float32), (GX - gx * 14).astype(np.float32), (GY - gy * 14).astype(np.float32), cv2.INTER_LINEAR,
+                    borderMode=cv2.BORDER_REFLECT)
+    shade = np.clip(1 + 1.2 * (-gx * 0.5 - gy * 0.8), 0.3, 1.8)[..., None]
+    toast = np.clip(hgt * 0.9, 0, 1)[..., None]
+    img = img * shade
+    img = img * (1 - 0.6 * toast) + img * np.array([0.55, 0.30, 0.12], np.float32) * 1.3 * 0.6 * toast
+    spec = np.clip(-gx * 0.5 - gy * 0.8 - 0.25, 0, 1) ** 2
+    img = img + spec[..., None] * 0.6
+    img = img * (1 - 0.92 * char[..., None])
+    rim = np.clip(char - hole, 0, 1) * np.clip(char * 3, 0, 1) * (char < 0.98)
+    img = img + blackbody(np.clip(0.55 + 0.4 * rim, 0, 1)) * (rim * 1.2)[..., None]
+    under = plate_img(t, max(heat(t), 0.6), zoom=3.2, cx=0.45, cy=0.5)
+    img = img * (1 - hole[..., None]) + under * hole[..., None]
+    LAST_RIM[0] = rim
+    return img
 
 
 # ============================================================== burning (from the reel's v4 engine)
@@ -829,19 +1152,29 @@ def spiral_dist(cx, cy, turns=4.5):
 
 
 def arrival_map(si, mode, c, img_small):
-    cx, cy = c
+    cx, cy = c if mode != 'lens' else c[0]
     r = np.random.default_rng(300 + si)
     if mode == 'spiral':
         d = spiral_dist(cx, cy)
-    elif mode == 'edge':
+    elif mode in ('edge', 'letter'):
         d = np.hypot(xx / SW - cx, (yy / SH - cy) * 0.75)
+    elif mode == 'line':     # a straight fuse sweeping across from the side c points at
+        d = (xx / SW - 0.5) * (cx - 0.5) + (yy / SH - 0.5) * (cy - 0.5)
+        d = -d; d = d - d.min()
+    elif mode == 'lens':     # ignites at given points (the lenses), c = ((x, y), (x, y))
+        d = np.min([np.hypot(xx / SW - p[0], (yy / SH - p[1]) * 0.6) for p in c], 0)
     else:
         pts = r.uniform(0.15, 0.85, (4, 2))
         d = np.min([np.hypot(xx / SW - p[0], (yy / SH - p[1]) * 0.6) * (1 + 0.6 * k) for k, p in enumerate(pts)], 0)
     d = d / (d.max() + 1e-6)
     n = fbm(100 + si)
     dark = 1 - cv2.GaussianBlur(img_small.mean(2), (0, 0), 3).astype(np.float32)
-    A = 0.50 * d + 0.32 * n + 0.18 * (1 - dark)
+    if mode == 'letter':     # ink first: the letters burn out of the card before the paper goes
+        A = 0.15 * d + 0.20 * n + 0.65 * (1 - dark)
+    elif mode == 'line':
+        A = 0.80 * d + 0.16 * n + 0.04 * (1 - dark)
+    else:
+        A = 0.50 * d + 0.32 * n + 0.18 * (1 - dark)
     rk = np.empty(A.size, np.float32); rk[np.argsort(A.ravel())] = np.linspace(0, 1, A.size, dtype=np.float32)
     return rk.reshape(A.shape)
 
@@ -1025,6 +1358,34 @@ def with_border(img):
     return out
 
 
+def burn_curl(sh, base, under, t, acc):
+    """the print curls up off the coil from one edge: the rolled paper shows its pale back, its lip burning"""
+    a, b = sh['a'], sh['b']
+    bmax, _, c = sh['burn']
+    u = ease((t - a) / (b - a)) ** 1.1
+    dx, dy = c[0] - 0.5, c[1] - 0.5
+    nrm = math.hypot(dx, dy) + 1e-6; dx /= nrm; dy /= nrm
+    s = ((GX / W - 0.5) * dx + (GY / H - 0.5) * dy * 0.5625)                  # + toward the starting edge
+    s = (s - s.min()) / (s.max() - s.min())
+    s = 1 - s
+    s = s + 0.025 * (HF(9, 1) - 0.5)
+    f = -0.05 + (bmax + 0.12) * u
+    wr = 0.07
+    gone = np.clip((f - s) / 0.006, 0, 1)                                     # rolled away: the next shot shows
+    roll = np.clip(1 - np.abs(s - f - wr / 2) / (wr / 2), 0, 1) * (s >= f)     # the cylinder of rolled paper
+    cyl = np.sqrt(np.clip(1 - ((s - f - wr / 2) / (wr / 2)) ** 2, 0, 1))
+    backc = np.array([0.80, 0.74, 0.62], np.float32) * (0.35 + 0.75 * cyl)[..., None]
+    toast = np.clip(1 - (s - f) / 0.18, 0, 1) * (s >= f)
+    img = base * (1 - 0.55 * toast[..., None] ** 2) + base * np.array([0.42, 0.24, 0.10], np.float32) * (0.55 * toast ** 2)[..., None]
+    shadow = cv2.GaussianBlur(roll, (0, 0), 10)
+    und = under * (1 - 0.7 * shadow[..., None])
+    img = img * (1 - gone[..., None]) + und * gone[..., None]
+    img = img * (1 - roll[..., None]) + backc * roll[..., None]
+    lip = np.exp(-((s - f) / 0.006) ** 2) * (f > 0)
+    img = img + blackbody(np.clip(0.55 + 0.4 * lip, 0, 1)) * (lip * (1.4 + 0.4 * acc))[..., None]
+    return img, lip
+
+
 class Renderer:
     def __init__(s):
         s.em = Embers(); s.sm = Smoke(); s.st = {}
@@ -1044,25 +1405,51 @@ class Renderer:
         si = shot_at(t)
         sh = SHOTS[si]
         a, b = sh['a'], sh['b']; t_in = t - a; d = b - a
+        LAST_RIM[0] = None
         base = src_frame(sh['src'], t_in, d, t, si)
+        if sh.get('brand'):
+            base = brand_apply(base, sh['brand'], t)
+        wall_rim = LAST_RIM[0]
         if sh['scale']:
             base = with_border(base)
-        else:
-            base = camera(base, t_in, d, si, 0.035 * math.exp(-t_in / 0.15), push=0.05)
+        elif sh['src'][0] not in ('wall',):
+            base = camera(base, t_in, d, si, 0.035 * math.exp(-t_in / 0.15), push=sh.get('push', 0.05))
         rim = None
-        if sh['burn'] is not None:
+        mode = sh['burn'][1] if sh['burn'] is not None else None
+        if mode is not None:
             us, ua = under_src(si)
             ud = (SHOTS[si + 1]['b'] - SHOTS[si + 1]['a']) if (sh['under'] is None and si + 1 < len(SHOTS)) else d
-            under = src_frame(us, 0.0 if sh['under'] is None else t_in, ud, t if sh['under'] is not None else max(t, ua), si + 1)
-            if sh['scale']:
-                under = with_border(under)
+            if mode in ('flash', 'bleach'):
+                k = ease((t - (b - sh['burn'][0])) / sh['burn'][0])
+                if k <= 0:
+                    img = base
+                elif mode == 'flash':     # flash-ignite: the print goes white-hot in a few frames
+                    img = base * (1 + 3.5 * k) + blackbody(np.full((H, W), 0.97, np.float32)) * (2.2 * k)
+                else:                     # bleach: over-exposes to white light, the next image surfaces through it
+                    under = src_frame(us, 0.0, ud, max(t, ua), si + 1)
+                    under = with_border(under) if sh['scale'] else camera(under, t_in, d, 50 + si, 0.0, push=0.03)
+                    wb = 1 - (1 - np.clip(base, 0, 1)) * (1 - min(1.0, k * 1.6))
+                    wb = wb * (1 + 0.3 * k) + blackbody(np.full((H, W), 0.7, np.float32)) * 0.4 * math.sin(math.pi * k)
+                    img = wb * (1 - ease((k - 0.45) / 0.55)) + under * ease((k - 0.45) / 0.55)
             else:
-                under = camera(under, t_in, d, 50 + si, 0.0, push=0.03)
-            if us[0] == 'arc' and us[4] in ('hot', 'hotbw'):
-                under = under * (1.1 + 0.25 * acc)
-            img, rim, p = burn(si, sh, base, under, t, acc, s.st)
+                under = src_frame(us, 0.0 if sh['under'] is None else t_in, ud, t if sh['under'] is not None else max(t, ua), si + 1)
+                if sh['scale']:
+                    under = with_border(under)
+                elif us[0] != 'wall':
+                    under = camera(under, t_in, d, 50 + si, 0.0, push=0.03)
+                if us[0] == 'arc' and us[4] in ('hot', 'hotbw'):
+                    under = under * (1.1 + 0.25 * acc)
+                if mode == 'curl':
+                    img, rim = burn_curl(sh, base, under, t, acc)
+                else:
+                    img, rim, p = burn(si, sh, base, under, t, acc, s.st)
         else:
             img = base * (1.0 + (0.25 * acc if sh['src'][0] == 'arc' and sh['src'][4] in ('hot', 'hotbw') else 0.06 * acc))
+        if rim is None and wall_rim is not None:
+            rim = wall_rim
+        # the cut after a flash-ignite lands on a white-hot afterglow
+        if si > 0 and SHOTS[si - 1]['burn'] is not None and SHOTS[si - 1]['burn'][1] == 'flash' and t_in < 0.17:
+            img = img + blackbody(np.full((H, W), 0.85, np.float32)) * (1.6 * (1 - t_in / 0.17) ** 2)
         if sh['scale']:
             img, _ = on_plate(img, sh, t, si)
         if rim is not None:
@@ -1078,6 +1465,9 @@ class Renderer:
         s.em.step(t)
         img = s.sm.draw(img)
         img = s.em.draw(img)
+        for ly in LYR:
+            if ly['t0'] <= t < ly['t1']:
+                img = ember_text(img, ly, t)
         if t < 0.35:   # out of black
             img = img * (t / 0.35)
         return finish(img, i, 0.022, 1 + 0.04 * acc)
@@ -1174,6 +1564,11 @@ def ledger():
     for ft, nf, fs in FLASHES:
         note(fs, f'{nf}-frame flash at {ft:.2f} s')
     uses.setdefault('wild', []).append('backdrop behind the gilt frame 30.65-32.65 s')
+    uses.setdefault('gate', []).append('halftone photo in the newspaper that folds 55.43-57.70 s')
+    for sh in SHOTS:   # prints lying on the hotplate in the wide wall shots, and the blister close-up
+        for src in ([sh['src'][1]] if sh['src'][0] == 'blister' else []) + \
+                   ([p[0] for p in sh['src'][1]['prints']] if sh['src'][0] == 'wall' else []):
+            note(src, f"print on the hotplate (wall/blister) {sh['a']:.2f}-{sh['b']:.2f} s")
     rows = []
     for key in PICK:
         if key not in uses: continue
@@ -1181,7 +1576,7 @@ def ledger():
         rows.append(dict(key=key, id=m['id'], url=m['url'], source_page=m['page'], title=m['title'], year=m['year'],
                          resolution=m['res'], file_in_s=m['ss'], file_out_s=round(m['ss'] + m['dur'], 3),
                          film_in_s=m['abs_in'], content=m['note'], where_used=uses[key],
-                         rights_status='unchecked', caricature_check='viewed in final strip + library 1 s sweep: none'))
+                         rights_status='unchecked', caricature_check='library sweep + final 1 fps strip + repair-pass frame checks: none'))
     json.dump(dict(film='07 The Charitable Trust - FINAL',
                    status='CANDIDATE - rights unchecked for every row; clearance pass required before release',
                    source='movingimagearchive.com clip CDN (r2); library/library.json and 07/reel ledger',
