@@ -30,7 +30,7 @@ import ledger_summary  # noqa: E402
 # ---- placeholders to fill at upload time -------------------------------------
 LONGCUT_URL = "[LINK: full album film]"
 PLAYLIST_URL = "[LINK: playlist]"
-MAKING_OF_URL = "[LINK: making-of page]"
+MAKING_OF_URL = "https://claude.ai/artifact/4oRs9cZesijRUmgSGbD1pj"
 LEDGER_URL = "[LINK: shot ledger]"
 ANIM_CREDIT = "the SCION film unit for Cool Radio"
 ARCHIVE_HOST = "Moving Image Archive / Internet Archive"

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Accountability Sink: how it was made</title>
+<meta name="claude:search" content="Making-of page for THE ACCOUNTABILITY SINK, a 13-song satirical counter-eulogy album by Cool Radio about Warren Buffett, cut into 13 music videos and one 36-minute film. It shows each film with its thumbnail, lyric hook, lineage prompts and critic verdict, the maker-critic-repair agent pipeline, the SCION swarm counts, the drawn cast and how to replicate it. Furnace-orange and black, like the thumbnails.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the album's: a roast at a funeral, deadpan, plain words.
+   IDEA: an order of service crossed with an annual report: the program you get at the door.
+   PICTURE: the thumbnails' own shadow of the Oracle over the night shift, filling the first screen.
+   COLOUR and TYPE: furnace orange, soot black, ticker yellow; Archivo Black like the thumbnails, Archivo for text.
+   LAYOUT: full-bleed orange hero, then black and paper bands; films as a stacked program, one per row. */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#141110);--ink:light-dark(#17130f,#efe8dc);--mute:light-dark(#5c544a,#a89f92);--or:#d9631e;--yl:#f5d63a;--bk:#120f0d;--line:light-dark(#d9d0c2,#3a332d);--card:light-dark(#fffaf2,#1d1916)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--or);text-underline-offset:3px}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(32px,5vw,52px)}h3{font-size:22px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--or);color:var(--bk)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,48px);align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,84px);margin:0 0 20px}
+.hook{font-size:clamp(18px,2vw,22px);font-weight:600;line-height:1.45;margin:0 0 20px}
+.hero .lede{max-width:52ch;margin:0 0 28px}
+.hero img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 28px;padding:0;list-style:none}
+.stats b{display:block;font:400 30px/1 "Archivo Black",sans-serif}.stats span{font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bk);color:#efe8dc}
+nav .scroll{display:flex;gap:22px;padding:12px max(5vw,16px);white-space:nowrap;font-weight:600;font-size:15px}
+nav a{text-decoration:none}nav a:hover{color:var(--yl)}
+@media(max-width:900px){nav{position:static}}
+.dark{background:var(--bk);color:#efe8dc}.dark .mute{color:#a89f92}
+.mute{color:var(--mute)}
+.film{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,2.5vw,36px);padding:28px 0;border-top:1px solid var(--line)}
+.film img{width:100%;height:auto;border-radius:8px;display:block}
+.meta{font-weight:800;margin:0 0 8px}
+blockquote{margin:0 0 12px;padding:0 0 0 16px;border-left:4px solid var(--or);font:400 clamp(19px,2vw,23px)/1.3 "Archivo Black",sans-serif}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:15px;margin:12px 0}
+dt{font-weight:800}dd{margin:0;overflow-wrap:anywhere}dd a{text-decoration:none}dd a b{color:var(--or)}
+.lk{font-size:15px;font-weight:600;margin:0}
+.pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+.step{background:#241f1b;border-radius:10px;padding:18px;position:relative}
+.step b{display:block;color:var(--yl);font:400 22px/1.1 "Archivo Black",sans-serif;margin-bottom:6px}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:18px;color:var(--or);font-weight:800;font-size:22px}
+.rules{columns:2 300px;gap:32px;padding-left:20px}.rules li{break-inside:avoid;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:8px 10px;border-bottom:1px solid #3a332d;vertical-align:top}
+th{font-weight:800}td:first-child{white-space:nowrap}
+.bars{display:grid;gap:10px;margin:20px 0}.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 3.5em;gap:12px;align-items:center}
+.bar i{display:block;height:22px;background:var(--or);border-radius:4px}.bar span:last-child{text-align:right;font-weight:800}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+figure{margin:0}figure img{width:100%;height:auto;border-radius:8px;display:block}figcaption{font-size:14px;margin-top:8px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;font:14px/1.55 ui-monospace,Menlo,monospace;max-height:520px;overflow:auto}
+button{font:800 16px Archivo,sans-serif;background:var(--or);color:var(--bk);border:0;border-radius:8px;padding:12px 18px;min-height:44px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yl);outline-offset:2px}
+footer{background:var(--bk);color:#a89f92;font-size:15px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media(max-width:760px){.hero .in,.film,.two{grid-template-columns:minmax(0,1fr)}.pipe{grid-template-columns:minmax(0,1fr)}.step:not(:last-child)::after{content:"↓";right:18px;top:auto;bottom:-20px}.bar{grid-template-columns:7.5em minmax(0,1fr) 3em;font-size:14px}}
+@media(max-width:600px){table{font-size:13px}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
+</style></head><body>
+<header class="band hero"><div class="in">
+<div>
+<h1>Warren Buffett, 1930–2026.</h1>
+<p class="hook">You made money in your sleep.<br>They called it a masterpiece.<br>Your workers made money... losing sleep.<br>Tell me which one of you deserves to rest in peace.</p>
+<p class="lede"><b>THE ACCOUNTABILITY SINK</b> is a counter-eulogy in 13 songs by Cool Radio, written after he died. We made a music video for every song and cut them into one 36-minute film. This page is how: the agents, the prompts, the archive, and what went wrong.</p>
+<ul class="stats"><li><b>13</b><span>films</span></li><li><b>36:44</b><span>long cut</span></li><li><b>1,071</b><span>archive shots</span></li><li><b>236</b><span>source films</span></li><li><b>291</b><span>SCION lineages tried</span></li></ul>
+</div>
+<img src="img/hero-shadow.jpg" alt="The Oracle's shadow, glasses glinting, over a line of workers carrying boxes, with the words Who's responsible?" width="1280" height="720">
+</div></header>
+<nav><div class="scroll"><a href="#service">The films</a><a href="#machine">The machine</a><a href="#swarms">The swarms</a><a href="#cast">The cast</a><a href="#wrong">What went wrong</a><a href="#yours">Make your own</a><a href="#youtube">YouTube copy</a></div></nav>
+
+<section class="band" id="service"><div class="in">
+<h2>Order of service</h2>
+<p class="mute" style="max-width:62ch">The films in playlist order, the order they run in the long cut. Each one was built around one lead SCION lineage (a prompt that names a method or a maker) and two supports. Click a lineage to read its prompt word for word. “Lost interest at” is the independent critic watching the first cut, before repair; “never” means it watched to the end.</p>
+{{FILMS}}
+</div></section>
+
+<section class="band dark" id="machine"><div class="in">
+<h2>The machine that made it</h2>
+<p style="max-width:64ch">No generative video and no synthetic likeness. Every frame is drawn by plain Python (PIL, numpy, OpenCV) or cut from archive film, and every cut is timed from measurements of the unaltered master. The songs are never touched. AI agents wrote the code, and every stage ran as the same three-lane pipeline.</p>
+<div class="pipe">
+<div class="step"><b>Maker</b>Builds the film, watches its own output as a contact strip, reports what it did.</div>
+<div class="step"><b>Critic</b>Never sees the maker’s notes. Pulls its own frames and answers one question first: at what second would you reach for the remote?</div>
+<div class="step"><b>Repair</b>Gets the verdict word for word, fixes the cause rather than the symptom, re-renders and writes down what changed.</div>
+</div>
+<h3>The rules (the SCION doctrine, as used here)</h3>
+<ol class="rules">
+<li><b>A thesis and a “bland if”.</b> Every film says what it argues and how it would fail: 01 is bland “if the zoom is a smooth Ken Burns push”.</li>
+<li><b>Hard proof first.</b> Build the hardest scene before anything else. Track 3 was the pilot for the whole pipeline.</li>
+<li><b>Measured, not asserted.</b> Beats, onsets and cue times come from the master.</li>
+<li><b>An independent critic</b> who judges only the delivered files.</li>
+<li><b>Honest labels.</b> Every claim is marked measured, structural, perceptual or unknown; every archive frame is a candidate until its rights are checked.</li>
+<li><b>Root-cause repair.</b> Re-stage the scene or re-pick the source; no patches.</li>
+</ol>
+<h3>Sixteen and a half hours, one 4-core box, no GPU</h3>
+<div class="scroll"><table>
+<tr><th>Dec 9–10 (UTC)</th><th>What happened</th></tr>
+<tr><td>23:44</td><td>Lyrics of record, measured cues, the bible, archive ledger; pilot film (Track 3)</td></tr>
+<tr><td>23:57</td><td>Archive search: an offline CLIP index plus live search, contact sheets</td></tr>
+<tr><td>00:23</td><td>The lineage prompts gathered word for word</td></tr>
+<tr><td>00:56 → 01:53</td><td>Swarm layers 1–3 run side by side: look sheets, mutations, the sweep of the remaining 398 lineages</td></tr>
+<tr><td>01:31</td><td>The director looks at the sheets: <b>“none of these are that good for watching.”</b> New rule: watchable or it doesn’t count</td></tr>
+<tr><td>01:59 → 03:49</td><td>13 watchable reels, each critiqued and repaired. The median critic lost interest at about 26 s</td></tr>
+<tr><td>03:54</td><td>The director’s decisions, written down as the final brief</td></tr>
+<tr><td>04:47 → 05:21</td><td>Shared footage library and the drawn cast; the Oracle made sinister</td></tr>
+<tr><td>05:28 → 13:10</td><td>13 full-length films: build, critic, repair (one container restart, resumed from cache)</td></tr>
+<tr><td>15:59 →</td><td>Titles, thumbnails, the long cut, descriptions; the artist name set to Cool Radio</td></tr>
+</table></div>
+<p class="mute">Full narrative: <a href="{{GH}}process/PROCESS.md">PROCESS.md</a> · the orchestration scripts: <a href="{{GH}}process/workflows/">process/workflows/</a></p>
+</div></section>
+
+<section class="band" id="swarms"><div class="in">
+<h2>The swarms</h2>
+<p style="max-width:64ch">SCION’s Atlas holds 443 lineages: Max Ernst’s collage grammar, Ashby’s homeostat, Perec’s apartment block, Bresson’s hands, a 1985 Lucasfilm shard renderer. Each prompt turns a method into a thesis, its primitives, a hard proof scene and a pass bar. A lineage is a constraint, not a filter. We threw 291 of them at the album in five layers. Most didn’t survive the director.</p>
+<div class="bars">
+<div class="bar"><span>L0 bible</span><i style="width:16%"></i><span>39</span></div>
+<div class="bar"><span>L1 look sheets</span><i style="width:11%"></i><span>27</span></div>
+<div class="bar"><span>L2 mutations</span><i style="width:5.3%"></i><span>13</span></div>
+<div class="bar"><span>L3 sweep</span><i style="width:100%"></i><span>244</span></div>
+<div class="bar"><span>L4 reached a reel</span><i style="width:15.2%"></i><span>37</span></div>
+</div>
+<div class="two">
+<figure><img src="img/library-vault.jpg" alt="Contact sheet of archive footage from the shared library" loading="lazy"><figcaption>The shared library: about 500 clips pulled from the Moving Image Archive and the Cineosis Lab CLIP index, sorted by motif (the sink, the workers, the money, the brands).</figcaption></figure>
+<figure><img src="img/shadow-test.jpg" alt="Test frame of the Oracle's shadow on a factory wall" loading="lazy"><figcaption>A cast test: the Oracle as a shadow on the factory wall, a stand-in for a face we never show.</figcaption></figure>
+</div>
+<p>Every lineage, by layer and by film: <a href="{{GH}}process/SCIONS.md">SCIONS.md</a> · the 61 prompts used, verbatim: <a href="{{GH}}process/scion-prompts/">process/scion-prompts/</a> · the Atlas itself: <a href="https://github.com/hartswf0/bolas/tree/main/paeleo">hartswf0/bolas</a> (PAE, MESA, ALL, OUL, VID) and <a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">hartswf0/in-other-worlds</a> (IOW)</p>
+</div></section>
+
+<section class="band dark" id="cast"><div class="in">
+<h2>The cast</h2>
+<p style="max-width:64ch">Two recurring characters, both drawn. The Oracle: glasses with the ticker running in them, lit from below, never his real face, never his voice; when we need him in a room he is a stand-in seen from behind. The frog: in the pot, every film, while a hand turns the burner up one notch.</p>
+<div class="two">
+<figure><img src="img/oracle-sheet.jpg" alt="Expression sheet of the drawn Oracle caricature" loading="lazy"><figcaption class="mute">The Oracle’s expression sheet, after the note “make him sinister”.</figcaption></figure>
+<figure><img src="img/frog-sheet.jpg" alt="Sheet of the drawn frog in the pot" loading="lazy"><figcaption class="mute">The frog, who thinks the water’s fine.</figcaption></figure>
+</div>
+<p class="mute">Cast code: <a href="{{GH}}cast/cast.py">cast/cast.py</a> · notes: <a href="{{GH}}cast/CAST.md">CAST.md</a></p>
+</div></section>
+
+<section class="band" id="wrong"><div class="in">
+<h2>What went wrong</h2>
+<div class="two">
+<div class="sheet"><h3>Concept before watching</h3><p>Three swarm layers produced explanatory sheets and diagrams. About two hours of work mostly never reached the screen. The fix was one sentence from the director and one number from the critic.</p></div>
+<div class="sheet"><h3>Critics that never came back</h3><p>The finals got one critic pass. Nobody re-watched the repaired films, so their watchability after repair is the makers’ claim, not a measurement.</p></div>
+<div class="sheet"><h3>The plumbing</h3><p>archive.org downloads were blocked for the whole project, the disk filled once and the container restarted three times. Autosave commits and resumable renders absorbed it.</p></div>
+<div class="sheet"><h3>320×240</h3><p>Most of the archive is tiny. The films hide it with stylised media (glass, engraving, phosphor, paper) rather than solving it.</p></div>
+</div>
+<p>Content problems were caught by agents looking at frames, not by metadata: 1941 parade floats with masked figures came out of film 02, and other shots were pulled on sight. Rights are logged per clip; 224 of 236 source films are cleared on record and 12 are awaiting a decision: <a href="{{GH}}release/RIGHTS.md">RIGHTS.md</a>.</p>
+</div></section>
+
+<section class="band dark" id="yours"><div class="in">
+<h2>Make your own</h2>
+<ol class="rules">
+<li>Fix the words and the time first: one lyrics file, beat grids and cues measured from the master.</li>
+<li>Assign each song a lead lineage and two supports; write the thesis and the “bland if”.</li>
+<li>Build the hardest scene of one song as the pilot.</li>
+<li>Make watchable reels before anything else, with a critic that names the second it got bored.</li>
+<li>Build a shared footage library and an importable cast, then run the films in parallel lanes: maker, critic, repair.</li>
+<li>Check every frame for content, every clip for rights, and every quoted line against the lyrics.</li>
+</ol>
+<p>Step by step, with commands: <a href="{{GH}}process/REPLICATE.md">REPLICATE.md</a> · every shot and its source: <a href="{{GH}}process/sources.csv">sources.csv</a> · the whole project: <a href="https://github.com/hartswf0/moto/tree/ccr-0144d672-iu1vok/scion/the-accountability-sink">hartswf0/moto</a></p>
+</div></section>
+
+<section class="band" id="youtube"><div class="in">
+<h2>The long cut, as it goes on YouTube</h2>
+<p><button id="cp" type="button">Copy description</button> <span id="cpm" class="mute" role="status"></span></p>
+<pre id="desc">{{DESC}}</pre>
+</div></section>
+
+<footer class="band"><div class="in">
+<p>Satire and commentary. Warren Buffett died on December 1, 2026, at 96. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used, and no words are put in his mouth beyond his published quotes. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown. Songs by Cool Radio, unaltered.</p>
+</div></footer>
+<script>{const b=document.getElementById('cp'),m=document.getElementById('cpm');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('desc').textContent);m.textContent='Copied.'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('desc'));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='Selected. Press Ctrl+C or Cmd+C.'}})}</script>
+</body></html>

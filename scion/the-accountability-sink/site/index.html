@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Accountability Sink: how it was made</title>
+<meta name="claude:search" content="Making-of page for THE ACCOUNTABILITY SINK, a 13-song satirical counter-eulogy album by Cool Radio about Warren Buffett, cut into 13 music videos and one 36-minute film. It shows each film with its thumbnail, lyric hook, lineage prompts and critic verdict, the maker-critic-repair agent pipeline, the SCION swarm counts, the drawn cast and how to replicate it. Furnace-orange and black, like the thumbnails.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the album's: a roast at a funeral, deadpan, plain words.
+   IDEA: an order of service crossed with an annual report: the program you get at the door.
+   PICTURE: the thumbnails' own shadow of the Oracle over the night shift, filling the first screen.
+   COLOUR and TYPE: furnace orange, soot black, ticker yellow; Archivo Black like the thumbnails, Archivo for text.
+   LAYOUT: full-bleed orange hero, then black and paper bands; films as a stacked program, one per row. */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#141110);--ink:light-dark(#17130f,#efe8dc);--mute:light-dark(#5c544a,#a89f92);--or:#d9631e;--yl:#f5d63a;--bk:#120f0d;--line:light-dark(#d9d0c2,#3a332d);--card:light-dark(#fffaf2,#1d1916)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--or);text-underline-offset:3px}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(32px,5vw,52px)}h3{font-size:22px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--or);color:var(--bk)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,48px);align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,84px);margin:0 0 20px}
+.hook{font-size:clamp(18px,2vw,22px);font-weight:600;line-height:1.45;margin:0 0 20px}
+.hero .lede{max-width:52ch;margin:0 0 28px}
+.hero img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 28px;padding:0;list-style:none}
+.stats b{display:block;font:400 30px/1 "Archivo Black",sans-serif}.stats span{font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bk);color:#efe8dc}
+nav .scroll{display:flex;gap:22px;padding:12px max(5vw,16px);white-space:nowrap;font-weight:600;font-size:15px}
+nav a{text-decoration:none}nav a:hover{color:var(--yl)}
+@media(max-width:900px){nav{position:static}}
+.dark{background:var(--bk);color:#efe8dc}.dark .mute{color:#a89f92}
+.mute{color:var(--mute)}
+.film{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,2.5vw,36px);padding:28px 0;border-top:1px solid var(--line)}
+.film img{width:100%;height:auto;border-radius:8px;display:block}
+.meta{font-weight:800;margin:0 0 8px}
+blockquote{margin:0 0 12px;padding:0 0 0 16px;border-left:4px solid var(--or);font:400 clamp(19px,2vw,23px)/1.3 "Archivo Black",sans-serif}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:15px;margin:12px 0}
+dt{font-weight:800}dd{margin:0;overflow-wrap:anywhere}dd a{text-decoration:none}dd a b{color:var(--or)}
+.lk{font-size:15px;font-weight:600;margin:0}
+.pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+.step{background:#241f1b;border-radius:10px;padding:18px;position:relative}
+.step b{display:block;color:var(--yl);font:400 22px/1.1 "Archivo Black",sans-serif;margin-bottom:6px}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:18px;color:var(--or);font-weight:800;font-size:22px}
+.rules{columns:2 300px;gap:32px;padding-left:20px}.rules li{break-inside:avoid;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:8px 10px;border-bottom:1px solid #3a332d;vertical-align:top}
+th{font-weight:800}td:first-child{white-space:nowrap}
+.bars{display:grid;gap:10px;margin:20px 0}.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 3.5em;gap:12px;align-items:center}
+.bar i{display:block;height:22px;background:var(--or);border-radius:4px}.bar span:last-child{text-align:right;font-weight:800}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+figure{margin:0}figure img{width:100%;height:auto;border-radius:8px;display:block}figcaption{font-size:14px;margin-top:8px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;font:14px/1.55 ui-monospace,Menlo,monospace;max-height:520px;overflow:auto}
+button{font:800 16px Archivo,sans-serif;background:var(--or);color:var(--bk);border:0;border-radius:8px;padding:12px 18px;min-height:44px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yl);outline-offset:2px}
+footer{background:var(--bk);color:#a89f92;font-size:15px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media(max-width:760px){.hero .in,.film,.two{grid-template-columns:minmax(0,1fr)}.pipe{grid-template-columns:minmax(0,1fr)}.step:not(:last-child)::after{content:"↓";right:18px;top:auto;bottom:-20px}.bar{grid-template-columns:7.5em minmax(0,1fr) 3em;font-size:14px}}
+@media(max-width:600px){table{font-size:13px}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
+</style></head><body>
+<header class="band hero"><div class="in">
+<div>
+<h1>Warren Buffett, 1930–2026.</h1>
+<p class="hook">You made money in your sleep.<br>They called it a masterpiece.<br>Your workers made money... losing sleep.<br>Tell me which one of you deserves to rest in peace.</p>
+<p class="lede"><b>THE ACCOUNTABILITY SINK</b> is a counter-eulogy in 13 songs by Cool Radio, written after he died. We made a music video for every song and cut them into one 36-minute film. This page is how: the agents, the prompts, the archive, and what went wrong.</p>
+<ul class="stats"><li><b>13</b><span>films</span></li><li><b>36:44</b><span>long cut</span></li><li><b>1,071</b><span>archive shots</span></li><li><b>236</b><span>source films</span></li><li><b>291</b><span>SCION lineages tried</span></li></ul>
+</div>
+<img src="img/hero-shadow.jpg" alt="The Oracle's shadow, glasses glinting, over a line of workers carrying boxes, with the words Who's responsible?" width="1280" height="720">
+</div></header>
+<nav><div class="scroll"><a href="#service">The films</a><a href="#machine">The machine</a><a href="#swarms">The swarms</a><a href="#cast">The cast</a><a href="#wrong">What went wrong</a><a href="#yours">Make your own</a><a href="#youtube">YouTube copy</a></div></nav>
+
+<section class="band" id="service"><div class="in">
+<h2>Order of service</h2>
+<p class="mute" style="max-width:62ch">The films in playlist order, the order they run in the long cut. Each one was built around one lead SCION lineage (a prompt that names a method or a maker) and two supports. Click a lineage to read its prompt word for word. “Lost interest at” is the independent critic watching the first cut, before repair; “never” means it watched to the end.</p>
+<article class="film" id="t03">
+<img src="img/03-annual-report.jpg" alt="Thumbnail for The Oracle&#x27;s Annual Report" loading="lazy" width="640" height="360">
+<div class="fb"><p class="meta">Track 3 · The Oracle&#x27;s Annual Report · at 00:00 in the long cut</p>
+<blockquote>You made money in your sleep.<br>Your workers made money losing sleep.</blockquote>
+<p>A ringed hand asleep in moonlight and a vault door opening for a man seen only from behind, cut hard against the foundry night shift under sodium lamps; a hand turns the burner up one notch under a frog who thinks the water&#x27;s fine; the time card clocks 03:14, and the stamp comes down: REST IN PEACE.</p>
+<dl><dt>Lead lineage</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/OUL_un-homme-qui-dort.md"><b>OUL:un-homme-qui-dort</b> Un homme qui dort</a></dd><dt>Support</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/ALL_092.md"><b>ALL:092</b> Hands of Bresson — Gesture Evidence Before a Generalization</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/ALL_090.md"><b>ALL:090</b> The Clock — Montage Bound to the Viewer’s Present</a></dd>
+<dt>Critic lost interest at</dt><dd>31 s of 34. First fix: the Oracle must be actually sinister: real low angle</dd>
+<dt>Archive</dt><dd>27 shots from 21 films</dd></dl>
+<p class="lk"><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/03-annual-report/final/FINAL.md">Build notes</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/03-annual-report/final/WATCH.json">Critic verdict</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/03-annual-report/final/final.py">Code</a></p></div></article>
+<article class="film" id="t01">
+<img src="img/01-oracle-of-omaha.jpg" alt="Thumbnail for The Oracle of Omaha" loading="lazy" width="640" height="360">
+<div class="fb"><p class="meta">Track 1 · The Oracle of Omaha · at 00:40 in the long cut</p>
+<blockquote>Everybody relax. This Berkshire.<br>Same biblical problem, considerably larger infrastructure.</blockquote>
+<p>Luke 12 engraved in copper, barns torn down on hinged plates until the barn is Berkshire (freight trains, soft-serve, Coca-Cola signs, boxed chocolates), the Oracle as an engraved caricature with ticker tape in his lenses, a frog in the pot, and the camera falling all the way back down to one little house. The song is cut off mid-sentence; Warren Buffett (1) picks it up.</p>
+<dl><dt>Lead lineage</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/PAE_003.md"><b>PAE:003</b> Max Ernst — Surreal Collage Grammar</a></dd><dt>Support</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/ALL_068.md"><b>ALL:068</b> Powers of Ten — Calibrated Scale Passage</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/IOW_S184.md"><b>IOW:S184</b> Harris Matrix</a></dd>
+<dt>Critic lost interest at</dt><dd>271 s of 285. First fix: the house-glyph field must read as little houses</dd>
+<dt>Archive</dt><dd>135 shots from 101 films</dd></dl>
+<p class="lk"><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/01-oracle-of-omaha/final/FINAL.md">Build notes</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/01-oracle-of-omaha/final/WATCH.json">Critic verdict</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/01-oracle-of-omaha/final/final.py">Code</a></p></div></article>
+<article class="film" id="t02">
+<img src="img/02-warren-buffett-1.jpg" alt="Thumbnail for Warren Buffett (1)" loading="lazy" width="640" height="360">
+<div class="fb"><p class="meta">Track 2 · Warren Buffett (1) · at 05:27 in the long cut</p>
+<blockquote>They said you were humble because breakfast cost $3.<br>My brother, that&#x27;s not humility—that&#x27;s a billionaire cosplaying as one of his blue-collars.</blockquote>
+<p>Saul Bass paper titles cut into a 1941 New Orleans parade; every Everybody relax adds a paper object to the procession (a camel, a ruler, capital, coins sown like seed), every pass of the parade takes a little more, and the camel built from ledger scraps jams its head into the eye of the needle. The song cuts off mid-word; Camel Through the Needle (Track 8) is the same sermon with the Giving Pledge verse added.</p>
+<dl><dt>Lead lineage</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/MESA_M3.md"><b>MESA:M3</b> Djibril Diop Mambéty — Griot Collage Cinema</a></dd><dt>Support</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/VID_TITLE_AFTER_BASS.md"><b>VID:TITLE_AFTER_BASS</b> Title after Bass</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/ALL_087.md"><b>ALL:087</b> A Pigeon Sat on a Branch Reflecting on Existence — Recurrence with Accumulating Debt</a></dd>
+<dt>Critic lost interest at</dt><dd>48 s. First fix: the needle must be a real needle, and escalate</dd>
+<dt>Archive</dt><dd>102 shots from 76 films</dd></dl>
+<p class="lk"><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/02-warren-buffett-1/final/FINAL.md">Build notes</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/02-warren-buffett-1/final/WATCH.json">Critic verdict</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/02-warren-buffett-1/final/final.py">Code</a></p></div></article>
+<article class="film" id="t08">
+<img src="img/08-camel-through-the-needle.jpg" alt="Thumbnail for Camel Through the Needle" loading="lazy" width="640" height="360">
+<div class="fb"><p class="meta">Track 8 · Camel Through the Needle · at 09:04 in the long cut</p>
+<blockquote>Warren heard that passage and immediately began researching undervalued manufacturers of needles.</blockquote>
+<p>One green vector screen draws a needle, then a camel, then a spreadsheet cell reading 157,000,000,000 that ticks up by one; the workers come through in phosphor green and the wealth in desert gold; a vector ruler measures the camel, then the eye, and the camel never fits.</p>
+<dl><dt>Lead lineage</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/PAE_008.md"><b>PAE:008</b> Ivan Sutherland — Constraint Sketchpad Swarm</a></dd><dt>Support</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/OUL_anemic-cinema.md"><b>OUL:anemic-cinema</b> Anémic cinéma</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/PAE_006.md"><b>PAE:006</b> John Whitney — Harmonic Motion Orchestra</a></dd>
+<dt>Critic lost interest at</dt><dd>177 s. First fix: Act VI deflates at the song’s loudest moment</dd>
+<dt>Archive</dt><dd>157 shots from 114 films</dd></dl>
+<p class="lk"><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/08-camel-through-the-needle/final/FINAL.md">Build notes</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/08-camel-through-the-needle/final/WATCH.json">Critic verdict</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/08-camel-through-the-needle/final/final.py">Code</a></p></div></article>
+<article class="film" id="t07">
+<img src="img/07-charitable-trust.jpg" alt="Thumbnail for The Charitable Trust" loading="lazy" width="640" height="360">
+<div class="fb"><p class="meta">Track 7 · The Charitable Trust · at 12:55 in the long cut</p>
+<blockquote>You cannot make a king.<br>You can only ask.</blockquote>
+<p>Index cards, photographs and archive prints on a hotplate, each burning through to the next; the only colour is fire and what fire touches (gold on money, molten metal, a cherry can, ember numbers in his lenses); a gilt portrait gets a brass plaque, and a long-fingered hand turns the knob up one notch per act.</p>
+<dl><dt>Lead lineage</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/ALL_067.md"><b>ALL:067</b> (nostalgia) — Anticipated Image, Vanishing Evidence</a></dd><dt>Support</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/OUL_exercices-de-style.md"><b>OUL:exercices-de-style</b> Exercices de style</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/PAE_024.md"><b>PAE:024</b> Live2D Cubism — Portrait Volume Illusion</a></dd>
+<dt>Critic lost interest at</dt><dd>14 s. First fix: preset fatigue: break the tilted-print and burn loop</dd>
+<dt>Archive</dt><dd>53 shots from 45 films</dd></dl>
+<p class="lk"><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/07-charitable-trust/final/FINAL.md">Build notes</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/07-charitable-trust/final/WATCH.json">Critic verdict</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/07-charitable-trust/final/final.py">Code</a></p></div></article>
+<article class="film" id="t04">
+<img src="img/04-oracles-moat.jpg" alt="Thumbnail for The Oracle&#x27;s Moat" loading="lazy" width="640" height="360">
+<div class="fb"><p class="meta">Track 4 · The Oracle&#x27;s Moat · at 14:18 in the long cut</p>
+<blockquote>This is not a song. Please watch our video on YouTube.<br>Good evening, shareholders—I mean mourners. Old habits.</blockquote>
+<p>The whole sermon staged in leaded glass, a church window cut once that never moves, only the light through it; silhouette players act the reading, the Oracle stands in the glass as a saint with dark glasses and a halo, and on the moat a ring of dark glass floods round the centre panel and cuts its light off from everyone else.</p>
+<dl><dt>Lead lineage</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/MESA_M1.md"><b>MESA:M1</b> Afewerk Tekle — Leaded-Light Monumental Glass</a></dd><dt>Support</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/PAE_002.md"><b>PAE:002</b> Lotte Reiniger — Articulated Shadow Theater</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/PAE_005.md"><b>PAE:005</b> Yuri Norstein — Atmospheric Multiplane Cinema</a></dd>
+<dt>Critic lost interest at</dt><dd>never. First fix: the moat flood has to happen on “defensible economic moat”</dd>
+<dt>Archive</dt><dd>81 shots from 71 films</dd></dl>
+<p class="lk"><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/04-oracles-moat/final/FINAL.md">Build notes</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/04-oracles-moat/final/WATCH.json">Critic verdict</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/04-oracles-moat/final/final.py">Code</a></p></div></article>
+<article class="film" id="t09">
+<img src="img/09-golden-calf.jpg" alt="Thumbnail for The Gospel of the Golden Calf" loading="lazy" width="640" height="360">
+<div class="fb"><p class="meta">Track 9 · The Gospel of the Golden Calf · at 17:46 in the long cut</p>
+<blockquote><i>Instrumental. No words.</i></blockquote>
+<p>A calf of glowing glass shards builds itself from the hooves up, walks the trading floor and a parade of brands, towers over a town of little glass houses and splits into a stampede, while the Oracle watches from his window with the idol in his glasses and turns the burner up; at the one quiet stretch it stands lit by nothing, then ignites, sheds its shards and goes down the drain.</p>
+<dl><dt>Lead lineage</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/MESA_M2.md"><b>MESA:M2</b> Lucasfilm Computer Division 1985 — Convex Shard CG</a></dd><dt>Support</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/IOW_S020.md"><b>IOW:S020</b> Synchromy</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/MESA_M4.md"><b>MESA:M4</b> Mœbius and Otomo — Ligne Claire with Light Trails</a></dd>
+<dt>Critic lost interest at</dt><dd>66 s. First fix: all seven Oracle shots use the same grinning preset</dd>
+<dt>Archive</dt><dd>61 shots from 50 films</dd></dl>
+<p class="lk"><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/09-golden-calf/final/FINAL.md">Build notes</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/09-golden-calf/final/WATCH.json">Critic verdict</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/09-golden-calf/final/final.py">Code</a></p></div></article>
+<article class="film" id="t05">
+<img src="img/05-unaccountability-machine.jpg" alt="Thumbnail for The Unaccountability Machine" loading="lazy" width="640" height="360">
+<div class="fb"><p class="meta">Track 5 · The Unaccountability Machine · at 22:05 in the long cut</p>
+<blockquote>He calls it a sink, &#x27;cause it&#x27;s like a septic tank.</blockquote>
+<p>The machine itself, filling a wall: switchboard intake, a conveyor of tiny workers, clicking relays and four gauges that always settle back to centre over a riveted septic tank; workers go into the hopper and coins come out of the spout, a card reading WHERE IS RESPONSIBILITY? goes in the slot, and the camera pulls back to find the whole thing running inside the Oracle&#x27;s glasses.</p>
+<dl><dt>Lead lineage</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/IOW_S111.md"><b>IOW:S111</b> Homeostat</a></dd><dt>Support</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/IOW_S235.md"><b>IOW:S235</b> Operational Images: From the Visual to the Invisual</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/IOW_S080.md"><b>IOW:S080</b> Mechanical Turk</a></dd>
+<dt>Critic lost interest at</dt><dd>never. First fix: Oracle sinister, not cuddly: from below, hard cyan underlight</dd>
+<dt>Archive</dt><dd>42 shots from 33 films</dd></dl>
+<p class="lk"><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/05-unaccountability-machine/final/FINAL.md">Build notes</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/05-unaccountability-machine/final/WATCH.json">Critic verdict</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/05-unaccountability-machine/final/final.py">Code</a></p></div></article>
+<article class="film" id="t10">
+<img src="img/10-unaccountability-machine-1.jpg" alt="Thumbnail for The Unaccountability Machine (1)" loading="lazy" width="640" height="360">
+<div class="fb"><p class="meta">Track 10 · The Unaccountability Machine (1) · at 23:18 in the long cut</p>
+<blockquote>Responsibility travels downward, profit travels up.<br>Every department gets the blame; only Omaha gets the cup.</blockquote>
+<p>A pink six-storey cutaway dollhouse of marionettes: a red buck handed down floor by floor to the basement sink while coins ride a riser up to a gold cup on the roof, every puppet pointing at the next, the house going cold while only the chairman&#x27;s thermostat glows gold, the camera pulling back to the Oracle holding the strings, and the facade turning into a headstone with the name line left blank. Then, &quot;Ev-ev-everybody needs a puppet show.&quot;</p>
+<dl><dt>Lead lineage</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/PAE_114.md"><b>PAE:114</b> Niu Lai — Architectural Naïvism</a></dd><dt>Support</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/IOW_S093.md"><b>IOW:S093</b> Life A User&#x27;s Manual</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/PAE_001.md"><b>PAE:001</b> Terry Gilliam — Comic Cutout Metamorphosis</a></dd>
+<dt>Critic lost interest at</dt><dd>120 s. First fix: money shots play too small to be money shots</dd>
+<dt>Archive</dt><dd>62 shots from 55 films</dd></dl>
+<p class="lk"><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/10-unaccountability-machine-1/final/FINAL.md">Build notes</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/10-unaccountability-machine-1/final/WATCH.json">Critic verdict</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/10-unaccountability-machine-1/final/final.py">Code</a></p></div></article>
+<article class="film" id="t06">
+<img src="img/06-buck-stops-nowhere.jpg" alt="Thumbnail for The Buck Stops Nowhere" loading="lazy" width="640" height="360">
+<div class="fb"><p class="meta">Track 6 · The Buck Stops Nowhere · at 27:58 in the long cut</p>
+<blockquote>Bring the coffin in, set it by the pew,<br>Nobody say a word &#x27;til the paperwork comes through.</blockquote>
+<p>Grey office archive from the 1920s to the 1950s where only a few reds survive, and a red spot of lamplight, the buck, hops desk to desk on the beat; rubber stamps land on the sung words; an org chart builds itself out of live clerks and climbs to a top box with no name in it, only his face with the lenses gone white.</p>
+<dl><dt>Lead lineage</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/ALL_086.md"><b>ALL:086</b> Songs from the Second Floor — A Tableau That Accumulates Pressure</a></dd><dt>Support</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/OUL_cercle-vicieux.md"><b>OUL:cercle-vicieux</b> Cercle vicieux</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/PAE_048.md"><b>PAE:048</b> State Machines — Characters That Can Refuse</a></dd>
+<dt>Critic lost interest at</dt><dd>never. First fix: mirrored ticker text in the lenses reads backwards</dd>
+<dt>Archive</dt><dd>72 shots from 61 films</dd></dl>
+<p class="lk"><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/06-buck-stops-nowhere/final/FINAL.md">Build notes</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/06-buck-stops-nowhere/final/WATCH.json">Critic verdict</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/06-buck-stops-nowhere/final/final.py">Code</a></p></div></article>
+<article class="film" id="t11">
+<img src="img/11-empty-plate.jpg" alt="Thumbnail for The Oracle&#x27;s Empty Plate" loading="lazy" width="640" height="360">
+<div class="fb"><p class="meta">Track 11 · The Oracle&#x27;s Empty Plate · at 30:28 in the long cut</p>
+<blockquote>The farmer raised the cattle, the butcher made the cut,<br>The chef prepared the dinner—Warren owned the hut.</blockquote>
+<p>A funeral banquet laid in red with an empty carved chair at the head of the table; PROFIT turns into PROPHET and STEAK into STAKE; the farmer, the butcher and the chef hand the meal down the line and dissolve into pixels that land on a real archival empty plate; one ad per beat (Coca-Cola, Dairy Queen, Heinz, a breakfast bag beside the cherry can); and printing presses running off the annual report.</p>
+<dl><dt>Lead lineage</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/ALL_084.md"><b>ALL:084</b> Pickpocket — Object Transfer as Dramatic Grammar</a></dd><dt>Support</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/IOW_S215.md"><b>IOW:S215</b> Circulating Reference</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/ALL_061.md"><b>ALL:061</b> Matter — Material Affordance Chain [Provisional Reference]</a></dd>
+<dt>Critic lost interest at</dt><dd>never. First fix: Oracle busts are frontal, eye-level, friendly</dd>
+<dt>Archive</dt><dd>85 shots from 70 films</dd></dl>
+<p class="lk"><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/11-empty-plate/final/FINAL.md">Build notes</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/11-empty-plate/final/WATCH.json">Critic verdict</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/11-empty-plate/final/final.py">Code</a></p></div></article>
+<article class="film" id="t12">
+<img src="img/12-warren-buffett.jpg" alt="Thumbnail for Warren Buffett" loading="lazy" width="640" height="360">
+<div class="fb"><p class="meta">Track 12 · Warren Buffett · at 32:55 in the long cut</p>
+<blockquote>Mr. Buffett! I&#x27;m sorry, I&#x27;ll be brief,<br>But we have to know: where&#x27;s the responsibility?</blockquote>
+<p>Newsreel cameras and flash guns trained on a drawn revolving door that turns and turns with nobody in it (each pass carries a cherry can, a burger bag, a frog in a pot, his shadow); MONEY, PEOPLE and PROFIT cut out of vault and counting-room footage; the questions stacked into a wall of type, one word per beat, until it closes to white. A staged, drawn ambush of an empty door: nothing on screen is a real news report.</p>
+<dl><dt>Lead lineage</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/ALL_070.md"><b>ALL:070</b> Report — Event and Broadcast Divergence</a></dd><dt>Support</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/VID_IDENTITY_AFTER_SCHER.md"><b>VID:IDENTITY_AFTER_SCHER</b> Identity after Scher</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/ALL_071.md"><b>ALL:071</b> Standard Gauge — The Carrier as Evidence</a></dd>
+<dt>Critic lost interest at</dt><dd>36 s. First fix: the defining passage must land: largest slabs on the wall</dd>
+<dt>Archive</dt><dd>72 shots from 61 films</dd></dl>
+<p class="lk"><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/12-warren-buffett/final/FINAL.md">Build notes</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/12-warren-buffett/final/WATCH.json">Critic verdict</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/12-warren-buffett/final/final.py">Code</a></p></div></article>
+<article class="film" id="t13">
+<img src="img/13-eulogy.jpg" alt="Thumbnail for Eulogy For Warren Buffett" loading="lazy" width="640" height="360">
+<div class="fb"><p class="meta">Track 13 · Eulogy For Warren Buffett · at 34:50 in the long cut</p>
+<blockquote>You made money in your sleep.<br>Tell me which one of you deserves to rest in peace.</blockquote>
+<p>The mint and the counting room at night cut against the foundry, the switchboard and the time clock; his shadow growing across the workers; the line set as an inscription over an empty hall; then the satire set down: a night-shift worker carries his crate home, first light comes up over a misty field, and a cherry can stands on an empty red seat. REST IN PEACE.</p>
+<dl><dt>Lead lineage</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/ALL_088.md"><b>ALL:088</b> Le Quattro Volte — Relaying Attention Beyond the Human Lead</a></dd><dt>Support</dt><dd><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/ALL_085.md"><b>ALL:085</b> Jeanne Dielman — Routine as a Sensitive Measuring Instrument</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/IOW_S124.md"><b>IOW:S124</b> La Région Centrale</a></dd>
+<dt>Critic lost interest at</dt><dd>29.5 s. First fix: Act I sags at 29.5 s: split the shadow holds</dd>
+<dt>Archive</dt><dd>122 shots from 90 films</dd></dl>
+<p class="lk"><a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/13-eulogy/final/FINAL.md">Build notes</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/13-eulogy/final/WATCH.json">Critic verdict</a> · <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/13-eulogy/final/final.py">Code</a></p></div></article>
+</div></section>
+
+<section class="band dark" id="machine"><div class="in">
+<h2>The machine that made it</h2>
+<p style="max-width:64ch">No generative video and no synthetic likeness. Every frame is drawn by plain Python (PIL, numpy, OpenCV) or cut from archive film, and every cut is timed from measurements of the unaltered master. The songs are never touched. AI agents wrote the code, and every stage ran as the same three-lane pipeline.</p>
+<div class="pipe">
+<div class="step"><b>Maker</b>Builds the film, watches its own output as a contact strip, reports what it did.</div>
+<div class="step"><b>Critic</b>Never sees the maker’s notes. Pulls its own frames and answers one question first: at what second would you reach for the remote?</div>
+<div class="step"><b>Repair</b>Gets the verdict word for word, fixes the cause rather than the symptom, re-renders and writes down what changed.</div>
+</div>
+<h3>The rules (the SCION doctrine, as used here)</h3>
+<ol class="rules">
+<li><b>A thesis and a “bland if”.</b> Every film says what it argues and how it would fail: 01 is bland “if the zoom is a smooth Ken Burns push”.</li>
+<li><b>Hard proof first.</b> Build the hardest scene before anything else. Track 3 was the pilot for the whole pipeline.</li>
+<li><b>Measured, not asserted.</b> Beats, onsets and cue times come from the master.</li>
+<li><b>An independent critic</b> who judges only the delivered files.</li>
+<li><b>Honest labels.</b> Every claim is marked measured, structural, perceptual or unknown; every archive frame is a candidate until its rights are checked.</li>
+<li><b>Root-cause repair.</b> Re-stage the scene or re-pick the source; no patches.</li>
+</ol>
+<h3>Sixteen and a half hours, one 4-core box, no GPU</h3>
+<div class="scroll"><table>
+<tr><th>Dec 9–10 (UTC)</th><th>What happened</th></tr>
+<tr><td>23:44</td><td>Lyrics of record, measured cues, the bible, archive ledger; pilot film (Track 3)</td></tr>
+<tr><td>23:57</td><td>Archive search: an offline CLIP index plus live search, contact sheets</td></tr>
+<tr><td>00:23</td><td>The lineage prompts gathered word for word</td></tr>
+<tr><td>00:56 → 01:53</td><td>Swarm layers 1–3 run side by side: look sheets, mutations, the sweep of the remaining 398 lineages</td></tr>
+<tr><td>01:31</td><td>The director looks at the sheets: <b>“none of these are that good for watching.”</b> New rule: watchable or it doesn’t count</td></tr>
+<tr><td>01:59 → 03:49</td><td>13 watchable reels, each critiqued and repaired. The median critic lost interest at about 26 s</td></tr>
+<tr><td>03:54</td><td>The director’s decisions, written down as the final brief</td></tr>
+<tr><td>04:47 → 05:21</td><td>Shared footage library and the drawn cast; the Oracle made sinister</td></tr>
+<tr><td>05:28 → 13:10</td><td>13 full-length films: build, critic, repair (one container restart, resumed from cache)</td></tr>
+<tr><td>15:59 →</td><td>Titles, thumbnails, the long cut, descriptions; the artist name set to Cool Radio</td></tr>
+</table></div>
+<p class="mute">Full narrative: <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/PROCESS.md">PROCESS.md</a> · the orchestration scripts: <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/workflows/">process/workflows/</a></p>
+</div></section>
+
+<section class="band" id="swarms"><div class="in">
+<h2>The swarms</h2>
+<p style="max-width:64ch">SCION’s Atlas holds 443 lineages: Max Ernst’s collage grammar, Ashby’s homeostat, Perec’s apartment block, Bresson’s hands, a 1985 Lucasfilm shard renderer. Each prompt turns a method into a thesis, its primitives, a hard proof scene and a pass bar. A lineage is a constraint, not a filter. We threw 291 of them at the album in five layers. Most didn’t survive the director.</p>
+<div class="bars">
+<div class="bar"><span>L0 bible</span><i style="width:16%"></i><span>39</span></div>
+<div class="bar"><span>L1 look sheets</span><i style="width:11%"></i><span>27</span></div>
+<div class="bar"><span>L2 mutations</span><i style="width:5.3%"></i><span>13</span></div>
+<div class="bar"><span>L3 sweep</span><i style="width:100%"></i><span>244</span></div>
+<div class="bar"><span>L4 reached a reel</span><i style="width:15.2%"></i><span>37</span></div>
+</div>
+<div class="two">
+<figure><img src="img/library-vault.jpg" alt="Contact sheet of archive footage from the shared library" loading="lazy"><figcaption>The shared library: about 500 clips pulled from the Moving Image Archive and the Cineosis Lab CLIP index, sorted by motif (the sink, the workers, the money, the brands).</figcaption></figure>
+<figure><img src="img/shadow-test.jpg" alt="Test frame of the Oracle's shadow on a factory wall" loading="lazy"><figcaption>A cast test: the Oracle as a shadow on the factory wall, a stand-in for a face we never show.</figcaption></figure>
+</div>
+<p>Every lineage, by layer and by film: <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/SCIONS.md">SCIONS.md</a> · the 61 prompts used, verbatim: <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/scion-prompts/">process/scion-prompts/</a> · the Atlas itself: <a href="https://github.com/hartswf0/bolas/tree/main/paeleo">hartswf0/bolas</a> (PAE, MESA, ALL, OUL, VID) and <a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">hartswf0/in-other-worlds</a> (IOW)</p>
+</div></section>
+
+<section class="band dark" id="cast"><div class="in">
+<h2>The cast</h2>
+<p style="max-width:64ch">Two recurring characters, both drawn. The Oracle: glasses with the ticker running in them, lit from below, never his real face, never his voice; when we need him in a room he is a stand-in seen from behind. The frog: in the pot, every film, while a hand turns the burner up one notch.</p>
+<div class="two">
+<figure><img src="img/oracle-sheet.jpg" alt="Expression sheet of the drawn Oracle caricature" loading="lazy"><figcaption class="mute">The Oracle’s expression sheet, after the note “make him sinister”.</figcaption></figure>
+<figure><img src="img/frog-sheet.jpg" alt="Sheet of the drawn frog in the pot" loading="lazy"><figcaption class="mute">The frog, who thinks the water’s fine.</figcaption></figure>
+</div>
+<p class="mute">Cast code: <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/cast/cast.py">cast/cast.py</a> · notes: <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/cast/CAST.md">CAST.md</a></p>
+</div></section>
+
+<section class="band" id="wrong"><div class="in">
+<h2>What went wrong</h2>
+<div class="two">
+<div class="sheet"><h3>Concept before watching</h3><p>Three swarm layers produced explanatory sheets and diagrams. About two hours of work mostly never reached the screen. The fix was one sentence from the director and one number from the critic.</p></div>
+<div class="sheet"><h3>Critics that never came back</h3><p>The finals got one critic pass. Nobody re-watched the repaired films, so their watchability after repair is the makers’ claim, not a measurement.</p></div>
+<div class="sheet"><h3>The plumbing</h3><p>archive.org downloads were blocked for the whole project, the disk filled once and the container restarted three times. Autosave commits and resumable renders absorbed it.</p></div>
+<div class="sheet"><h3>320×240</h3><p>Most of the archive is tiny. The films hide it with stylised media (glass, engraving, phosphor, paper) rather than solving it.</p></div>
+</div>
+<p>Content problems were caught by agents looking at frames, not by metadata: 1941 parade floats with masked figures came out of film 02, and other shots were pulled on sight. Rights are logged per clip; 224 of 236 source films are cleared on record and 12 are awaiting a decision: <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/release/RIGHTS.md">RIGHTS.md</a>.</p>
+</div></section>
+
+<section class="band dark" id="yours"><div class="in">
+<h2>Make your own</h2>
+<ol class="rules">
+<li>Fix the words and the time first: one lyrics file, beat grids and cues measured from the master.</li>
+<li>Assign each song a lead lineage and two supports; write the thesis and the “bland if”.</li>
+<li>Build the hardest scene of one song as the pilot.</li>
+<li>Make watchable reels before anything else, with a critic that names the second it got bored.</li>
+<li>Build a shared footage library and an importable cast, then run the films in parallel lanes: maker, critic, repair.</li>
+<li>Check every frame for content, every clip for rights, and every quoted line against the lyrics.</li>
+</ol>
+<p>Step by step, with commands: <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/REPLICATE.md">REPLICATE.md</a> · every shot and its source: <a href="https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/sources.csv">sources.csv</a> · the whole project: <a href="https://github.com/hartswf0/moto/tree/ccr-0144d672-iu1vok/scion/the-accountability-sink">hartswf0/moto</a></p>
+</div></section>
+
+<section class="band" id="youtube"><div class="in">
+<h2>The long cut, as it goes on YouTube</h2>
+<p><button id="cp" type="button">Copy description</button> <span id="cpm" class="mute" role="status"></span></p>
+<pre id="desc">Warren Buffett, 1930–2026.
+Good evening, shareholders—I mean mourners. Old habits.
+
+THE ACCOUNTABILITY SINK, the whole album as one film. 13 songs by Cool Radio, written after he died. 36 minutes.
+
+Everybody relax. This a barn.
+Everybody relax. This Berkshire.
+Same biblical problem, considerably larger infrastructure.
+
+Each song as its own video, with lyrics: [LINK: playlist]
+How we made it (the SCION swarms, the prompts, every archive clip): https://claude.ai/artifact/4oRs9cZesijRUmgSGbD1pj
+
+00:00 The Oracle&#x27;s Annual Report
+00:40 The Oracle of Omaha
+05:27 Warren Buffett (1)
+09:04 Camel Through the Needle
+12:55 The Charitable Trust
+14:18 The Oracle&#x27;s Moat
+17:46 The Gospel of the Golden Calf
+22:05 The Unaccountability Machine
+23:18 The Unaccountability Machine (1)
+27:58 The Buck Stops Nowhere
+30:28 The Oracle&#x27;s Empty Plate
+32:55 Warren Buffett
+34:50 Eulogy For Warren Buffett
+
+You made money in your sleep.
+They called it a masterpiece.
+Your workers made money... losing sleep.
+Tell me which one of you deserves to rest in peace.
+
+Songs: Cool Radio. Pictures: 1,071 shots from 236 archival films (Moving Image Archive / Internet Archive), one drawn Oracle, one frog who thinks the water&#x27;s fine. Shot list: [LINK: shot ledger]
+
+Satire. Warren Buffett died on December 1, 2026, at 96. He&#x27;s shown only as a drawing or a stand-in seen from behind: no real footage, photos or recordings of him, and his quoted words come from his published letters and interviews. Not affiliated with Berkshire Hathaway, his family, or any brand shown.
+
+#CoolRadio #WarrenBuffett #TheAccountabilitySink</pre>
+</div></section>
+
+<footer class="band"><div class="in">
+<p>Satire and commentary. Warren Buffett died on December 1, 2026, at 96. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used, and no words are put in his mouth beyond his published quotes. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown. Songs by Cool Radio, unaltered.</p>
+</div></footer>
+<script>{const b=document.getElementById('cp'),m=document.getElementById('cpm');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('desc').textContent);m.textContent='Copied.'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('desc'));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='Selected. Press Ctrl+C or Cmd+C.'}})}</script>
+</body></html>
