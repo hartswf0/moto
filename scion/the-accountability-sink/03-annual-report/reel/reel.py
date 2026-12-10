@@ -159,6 +159,12 @@ def grade_sodium(g, gain=1.0):
 # (Mental Hospital, 1953, movingimagearchive.com clip 4ffceaf3, candidate, rights unchecked): hand
 # only, no face. Its lit skin is keyed into a matte (luminance key, temporal smoothing, signed
 # distance field) and the workers' footage plays inside that real silhouette.
+def _noise(shape, sigma, seed):
+    from scipy.ndimage import gaussian_filter
+    r = np.random.default_rng(seed).standard_normal(shape).astype(np.float32)
+    n = gaussian_filter(r, sigma)
+    return (n - n.mean()) / (n.std() + 1e-6)
+
 PLATE_ID = '4ffceaf3'
 PLATE_URL = R2 + 'mental-hospital/clips/0000034701-0000038405.mp4'
 PW, PH = 640, 480                               # plate pixels (the "world" for the night shots)
@@ -465,33 +471,34 @@ def sm(x):
 T_LAMP = CUES['right_in']                         # 4.226 s: section boundary (beatgrids) = beat 9
 assert abs(T_LAMP - on(4.226)) < 1e-6
 # each entry: (t_in, kind, spec). t_in is measured (on() asserts it) or a slam attack.
-EDL = [
-    (0.0,        'night',  dict(name='N1 wide: you, asleep',              cam0=dict(z=1.0, cx=1260, cy=760), cam1=dict(z=1.32, cx=1150, cy=760), gold=(0, 0))),
-    (on(2.357),  'night',  dict(name='N2 "masterpiece": the spot comes on', cam0=dict(z=1.75, cx=1080, cy=760), cam1=dict(z=1.86, cx=1040, cy=745), gold=(1.0, 1.0), snap=True)),
-    (on(3.262),  'night',  dict(name='N3 gilt fingers, ECU',               cam0=dict(z=2.2, cx=900, cy=720, rot=-0.04), cam1=dict(z=2.4, cx=870, cy=705, rot=-0.035), dof=True, gold=(1.15, 1.0))),
-    (T_LAMP,     'foot',   dict(name='F pour: the lamp strikes',          key='pour', c0=0.2, z=(1.04, 1.16), p0=(0.4, 0.1), p1=(0.1, 0.2), lamp=True)),
-    (on(6.188),  'foot',   dict(name='F night casting',                   key='pour', c0=11.5, z=(1.25, 1.12), p0=(0.3, 0.6), p1=(0.5, 0.4))),
-    (on(7.616),  'tenant', dict(name='T1 your hand, rented',              key='sand', c0=3.0, cam0=dict(z=1.15, cx=1160, cy=760), cam1=dict(z=1.32, cx=1100, cy=740), fz=(1.05, 1.12))),
+EDL = [   # night cameras are in PLATE pixels (640x480 film frame; z 1 = 600 px across the frame)
+    (0.0,        'night',  dict(name='N1 you, asleep (the photographed hand)', cam0=dict(z=1.0, cx=320, cy=250), cam1=dict(z=1.22, cx=325, cy=270), gold=(0, 0))),
+    (on(2.357),  'night',  dict(name='N2 "masterpiece": the spot comes on', cam0=dict(z=1.45, cx=310, cy=300), cam1=dict(z=1.55, cx=318, cy=300), gold=(1.0, 1.0), snap=True)),
+    (on(3.262),  'night',  dict(name='N3 gilt knuckle and nail, ECU',      cam0=dict(z=2.3, cx=420, cy=175, rot=-0.04), cam1=dict(z=2.5, cx=430, cy=180, rot=-0.035), dof=True, focus=(440, 190), gold=(1.15, 1.0))),
+    (T_LAMP,     'foot',   dict(name='F pour: the lamp strikes (spout, no figure)', key='ladle', c0=9.9, z=(1.04, 1.14), p0=(0.2, 0.0), p1=(-0.1, 0.1), lamp=True)),
+    (on(6.188),  'foot',   dict(name='F night casting (metal only)',      key='cast', c0=14.6, z=(1.05, 1.15), p0=(0.3, 0.2), p1=(0.0, 0.1))),
+    (on(7.616),  'tenant', dict(name='T1 your hand, rented',              key='sand', c0=3.0, cam0=dict(z=1.05, cx=320, cy=255), cam1=dict(z=1.22, cx=315, cy=270), fz=(1.05, 1.12))),
     (on(9.044),  'foot',   dict(name='F spring coiling',                  key='spring', c0=1.4, z=(1.12, 1.24), p0=(-0.3, 0.0), p1=(0.2, 0.0))),
-    (on(9.996),  'tenant', dict(name='T2 closer',                         key='press', c0=6.0, cam0=dict(z=1.9, cx=1020, cy=740, rot=0.03), cam1=dict(z=2.15, cx=990, cy=735, rot=0.02), fz=(1.15, 1.2))),
+    (on(9.996),  'tenant', dict(name='T2 closer',                         key='press', c0=6.0, cam0=dict(z=1.7, cx=320, cy=310, rot=0.03), cam1=dict(z=1.95, cx=315, cy=315, rot=0.02), fz=(1.15, 1.2))),
     (on(10.948), 'foot',   dict(name='F lathe, approach',                 key='lathe', c0=30.0, z=(1.18, 1.3), p0=(0.2, 0.3), p1=(0.0, 0.5))),
-    (on(11.436), 'tenant', dict(name='T3 ECU, the night cracks',          key='lathe', c0=38.13 + (on(11.436) - 11.625), cam0=dict(z=2.8, cx=980, cy=760), cam1=dict(z=3.3, cx=960, cy=760), fz=(1.1, 1.1), crack=(0.3, 1.0), cont=True)),
-    (SL[0],      'foot',   dict(name='SLAM 1: lathe contact; the night shatters', key='lathe', c0=38.13 + (SL[0] - 11.625), z=(1.1, 1.2), p0=(0, 0), p1=(0.1, -0.1), slam=0, shatter=True, cont=True)),
+    (on(11.436), 'tenant', dict(name='T3 ECU, the outline frays',         key='lathe', c0=38.13 + (on(11.436) - 11.625), cam0=dict(z=2.3, cx=300, cy=320), cam1=dict(z=2.6, cx=300, cy=320), fz=(1.1, 1.1), crack=(0.4, 1.0), cont=True)),
+    (SL[0],      'foot',   dict(name='SLAM 1: lathe contact; the outline tears', key='lathe', c0=38.13 + (SL[0] - 11.625), z=(1.1, 1.2), p0=(0, 0), p1=(0.1, -0.1), slam=0, shatter=True, cont=True)),
     (on(12.365), 'foot',   dict(name='F sand moulds',                     key='sand', c0=8.0, z=(1.1, 1.22), p0=(-0.4, 0.2), p1=(0.3, 0.0))),
     (on(14.118), 'foot',   dict(name='F a hand in the mould',             key='slap', c0=1.0, z=(1.2, 1.08), p0=(0.0, -0.3), p1=(0.0, 0.3))),
-    (on(15.720), 'foot',   dict(name='F pour again',                      key='pour', c0=3.6, z=(1.3, 1.45), p0=(0.6, 0.2), p1=(0.7, 0.1))),
-    (on(16.672), 'card',   dict(name='C the time card (one stamp)',       rows=1, rip=False, cam0=dict(z=1.0, cx=700, cy=900, rot=-0.12, ox=0, oy=0), cam1=dict(z=1.85, cx=1000, cy=700, rot=-0.05, ox=0, oy=0))),
+    (on(15.720), 'foot',   dict(name='F pour again: a hand and a rod over the spout', key='rod', c0=12.0, z=(1.05, 1.15), p0=(-0.2, -0.2), p1=(0.0, -0.1))),
+    (on(16.672), 'card',   dict(name='C the time card: OUT stamped on the onset', rows=0, stamp_at=on(17.148), rip=False, cam0=dict(z=1.15, cx=760, cy=760, rot=-0.10, ox=0, oy=0), cam1=dict(z=1.7, cx=1050, cy=720, rot=-0.05, ox=0, oy=0))),
+    (on(17.786), 'night',  dict(name='N4 you, still asleep',              cam0=dict(z=1.25, cx=330, cy=265), cam1=dict(z=1.36, cx=330, cy=275), gold=(0.0, 0.25))),
     (SL[1],      'foot',   dict(name='SLAM 2: sparks',                    key='spring', c0=12.19 + (SL[1] - 19.25), z=(1.05, 1.2), p0=(0.2, 0.0), p1=(0.0, 0.2), slam=1)),
-    (on(20.968), 'night',  dict(name='D1 you (gilt, still)',              cam0=dict(z=1.6, cx=1100, cy=760), cam1=dict(z=1.66, cx=1090, cy=760), gold=(0.9, 0.9))),
-    (on(22.384), 'foot',   dict(name='D2 pour',                           key='pour', c0=1.6, z=(1.3, 1.4), p0=(0.2, 0.4), p1=(0.0, 0.3))),
-    (on(23.371), 'night',  dict(name='D3 you, ECU',                       cam0=dict(z=2.2, cx=900, cy=720, rot=0.02), cam1=dict(z=2.32, cx=885, cy=712, rot=0.02), dof=True, gold=(0.95, 0.95))),
+    (on(20.968), 'night',  dict(name='D1 you (gilt, still)',              cam0=dict(z=1.4, cx=320, cy=290), cam1=dict(z=1.46, cx=322, cy=292), gold=(0.9, 0.9))),
+    (on(22.384), 'foot',   dict(name='D2 pour (the stream, close)',       key='stream', c0=19.0, z=(1.05, 1.12), p0=(0.0, 0.2), p1=(0.1, 0.0))),
+    (on(23.371), 'night',  dict(name='D3 you, ECU',                       cam0=dict(z=2.3, cx=425, cy=178, rot=0.02), cam1=dict(z=2.4, cx=430, cy=182, rot=0.02), dof=True, focus=(440, 190), gold=(0.95, 0.95))),
     (on(24.311), 'foot',   dict(name='D4 press',                          key='press', c0=8.6, z=(1.25, 1.35), p0=(0.0, 0.0), p1=(0.2, 0.1))),
-    (on(24.776), 'night',  dict(name='D5 you, wide',                      cam0=dict(z=1.25, cx=1200, cy=760), cam1=dict(z=1.30, cx=1190, cy=760), gold=(0.85, 0.85))),
+    (on(24.776), 'night',  dict(name='D5 you, wide',                      cam0=dict(z=1.05, cx=320, cy=255), cam1=dict(z=1.09, cx=320, cy=258), gold=(0.85, 0.85))),
     (on(25.252), 'foot',   dict(name='D6 spring',                         key='spring', c0=6.0, z=(1.4, 1.5), p0=(0.0, 0.0), p1=(0.1, 0.0))),
-    (on(25.414), 'tenant', dict(name='T4 the push: sparks inside you',     key='spring', c0=16.4, cam0=dict(z=1.5, cx=1100, cy=760), cam1=dict(z=3.4, cx=960, cy=750), fz=(1.1, 1.2), gold=(0.6, 0.2), crack=(0.0, 0.9))),
+    (on(25.414), 'tenant', dict(name='T4 the push: sparks inside you',     key='spring', c0=16.4, cam0=dict(z=1.2, cx=320, cy=280), cam1=dict(z=2.8, cx=300, cy=330), fz=(1.1, 1.2), gold=(0.6, 0.2), crack=(0.0, 0.9))),
     (SL[2],      'card',   dict(name='SLAM 3: REST IN PEACE stamped',     rows=2, rip=True, cam0=dict(z=1.12, cx=760, cy=1080, rot=0.05, ox=0, oy=0), cam1=dict(z=1.22, cx=760, cy=1070, rot=0.045, ox=0, oy=0), slam=2)),
-    (on(27.620), 'tenant', dict(name='HOLD: voice-free; you sleep, they work', key='liners', c0=0.9, cam0=dict(z=1.15, cx=1200, cy=750), cam1=dict(z=3.7, cx=1010, cy=770), fz=(1.3, 1.7), fp=(-0.6, 1.0), hold=True)),
-    (SL[3],      'foot',   dict(name='SLAM 4: sand slapped; the night shatters; hard cut', key='slap', c0=8.92 + (SL[3] - 33.083), z=(1.05, 1.16), p0=(0, 0), p1=(0, 0.1), slam=3, shatter=True)),
+    (on(27.620), 'tenant', dict(name='HOLD: voice-free; you sleep, they work', key='liners', c0=0.9, cam0=dict(z=1.05, cx=320, cy=255), cam1=dict(z=3.3, cx=290, cy=340), fz=(1.3, 1.7), fp=(-0.6, 1.0), hold=True)),
+    (SL[3],      'foot',   dict(name='SLAM 4: sand slapped; the outline tears; hard cut', key='slap', c0=8.92 + (SL[3] - 33.083), z=(1.05, 1.16), p0=(0, 0), p1=(0, 0.1), slam=3, shatter=True)),
 ]
 SEGS = []
 for i, (t0, kind, spec) in enumerate(EDL):
@@ -562,8 +569,8 @@ def frozen_night(si):
         return _frozen[si]
     s = SEGS[si]; p = SEGS[si - 1]
     t = s['t0'] - 1e-3
-    rgb, keep, center = render_tenant(p, t, want_keep=True)
-    _frozen[si] = (rgb, keep, center)
+    rgb, sdo, center = render_tenant(p, t, want_keep=True)
+    _frozen[si] = (rgb, sdo, center)
     return _frozen[si]
 
 def render_tenant(s, t, want_keep=False, extra=(0, 0)):
@@ -580,18 +587,15 @@ def render_tenant(s, t, want_keep=False, extra=(0, 0)):
     g = footage(s['key'], c, dict(seg=s['i'], z=fz, px=fp[0], py=fp[1], rot=0, ox=0, oy=0))
     ten = grade_sodium(g, 1.05)
     gold = lerp(*s.get('gold', (0, 0)), x)
-    tear = 0.15 + (0.25 * x if s.get('hold') else 0.0)
-    img, hole = night(t, cam, gold=gold, tenant=ten, tear_amt=tear)
-    (hx2, hy2), _ = to_screen(cam, HCX - 150, HCY - 10)
-    if 'crack' in s:
-        a = lerp(*s['crack'], x) ** 1.5
-        img = img + crack_glow(('v', s['i'] + 1), (hx2, hy2), a) * (1 - hole[..., None])
+    tear = 0.0
+    if 'crack' in s:                              # the outline frays toward the slam (ragged, fibrous, glowing)
+        tear = lerp(*s['crack'], x) ** 1.5
     if s.get('hold'):
-        k = sm((t - 31.2) / (SL[3] - 31.2))           # last 1.8 s before slam 4: the seams start to glow
-        if k > 0:
-            img = img + crack_glow(('v', s['i'] + 1), (hx2, hy2), 0.9 * k) * (1 - hole[..., None])
+        tear = 0.9 * sm((t - 31.2) / (SL[3] - 31.2))   # last 1.8 s before slam 4: the seams start to give
+    img, hole, sdo = night(t, cam, gold=gold, tenant=ten, tear_amt=tear, want_sdf=True)
+    (hx2, hy2), _ = to_screen(cam, *HAND_C)
     if want_keep:
-        return img, 1 - hole, (hx2, hy2)
+        return img, sdo, (hx2, hy2)
     return img
 
 def render_night(s, t):
@@ -606,13 +610,13 @@ def render_night(s, t):
         gold = gold * (1 + 0.8 * math.exp(-dt / 0.12))
     img, _ = night(t, cam, gold=gold)
     if s.get('dof'):                                # shallow focus: sharp on the fingertips, soft elsewhere
-        (fx, fy), _ = to_screen(cam, 760, 700)
+        (fx, fy), _ = to_screen(cam, *s['focus'])
         bl = np.asarray(Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(7)), np.float32) / 255
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
         k = np.clip(np.hypot(xx - fx, yy - fy) / 520 - 0.15, 0, 1)[..., None]
         img = np.clip(img, 0, 1) * (1 - k) + bl * k
     if s['i'] == 0:
-        img = img * sm(t / 0.9)                     # up from black on the first line
+        img = img * sm(t / 0.35)                    # up from black on the first line (short: no slow start)
     return img
 
 def render_card(s, t):
@@ -621,11 +625,17 @@ def render_card(s, t):
     hx, hy = handheld(t, 1.5)
     sx, sy, k = shake(t) if s.get('slam') is not None else (0, 0, 0)
     cam['ox'] = hx + sx; cam['oy'] = hy + sy
-    rip = s['rip']
+    rip = s['rip']; rows = s['rows']
     if rip:   # the stamp: lands on the slam frame with a 2-frame overshoot
         dt = t - s['t0']
         cam['z'] *= 1 + 0.10 * math.exp(-dt / 0.06)
-    return card_view(t, cam, s['rows'], rip, t)
+    if 'stamp_at' in s and t >= s['stamp_at'] - 1e-6:   # the clock-out lands on a measured onset: jolt + ink
+        dt = t - s['stamp_at']
+        rows = rows + 1
+        cam['z'] *= 1 + 0.07 * math.exp(-dt / 0.05)
+        cam['oy'] += 14 * math.exp(-dt / 0.07) * math.cos(dt * 60)
+        return card_view(t, cam, rows, rip, t) * (1 + 0.35 * math.exp(-dt / 0.05))
+    return card_view(t, cam, rows, rip, t)
 
 def render(f):
     t = f / FPS
@@ -648,9 +658,9 @@ def render(f):
         img = grade_sodium(g, gain * (1 + 0.5 * k))
         if s.get('shatter'):
             dt = t - s['t0']
-            rgb, keep, center = frozen_night(s['i'])
+            rgb, sdo, center = frozen_night(s['i'])
             if dt < 1.6:
-                img = shatter(img, rgb, keep, ('v', s['i']), center, dt, power=1.0 if s['slam'] == 0 else 1.25)
+                img = tear(img, rgb, sdo, center, dt, power=1.0 if s['slam'] == 0 else 0.8)
     if s.get('slam') is not None or s['kind'] == 'card' and s.get('slam') is not None:
         fl = flash(t)
         img = img + fl * np.array([1.0, 0.92, 0.8], np.float32) * 0.9
@@ -694,7 +704,7 @@ def main():
     for s in SEGS:                                   # warm the decode cache serially
         if 'key' in s:
             decode(*_ranges[s['key'] + '@' + str(s['i'])])
-    card_texture(1, False); card_texture(2, True)
+    card_texture(0, False); card_texture(1, False); card_texture(2, True)
     if a.frames:
         for f in [int(x) for x in a.frames.split(',')]:
             Image.fromarray(render(f)).save(os.path.join(OUT, f'probe-{f:04d}.jpg'), quality=90)
