@@ -88,7 +88,7 @@ def cell_PAE_016(c):
         d.rectangle((j * 120, 236, j * 120 + 119, 269), fill=(14, 13, 12))
         lab = ['cast A 190.9s', 'cast B 193.1s', 'cast C 195.4s', 'LIVE 224.4s'][j]
         d.text((j * 120 + 4, 240), lab, font=F(10, True), fill=(235, 190, 100))
-        d.text((j * 120 + 4, 254), 'body plate #1 / slot (30,18)', font=F(9), fill=(180, 175, 165))
+        d.text((j * 120 + 4, 254), 'same body · slot 30,18', font=F(9), fill=(180, 175, 165))
     inv = max(int(np.abs(bodies[0].astype(int) - b.astype(int)).max()) for b in bodies)
     d.text((364, 226), f'body Δ = {inv}', font=F(9), fill=(140, 220, 140))
     return np.asarray(im)
@@ -118,15 +118,17 @@ def cell_PAE_004(c):
             sz = int(26 + 44 * st)
             th = fit(P_(q, k % 8, 0.3 + 0.4 * (k % 3) / 2), sz, int(sz * 0.62))
             x, y = int(cx + r * 1.55 * math.cos(ang) - sz / 2), int(cy + r * math.sin(ang) - sz * .31)
+            x, y = int(np.clip(x, 2, W - sz - 2)), int(np.clip(y, 18, H - 18 - sz * .62))
             im.paste(th, (x, y)); d.rectangle((x - 1, y - 1, x + sz, y + int(sz * .62)), outline=col)
             n_total += 1
         a = math.radians(-90 + s * 120)
-        d.text((cx + 215 * math.cos(a) * 0.98, cy + 118 * math.sin(a)), f'{word} ×{len(pk)}', font=F(11, True),
-               fill=col, anchor='mm')
+        lx = [240, 400, 80][s]; ly = [10, 252, 252][s]
+        d.rectangle((lx - 70, ly - 8, lx + 70, ly + 8), fill=(8, 8, 8))
+        d.text((lx, ly), f'{word} ×{len(pk)}', font=F(11, True), fill=col, anchor='mm')
     hold = fit(P_('a hand stamping a document with a rubber stamp', 0, 0.5), 110, 70)
     im.paste(hold, (cx - 55, cy - 35)); d.rectangle((cx - 56, cy - 36, cx + 55, cy + 35), outline=(255, 255, 255), width=2)
-    d.text((6, 4), f'"PASSED" torrent · {n_total} images · 1 hold', font=F(10, True), fill=(235, 205, 140))
-    d.text((6, 256), 'recurs at t_def: the epitaph recalls the line 165.5-174.6 s', font=F(9), fill=(170, 165, 155))
+    d.text((6, 22), f'"PASSED" torrent · {n_total} images · 1 hold', font=F(10, True), fill=(235, 205, 140))
+    d.text((cx, cy + 46), 'hold · recurs at t_def', font=F(9), fill=(220, 215, 200), anchor='mm')
     return np.asarray(im)
 
 
@@ -136,7 +138,7 @@ def cell_ALL_089(c):
     measured H1/H2/H3; one board, one pin. At t_def the large card covers both small notices, the pin is
     in a hand, the camera has slid right to reveal a second board blocked by a cash trolley."""
     t = c['t']
-    pan = int(np.clip((t - H_TIMES[2]) / (P - H_TIMES[2]), 0, 1) * 60)   # lateral move H3 -> P
+    pan = int(np.clip((t - H_TIMES[2]) / (P - H_TIMES[2]), 0, 1) * 100)   # lateral move H3 -> P
     im, d = canvas((236, 214, 196))
     o = -pan
     d.rectangle((0, 190, W, H), fill=(196, 150, 140))                    # floor
@@ -157,7 +159,7 @@ def cell_ALL_089(c):
         d.text((bx, 36), 'HERE LIES', font=F(11, True), fill=(40, 30, 25), anchor='mm')
         d.line((bx - 34, 50, bx + 34, 50), fill=(40, 30, 25)); d.text((bx, 55), '(name)', font=F(7), fill=(140, 120, 110), anchor='mm')
     # second board revealed by the pan, blocked by a trolley of coin sacks
-    sx = o + 540
+    sx = o + 520
     d.rectangle((sx - 44, 30, sx + 44, 70), fill=(120, 80, 60)); d.rectangle((sx - 40, 34, sx + 40, 66), fill=(205, 180, 140))
     d.text((sx, 50), 'RESPONSI-\nBILITY', font=F(8, True), fill=(90, 50, 40), anchor='mm', align='center')
     d.rectangle((sx - 50, 120, sx + 40, 176), fill=(170, 160, 150), outline=(70, 60, 50))
@@ -166,7 +168,7 @@ def cell_ALL_089(c):
         d.text((sx - 36 + k * 22, 112), '$', font=F(9, True), fill=(90, 70, 40), anchor='mm')
     d.ellipse((sx - 46, 172, sx - 34, 184), fill=(40, 40, 40)); d.ellipse((sx + 24, 172, sx + 36, 184), fill=(40, 40, 40))
     # three residents (flat pastel blocks, faceless), routes off-axis after P
-    routes = [(60, 210), (240, 160), (420, 300)]
+    routes = [(60, 130), (240, 205), (420, 290)]
     cols = [(110, 140, 190), (200, 110, 100), (120, 160, 110)]
     labels = ['INVESTOR', 'INNOVATOR', 'ALLOCATOR']
     for k, (home, after) in enumerate(routes):
@@ -219,7 +221,7 @@ def cell_PAE_031(c):
     d.rectangle((0, 135, 239, 149), fill=(0, 0, 0)); d.text((4, 137), 'FRACTIONAL ALPHA', font=F(9, True), fill=(235, 205, 140))
     d.rectangle((240, 0, 479, 14), fill=(0, 0, 0)); d.text((244, 2), 'premult. over paper / over the drain', font=F(9, True), fill=(235, 205, 140))
     d.rectangle((240, 252, 479, 269), fill=(0, 0, 0))
-    d.text((244, 255), f'{frac*100:.0f}% of the unknown band is partial: nobody wholly owns it', font=F(9), fill=(200, 195, 185))
+    d.text((244, 255), f'{frac*100:.0f}% of unknown band partial: owned by nobody', font=F(9), fill=(200, 195, 185))
     return np.asarray(im)
 
 
@@ -307,9 +309,9 @@ def cell_IOW_S022(c):
     d.text((cx, oy + 0.62 * sc), 'HERE LIES', font=F(13, True), fill=(150, 30, 30), anchor='mm')
     d.line((cx - 40, oy + .74 * sc, cx + 40, oy + .74 * sc), fill=(150, 30, 30))
     d.text((ox - 50, 8), 'SPREADSHEET CELL', font=F(9, True), fill=(30, 40, 90))
-    d.text((300, 230), f'{nsteps+1} plotted states = beats H1→P', font=F(10, True), fill=(30, 40, 90))
-    d.text((300, 245), f'N={N} vertices · correspondence: bottom-left', font=F(9), fill=(60, 60, 80))
-    d.text((300, 257), f'self-intersecting intermediates: {bad}', font=F(9), fill=(60, 60, 80))
+    d.text((262, 230), f'{nsteps+1} plotted states = beats H1→P', font=F(10, True), fill=(30, 40, 90))
+    d.text((262, 245), f'N={N} vertices · correspondence: bottom-left', font=F(9), fill=(60, 60, 80))
+    d.text((262, 257), f'self-intersecting intermediates: {bad}', font=F(9), fill=(60, 60, 80))
     return np.asarray(im)
 
 
@@ -379,12 +381,12 @@ def cell_IOW_S024(c):
                 d.rectangle((x0 + jj * 13, y0 + i * 13, x0 + jj * 13 + 12, y0 + i * 13 + 12), outline=(90, 90, 90))
         for j, (r, q) in enumerate(score(b)):
             d.rectangle((x0 + q * 13 + 2, y0 + r * 13 + 2, x0 + q * 13 + 10, y0 + r * 13 + 10), fill=[(255, 255, 255), (180, 180, 180), (110, 110, 110)][j])
-        d.text((x0, y0 + 42), f'b{b}', font=F(8), fill=(150, 150, 150))
+        d.text((x0, y0 + 42), f'b{b}', font=F(9), fill=(200, 200, 200))
     cams = ['overhead', 'frontal', 'diagonal']; cam = cams[c['section'] % 3]
     d.text((268, 160), f'CAMERA  pose: {cam} (section {c["section"]})', font=F(10, True), fill=(235, 205, 140))
     d.text((268, 176), f'BODY   slack = {slack:.2f} beats since P', font=F(10, True), fill=(255, 120, 100))
     d.text((268, 196), 'red tick = performer departs from\nthe matrix: the score holds, the\nstrings do not.', font=F(9), fill=(190, 190, 190))
-    for y in range(0, H, 3): d.line((0, y, W, y), fill=(0, 0, 0))
+    for y in range(gy, gy + 3 * gs, 3): d.line((0, y, 255, y), fill=(0, 0, 0))
     return np.asarray(im)
 
 
@@ -411,8 +413,8 @@ def cell_ALL_062(c):
         td.rectangle((0, 120, 240, 135), fill=(0, 0, 0))
         td.text((3, 122), f'{j+1}. gold {area*100:.1f}% · {q[:26]}', font=F(9), fill=(235, 205, 140))
         im.paste(tile, ((j % 2) * 240, (j // 2) * 135))
-    d.rectangle((150, 124, 330, 146), fill=(14, 13, 12))
-    d.text((240, 135), 'CHAPTER · GOLD · no recolour', font=F(10, True), fill=(214, 172, 60), anchor='mm')
+    d.rectangle((150, 0, 330, 16), fill=(14, 13, 12))
+    d.text((240, 8), 'CHAPTER · GOLD · no recolour', font=F(10, True), fill=(214, 172, 60), anchor='mm')
     return np.asarray(im)
 
 
@@ -643,7 +645,7 @@ def cell_ALL_108(c):
     puppet show). Each held 4 output frames at 24 fps (192 frames). Three code 'hands' = studies by one maker,
     labelled so. Decisive slots (nearest H1, H2, H3, P) carry variants; t_def shows slot 47, two editions."""
     fr = _jcp_frames(); t0 = c['t'] - 8
-    dec = {int(round((x - t0) * 6)) for x in H_TIMES + [P]}
+    dec = {int(round((x - t0) * 6)) for x in H_TIMES + [P]} & set(range(48))
     im, d = canvas((240, 236, 228))
     for i in range(48):
         x, y = (i % 24) * 20, (i // 24) * 13
@@ -654,10 +656,10 @@ def cell_ALL_108(c):
     i = min(47, int((c['t'] - t0) * 6 - 1e-6))
     ea = _hand(fr[i], 'B', 236, 180); eb = _hand(fr[i], 'A', 236, 180)
     im.paste(Image.fromarray(ea).convert('RGB'), (2, 34)); im.paste(Image.fromarray(eb).convert('RGB'), (242, 34))
-    d.text((6, 218), f'EDITION 1 · slot {i} · src {i/6:.3f}s · hand B (code study)', font=F(9, True), fill=(40, 40, 40))
-    d.text((246, 218), f'EDITION 2 · slot {i} · same time · hand A (code study)', font=F(9, True), fill=(40, 40, 40))
+    d.text((6, 218), f'ED.1 · slot {i} · src {i/6:.3f}s · hand B', font=F(9, True), fill=(40, 40, 40))
+    d.text((246, 218), f'ED.2 · slot {i} · same slot · hand A', font=F(9, True), fill=(40, 40, 40))
     d.text((6, 234), f'song {t0 + i/6:.2f}s · output frames {4*i}–{4*i+3} of 192 · 24 fps, hold 4, no interpolation', font=F(9), fill=(60, 60, 60))
-    d.text((6, 248), f'red = decisive slots {sorted(dec)} (H1,H2,H3,P measured) carry variants', font=F(9), fill=(150, 40, 30))
+    d.text((6, 248), f'red = decisive slots {sorted(dec)} (H2,H3,P; H1 falls before the window) · hands = code studies', font=F(9), fill=(150, 40, 30))
     return np.asarray(im)
 
 
@@ -692,6 +694,7 @@ def cell_IOW_S172(c):
     im = Image.fromarray(out.astype(np.uint8)); d = ImageDraw.Draw(im)
     im.paste(Image.fromarray(src.astype(np.uint8)).resize((140, 79)), (6, 6)); d.rectangle((6, 6, 146, 85), outline=(235, 205, 140))
     d.text((6, 88), 'prompt view (2D prior)', font=F(9, True), fill=(235, 205, 140))
+    d.rectangle((0, 226, W, H), fill=(0, 0, 0))
     d.text((6, 230), f'novel view yaw 35° · UNOBSERVED (hatched) {hole.sum()/max(1,fill.sum())*100:.1f}% of volume', font=F(10, True), fill=(240, 90, 70))
     d.text((6, 246), 'proposed geometry only: no claim the interior is correct', font=F(9), fill=(200, 190, 180))
     return np.asarray(im)
