@@ -158,26 +158,26 @@ SHOTS = [
     (190.860, 'carver',   2.0, 1.55, 1.75, (.5, .72), (.5, .70), dict(bw=True)),   # "What should we write?"
     (192.362, 'STONE_EPI', 0, 1.0, 1.0, None, None, {}),                            # three gilt epitaphs, "No."
     (198.562, 'garden',   3.0, 1.10, 1.35, (.4, .55), (.6, .55), dict(bw=True, gain=.85)),
-    (202.277, 'ages',     2.0, 1.10, 1.45, (.5, .55), (.5, .40), dict(warm=.2)),   # "organizational configuration"
-    (204.808, 'tower',    2.0, 1.20, 1.40, (.5, .5), (.5, .42), dict(bw=True)),
+    (202.277, 'ages',     2.0, 1.10, 1.45, (.5, .55), (.5, .40), dict(warm=.45)),   # "organizational configuration"
+    (204.808, 'conveyor', 11.0, 1.10, 1.35, (.45, .5), (.6, .5), dict(bw=True)),
     (206.364, 'carver',   6.0, 1.45, 1.80, (.5, .70), (.47, .72), dict(bw=True)),  # "a more accurate inscription"
     (211.008, 'STONE_BLANK', 0, 1.0, 1.0, None, None, {}),                          # quiet: bare stone, light rising
     (215.675, 'STONE_LIES1', 0, 1.0, 1.0, None, None, {}),                          # H1
-    (216.465, 'ages',    10.0, 1.30, 1.55, (.5, .6), (.5, .45), dict(warm=.2)),
+    (216.465, 'ages',    10.0, 1.30, 1.55, (.5, .6), (.5, .45), dict(warm=.45)),
     (217.246, 'STONE_LIES2', 0, 1.0, 1.0, None, None, {}),                          # H2
     (218.802, 'acro',     0.5, 1.05, 1.25, (.5, .45), (.5, .55), dict(bw=True)),
     (220.342, 'STONE_LIES3', 0, 1.0, 1.0, None, None, {}),                          # H3
     (221.898, 'curtain',  0.3, 1.20, 1.75, (.5, .55), (.5, .6), dict(warm=.1)),    # "Ev-ev-everybody"
     (223.454, 'stage',    0.0, 1.30, 1.05, (.5, .55), (.5, .5), dict(warm=.05)),   # "...puppet show"
-    (226.565, 'ages',     0.0, 1.00, 1.25, (.5, .5), (.5, .45), dict(warm=.2)),
+    (226.565, 'ages',     0.0, 1.00, 1.25, (.5, .5), (.5, .45), dict(warm=.45)),
     (228.121, 'stage2',   4.0, 1.25, 1.45, (.5, .55), (.55, .55), dict()),
     (229.677, 'gears',   36.0, 1.10, 1.40, (.5, .5), (.5, .5), dict(bw=True)),
-    (231.232, 'ages',    15.5, 1.25, 1.55, (.5, .6), (.5, .5), dict(warm=.2)),
+    (231.232, 'ages',    15.5, 1.25, 1.55, (.5, .6), (.5, .5), dict(warm=.45)),
     (232.788, 'biggear', 10.0, 1.05, 1.30, (.5, .5), (.5, .5), dict(bw=True)),
     (234.344, 'stage',   10.0, 1.15, 1.40, (.5, .6), (.5, .55), dict(warm=.05)),
     (235.900, 'acro',     3.5, 1.05, 1.30, (.5, .4), (.5, .5), dict(bw=True)),
     (237.455, 'conveyor', 6.0, 1.10, 1.35, (.5, .5), (.6, .5), dict(bw=True)),
-    (239.011, 'ages',    22.0, 1.20, 1.45, (.5, .55), (.5, .45), dict(warm=.2)),
+    (239.011, 'ages',    22.0, 1.20, 1.45, (.5, .55), (.5, .45), dict(warm=.45)),
     (240.567, 'stage2',  14.0, 1.25, 1.50, (.5, .55), (.5, .5), dict()),
     (242.123, 'stage',    1.5, 1.45, 1.10, (.5, .5), (.5, .5), dict(warm=.05)),
     (243.284, 'STONE_END', 0, 1.0, 1.0, None, None, {}),                            # HERE LIES lit by the show
@@ -226,7 +226,7 @@ def stone_shot(kind, t, t_s, fi):
             img = stone_frame(lt, 0.25 + 0.12 * lt, EPI_C[key], gild=gild, glint=glint, scrape=scrape,
                               carve_amt=0.6 + 0.4 * gild)
             # each epitaph a new framing (jump), slow drift inside it
-            fr = [(1.12, .46, .42), (1.25, .55, .45), (1.05, .5, .44)][k]
+            fr = [(1.12, .46, .42), (1.10, .5, .45), (1.05, .5, .44)][k]
             z = fr[0] + 0.03 * (t - e0); cx = fr[1] + 0.012 * (t - e0); cy = fr[2]
             if hit and t - hit[-1] < 0.12: z += 0.03  # punch on the onset
         f = cam_crop(img, z, cx, cy)
