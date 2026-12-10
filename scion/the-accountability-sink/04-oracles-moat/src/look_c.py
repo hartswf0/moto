@@ -68,12 +68,10 @@ def stage_target(items):
     """where the pinholes look (Norstein's attention): the acting puppet, else the stage centre."""
     pts = []
     for it in items:
-        if it['plane'] != 'window':
-            continue
         if it['kind'] == 'god':
             pts.append((it['tip'][0], it['tip'][1] + 40))
         else:
-            pts.append((it['x'] + 20, it['y'] - 70))
+            pts.append((it['x'] + 20, min(it['y'], G.SILL) - 70))
     if not pts:
         return np.array([480.0, 330.0])
     return np.mean(np.array(pts), 0)
@@ -90,7 +88,9 @@ def render(t, puppets=True, info=None, v=(0.0, 0.0)):
     g, broken, flare = T.light(t)
     items = T.stage(t) if puppets else []
     # the stage puppets stand behind the glass on the same contact planes
-    pm = T.draw_items([dict(it, plane='window') for it in items if it['plane'] == 'window'], planes=('window',))['window']
+    # every puppet acts on the one stage behind the glass (floor actors stand on its floor)
+    pm = T.draw_items([dict(it, plane='window', y=(G.SILL if it.get('plane') == 'floor' else it.get('y', 0)))
+                       for it in items], planes=('window',))['window']
     import look_b
     pm = look_b.place(pm, STAGE_SCALE, STAGE_PIVOT[0] * (1 - STAGE_SCALE), STAGE_PIVOT[1] * (1 - STAGE_SCALE))   # the stage is bigger than the glass
     lab = w.label

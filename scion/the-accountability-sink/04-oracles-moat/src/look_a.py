@@ -28,7 +28,7 @@ def floor_spill(E):
     return C.blur(out, 10)
 
 
-def render(t, puppets=True, info=None):
+def render(t, puppets=True, info=None, ghost=False):
     w = G.cut()
     g, broken, flare = T.light(t)
     items = T.stage(t) if puppets else []
@@ -45,10 +45,12 @@ def render(t, puppets=True, info=None):
     # window-plane puppets: visible only on lit glass
     litpx = (g2[w.label] >= C.LIT) & glassm
     vis = masks['window'] * litpx
+    if ghost:   # measurement twin: identical light, occlusion skipped
+        vis = vis * 0
     img = img * (1 - vis[..., None]) + vis[..., None] * (0.010 + 0.006 * img)
     # floor-plane puppets: visible only inside fallen light
     flum = fl.mean(2)
-    fvis = masks['floor'] * np.clip((flum - 0.015) / 0.03, 0, 1)
+    fvis = masks['floor'] * np.clip((flum - 0.015) / 0.03, 0, 1) * (0 if ghost else 1)
     img = img * (1 - 0.97 * fvis[..., None])
     if t >= T.END:
         img[:] = 0

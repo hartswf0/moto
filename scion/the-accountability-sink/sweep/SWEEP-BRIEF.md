@@ -61,3 +61,17 @@ ensembles:[{name, verdict: PASS|FAIL, note}], promote:[up to 3 names], breaches:
 - The song is unaltered. Real public statements on screen need a source line.
 - Archive frames are candidates, rights unchecked; downloaded media stays in `out/`.
 - Do not edit other films' folders or layer-1/2 files. Commit nothing; the conductor does.
+
+## Conductor's amendment (after films 10–11 singles) — IMAGE FIRST
+The first sheets proved the lineages translate, but most cells came out as diagrams,
+code listings and UI panels. These are films. From here on:
+- **Singles:** the lineage's mechanism must act ON THE PICTURE (archival plate, drawn
+  world, light, matter, motion), not be described beside it. At most ~15% of a cell's
+  area may be text/UI. If the lineage is itself an interface or code system, find what
+  it would DO to an image (e.g. OpenUSD -> layers of film that override each other on
+  screen; Builders' game -> the shots obey or refuse the call).
+- **Ensembles:** every row must read as a frame from a music video with the sound off.
+  Labels go in the caption strip, never in the frame. An ensemble whose frame is a
+  diagram FAILS regardless of how clever it is.
+- **Critic:** add verdict `diagram` for any cell/ensemble whose frame is mostly
+  text/UI, and count them.

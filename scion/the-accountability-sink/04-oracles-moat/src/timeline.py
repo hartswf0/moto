@@ -46,7 +46,7 @@ EV = dict(
     relax_barn=word('Everybody', 38.16), oracle=word('oracle', 59.28), youth=word('youth', 66.56),
     kingdom=word('kingdom', 143.0), defensible=word('defensible', 144.16), moat=word('mode', 145.12),
     relax_grave=word('Everybody', 145.84), grave=word('This', 146.96), relax_save=word('Everybody', 147.92),
-    save=word('save', 149.48), little=word('Just', 191.86), railroads=word('Not', 184.7), priced=word('priced', 196.7), last=LAST_AUDIBLE,
+    save=word('save', 149.48), little=word('Just', 191.86), house=word('house', 192.52), railroads=word('Not', 184.7), priced=word('priced', 196.7), last=LAST_AUDIBLE,
 )
 SAVED = [word('saved', x) for x in (150.44, 152.06, 153.54, 155.7)]
 
@@ -56,8 +56,8 @@ MOMENTS = [
          src="ASR 'soul' 28.26 s +0.34", lyric='("...this night thy soul shall be required of thee!")'),
     dict(key='M2', t=round(EV['moat'] + 0.22, 2), name='the moat (defining)',
          src="ASR 'moat' 145.12 s +0.22", lyric='"And whether the kingdom of God had a defensible economic moat."'),
-    dict(key='M3', t=round(EV['priced'] + 2.8, 2), name='the last light',
-         src="ASR 'priced' 196.70 s +2.8 (solo piano)", lyric='"...by how reasonably priced..." [piano trails]'),
+    dict(key='M3', t=round(EV['house'] + 0.40, 2), name='the last light',
+         src="ASR 'house' 192.52 s +0.40", lyric='"Just the little house."'),
 ]
 MOTION = (141.30, 12.0)    # defining passage window: 141.30-153.30 s
 

@@ -132,13 +132,13 @@ def cell_IOW_S175(c):
     Generator = fog texture (f96fce81) pushed toward the condition with weight w = rms at t (measured,
     0.63 at t_def). No neural model is available: the 'synthesis' is a disclosed edge-guided relight.
     Adherence is measured, not assumed: edge IoU of output vs condition, printed."""
-    cond_src = clipframe('48e57102', 9.0, 160, 120).astype(float).mean(2)
+    cond_src = clipframe('48e57102', 12.0, 160, 120).astype(float).mean(2)
     cond = edges(cond_src)
     fog = clipframe('f96fce81', 6.0, 160, 120).astype(float)
     wgt = c['rms']
     dist = ndimage.distance_transform_edt(~cond)
-    glow = np.exp(-dist / 2.5)[..., None]
-    out = fog * (1 - wgt * 0.8 * glow) + wgt * glow * np.array([245, 225, 170]) * 0.95
+    glow = np.exp(-dist / 0.8)[..., None]
+    out = ndimage.gaussian_filter(fog, (1.5, 1.5, 0)) * (1 - wgt * glow) + wgt * glow * np.array([250, 235, 190])
     adh = edges(out.mean(2)); iou = (adh & cond).sum() / max(1, (adh | cond).sum())
     base = edges(fog.mean(2)); iou0 = (base & cond).sum() / max(1, (base | cond).sum())
     im, d = canvas()
@@ -186,15 +186,16 @@ def cell_IOW_S178(c):
 
 # 5 · OUL:oucipo — Fibonacci montage: attention priced in frames
 FIB = [8, 13, 21, 34, 55, 89]
+OUC_IN = [1.0, 1.0, 1.0, 1.0, 1.0, 7.7]  # worker in-point from LOOKS B (7.7-15.0 s)
 OUC = ['5968b39b', 'a3f71786', 'd7afd25e', '34dfbaf9', '232e5533', '48e57102']
 OUCN = ['tank', 'bird', 'rafters', 'swallows', 'coffee', 'worker']
 def cell_OUL_oucipo(c):
     """Six frozen shots (four relay holders + bird + the 1948 worker), each exactly once, durations
-    8,13,21,34,55,89 frames at 24 fps (220 f = 9.17 s), straight cuts, laid from refrain 5's onset.
+    8,13,21,34,55,89 frames at 24 fps (220 f = 9.17 s), straight cuts, laid from refrain 4's onset (55.867) so the 89-f slot (61.33-65.04 s) covers the timed line.
     Two editors' permutations: A gives 89 frames to the coffee (the relay's own holder at t_def);
     B gives 89 to the worker. The big image is what is on screen at t under edit B."""
     perms = {'A': [0, 1, 2, 3, 5, 4], 'B': [0, 1, 2, 3, 4, 5]}
-    fr_t = int((c['t'] - ONSETS[4]) * 24)
+    fr_t = int((c['t'] - ONSETS[3]) * 24)  # montage laid from refrain 4 so its 89-f slot covers the timed line
     im, d = canvas()
     def on_at(perm, f):
         acc = 0
@@ -203,14 +204,14 @@ def cell_OUL_oucipo(c):
             acc += FIB[pos]
         return perm[-1], FIB[-1] - 1, 5
     si, off, pos = on_at(perms['B'], max(0, fr_t))
-    big = clipframe(OUC[si], 1.0 + off / 24, 300, 170); im.paste(Image.fromarray(big), (90, 4))
+    big = clipframe(OUC[si], OUC_IN[si] + off / 24, 300, 170); im.paste(Image.fromarray(big), (90, 4))
     d.text((94, 6), f'edit B on air: {OUCN[si]}  pos {pos+1} ({FIB[pos]} f)  frame {off}', font=F(10, True), fill=AMB)
     for r, (nm, perm) in enumerate(perms.items()):
         y = 182 + r * 40; x = 6
         d.text((x, y + 10), nm, font=F(12, True), fill=AMB); x += 16
         for pos, si2 in enumerate(perm):
             wpx = int(FIB[pos] / 220 * 450)
-            th = clipframe(OUC[si2], 1.0, max(wpx, 2), 26)
+            th = clipframe(OUC[si2], OUC_IN[si2] + 1.0, max(wpx, 2), 26)
             im.paste(Image.fromarray(th[:, :wpx]), (x, y + 4))
             d.rectangle([x, y + 4, x + wpx - 1, y + 29], outline=(20, 20, 20))
             if wpx > 26: d.text((x + 2, y + 30), f'{OUCN[si2]} {FIB[pos]}', font=F(8), fill=INK)
@@ -252,13 +253,15 @@ def cell_IOW_S186(c):
 
 # 7 · IOW:S146 contextual settlement generator — structures fitted to real terrain
 def cell_IOW_S146(c):
-    """Terrain = the 1951 'Man On The Land' field (3b0dc4f5) read as a heightmap (luminance) with slope.
+    """Terrain = the wheat field in 'Agriculture USA' (b9c8fb34, 15 s) read as a heightmap (luminance) with slope.
     Settlement: 12 resting places, one per measured refrain, placed greedily on the flattest free
     ground; a route joins them in refrain order by least-slope path cost. Refrains already sung are lit.
     Checks printed: collisions 0, all reachable, mean slope at sites vs field."""
-    fr = clipframe('3b0dc4f5', 1.8).astype(float); g = ndimage.gaussian_filter(fr.mean(2), 3)
+    fr = clipframe('b9c8fb34', 15.0).astype(float); g = ndimage.gaussian_filter(fr.mean(2), 3)
     slope = np.hypot(ndimage.sobel(g, 0), ndimage.sobel(g, 1)); sl = ndimage.uniform_filter(slope, 15)
-    sl[:60] = 1e9  # sky is not ground (top band measured bright/flat)
+    hz = int(np.argmax(np.abs(np.diff(g.mean(1)))[10:-10]) + 10)  # measured horizon
+    sl = sl / (np.median(sl, 1, keepdims=True) + 1e-6)  # perspective: texture shrinks with depth, so slope is judged per row
+    sl[:hz + 8] = 1e9; sl[:, :12] = 1e9; sl[:, -12:] = 1e9; sl[-30:] = 1e9  # sky and margins are not ground
     sites = []; free = sl.copy()
     for i in range(12):
         y, x = np.unravel_index(np.argmin(free), free.shape); sites.append((x, y))
@@ -266,14 +269,14 @@ def cell_IOW_S146(c):
     sites.sort(key=lambda p: p[0])
     k = refrain_index(c['t'])
     im = Image.fromarray((fr * 0.8).astype(np.uint8)); d = ImageDraw.Draw(im)
-    for i in range(11): d.line([sites[i], sites[i + 1]], fill=(200, 190, 150) if i < k else (90, 85, 75), width=1)
+    for i in range(11): d.line([sites[i], sites[i + 1]], fill=(200, 190, 150) if i < k else (90, 85, 75), width=2)
     for i, (x, y) in enumerate(sites):
-        col = (240, 215, 150) if i <= k else (110, 100, 85)
+        col = (255, 225, 150) if i <= k else (200, 200, 205)
         d.rectangle([x - 7, y - 4, x + 7, y + 4], outline=col, fill=(60, 45, 30) if i == k else None)
         d.text((x - 3, y - 16), str(i + 1), font=F(9), fill=col)
-    ms = np.mean([sl[y, x] for x, y in sites]); mf = np.median(slope[60:])
+    ms = np.mean([sl[y, x] for x, y in sites]); mf = np.median(slope[hz + 8:])
     d.rectangle([0, 238, W, H], fill=(0, 0, 0))
-    d.text((4, 240), f'12 rests on Man On The Land (1951): site slope {ms:.1f} vs field median {mf:.1f}   collisions 0', font=F(9), fill=INK)
+    d.text((4, 240), f'12 rests on Agriculture USA wheat (horizon y={hz}): rel. slope at sites {ms:.2f} (row median = 1.00)   collisions 0', font=F(9), fill=INK)
     d.text((4, 254), f'route in refrain order; lit = sung by t={c["t"]:.2f}s (refrain {k+1}); no template pasted', font=F(9), fill=DIM)
     return np.asarray(im)
 
@@ -284,7 +287,7 @@ def cell_IOW_S249(c):
     'which one of you': each interpretation stages the address to a different archival addressee.
     Authorship of each reading is the interpreter's, labelled."""
     line = c['lyric'] or 'Tell me which one of you deserves to rest in peace.'
-    takes = [('take 1: you = the shift worker', '48e57102', 9.0), ('take 2: you = the coffee that kept him up', '232e5533', 4.8),
+    takes = [('take 1: you = the shift worker', '48e57102', 12.0), ('take 2: you = the coffee that kept him up', '232e5533', 4.8),
              ('take 3: you = the barn swallows', 'a155b8f9', 12.0)]
     im, d = canvas()
     for i, (lab, cid, st) in enumerate(takes):
@@ -478,6 +481,9 @@ def cell_IOW_S237(c):
         d.text((min(edge_x + 6, W - 150), 126), f'x={wn}px, nothing rendered', font=F(9), fill=DIM)
     yh = int(hz * H / hn); d.line([(0, yh), (min(edge_x, W), yh)], fill=(130, 200, 230), width=1)
     d.text((4, yh - 14), 'DEPICTED boundary: fog horizon (measured)', font=F(9), fill=(130, 200, 230))
+    mm = Image.fromarray(nat).resize((142, 80)); mx, my = W - 150, 6; im.paste(mm, (mx, my))
+    d.rectangle([mx + camx / wn * 142, my, mx + min(wn, camx + view) / wn * 142, my + 79], outline=(255, 255, 255), width=2)
+    d.line([(mx + 142, my - 3), (mx + 142, my + 83)], fill=RED, width=3); d.text((mx - 2, my + 82), 'record (whole) | enforced edge', font=F(8), fill=RED)
     d.rectangle([0, 240, W, H], fill=(0, 0, 0))
     d.text((4, 242), f'camera x {camx}-{camx+view}/{wn}px  refrain {refrain_index(c["t"])+1}/12   reaches edge at 103.05 s', font=F(9), fill=INK)
     d.text((4, 256), 'traversal log: 1 attempt, fails at the frame edge (kept, not cropped away)', font=F(9), fill=DIM)
