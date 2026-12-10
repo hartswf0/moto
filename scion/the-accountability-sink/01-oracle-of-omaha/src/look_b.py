@@ -271,5 +271,8 @@ def describe(t):
     if active and active[1] < 0:
         return f"EXCAVATE {active[0]}: slab lifts into the matrix, layers below rebound"
     deps = deposits(t)
-    top = [d for d in deps if d[0] in stack][-1]
-    return f"DEPOSIT {top[0]} accruing: slit-scan sediment, {t - top[2]:.1f} s on top"
+    exc = G.excavated(t)
+    if exc:
+        return f"EXPOSED {stack[-1]} after {len(exc)} excavations; rebound; slabs kept in matrix"
+    top = deps[-1]
+    return f"DEPOSIT {top[0]} accruing on top for {t - top[2]:.2f} s: sweeping-slit sediment"

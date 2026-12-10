@@ -54,11 +54,11 @@ W = {
 # --- the three measured moments shown on the sheet (same for every look) -----------------
 MOMENTS = [
     dict(key='M1', t=W['barn'] + 0.60, cue=W['barn'],
-         lyric='"Everybody relax. This a barn."', note='cue 34.94 s (cell +0.60 s)'),
+         lyric='"Everybody relax. This a barn."', note='cue 34.94 (+0.60)'),
     dict(key='M2', t=W['balance'] + 0.50, cue=60.84,
-         lyric='"...we replaced the barn with a balance sheet"', note='line 60.84 s; word "balance" 62.78 s (cell +0.50 s)'),
+         lyric='"...we replaced the barn with a balance sheet"', note='line 60.84; "balance" 62.78 (+0.50)'),
     dict(key='M3', t=W['house'] + 0.55, cue=W['just'], defining=True,
-         lyric='"Just the little house."', note='cue 262.88 s; word "house" 263.38 s (cell +0.55 s)'),
+         lyric='"Just the little house."', note='cue 262.88; "house" 263.38 (+0.55)'),
 ]
 
 # Motion test: the defining passage, 12 s, ends 0.62 s after "house" lands.

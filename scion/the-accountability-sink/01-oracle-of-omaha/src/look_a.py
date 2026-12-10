@@ -33,8 +33,13 @@ GAMMA = {'C2': 0.55, 'C3': 0.8}
 STEP = 1 / 8.0          # engraved footage updates 8x per second (stepped, like re-bitten plates)
 
 
+FREEZE = False          # diagnostic: hold plate footage still so only the hinge/lens move
+
+
 def clip_time(c, t):
     a, b = c['seg']
+    if FREEZE:
+        return a
     q = math.floor(t / STEP) * STEP
     return round(a + (q % (b - a)), 3)
 

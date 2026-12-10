@@ -1,0 +1,334 @@
+{
+ "A_hinge_word_lock": {
+  "method": "diagnostic render of look A (plate footage frozen, same geometry code), 24 fps; first frame whose mean |frame difference| over the plate area exceeds 0.25/255",
+  "tolerance_ms": 41.666666666666664,
+  "events": [
+   {
+    "context": "C3",
+    "dir": "deposit",
+    "word_onset_s": 44.12,
+    "first_moving_frame_s": 44.1617,
+    "error_ms": 41.7
+   },
+   {
+    "context": "C4",
+    "dir": "deposit",
+    "word_onset_s": 53.34,
+    "first_moving_frame_s": 53.3817,
+    "error_ms": 41.7
+   },
+   {
+    "context": "C5",
+    "dir": "deposit",
+    "word_onset_s": 62.78,
+    "first_moving_frame_s": 62.8217,
+    "error_ms": 41.7
+   },
+   {
+    "context": "C6",
+    "dir": "deposit",
+    "word_onset_s": 71.7,
+    "first_moving_frame_s": 71.7417,
+    "error_ms": 41.7
+   },
+   {
+    "context": "C6",
+    "dir": "excavate",
+    "word_onset_s": 253.44,
+    "first_moving_frame_s": 253.4583,
+    "error_ms": 18.3
+   },
+   {
+    "context": "C5",
+    "dir": "excavate",
+    "word_onset_s": 254.76,
+    "first_moving_frame_s": 254.7917,
+    "error_ms": 31.7
+   },
+   {
+    "context": "C4",
+    "dir": "excavate",
+    "word_onset_s": 255.72,
+    "first_moving_frame_s": 255.75,
+    "error_ms": 30.0
+   },
+   {
+    "context": "C3",
+    "dir": "excavate",
+    "word_onset_s": 256.44,
+    "first_moving_frame_s": null,
+    "error_ms": null,
+    "note": "previous event ends 20 ms before this word: motion is continuous, onset not separable by frame difference (structural lock only)"
+   },
+   {
+    "context": "C2",
+    "dir": "excavate",
+    "word_onset_s": 262.88,
+    "first_moving_frame_s": 262.9167,
+    "error_ms": 36.7
+   }
+  ],
+  "max_abs_error_ms": 41.7
+ },
+ "A_inlay_ratio": {
+  "expect": 0.1,
+  "plates": [
+   {
+    "plate": "C2",
+    "inlay_px": 96,
+    "plate_px": 960,
+    "ratio": 0.1
+   },
+   {
+    "plate": "C3",
+    "inlay_px": 96,
+    "plate_px": 960,
+    "ratio": 0.1
+   },
+   {
+    "plate": "C4",
+    "inlay_px": 96,
+    "plate_px": 960,
+    "ratio": 0.1
+   },
+   {
+    "plate": "C5",
+    "inlay_px": 96,
+    "plate_px": 960,
+    "ratio": 0.1
+   },
+   {
+    "plate": "C6",
+    "inlay_px": 96,
+    "plate_px": 960,
+    "ratio": 0.1
+   }
+  ]
+ },
+ "harris": {
+  "nodes": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6"
+  ],
+  "direct_observed_edges": [
+   [
+    "C3",
+    "C2"
+   ],
+   [
+    "C5",
+    "C4"
+   ],
+   [
+    "C6",
+    "C5"
+   ],
+   [
+    "C2",
+    "C1"
+   ],
+   [
+    "C4",
+    "C3"
+   ]
+  ],
+  "observed_acyclic": true,
+  "dated_assertions": [
+   [
+    "C1",
+    "C2"
+   ]
+  ],
+  "merged_cycle": [
+   "C1",
+   "C2",
+   "C1"
+  ],
+  "policy": "dated assertion kept in its own layer, not merged"
+ },
+ "C_glyph_count": {
+  "states": [
+   {
+    "t": 1.456,
+    "image": "house",
+    "expected": 1,
+    "stamped": 1,
+    "ink_cover": 0.1048
+   },
+   {
+    "t": 13.09,
+    "image": "barn_alt",
+    "expected": 100,
+    "stamped": 100,
+    "ink_cover": 0.0824
+   },
+   {
+    "t": 44.67,
+    "image": "elevator",
+    "expected": 1000,
+    "stamped": 1000,
+    "ink_cover": 0.0877
+   },
+   {
+    "t": 53.89,
+    "image": "city",
+    "expected": 10000,
+    "stamped": 10000,
+    "ink_cover": 0.0953
+   },
+   {
+    "t": 63.33,
+    "image": "LEDGER",
+    "expected": 100000,
+    "stamped": 100000,
+    "ink_cover": 0.1382
+   },
+   {
+    "t": 72.25,
+    "image": "grain",
+    "expected": 1000000,
+    "stamped": 1000000,
+    "ink_cover": 0.1496
+   },
+   {
+    "t": 253.99,
+    "image": "railyard",
+    "expected": 100000,
+    "stamped": 100000,
+    "ink_cover": 0.133
+   },
+   {
+    "t": 255.31,
+    "image": "power",
+    "expected": 10000,
+    "stamped": 10000,
+    "ink_cover": 0.0924
+   },
+   {
+    "t": 256.27,
+    "image": "factory",
+    "expected": 1000,
+    "stamped": 1000,
+    "ink_cover": 0.1006
+   },
+   {
+    "t": 256.99,
+    "image": "silos",
+    "expected": 100,
+    "stamped": 100,
+    "ink_cover": 0.1026
+   },
+   {
+    "t": 263.37,
+    "image": "street",
+    "expected": 10,
+    "stamped": 10,
+    "ink_cover": 0.1009
+   },
+   {
+    "t": 263.93,
+    "image": "house",
+    "expected": 1,
+    "stamped": 1,
+    "ink_cover": 0.1048
+   }
+  ],
+  "all_exact": true
+ },
+ "moments": [
+  {
+   "key": "M1",
+   "t": 35.54,
+   "cue": 34.94,
+   "lyric": "\"Everybody relax. This a barn.\"",
+   "note": "cue 34.94 (+0.60)"
+  },
+  {
+   "key": "M2",
+   "t": 63.28,
+   "cue": 60.84,
+   "lyric": "\"...we replaced the barn with a balance sheet\"",
+   "note": "line 60.84; \"balance\" 62.78 (+0.50)"
+  },
+  {
+   "key": "M3",
+   "t": 263.93,
+   "cue": 262.88,
+   "defining": true,
+   "lyric": "\"Just the little house.\"",
+   "note": "cue 262.88; \"house\" 263.38 (+0.55)"
+  }
+ ],
+ "events": [
+  {
+   "t0": 0.906,
+   "t1": 1.6059999999999999,
+   "context": "C1",
+   "dir": 1
+  },
+  {
+   "t0": 12.54,
+   "t1": 13.239999999999998,
+   "context": "C2",
+   "dir": 1
+  },
+  {
+   "t0": 44.12,
+   "t1": 44.82,
+   "context": "C3",
+   "dir": 1
+  },
+  {
+   "t0": 53.34,
+   "t1": 54.040000000000006,
+   "context": "C4",
+   "dir": 1
+  },
+  {
+   "t0": 62.78,
+   "t1": 63.480000000000004,
+   "context": "C5",
+   "dir": 1
+  },
+  {
+   "t0": 71.7,
+   "t1": 72.4,
+   "context": "C6",
+   "dir": 1
+  },
+  {
+   "t0": 253.44,
+   "t1": 254.14,
+   "context": "C6",
+   "dir": -1
+  },
+  {
+   "t0": 254.76,
+   "t1": 255.45999999999998,
+   "context": "C5",
+   "dir": -1
+  },
+  {
+   "t0": 255.72,
+   "t1": 256.42,
+   "context": "C4",
+   "dir": -1
+  },
+  {
+   "t0": 256.44,
+   "t1": 257.14,
+   "context": "C3",
+   "dir": -1
+  },
+  {
+   "t0": 262.88,
+   "t1": 263.38,
+   "context": "C2",
+   "dir": -1
+  }
+ ]
+}
