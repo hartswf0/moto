@@ -131,7 +131,7 @@ PLAN = [
     (46.28, "9d994bbe", 0.0, 0.9, "'a lot of money moving around': a hand on the ticket book (repair: was keys)"),
     (47.69, "fb98eb71", 9.0, 1.0, "a hand sweeps the cable fan (repair: was keypad)"),
     (49.13, "6b8a18e6", 0.0, 1.0, "'a lot of people involved'"),
-    (50.55, "51f9f132", 2.5, 1.0, "cords on the lamp panel (repair: was keyset+rack)"),
+    (50.55, "302f6306", 9.5, 1.0, "the network line runs coast to coast (repair: was keyset+rack)"),
     (51.99, "4774c7f6", 0.0, 1.0, "'profit being extracted'"),
     (53.24, "48efa02c", 0.0, 1.0, "a sink takes it"),
     (54.06, "4104a81c", 14.0, 1.0, "VORTEX: 'Where does it go?' -- the real drain swirls the picture away (no type)"),

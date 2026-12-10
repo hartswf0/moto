@@ -162,7 +162,7 @@ The critic called it watchable but lost interest at about 50 s (reel time), wher
   * 28.58: the whole relay rack (17f3a803 at 11.3 s).
   * 46.28: a hand on the ticket book (9d994bbe at 0–1.27 s, before the operator's face at 1.5 s).
   * 47.69: a hand sweeping the cable fan (fb98eb71 at 9 s).
-  * 50.55: cords on the lamp panel (51f9f132 at 2.5 s).
+  * 50.55: the network map again, now with its line running coast to coast (302f6306 at 9.5 s). This callback to 33.95 escalates the shot and avoids a second lamp-panel shot.
   * 58.60: a piston plunging into the bubbling well (42430e14 at 9.3 s).
   * 62.52: the brimming water channels (3b200206 at 5 s).
   * The old slit shot of a4109b03 is gone too.
