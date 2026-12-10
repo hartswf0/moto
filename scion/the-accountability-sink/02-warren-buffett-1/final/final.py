@@ -541,10 +541,10 @@ def cs_widow(sp, t, k):
     v0 = C.fit(C.COINS_BOX, W, H, 0.03)
     # a slow push-in toward the two coins across both shots (the proof scene keeps its stillness)
     g = 0.5 * u + (0.5 if sp["mode"] == "drop" else 0.0)
-    z = 1 + 0.22 * g
-    fx, fy = 380.0, 800.0                       # the coins, in cast units
+    z = 1 + 0.16 * g
+    fx, fy = 420.0, 700.0                       # between the coins and the palm, in cast units
     sx = v0[0] * z
-    v = (sx, v0[1] + (v0[0] - sx) * fx + 40 * g, v0[2] + (v0[0] - sx) * fy + 60 * g)
+    v = (sx, v0[1] + (v0[0] - sx) * fx, v0[2] + (v0[0] - sx) * fy)
     C.render(cv, parts, "cutout", v, t=t)
     out = cast_out(cv)
     gl = flare_at(t, ts)

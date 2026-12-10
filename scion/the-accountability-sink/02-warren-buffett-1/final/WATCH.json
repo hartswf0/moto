@@ -1,0 +1,49 @@
+{
+ "film": "02-warren-buffett-1",
+ "stage": "final",
+ "verdict_of_render": "final.mp4 (pre-repair, crf 25)",
+ "watchable": true,
+ "lost_interest_at_s": 48,
+ "best_moments": [
+  "0-23 s: a strong cold open. The Rex parade sits in torn paper frames, the Oracle's back is cut out against the crowd (4-6 s), the window/desk silhouette with the newspaper (14-17 s) clearly reads as him, then $157 / BILLION over the vault and gold bars, then the long-fingered hand on the Cherry Coke can (21-23 s)",
+  "29-35 s: THIS A CAMEL. The paper camel walks off the Bass title card into the real Rex crowd, which is exactly the apparatus the bible asks for",
+  "66.5 s: the mask slip, an extreme close-up of the caricature with opaque green ticker text ('9,999', 'HOUSE', 'forev') in the lenses. This is the most sinister image in the film",
+  "78-81 s: coins slide off the stick into the suited palm, cut against the cents sacks and the running digit counter",
+  "101-105.5 s: midpoint. A huge shadow head with glowing glasses over tiny paper workers. It works as an escalation",
+  "113-117 s: a long-fingered hand turns the burner up while the frog steams. This is the 'calm is the horror' beat done right",
+  "137-140 s: the widow's two coins leave the striped-sleeve palm, then the cut to the suited palm stacking coins (141-142 s). The proof scene lands",
+  "145-150 s: WATCH ME SOW, coins planted as sprouts, cut to the Hershey's Kiss-style production line and BNSF rails. Good brand energy",
+  "167-172 s: brand-float collage (Coke billboards, NetJets, rail car, candy line, Borsheims glitter) over the red parade, with the ledger camel growing. This is the densest, most exciting stretch",
+  "193-207 s: parade-filled camel silhouettes on orange, the red boiling frog with sweat drops, the white-flare Oracle, the burner hand, the window silhouette now on orange, and the rocking chair with the Coke can. The second half is clearly more intense than the first"
+ ],
+ "dead_spots": [
+  "48-60 s: ticker tape, then the clerk silhouette in a circle, a pink cartoon economist, then a static camel next to a needle (52-54 s), a near-static gold eclipse disc (53.3-56.9 s, 3.6 s hold) and a static ceiling-arch inset (56-60 s). About 12 s of low energy right before the reveal. I reached for the remote here",
+  "62-64 s: the Oracle reveal is frontal, centred, eye-level, with closed eyes and a cosy smile on a cream background. It is the 'friendly grandpa' the brief forbids, until the slip at 66.5",
+  "26.4-35 s: the EVERYBODY RELAX / THIS A CAMEL title sequence runs about 8.6 s with only two hard cuts (3.3 s + 5.3 s). It reads slow for 122 BPM",
+  "73-75 s: a static clock on red (about 2 s) that is just filler",
+  "125-134 s: the Rex sailors float and the pink-arch crowd are recycled from 2-4 s and 32-34 s, and there is a 3.75 s hold at 130.4-134.2 s (crowd, then the iris inset). The act V turn feels like a rewind, not a step forward",
+  "172.5-177.3 s: a 4.8 s hold on the camel/needle/ledger-camel composition",
+  "207-214.7 s: the ending is roughly 7 s of one composition. A cream paper column with an oval hole fills the frame and reads as a bottle or a finger, not a needle. The camel is mostly hidden behind it, so 'half through a widening needle' does not read, and the climax goes soft just as the song hits its hard cut"
+ ],
+ "content_flags": [
+  "Racist caricature: none seen in any sampled frame. I checked at full size: Rex floats at 2.5 s and 12 s, the parade at 131 s, crowd fills in the camel silhouettes at 196-213 s, the restaurant laughers at 135 s and the Refreshments card at 143 s. However, the Rex/Mardi Gras 1940s colour footage is reused many times and as moving fills (0-12, 32-35, 125-134, 161-163, 186-188, 193-214 s). Mardi Gras footage of that era is high-risk for blackface (Zulu krewe, minstrel floats), and 2 fps sampling cannot clear a moving crowd fill. Every Rex source range needs a frame-by-frame check, including the parts visible only inside the camel and needle masks",
+  "Stray small white/cream rectangles float over many Act VI frames (e.g. 165 s at the top of the dinner table, 168-172 s over the collage, 183-190 s beside the hands and clocks, 192 s). They read as render glitches or dead pixels, not as paper tokens",
+  "The ledger camel (bottom right, 163-193 s) is a coarse block mosaic. At 1280x720 it looks like a JPEG/pixel error, not paper",
+  "The frontal Oracle at 62-64 s and 186 s is a fairly direct portrait-style caricature, centred and eye-level. It is allowed as a drawn caricature but sits near the bible's 'never a portrait likeness' line. Push the stylisation and the angle",
+  "The modern-looking video of a coin-sorting room at 75-77 s (blue-smocked workers, harsh camcorder look) and the cents sacks at 81 s break the period palette and look clearly upscaled",
+  "Delivery: the file is 1280x720 with Opus audio in MP4. Check that the master is muxed unaltered (Opus means it was re-encoded, unless the master was Opus) and that the container plays in the target players"
+ ],
+ "must_fix": [
+  "Re-stage the ending (about 205-214.74 s) so it reads at a glance and escalates. Make the needle a real needle: a thin steel shaft with a clearly bevelled eye, shot from below, huge, with a visible thread. Put the parade-filled camel's head and front legs physically through a widening eye. Animate the eye stretching on onsets every 0.5-1 s, and keep cutting (camel close-up, needle point, crowd inside, the Oracle's glasses glint) so no composition holds longer than 2 s. Cut hard on the last sample. Right now the cream column hides the camel and the film ends on mush",
+  "Fix the 48-62 s lull before the reveal. Replace the static gold eclipse disc (53.3-56.9 s), the static ceiling-arch inset (56-60 s) and the static camel+needle (52-54 s) with onset-cut money and worker shots (trading floor, counting room, gold pour), each 0.5-1.2 s. Build toward the reveal instead of idling",
+  "Make the Oracle reveal at 62.3 s sinister from frame one. No frontal, eye-level, closed-eye cosy pose on cream. Shoot him from below or in 3/4 view with one brow raised and a hard underlight, with the lenses already opaque and glinting. Let the 'kind' smile flicker in for no more than 6 frames before the ticker-lens slip (currently at 66.5 s, which is good, so move it earlier or intercut it). Treat the 186 s frontal repeat the same way, and keep the white-flare version at 196 s",
+  "Remove the stray white rectangles that float through Act VI (165, 168-172, 183-192 s). If they are meant to be tokens flying to the ledger camel, give them coin or ticket shapes and a visible trajectory into the camel. Otherwise kill them",
+  "Rebuild the ledger camel (163-193 s). Replace the coarse colour-block mosaic with torn-paper ledger strips or tiny brand-label scraps cut to the camel shape, so it reads as paper. It is on screen for about 30 s, so it has to look finished",
+  "Break the remaining holds over 2.5 s with onset cuts or real motion inside the frame: 29.7-35.0 s (camel title into parade, 5.3 s), 53.3-56.9 s, 130.4-134.2 s, 137.1-140.8 s (the widow's palm is the proof scene, so keep the stillness but add a slow push-in and a coin-glint beat), and 172.5-177.3 s (4.8 s)",
+  "Stop recycling the opener's exact Rex shots as Act V-VII beats (sailors float 2-4 s, then 125-127 s; pink arch 0-2 s, 32-34 s, then 161-163 s; teal float 7-10 s, then 186-188 s and 211-213 s; burger 20 s, then 99-102 s; dinner table 20 s, then 165 s; vault door 19 s, then 156 s). Use different source ranges, or vary the treatment so each recurrence reveals something worse (Pigeon logic): more debt, a darker grade, marchers missing",
+  "Do a frame-by-frame blackface/minstrel check of every Rex/Mardi Gras source range used, including crowd fills inside the camel and needle masks (193-214 s). Cut or re-mask any frame that fails",
+  "Give the money shots more scale. The yacht (109 s), limo (112 s), staircase (163 s) and banquet (165 s) are small inset cards on red. Run at least 4-5 of them full-bleed, with a push-in, cut against the bank-run line and the workers",
+  "Replace the camcorder-era coin-sorting clip (75-77 s) with a period counting-room or mint shot that fits the 1940s-60s parade palette, and source a sharper copy of the cents-sack shot (81 s)",
+  "Re-encode at crf 20-22 (the file has room under 120 MB at 720p), and confirm the audio stream is the unaltered master (it is currently Opus in MP4)"
+ ]
+}

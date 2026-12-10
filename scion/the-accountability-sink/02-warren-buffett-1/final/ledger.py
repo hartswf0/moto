@@ -29,12 +29,16 @@ for s in F.SHOTS:
         add(s["src"], s["ts"], s["te"], f"ground behind the drawn {s['fn']}", s.get("ct", 0.2))
     elif k in ("camelfill", "caravan"):
         add("camelsil", s["ts"], s["te"], "camel silhouettes, bodies filled with the parade", s["ct"])
-        for f in F.FILLS: add(f, s["ts"], s["te"], "parade fill inside the camels (ping-pong in the checked window)")
+        for f in F.CAMEL_FILLS: add(f, s["ts"], s["te"], "fill inside the camels: parade alternating with money (ping-pong in the checked window)")
+    elif k == "needle2":
+        add("d7f40e3b", s["ts"], s["te"], "bank-run crowd band under the steel needle (red duotone)", 0.3)
+        for f in F.CAMEL_FILLS: add(f, s["ts"], s["te"], "fill inside the cast camel threading the needle's eye")
+    elif k == "point":
+        add("d7f40e3b", s["ts"], s["te"], "bank-run crowd band under the needle point (red duotone)", 0.3)
     elif k == "needle":
         add("camelsil", s["ts"], s["te"], "dusk sky sampled for the needle ground; camel shape matte", 12.0, 0)
         add("rex_arch", s["ts"], s["te"], "crowd band under the needle", 0.2)
         for f in F.FILLS: add(f, s["ts"], s["te"], "parade fill inside the camel")
-add("camelsil", F.TITHE_A, F.TITHE_B, "camel shape matte (frame at 25.0 s) for the ledger camel", 25.0, 0)
 
 out = []
 for name, us in uses.items():
@@ -49,7 +53,10 @@ for name, us in uses.items():
     else:
         rec.update(window_in_clip=[i["off"], round(i["off"] + i["dur"], 2)],
                    rights="Prelinger PD dedication (see ../source-ledger.json, reel repair)",
-                   content_check="reel content fix 2026-12-10: windows checked frame by frame; float riders, masks, sculpted figures excluded")
+                   content_check=("reel content fix 2026-12-10, re-checked in the final repair: every decoded frame of the "
+                                  "window viewed on contact sheets (out/audit/rex-*.jpg) plus 2x crops of floats and street "
+                                  "decorations; no blackface or minstrel imagery. rex_red / rex_crowd are cropped at decode "
+                                  "to drop the hanging jester street-decorations whose faces cannot be read at 320x240."))
     rec["used"] = us
     out.append(rec)
 json.dump(dict(film="02 Warren Buffett (1) - FINAL", count=len(out), note="in/out of library clips are seconds in the archive "

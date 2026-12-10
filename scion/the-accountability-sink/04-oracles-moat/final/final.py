@@ -773,7 +773,7 @@ SHOTS = [
     K(59.14, 'lens', pal='violet', expr='gold', b0=(270, 330, 730, 520), b1=(170, 230, 830, 1150),
       flares=[59.30], over=dict(menace=1.0)),                                               # the Oracle of Omaha
     Wn(60.44, (432, 84, 220), (468, 170, 420), lift=1.15),                                  # REPAIR: the torch, raised
-    K(61.80, 'lens', pal='ruby', expr='gold', b0=(150, 220, 850, 1180), b1=(220, 280, 780, 1020),
+    K(61.80, 'lens', pal='ruby', expr='gold', b0=(260, 300, 740, 640), b1=(220, 250, 780, 780),
       flares=[], over=dict(lens='white', flare=0.0, yaw=-0.40, roll=-0.11, low=0.95, brow_up=32, menace=1.0)),  # spiritual truth
     A(63.38, 'ac2008e0', 'amber', z=(1.0, 1.15), speed=2.0),                                # buy a business
     A(64.74, '5a8ed43b', 'cobalt', z=(1.0, 1.1)),                                           # (time clock)
@@ -849,7 +849,7 @@ SHOTS = [
       b0=(280, 820, 1120, 1260), b1=(250, 760, 1150, 1260)),                                 # household cold
     K(156.56, 'frog', pal='ruby', h0=0.70, h1=0.92, b0=(140, 160, 860, 900), b1=(240, 240, 760, 700)),
     A(157.94, '32d6cbbc', 'gold', z=(1.0, 1.15), crack=0.25),                               # applauded  $
-    K(159.40, 'lens', pal='violet', expr='flare', b0=(160, 220, 840, 1180), b1=(220, 260, 780, 1040),
+    K(159.40, 'lens', pal='violet', expr='flare', b0=(200, 240, 800, 820), b1=(270, 300, 730, 620),
       flares=[160.06, 160.52], over=dict(flare=0.0, yaw=0.40, roll=0.11, low=0.95, brow_up=30)),   # financial saint
     Wn(160.52, *HALO, lift=1.2),
     Wn(161.44, (236, 452, 330), (250, 440, 300), lift=1.45),                                # the poor man

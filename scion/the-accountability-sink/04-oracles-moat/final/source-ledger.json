@@ -20,7 +20,7 @@
      "film_out": 6.875,
      "src_in": 108.65,
      "src_out": 110.73,
-     "treatment": "leaded glass, palette amber, cell 48px"
+     "treatment": "leaded glass, palette amber, cell 50px, lead x1.0"
     }
    ]
   },
@@ -39,10 +39,17 @@
    "used": [
     {
      "film_in": 9.125,
-     "film_out": 11.667,
+     "film_out": 10.292,
      "src_in": 477.62,
-     "src_out": 480.16,
-     "treatment": "leaded glass, palette cobalt, cell 48px"
+     "src_out": 478.79,
+     "treatment": "leaded glass, palette cobalt, cell 50px, lead x1.0"
+    },
+    {
+     "film_in": 10.292,
+     "film_out": 11.667,
+     "src_in": 480.62,
+     "src_out": 482.0,
+     "treatment": "leaded glass, palette cobalt, cell 50px, lead x1.0"
     }
    ]
   },
@@ -64,7 +71,7 @@
      "film_out": 13.5,
      "src_in": 50.24,
      "src_out": 52.07,
-     "treatment": "leaded glass, palette violet, cell 40px"
+     "treatment": "leaded glass, palette violet, cell 50px, lead x1.0"
     }
    ]
   },
@@ -86,7 +93,7 @@
      "film_out": 19.917,
      "src_in": 43.32,
      "src_out": 45.57,
-     "treatment": "leaded glass, palette gold, cell 40px"
+     "treatment": "leaded glass, palette gold, cell 50px, lead x1.0"
     }
    ]
   },
@@ -108,7 +115,7 @@
      "film_out": 21.542,
      "src_in": 1109.91,
      "src_out": 1111.54,
-     "treatment": "leaded glass, palette ruby, cell 48px"
+     "treatment": "leaded glass, palette ruby, cell 50px, lead x1.0"
     }
    ]
   },
@@ -130,7 +137,7 @@
      "film_out": 23.5,
      "src_in": 0.0,
      "src_out": 1.96,
-     "treatment": "leaded glass, palette emerald, cell 48px"
+     "treatment": "leaded glass, palette emerald, cell 50px, lead x1.0"
     }
    ]
   },
@@ -152,7 +159,29 @@
      "film_out": 25.5,
      "src_in": 589.28,
      "src_out": 591.28,
-     "treatment": "leaded glass, palette gold, cell 48px"
+     "treatment": "leaded glass, palette gold, cell 50px, lead x1.0"
+    }
+   ]
+  },
+  {
+   "id": "ed6c2a94-fc4d-5ed7-baff-a84a125649ff",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5c65e8a3-2840-5ca8-8026-76270d59a89f/v4-conditional-luna-1/clips/ed6c2a94-fc4d-5ed7-baff-a84a125649ff.mp4",
+   "page": "https://www.movingimagearchive.com/sources/money-connection-5c65e8a3",
+   "title": "Money Connection",
+   "year": 1997,
+   "library_in": 741.94,
+   "library_out": 745.78,
+   "resolution": "320x240",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "why": "A sack dumps a flood of pennies into the counting bin",
+   "used": [
+    {
+     "film_in": 29.375,
+     "film_out": 30.833,
+     "src_in": 741.94,
+     "src_out": 743.4,
+     "treatment": "leaded glass, palette gold, cell 50px, lead x1.0"
     }
    ]
   },
@@ -172,9 +201,9 @@
     {
      "film_in": 30.833,
      "film_out": 31.625,
-     "src_in": 179.66,
-     "src_out": 180.45,
-     "treatment": "leaded glass, palette cobalt, cell 52px"
+     "src_in": 186.66,
+     "src_out": 187.45,
+     "treatment": "leaded glass, palette cobalt, cell 64px, lead x0.6"
     }
    ]
   },
@@ -196,7 +225,7 @@
      "film_out": 31.958,
      "src_in": 1142.33,
      "src_out": 1142.66,
-     "treatment": "leaded glass, palette ruby, cell 52px"
+     "treatment": "leaded glass, palette ruby, cell 40px, lead x0.6"
     }
    ]
   },
@@ -218,7 +247,7 @@
      "film_out": 32.5,
      "src_in": 733.87,
      "src_out": 734.41,
-     "treatment": "leaded glass, palette ruby, cell 52px"
+     "treatment": "leaded glass, palette ruby, cell 40px, lead x0.6"
     }
    ]
   },
@@ -240,7 +269,7 @@
      "film_out": 33.292,
      "src_in": 168.7,
      "src_out": 169.49,
-     "treatment": "leaded glass, palette amber, cell 52px"
+     "treatment": "leaded glass, palette amber, cell 40px, lead x0.6"
     }
    ]
   },
@@ -262,7 +291,7 @@
      "film_out": 34.042,
      "src_in": 1316.98,
      "src_out": 1317.73,
-     "treatment": "leaded glass, palette cobalt, cell 52px"
+     "treatment": "leaded glass, palette cobalt, cell 40px, lead x0.6"
     }
    ]
   },
@@ -284,7 +313,7 @@
      "film_out": 34.583,
      "src_in": 563.9,
      "src_out": 564.44,
-     "treatment": "leaded glass, palette violet, cell 52px"
+     "treatment": "leaded glass, palette violet, cell 40px, lead x0.6"
     }
    ]
   },
@@ -306,14 +335,36 @@
      "film_out": 36.5,
      "src_in": 288.85,
      "src_out": 290.77,
-     "treatment": "leaded glass, palette gold, cell 48px"
+     "treatment": "leaded glass, palette gold, cell 40px, lead x0.6"
     },
     {
      "film_in": 188.208,
      "film_out": 189.25,
      "src_in": 294.85,
      "src_out": 295.89,
-     "treatment": "leaded glass, palette gold, cell 42px"
+     "treatment": "leaded glass, palette gold, cell 74px, lead x1.6"
+    }
+   ]
+  },
+  {
+   "id": "683d17db-9476-5bfb-a730-b5a01070df6b",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/verkade-s-fabrieken-te-zaandam/clips/0000119320-0000159480.mp4",
+   "page": "https://www.movingimagearchive.com/sources/verkade-s-fabrieken-te-zaandam",
+   "title": "Verkade's fabrieken te Zaandam",
+   "year": 1930,
+   "library_in": 143.42,
+   "library_out": 159.48,
+   "resolution": "1440x1080",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "why": "HD 1930 boxed chocolates packed by hand, branded lid",
+   "used": [
+    {
+     "film_in": 36.5,
+     "film_out": 38.125,
+     "src_in": 144.42,
+     "src_out": 146.04,
+     "treatment": "leaded glass, palette ruby, cell 40px, lead x0.6"
     }
    ]
   },
@@ -335,14 +386,7 @@
      "film_out": 43.083,
      "src_in": 159.99,
      "src_out": 162.28,
-     "treatment": "leaded glass, palette gold, cell 44px"
-    },
-    {
-     "film_in": 144.792,
-     "film_out": 145.125,
-     "src_in": 171.99,
-     "src_out": 172.32,
-     "treatment": "leaded glass, palette gold, cell 40px"
+     "treatment": "leaded glass, palette gold, cell 40px, lead x0.6"
     }
    ]
   },
@@ -364,36 +408,29 @@
      "film_out": 44.75,
      "src_in": 1748.51,
      "src_out": 1750.18,
-     "treatment": "leaded glass, palette cobalt, cell 48px"
+     "treatment": "leaded glass, palette cobalt, cell 40px, lead x0.6"
     }
    ]
   },
   {
-   "id": "6f6a75a7-0763-5687-85b2-44cbcb381c41",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/b252b336-f305-521b-8d4a-4a75460009db/v3-ffmpeg-openclip-1/clips/6f6a75a7-0763-5687-85b2-44cbcb381c41.mp4",
-   "page": "https://www.movingimagearchive.com/sources/this-is-my-railroad-part-ii-b252b336",
-   "title": "This Is My Railroad (Part II)",
-   "year": 1940,
-   "library_in": 206.18,
-   "library_out": 220.09,
+   "id": "75e0832f-03f8-5e83-a7bc-253277866cf5",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/ecc89cad-0e00-5e51-a164-85236761c3a3/v3-ffmpeg-openclip-1/clips/75e0832f-03f8-5e83-a7bc-253277866cf5.mp4",
+   "page": "https://www.movingimagearchive.com/sources/mainline-u-s-a-ecc89cad",
+   "title": "Mainline U.S.A.",
+   "year": 1957,
+   "library_in": 239.91,
+   "library_out": 246.55,
    "resolution": "320x240",
    "rights": "unverified - public-domain-leaning archive; clear per use",
-   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
-   "why": "Orange streamliner races across the desert floor, 1940 Kodachrome",
+   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "why": "Streamliner sweeps by against a dusk sky",
    "used": [
     {
      "film_in": 44.75,
      "film_out": 47.125,
-     "src_in": 209.18,
-     "src_out": 211.56,
-     "treatment": "leaded glass, palette amber, cell 48px"
-    },
-    {
-     "film_in": 184.833,
-     "film_out": 185.917,
-     "src_in": 214.18,
-     "src_out": 215.26,
-     "treatment": "leaded glass, palette amber, cell 42px"
+     "src_in": 241.11,
+     "src_out": 243.48,
+     "treatment": "leaded glass, palette amber, cell 40px, lead x0.6"
     }
    ]
   },
@@ -415,7 +452,7 @@
      "film_out": 48.625,
      "src_in": 137.87,
      "src_out": 139.37,
-     "treatment": "leaded glass, palette gold, cell 48px"
+     "treatment": "leaded glass, palette gold, cell 40px, lead x0.6"
     }
    ]
   },
@@ -437,14 +474,14 @@
      "film_out": 50.167,
      "src_in": 243.69,
      "src_out": 245.23,
-     "treatment": "leaded glass, palette emerald, cell 42px"
+     "treatment": "leaded glass, palette emerald, cell 40px, lead x0.6"
     },
     {
      "film_in": 136.125,
      "film_out": 137.917,
      "src_in": 244.19,
      "src_out": 245.98,
-     "treatment": "leaded glass, palette emerald, cell 40px"
+     "treatment": "leaded glass, palette emerald, cell 38px, lead x0.8"
     }
    ]
   },
@@ -466,14 +503,14 @@
      "film_out": 51.417,
      "src_in": 903.96,
      "src_out": 905.21,
-     "treatment": "leaded glass, palette cobalt, cell 48px"
+     "treatment": "leaded glass, palette cobalt, cell 40px, lead x0.6"
     },
     {
      "film_in": 189.25,
      "film_out": 190.167,
      "src_in": 911.96,
      "src_out": 912.88,
-     "treatment": "leaded glass, palette violet, cell 42px"
+     "treatment": "leaded glass, palette violet, cell 74px, lead x1.6"
     }
    ]
   },
@@ -495,14 +532,14 @@
      "film_out": 55.0,
      "src_in": 1384.83,
      "src_out": 1386.58,
-     "treatment": "leaded glass, palette gold, cell 42px"
+     "treatment": "leaded glass, palette gold, cell 40px, lead x0.6"
     },
     {
-     "film_in": 90.542,
-     "film_out": 92.458,
+     "film_in": 89.417,
+     "film_out": 90.542,
      "src_in": 1390.83,
-     "src_out": 1392.75,
-     "treatment": "leaded glass, palette gold, cell 42px"
+     "src_out": 1391.95,
+     "treatment": "leaded glass, palette gold, cell 60px, lead x1.3"
     }
    ]
   },
@@ -524,7 +561,7 @@
      "film_out": 55.833,
      "src_in": 462.66,
      "src_out": 463.49,
-     "treatment": "leaded glass, palette amber, cell 48px"
+     "treatment": "leaded glass, palette amber, cell 40px, lead x0.6"
     }
    ]
   },
@@ -546,7 +583,7 @@
      "film_out": 57.667,
      "src_in": 116.53,
      "src_out": 118.36,
-     "treatment": "leaded glass, palette violet, cell 48px"
+     "treatment": "leaded glass, palette violet, cell 40px, lead x0.6"
     }
    ]
   },
@@ -568,7 +605,7 @@
      "film_out": 59.208,
      "src_in": 680.77,
      "src_out": 682.31,
-     "treatment": "leaded glass, palette cobalt, cell 48px"
+     "treatment": "leaded glass, palette cobalt, cell 40px, lead x0.6"
     }
    ]
   },
@@ -590,7 +627,7 @@
      "film_out": 64.708,
      "src_in": 322.0,
      "src_out": 324.67,
-     "treatment": "leaded glass, palette amber, cell 48px"
+     "treatment": "leaded glass, palette amber, cell 96px, lead x2.2"
     }
    ]
   },
@@ -612,7 +649,7 @@
      "film_out": 65.75,
      "src_in": 73.04,
      "src_out": 74.08,
-     "treatment": "leaded glass, palette cobalt, cell 48px"
+     "treatment": "leaded glass, palette cobalt, cell 96px, lead x2.2"
     }
    ]
   },
@@ -634,14 +671,36 @@
      "film_out": 67.25,
      "src_in": 18.75,
      "src_out": 20.25,
-     "treatment": "leaded glass, palette gold, cell 48px"
+     "treatment": "leaded glass, palette gold, cell 96px, lead x2.2"
     },
     {
      "film_in": 152.875,
      "film_out": 153.542,
      "src_in": 21.75,
      "src_out": 22.42,
-     "treatment": "leaded glass, palette violet, cell 38px, breaking"
+     "treatment": "leaded glass, palette violet, cell 44px, lead x1.0, breaking"
+    }
+   ]
+  },
+  {
+   "id": "2264ffbb-d03c-523a-b4a2-2ad57a6ed0ee",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/f9fc6af6-d0f2-52be-a167-aa5fb0429486/v3-ffmpeg-openclip-1/clips/2264ffbb-d03c-523a-b4a2-2ad57a6ed0ee.mp4",
+   "page": "https://www.movingimagearchive.com/sources/golden-gate-city-f9fc6af6",
+   "title": "Golden Gate City",
+   "year": null,
+   "library_in": 219.62,
+   "library_out": 223.76,
+   "resolution": "320x240",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "why": "A man in a fedora, back to camera, scatters crumbs to a flock of gulls",
+   "used": [
+    {
+     "film_in": 71.25,
+     "film_out": 73.167,
+     "src_in": 219.62,
+     "src_out": 221.54,
+     "treatment": "leaded glass, palette cobalt, cell 96px, lead x2.2"
     }
    ]
   },
@@ -663,7 +722,7 @@
      "film_out": 75.208,
      "src_in": 448.18,
      "src_out": 448.93,
-     "treatment": "leaded glass, palette ruby, cell 48px"
+     "treatment": "leaded glass, palette ruby, cell 96px, lead x2.2"
     }
    ]
   },
@@ -685,14 +744,14 @@
      "film_out": 81.375,
      "src_in": 539.27,
      "src_out": 540.73,
-     "treatment": "leaded glass, palette cobalt, cell 48px, Reiniger overlay: back"
+     "treatment": "leaded glass, palette cobalt, cell 96px, lead x2.2, Reiniger overlay: back"
     },
     {
      "film_in": 81.375,
      "film_out": 82.917,
      "src_in": 542.27,
      "src_out": 543.81,
-     "treatment": "leaded glass, palette cobalt, cell 48px, Reiniger overlay: back"
+     "treatment": "leaded glass, palette cobalt, cell 96px, lead x2.2, Reiniger overlay: back"
     }
    ]
   },
@@ -714,7 +773,7 @@
      "film_out": 86.958,
      "src_in": 566.17,
      "src_out": 568.59,
-     "treatment": "leaded glass, palette gold, cell 48px"
+     "treatment": "leaded glass, palette gold, cell 60px, lead x1.3"
     }
    ]
   },
@@ -736,7 +795,7 @@
      "film_out": 87.917,
      "src_in": 410.27,
      "src_out": 411.23,
-     "treatment": "leaded glass, palette violet, cell 48px"
+     "treatment": "leaded glass, palette violet, cell 60px, lead x1.3"
     }
    ]
   },
@@ -758,7 +817,29 @@
      "film_out": 89.417,
      "src_in": 424.26,
      "src_out": 425.76,
-     "treatment": "leaded glass, palette emerald, cell 48px"
+     "treatment": "leaded glass, palette emerald, cell 60px, lead x1.3"
+    }
+   ]
+  },
+  {
+   "id": "daafc48c-f780-56da-97c2-7bff6d3a4736",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/c6ede672-e09d-5af5-8b37-ed2056fb03cf/v4-conditional-luna-1/clips/daafc48c-f780-56da-97c2-7bff6d3a4736.mp4",
+   "page": "https://www.movingimagearchive.com/sources/where-the-bankers-bank-c6ede672",
+   "title": "Where the Bankers Bank",
+   "year": 1989,
+   "library_in": 687.68,
+   "library_out": 694.64,
+   "resolution": "320x240",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "why": "Strapped bricks of cash stacked in a cart, a hand pats the bundle",
+   "used": [
+    {
+     "film_in": 90.542,
+     "film_out": 92.458,
+     "src_in": 688.18,
+     "src_out": 690.1,
+     "treatment": "leaded glass, palette amber, cell 60px, lead x1.3"
     }
    ]
   },
@@ -780,7 +861,7 @@
      "film_out": 96.667,
      "src_in": 55.25,
      "src_out": 57.46,
-     "treatment": "leaded glass, palette amber, cell 48px"
+     "treatment": "leaded glass, palette amber, cell 60px, lead x1.3"
     }
    ]
   },
@@ -802,7 +883,7 @@
      "film_out": 97.708,
      "src_in": 128.0,
      "src_out": 129.04,
-     "treatment": "leaded glass, palette cobalt, cell 48px"
+     "treatment": "leaded glass, palette cobalt, cell 60px, lead x1.3"
     }
    ]
   },
@@ -824,36 +905,29 @@
      "film_out": 99.167,
      "src_in": 205.47,
      "src_out": 206.93,
-     "treatment": "leaded glass, palette gold, cell 48px"
+     "treatment": "leaded glass, palette gold, cell 60px, lead x1.3"
     }
    ]
   },
   {
-   "id": "8d13b8fc-6c4c-575a-a9f8-7fcfc4ef80a7",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/82014bf3-d98a-51d7-ad00-88618760cd57/v4-conditional-luna-1/clips/8d13b8fc-6c4c-575a-a9f8-7fcfc4ef80a7.mp4",
-   "page": "https://www.movingimagearchive.com/sources/the-money-story-82014bf3",
-   "title": "The Money Story",
-   "year": 2000,
-   "library_in": 1118.08,
-   "library_out": 1126.69,
+   "id": "f22b6dc8-5446-57f6-9e07-dadd0e018898",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/c6ede672-e09d-5af5-8b37-ed2056fb03cf/v4-conditional-luna-1/clips/f22b6dc8-5446-57f6-9e07-dadd0e018898.mp4",
+   "page": "https://www.movingimagearchive.com/sources/where-the-bankers-bank-c6ede672",
+   "title": "Where the Bankers Bank",
+   "year": 1989,
+   "library_in": 74.71,
+   "library_out": 76.81,
    "resolution": "320x240",
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
-   "why": "Coins pour in a glittering cascade at the mint",
+   "why": "Gold coins tumble and glint in the dark - pure treasure-chest greed",
    "used": [
     {
      "film_in": 100.958,
      "film_out": 102.083,
-     "src_in": 1118.08,
-     "src_out": 1119.2,
-     "treatment": "leaded glass, palette gold, cell 48px"
-    },
-    {
-     "film_in": 151.25,
-     "film_out": 152.042,
-     "src_in": 1122.08,
-     "src_out": 1122.87,
-     "treatment": "leaded glass, palette gold, cell 38px, breaking"
+     "src_in": 75.51,
+     "src_out": 76.63,
+     "treatment": "leaded glass, palette gold, cell 80px, lead x1.3"
     }
    ]
   },
@@ -875,7 +949,7 @@
      "film_out": 102.917,
      "src_in": 241.61,
      "src_out": 242.44,
-     "treatment": "leaded glass, palette amber, cell 48px"
+     "treatment": "leaded glass, palette amber, cell 60px, lead x1.3"
     }
    ]
   },
@@ -897,7 +971,7 @@
      "film_out": 103.917,
      "src_in": 263.26,
      "src_out": 264.26,
-     "treatment": "leaded glass, palette ruby, cell 48px"
+     "treatment": "leaded glass, palette ruby, cell 60px, lead x1.3"
     }
    ]
   },
@@ -919,7 +993,7 @@
      "film_out": 105.292,
      "src_in": 690.56,
      "src_out": 691.93,
-     "treatment": "leaded glass, palette violet, cell 48px"
+     "treatment": "leaded glass, palette violet, cell 60px, lead x1.3"
     }
    ]
   },
@@ -939,31 +1013,31 @@
     {
      "film_in": 106.792,
      "film_out": 108.917,
-     "src_in": 87.08,
-     "src_out": 89.2,
-     "treatment": "leaded glass, palette gold, cell 40px"
+     "src_in": 88.08,
+     "src_out": 90.2,
+     "treatment": "leaded glass, palette gold, cell 60px, lead x1.3"
     }
    ]
   },
   {
-   "id": "86990282-3a90-5d0c-824b-c549ac846c06",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/e1214fe3-44a9-5a3c-874f-8a8fb0a9913a/v4-conditional-luna-1/clips/86990282-3a90-5d0c-824b-c549ac846c06.mp4",
-   "page": "https://www.movingimagearchive.com/sources/years-of-grandeur-alexander-hamilton-u-s-custom-house-new-york-ny-e1214fe3",
-   "title": "Years of Grandeur: Alexander Hamilton U.S. Custom House, New York, NY",
-   "year": 2007,
-   "library_in": 525.75,
-   "library_out": 530.28,
+   "id": "e60ea75b-4f9f-58a0-9d24-7b7427b21de9",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/8aae7e31-e540-54db-81ed-65d4a092fbf8/v3-ffmpeg-openclip-1/clips/e60ea75b-4f9f-58a0-9d24-7b7427b21de9.mp4",
+   "page": "https://www.movingimagearchive.com/sources/twenty-four-hours-of-progress-part-ii-8aae7e31",
+   "title": "Twenty-Four Hours of Progress (Part II)",
+   "year": 1950,
+   "library_in": 667.67,
+   "library_out": 669.23,
    "resolution": "320x240",
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
-   "why": "Gilded coffered ceiling and carved panelling of a grand hall (window avoids a Theodore Roosevelt photograph and a talking head)",
+   "why": "Crystal chandelier glitters in the dark",
    "used": [
     {
      "film_in": 108.917,
      "film_out": 110.708,
-     "src_in": 525.75,
-     "src_out": 527.54,
-     "treatment": "leaded glass, palette violet, cell 48px"
+     "src_in": 667.97,
+     "src_out": 669.76,
+     "treatment": "leaded glass, palette gold, cell 80px, lead x1.3"
     }
    ]
   },
@@ -985,29 +1059,29 @@
      "film_out": 115.0,
      "src_in": 4023.46,
      "src_out": 4024.96,
-     "treatment": "leaded glass, palette ruby, cell 48px"
+     "treatment": "leaded glass, palette ruby, cell 70px, lead x1.3"
     }
    ]
   },
   {
-   "id": "02f7f9cd-7d9a-54c8-82c0-2affcd56768d",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/27c5dae3-7611-5b17-8fe0-bde01e73b308/v4-conditional-luna-1/clips/02f7f9cd-7d9a-54c8-82c0-2affcd56768d.mp4",
-   "page": "https://www.movingimagearchive.com/sources/from-dreams-to-reality-a-tribute-to-minority-inventors-27c5dae3",
-   "title": "From Dreams to Reality - A Tribute to Minority Inventors",
-   "year": 1986,
-   "library_in": 366.39,
-   "library_out": 369.59,
+   "id": "b42b8986-973c-5b7e-b9e0-68b48e75745c",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/370791ea-07c0-579b-a041-5436fd4f597b/v4-conditional-luna-1/clips/b42b8986-973c-5b7e-b9e0-68b48e75745c.mp4",
+   "page": "https://www.movingimagearchive.com/sources/story-of-a-city-new-york-370791ea",
+   "title": "Story of a City: New York",
+   "year": 1946,
+   "library_in": 873.11,
+   "library_out": 879.85,
    "resolution": "320x240",
    "rights": "unverified - public-domain-leaning archive; clear per use",
-   "caricature_check": "1 fps over the WHOLE archive shot (t=0,1,2,... plus the last frame), i.e. including the first and last frame of the usable window; every frame viewed on library/dense/dense-<motif>-*.jpg on 2026-12-10. No racist caricature inside in/out.",
-   "why": "Aerial of a suburban grid (From Dreams to Reality).",
+   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "why": "Tilt up the Empire State Building to its spire, 1946",
    "used": [
     {
      "film_in": 115.0,
      "film_out": 116.833,
-     "src_in": 366.39,
-     "src_out": 368.22,
-     "treatment": "leaded glass, palette emerald, cell 48px"
+     "src_in": 874.61,
+     "src_out": 876.44,
+     "treatment": "leaded glass, palette emerald, cell 60px, lead x1.3"
     }
    ]
   },
@@ -1029,7 +1103,7 @@
      "film_out": 119.208,
      "src_in": 180.05,
      "src_out": 182.43,
-     "treatment": "leaded glass, palette cobalt, cell 42px"
+     "treatment": "leaded glass, palette cobalt, cell 60px, lead x1.3"
     }
    ]
   },
@@ -1051,7 +1125,7 @@
      "film_out": 120.542,
      "src_in": 533.1,
      "src_out": 534.43,
-     "treatment": "leaded glass, palette emerald, cell 42px"
+     "treatment": "leaded glass, palette emerald, cell 38px, lead x0.8"
     }
    ]
   },
@@ -1073,7 +1147,7 @@
      "film_out": 121.333,
      "src_in": 327.06,
      "src_out": 327.85,
-     "treatment": "leaded glass, palette cobalt, cell 42px"
+     "treatment": "leaded glass, palette cobalt, cell 38px, lead x0.8"
     }
    ]
   },
@@ -1095,29 +1169,29 @@
      "film_out": 122.083,
      "src_in": 210.54,
      "src_out": 211.29,
-     "treatment": "leaded glass, palette emerald, cell 42px"
+     "treatment": "leaded glass, palette emerald, cell 38px, lead x0.8"
     }
    ]
   },
   {
-   "id": "5b5fe38d-fd13-5b24-8228-3526b3d98aee",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/82014bf3-d98a-51d7-ad00-88618760cd57/v4-conditional-luna-1/clips/5b5fe38d-fd13-5b24-8228-3526b3d98aee.mp4",
-   "page": "https://www.movingimagearchive.com/sources/the-money-story-82014bf3",
-   "title": "The Money Story",
-   "year": 2000,
-   "library_in": 1205.97,
-   "library_out": 1210.18,
-   "resolution": "320x240",
+   "id": "7a6ff37f-4c18-57eb-bf86-ce9e2601c989",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/door-to-heaven-the/clips/0000286987-0000292559.mp4",
+   "page": "https://www.movingimagearchive.com/sources/door-to-heaven-the",
+   "title": "Door to Heaven, The",
+   "year": 1941,
+   "library_in": 286.99,
+   "library_out": 292.56,
+   "resolution": "640x480",
    "rights": "unverified - public-domain-leaning archive; clear per use",
-   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
-   "why": "A hand plunges into a glowing golden heap of new coins",
+   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "why": "Glittering cut-glass gems/coins scatter across a dark table - 640x480",
    "used": [
     {
      "film_in": 122.083,
      "film_out": 122.5,
-     "src_in": 1205.97,
-     "src_out": 1206.39,
-     "treatment": "leaded glass, palette gold, cell 40px"
+     "src_in": 286.99,
+     "src_out": 287.41,
+     "treatment": "leaded glass, palette gold, cell 64px, lead x0.8"
     }
    ]
   },
@@ -1139,7 +1213,7 @@
      "film_out": 123.375,
      "src_in": 623.52,
      "src_out": 624.39,
-     "treatment": "leaded glass, palette violet, cell 42px"
+     "treatment": "leaded glass, palette violet, cell 38px, lead x0.8"
     }
    ]
   },
@@ -1161,7 +1235,7 @@
      "film_out": 124.042,
      "src_in": 803.37,
      "src_out": 804.04,
-     "treatment": "leaded glass, palette emerald, cell 42px"
+     "treatment": "leaded glass, palette emerald, cell 38px, lead x0.8"
     }
    ]
   },
@@ -1183,7 +1257,7 @@
      "film_out": 126.25,
      "src_in": 2158.22,
      "src_out": 2160.43,
-     "treatment": "leaded glass, palette cobalt, cell 42px, Reiniger overlay: shadow"
+     "treatment": "leaded glass, palette cobalt, cell 38px, lead x0.8, Reiniger overlay: shadow"
     }
    ]
   },
@@ -1205,7 +1279,7 @@
      "film_out": 130.833,
      "src_in": 270.67,
      "src_out": 271.96,
-     "treatment": "leaded glass, palette gold, cell 40px"
+     "treatment": "leaded glass, palette gold, cell 38px, lead x0.8"
     }
    ]
   },
@@ -1227,7 +1301,7 @@
      "film_out": 136.125,
      "src_in": 951.86,
      "src_out": 953.44,
-     "treatment": "leaded glass, palette cobalt, cell 40px"
+     "treatment": "leaded glass, palette cobalt, cell 38px, lead x0.8"
     }
    ]
   },
@@ -1249,29 +1323,73 @@
      "film_out": 141.542,
      "src_in": 255.59,
      "src_out": 257.22,
-     "treatment": "leaded glass, palette gold, cell 40px"
+     "treatment": "leaded glass, palette gold, cell 38px, lead x0.8"
     }
    ]
   },
   {
-   "id": "988e2d32-0fa2-576b-a7ec-cbcab06cdfef",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/4d26a238-09a1-5733-94b6-8bd560a49cec/v5-windowed-clip-split-1/clips/988e2d32-0fa2-576b-a7ec-cbcab06cdfef.mp4",
-   "page": "https://www.movingimagearchive.com/sources/looking-ahead-through-plexiglas-a-4d26a238",
-   "title": "Looking Ahead Through Plexiglas A",
-   "year": null,
-   "library_in": 507.09,
-   "library_out": 516.13,
-   "resolution": "320x240",
+   "id": "1dccd3c3-d89e-5245-93c5-9cc9926ee391",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/dordrecht/clips/0000133320-0000140280.mp4",
+   "page": "https://www.movingimagearchive.com/sources/dordrecht",
+   "title": "Dordrecht",
+   "year": 1926,
+   "library_in": 133.32,
+   "library_out": 140.28,
+   "resolution": "1440x1080",
    "rights": "unverified - public-domain-leaning archive; clear per use",
-   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
-   "why": "Machined vault-door bolts in raking light - the fortress of capital",
+   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "why": "A hand spins the wheel of a steel safe door - sharp 1926 HD scan",
    "used": [
     {
-     "film_in": 144.167,
-     "film_out": 144.792,
-     "src_in": 507.09,
-     "src_out": 507.71,
-     "treatment": "leaded glass, palette cobalt, cell 40px"
+     "film_in": 143.0,
+     "film_out": 143.5,
+     "src_in": 133.32,
+     "src_out": 133.82,
+     "treatment": "leaded glass, palette night, cell 38px, lead x0.8"
+    }
+   ]
+  },
+  {
+   "id": "4c951b23-1621-57c9-b492-61f621cd11d3",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/reineveld-delft-holland-derde-deel/clips/0000015680-0000028560.mp4",
+   "page": "https://www.movingimagearchive.com/sources/reineveld-delft-holland-derde-deel",
+   "title": "Reineveld Delft Holland derde deel",
+   "year": 1930,
+   "library_in": 15.68,
+   "library_out": 28.56,
+   "resolution": "1438x1080",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "why": "Through a giant circular vault hatch, a tiny silhouetted figure - HD scan",
+   "used": [
+    {
+     "film_in": 143.5,
+     "film_out": 144.167,
+     "src_in": 17.68,
+     "src_out": 18.35,
+     "treatment": "leaded glass, palette gold, cell 80px, lead x0.8"
+    }
+   ]
+  },
+  {
+   "id": "64da8189-0526-51cb-a051-e25ea6d42174",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/brandkastenfabriek-de-haas/clips/0000098440-0000136427.mp4",
+   "page": "https://www.movingimagearchive.com/sources/brandkastenfabriek-de-haas",
+   "title": "Brandkastenfabriek De Haas",
+   "year": 1926,
+   "library_in": 128.07,
+   "library_out": 136.43,
+   "resolution": "1920x1080",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "why": "Uniformed guard swings a vault gate beside walls of deposit boxes",
+   "used": [
+    {
+     "film_in": 145.792,
+     "film_out": 147.0,
+     "src_in": 128.07,
+     "src_out": 129.28,
+     "treatment": "leaded glass, palette cobalt, cell 38px, lead x0.8"
     }
    ]
   },
@@ -1293,7 +1411,7 @@
      "film_out": 150.417,
      "src_in": 351.15,
      "src_out": 352.48,
-     "treatment": "leaded glass, palette ruby, cell 38px, breaking"
+     "treatment": "leaded glass, palette ruby, cell 44px, lead x1.0, breaking"
     }
    ]
   },
@@ -1315,7 +1433,29 @@
      "film_out": 151.25,
      "src_in": 149.12,
      "src_out": 149.95,
-     "treatment": "leaded glass, palette cobalt, cell 38px, Reiniger overlay: shadow, breaking"
+     "treatment": "leaded glass, palette cobalt, cell 44px, lead x1.0, Reiniger overlay: shadow, breaking"
+    }
+   ]
+  },
+  {
+   "id": "8d13b8fc-6c4c-575a-a9f8-7fcfc4ef80a7",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/82014bf3-d98a-51d7-ad00-88618760cd57/v4-conditional-luna-1/clips/8d13b8fc-6c4c-575a-a9f8-7fcfc4ef80a7.mp4",
+   "page": "https://www.movingimagearchive.com/sources/the-money-story-82014bf3",
+   "title": "The Money Story",
+   "year": 2000,
+   "library_in": 1118.08,
+   "library_out": 1126.69,
+   "resolution": "320x240",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "caricature_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "why": "Coins pour in a glittering cascade at the mint",
+   "used": [
+    {
+     "film_in": 151.25,
+     "film_out": 152.042,
+     "src_in": 1122.08,
+     "src_out": 1122.87,
+     "treatment": "leaded glass, palette gold, cell 44px, lead x1.0, breaking"
     }
    ]
   },
@@ -1337,7 +1477,7 @@
      "film_out": 154.125,
      "src_in": 138.21,
      "src_out": 138.79,
-     "treatment": "leaded glass, palette cobalt, cell 38px, breaking"
+     "treatment": "leaded glass, palette cobalt, cell 44px, lead x1.0, breaking"
     }
    ]
   },
@@ -1359,7 +1499,7 @@
      "film_out": 155.708,
      "src_in": 434.2,
      "src_out": 435.78,
-     "treatment": "leaded glass, palette ruby, cell 38px, breaking"
+     "treatment": "leaded glass, palette ruby, cell 44px, lead x1.0, breaking"
     }
    ]
   },
@@ -1381,7 +1521,7 @@
      "film_out": 159.25,
      "src_in": 176.6,
      "src_out": 177.93,
-     "treatment": "leaded glass, palette gold, cell 38px, breaking"
+     "treatment": "leaded glass, palette gold, cell 44px, lead x1.0, breaking"
     }
    ]
   },
@@ -1403,7 +1543,7 @@
      "film_out": 164.167,
      "src_in": 960.33,
      "src_out": 961.41,
-     "treatment": "leaded glass, palette night, cell 38px, breaking"
+     "treatment": "leaded glass, palette night, cell 44px, lead x1.0, breaking"
     }
    ]
   },
@@ -1425,14 +1565,14 @@
      "film_out": 165.292,
      "src_in": 1371.08,
      "src_out": 1372.2,
-     "treatment": "leaded glass, palette cobalt, cell 38px, Reiniger overlay: shadow, breaking"
+     "treatment": "leaded glass, palette cobalt, cell 44px, lead x1.0, Reiniger overlay: shadow, breaking"
     },
     {
      "film_in": 187.042,
      "film_out": 188.208,
      "src_in": 1375.08,
      "src_out": 1376.25,
-     "treatment": "leaded glass, palette emerald, cell 40px"
+     "treatment": "leaded glass, palette emerald, cell 74px, lead x1.6"
     }
    ]
   },
@@ -1454,7 +1594,7 @@
      "film_out": 166.875,
      "src_in": 686.65,
      "src_out": 688.23,
-     "treatment": "leaded glass, palette gold, cell 38px, breaking"
+     "treatment": "leaded glass, palette gold, cell 44px, lead x1.0, breaking"
     }
    ]
   },
@@ -1476,7 +1616,7 @@
      "film_out": 167.208,
      "src_in": 137.86,
      "src_out": 138.19,
-     "treatment": "leaded glass, palette ruby, cell 38px"
+     "treatment": "leaded glass, palette ruby, cell 44px, lead x1.0"
     }
    ]
   },
@@ -1498,7 +1638,7 @@
      "film_out": 168.208,
      "src_in": 578.18,
      "src_out": 579.18,
-     "treatment": "leaded glass, palette ruby, cell 38px, breaking"
+     "treatment": "leaded glass, palette ruby, cell 44px, lead x1.0, breaking"
     }
    ]
   },
@@ -1520,7 +1660,7 @@
      "film_out": 178.875,
      "src_in": 670.37,
      "src_out": 671.66,
-     "treatment": "leaded glass, palette night, cell 42px"
+     "treatment": "leaded glass, palette night, cell 74px, lead x1.6"
     }
    ]
   },
@@ -1542,7 +1682,7 @@
      "film_out": 180.208,
      "src_in": 322.46,
      "src_out": 323.79,
-     "treatment": "leaded glass, palette cobalt, cell 42px"
+     "treatment": "leaded glass, palette cobalt, cell 74px, lead x1.6"
     }
    ]
   },
@@ -1564,7 +1704,7 @@
      "film_out": 182.083,
      "src_in": 635.13,
      "src_out": 637.0,
-     "treatment": "leaded glass, palette amber, cell 42px"
+     "treatment": "leaded glass, palette amber, cell 74px, lead x1.6"
     }
    ]
   },
@@ -1586,29 +1726,51 @@
      "film_out": 183.208,
      "src_in": 455.72,
      "src_out": 456.85,
-     "treatment": "leaded glass, palette emerald, cell 42px"
+     "treatment": "leaded glass, palette emerald, cell 74px, lead x1.6"
     }
    ]
   },
   {
-   "id": "85675fa1-35f0-5bc9-85a4-f166bc27cace",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/aa286545-154a-5bd9-831c-df844f0ac739/v3-ffmpeg-openclip-1/clips/85675fa1-35f0-5bc9-85a4-f166bc27cace.mp4",
-   "page": "https://www.movingimagearchive.com/sources/schedadxw-pronounced-cha-da-duch-aa286545",
-   "title": "Schedadxw: (pronounced cha-da-duch)",
-   "year": 1987,
-   "library_in": 759.39,
-   "library_out": 762.39,
+   "id": "6f6a75a7-0763-5687-85b2-44cbcb381c41",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/b252b336-f305-521b-8d4a-4a75460009db/v3-ffmpeg-openclip-1/clips/6f6a75a7-0763-5687-85b2-44cbcb381c41.mp4",
+   "page": "https://www.movingimagearchive.com/sources/this-is-my-railroad-part-ii-b252b336",
+   "title": "This Is My Railroad (Part II)",
+   "year": 1940,
+   "library_in": 206.18,
+   "library_out": 220.09,
+   "resolution": "320x240",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "caricature_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "why": "Orange streamliner races across the desert floor, 1940 Kodachrome",
+   "used": [
+    {
+     "film_in": 184.833,
+     "film_out": 185.917,
+     "src_in": 209.68,
+     "src_out": 210.76,
+     "treatment": "leaded glass, palette amber, cell 74px, lead x1.6"
+    }
+   ]
+  },
+  {
+   "id": "aac9c303-bed1-5349-af42-a6247cc9727c",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/3fcc1ebc-c3e7-50bb-9d7d-ca8b2eeefc6b/v5-windowed-clip-split-1/clips/aac9c303-bed1-5349-af42-a6247cc9727c.mp4",
+   "page": "https://www.movingimagearchive.com/sources/amateur-film-medicus-collection-new-york-world-s-fair-1939-40-reel-3-part-i-3fcc1ebc",
+   "title": "[Amateur film: Medicus collection: New York World's Fair, 1939-40] (Reel 3) (Part I)",
+   "year": 1939,
+   "library_in": 627.94,
+   "library_out": 633.04,
    "resolution": "320x240",
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "caricature_check": "1 fps over the WHOLE archive shot (t=0,1,2,... plus the last frame), i.e. including the first and last frame of the usable window; every frame viewed on library/dense/dense-<motif>-*.jpg on 2026-12-10. No racist caricature inside in/out.",
-   "why": "Dam spillway sheeting water down a concrete apron, colour: water released at scale.",
+   "why": "Spillway gates pouring white water, amateur colour: release / overflow.",
    "used": [
     {
      "film_in": 185.917,
      "film_out": 187.042,
-     "src_in": 759.39,
-     "src_out": 760.51,
-     "treatment": "leaded glass, palette cobalt, cell 42px"
+     "src_in": 627.94,
+     "src_out": 629.07,
+     "treatment": "leaded glass, palette cobalt, cell 74px, lead x1.6"
     }
    ]
   },
@@ -1630,7 +1792,7 @@
      "film_out": 192.0,
      "src_in": 1489.19,
      "src_out": 1491.02,
-     "treatment": "leaded glass, palette cobalt, cell 42px"
+     "treatment": "leaded glass, palette cobalt, cell 74px, lead x1.6"
     }
    ]
   },
@@ -1652,7 +1814,7 @@
      "film_out": 195.333,
      "src_in": 491.59,
      "src_out": 493.21,
-     "treatment": "leaded glass, palette gold, cell 44px"
+     "treatment": "leaded glass, palette gold, cell 74px, lead x1.6"
     }
    ]
   },
