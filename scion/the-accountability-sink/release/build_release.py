@@ -523,19 +523,62 @@ def track_no(folder):
     return int(folder[:2])
 
 
+# ---- YouTube-native descriptions (2026-12-10 rewrite) -------------------------
+# Not an artist statement. Above the fold: the song's own best lines. Then links,
+# then the full lyrics (what people open a music-video description for), then a
+# one-line credit, a short satire note, three hashtags. No exegesis, no "On screen:".
+HOOK = {
+    "03-annual-report": ["You made money in your sleep.", "Your workers made money losing sleep."],
+    "01-oracle-of-omaha": ["Everybody relax. This Berkshire.", "Same biblical problem, considerably larger infrastructure."],
+    "02-warren-buffett-1": ["They said you were humble because breakfast cost $3.",
+                            "My brother, that's not humility—that's a billionaire cosplaying as one of his blue-collars."],
+    "08-camel-through-the-needle": ["Warren heard that passage and immediately began researching undervalued manufacturers of needles."],
+    "07-charitable-trust": ["You cannot make a king.", "You can only ask."],
+    "04-oracles-moat": ["This is not a song. Please watch our video on YouTube.",
+                        "Good evening, shareholders—I mean mourners. Old habits."],
+    "09-golden-calf": [],
+    "05-unaccountability-machine": ["He calls it a sink, 'cause it's like a septic tank."],
+    "10-unaccountability-machine-1": ["Responsibility travels downward, profit travels up.",
+                                      "Every department gets the blame; only Omaha gets the cup."],
+    "06-buck-stops-nowhere": ["Bring the coffin in, set it by the pew,", "Nobody say a word 'til the paperwork comes through."],
+    "11-empty-plate": ["The farmer raised the cattle, the butcher made the cut,", "The chef prepared the dinner—Warren owned the hut."],
+    "12-warren-buffett": ["Mr. Buffett! I'm sorry, I'll be brief,", "But we have to know: where's the responsibility?"],
+    "13-eulogy": ["You made money in your sleep.", "Tell me which one of you deserves to rest in peace."],
+}
+
+YT_NOTE = ("Satire. Warren Buffett died on December 1, 2026, at 96. He's shown only as a drawing or a stand-in "
+           "seen from behind: no real footage, photos or recordings of him, and his quoted words come from his "
+           "published letters and interviews. Not affiliated with Berkshire Hathaway, his family, or any brand shown.")
+
+
+def song_lyrics(folder):
+    """Lyrics of record for one track, stage-direction-only lines dropped."""
+    n = int(folder[:2])
+    txt = open(os.path.join(ROOT, "lyrics.md"), encoding="utf-8").read()
+    out, on = [], False
+    for ln in txt.splitlines():
+        if ln.startswith("## "):
+            on = ln[3:5] == f"{n:02d}"
+            continue
+        if on and ln.strip() and not re.match(r"^\s*\[.*\]\s*$", ln):
+            out.append(ln)
+    return out
+
+
 def description(v, chapter_t):
-    parts = [v["logline"]] + v["open"] + [""]
-    for p in v["body"]:
-        parts += [p, ""]
-    scr = v["screen"] if v["screen"].split()[0] in ("Luke", "Saul") else v["screen"][0].lower() + v["screen"][1:]
-    parts += ["On screen: " + scr, ""]
-    parts += [f"Track {track_no(v['folder'])} of {ALBUM} by {ARTIST}. In the full album film at {chapter_t}: {LONGCUT_URL}",
-              f"All 13 films in service order (playlist): {PLAYLIST_URL}",
-              f"How it was made: {MAKING_OF_URL}", "",
-              credits_block(v), ""]
-    if v["quotes"]:
-        parts += ["QUOTED IN THIS SONG"] + [f"- {q}" for q in v["quotes"]] + [""]
-    parts += [DISCLAIMER, "", " ".join(v["hashtags"])]
+    hook = HOOK[v["folder"]] or ["No words on this one. The sermon stops; the calf goes up."]
+    clips, sources = film_counts(v["folder"])
+    lyr = song_lyrics(v["folder"])
+    parts = hook + ["",
+        f"{v['title_song']} by {ARTIST}. Track {track_no(v['folder'])} of {ALBUM}, "
+        f"a counter-eulogy for Warren Buffett (1930–2026), written after he died.", "",
+        f"Whole album as one film (this song at {chapter_t}): {LONGCUT_URL}",
+        f"All 13 videos: {PLAYLIST_URL}",
+        f"How we made it: {MAKING_OF_URL}", "",
+        "LYRICS"] + (lyr or ["(instrumental)"]) + ["",
+        f"Song: {ARTIST}. Pictures: {clips} shots from {sources} archival films ({ARCHIVE_HOST}). "
+        f"Shot list: {LEDGER_URL}", "",
+        YT_NOTE, "", " ".join(v["hashtags"][:3])]
     return "\n".join(parts)
 
 
@@ -551,24 +594,23 @@ def longcut_body():
     return [p.format(clips=fmt_n(_R["clips"]), sources=fmt_n(_R["sources"])) for p in LONGCUT["body"]]
 
 
+LC_HOOK = ["Warren Buffett, 1930–2026.", "Good evening, shareholders—I mean mourners. Old habits."]
+
+
 def longcut_description(chs):
-    L = LONGCUT
-    parts = [L["logline"]] + L["open"] + [""]
-    for p in longcut_body():
-        parts += [p, ""]
-    parts += ["CHAPTERS"] + [f"{c['t']} {c['label']}" for c in chs] + [""]
-    parts += [f"HOW IT WAS MADE: {MAKING_OF_URL}",
-              f"Each film on its own (playlist): {PLAYLIST_URL}", "",
-              "CREDITS",
-              f"Songs and direction: {ARTIST}. Animation, design and edit: {ANIM_CREDIT}.",
-              f"Archive: {ARCHIVE_HOST}, {fmt_n(_R['clips'])} clips from {fmt_n(_R['sources'])} source films, including "
-              "The Money Story (2000), Golden Gate City, Inside the Fed (1994), Using the Bank (1947), Master Hands (1936), "
-              "Berlin: Symphony of a Great City (1927), This Is My Railroad (1940), and a 1941 home movie of the Krewe of Rex "
-              f"parade. Full shot ledger: {LEDGER_URL}",
-              "The lyrics quote Luke 12, Matthew 19, Mark 8 and Mark 12; Dan Davies, The Unaccountability Machine; "
-              "David Graeber; and Warren Buffett's published words (Berkshire shareholder letters; the 2010 Giving Pledge "
-              "letter; The New York Times, 2006).", "",
-              DISCLAIMER, "", " ".join(L["hashtags"])]
+    lyr = song_lyrics("13-eulogy")
+    parts = LC_HOOK + ["",
+        f"{ALBUM}, the whole album as one film. 13 songs by {ARTIST}, written after he died. "
+        f"36 minutes.", "",
+        "Everybody relax. This a barn.", "Everybody relax. This Berkshire.",
+        "Same biblical problem, considerably larger infrastructure.", "",
+        f"Each song as its own video, with lyrics: {PLAYLIST_URL}",
+        f"How we made it (the SCION swarms, the prompts, every archive clip): {MAKING_OF_URL}", ""]
+    parts += [f"{c['t']} {c['label'].split(' — ')[0]}" for c in chs] + [""]
+    parts += lyr + ["",
+        f"Songs: {ARTIST}. Pictures: {fmt_n(_R['clips'])} shots from {fmt_n(_R['sources'])} archival films "
+        f"({ARCHIVE_HOST}), one drawn Oracle, one frog who thinks the water's fine. Shot list: {LEDGER_URL}", "",
+        YT_NOTE, "", "#CoolRadio #WarrenBuffett #TheAccountabilitySink"]
     return "\n".join(parts)
 
 
@@ -616,7 +658,7 @@ def main():
         tags = tags_for(v)
         desc = description(v, chs[pos - 1]["t"])
         pinned = v["pinned"].replace("{total}", total_s)
-        errs += validate(v["folder"], v["title"], v["alt"], v["logline"], tags, v["hashtags"], desc, v["open"])
+        errs += validate(v["folder"], v["title"], v["alt"], v["logline"], tags, v["hashtags"], desc, HOOK[v["folder"]])
         clips, sources = film_counts(v["folder"])
         videos.append(dict(
             playlist_order=pos, album_track=track_no(v["folder"]), folder=v["folder"], song_title=v["title_song"],
@@ -631,7 +673,7 @@ def main():
     lc_tags = (["Warren Buffett", "Cool Radio", "The Accountability Sink", "satire"] + LONGCUT["tags"])[:15]
     lc_desc = longcut_description(chs)
     errs += validate("longcut", LONGCUT["title"], LONGCUT["alt"], LONGCUT["logline"], lc_tags, LONGCUT["hashtags"],
-                     lc_desc, LONGCUT["open"])
+                     lc_desc, LC_HOOK[1:])
     longcut = dict(title=LONGCUT["title"], alt_titles=LONGCUT["alt"], logline=LONGCUT["logline"],
                    description=lc_desc, tags=lc_tags, hashtags=LONGCUT["hashtags"],
                    pinned_comment=LONGCUT["pinned"], thumbnail="release/thumbs/00-longcut.jpg",
