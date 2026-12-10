@@ -41,10 +41,10 @@ def lyric_at(t):
 # points
 HIP, SHO, BK1, BH1, FK1, FH1, BK2, BH2, FK2, FH2, HU1, HU2, NT, HD, TL, SN = range(16)
 BASE = dict(thigh=.42, shin=.46, body=1.05, hump=.40, neck=.70, head=.30, tail=.36)
-GENES = ['leg', 'body', 'hump', 'neck', 'head', 'tail']
+GENES = ['size', 'leg', 'body', 'hump', 'neck', 'head', 'tail']
 
 def lengths(g):
-    e = np.exp(g)
+    e = np.exp(g[1:] + g[0])                                 # gene 0 = overall size (valuation), genes 1-6 = proportions
     return dict(thigh=BASE['thigh'] * e[0], shin=BASE['shin'] * e[0], body=BASE['body'] * e[1],
                 hump=BASE['hump'] * e[2], neck=BASE['neck'] * e[3], head=BASE['head'] * e[4], tail=BASE['tail'] * e[5])
 
@@ -127,8 +127,8 @@ def camel_length(P): return P[:, 0].max() - P[:, 0].min()
 # ---------------------------------------------------------------- IOW:S205 competitive coevolution (shared trace)
 def coevolve(seed=8, NP=24):
     rng = np.random.default_rng(seed)
-    cam = rng.normal(0, .03, (NP, 6))
-    h0 = camel_height(np.zeros(6))[0]
+    cam = np.c_[np.zeros(NP), rng.normal(0, .03, (NP, 6))]
+    h0 = camel_height(np.zeros(7))[0]
     eye = np.log(h0 * .55) + rng.normal(0, .05, NP)          # needle genome: log eye height
     gens = []
     n = len(BEATS)
@@ -151,7 +151,7 @@ def coevolve(seed=8, NP=24):
         # selection + mutation (truncation, top third breeds)
         if not frozen:
             oc = np.argsort(-fc)[:NP // 3]
-            cam = cam[rng.choice(oc, NP)] + rng.normal(0, .010, (NP, 6))
+            cam = cam[rng.choice(oc, NP)] + rng.normal(0, .010, (NP, 7)) * np.r_[1.0, [.25] * 6]
             cam[0] = gens[-1]['cam'][ec]
         on = np.argsort(-fn)[:NP // 3]
         eye = eye[rng.choice(on, NP)] + rng.normal(0, .02 if not frozen else .04, NP)
@@ -180,6 +180,16 @@ def state(t):
     g = G['cam'][G['elite_c']]
     ch, eh = G['ch'], G['eh']
     return G, g, ch, eh
+
+def growth_rate(t, span=8):
+    """smoothed d(log camel height)/d(generation) of the elite, over the last `span` generations (0 once frozen)."""
+    tr = trace(); i = gen_at(t)['gen']; j = max(0, i - span)
+    if i == j: return 0.0
+    return (math.log(tr[i]['ch']) - math.log(tr[j]['ch'])) / (i - j)
+
+def valuation(t):
+    tr = trace(); G = gen_at(t)
+    return G['ch'] / tr[0]['ch'], G['eh'] / tr[0]['eh']
 
 # ---------------------------------------------------------------- CRT render helpers
 P31 = np.array([.38, 1.0, .55])
@@ -238,9 +248,16 @@ def look_A(t, refresh=1.0):
     for st in camel_strokes(P): draw_poly(d, to_px(st, cx0, gy, s), 255, 3)
     eye_h = eh
     if final: eye_h = ch + 1.0 / s                           # Sketchpad equality: eye = camel + exactly one pixel
-    ex = (P[:, 0].max() + .9) if not final else P[:, 0].max() + .9
+    ex = P[:, 0].max() + eye_h * .28 + .22 * ch
     eye, out = needle_strokes(eye_h, cx=0)
-    ox = cx0 + ex * s + 60
+    ox = cx0 + ex * s
+    # gen-0 ghost: the camel and needle of 23 s ago at today's scale (the 96 years made visible)
+    tr = trace(); P0, C0 = camel_graph(tr[0]['cam'][tr[0]['elite_c']], 0.0); P0, _ = solve(P0, C0)
+    for st in camel_strokes(P0): draw_poly(dd, to_px(st, W - 300, gy, s), 255, 1)
+    e0, o0 = needle_strokes(tr[0]['eh'], cx=0); draw_poly(dd, to_px(e0, W - 300 + 2.0 * s * tr[0]['ch'] + 10, gy, s), 255, 1)
+    vc, ve = valuation(t)
+    text(d, (W - 330, gy + 14), 'GEN 0 CAMEL + EYE, SAME SCALE', font(13), 150)
+    text(d, (44, gy + 14), 'CAMEL x%.1f   EYE x%.1f   since gen 0' % (vc, ve), font(17), 230)
     # place needle so its eye sits on the ground line baseline
     draw_poly(d, to_px(eye, ox, gy, s), 255, 2); draw_poly(d, to_px(out, ox, gy, s), 200, 2)
     # ground constraint line, and the measured gap
@@ -265,10 +282,10 @@ def look_A(t, refresh=1.0):
     def yv(v): return 170 - (v - lo) / (hi - lo + 1e-9) * 80
     dd.line([(xs[k], yv(ch_all[k])) for k in range(gi + 1)] or [(0, 0)], fill=230, width=1)
     d.line([(xs[k], yv(eh_all[k])) for k in range(gi + 1)] or [(0, 0)], fill=170, width=1)
-    f = font(13)
-    text(dd, (W - 330, 88), 'GEN %03d  CAMEL vs EYE (log)' % gi, f, 200)
-    text(dd, (20, 88), 'RATIO EYE/CAMEL %.3f   PASSES %d/576   RESID %.1e' % (eye_h / ch, G['passes'], res), f, 200)
-    if final: text(d, (20, 108), 'CAMEL FROZEN. EYE := CAMEL + 1 px   SAT', f, 255)
+    f = font(17)
+    text(d, (W - 330, 92), 'GEN %03d  CAMEL vs EYE (log)' % gi, font(14), 200)
+    text(d, (44, 92), 'RATIO EYE/CAMEL %.3f   PASSES %d/576   RESID %.1e' % (eye_h / ch, G['passes'], res), font(15), 210)
+    if final: text(d, (44, 114), 'CAMEL FROZEN. EYE := CAMEL + 1 px   SAT', f, 255)
     img = glow(L) + glow(D, P31 * .55)
     return img, dict(ratio=eye_h / ch, gap_px=(eye_h - ch) * s, res=res, gen=gi)
 
@@ -285,25 +302,41 @@ def warp_frames():
     return _WARP
 
 def camel_bitmap(g, ncols, nrows, phase=0.0):
-    """rasterise the solved linkage into a pick x end grid (the design paper)."""
+    """rasterise the solved linkage into a pick x end grid (the design paper). Returns mask, first/last camel end, residual."""
     P, C = camel_graph(g, phase); P, res = solve(P, C)
     x0, x1 = P[:, 0].min(), P[:, 0].max(); y0, y1 = P[:, 1].min(), P[:, 1].max()
-    s = (nrows - 2) / (y1 - y0)
+    s = min((nrows - 6) / (y1 - y0), (ncols - 30) / (x1 - x0))
+    ox = 4; oy = nrows - 3
     im = Image.new('L', (ncols, nrows), 0); d = ImageDraw.Draw(im)
-    for st in camel_strokes(P):
-        pts = [(1 + (p[0] - x0) * s, nrows - 1 - (p[1] - y0) * s) for p in st]
-        d.line(pts, fill=255, width=max(2, int(nrows * .07)))
-    # body mass: fill polygon between back and belly
+    tf = lambda p: (ox + (p[0] - x0) * s, oy - (p[1] - y0) * s)
     S = camel_strokes(P)
-    body = np.vstack([S[0], S[1][::-1]])
-    d.polygon([(1 + (p[0] - x0) * s, nrows - 1 - (p[1] - y0) * s) for p in body], fill=255)
-    return (np.asarray(im) > 127), int(math.ceil((x1 - x0) * s)) + 2, res
+    for st in S: d.line([tf(p) for p in st], fill=255, width=max(2, int(nrows * .05)))
+    d.polygon([tf(p) for p in np.vstack([S[0], S[1][::-1]])], fill=255)
+    m = np.asarray(im) > 127
+    cols = np.where(m.any(0))[0]
+    return m, int(cols.min()), int(cols.max()), res
 
-def float_repair(grid, F=6):
-    """loom-compatibility constraint: no float longer than F ends/picks. Insert binding points (toggle) and count them."""
+def satin(rows, cols, warp_faced):
+    """5-end satin (move 2): warp-faced lifts 4 of 5, weft-faced lifts 1 of 5. Max float 4 by construction."""
+    r, c = np.mgrid[0:rows, 0:cols]
+    bind = (2 * c + r) % 5 == 0
+    return ~bind if warp_faced else bind
+
+def float_violations(grid, F=5):
+    """loom-compatibility check: count threads (warp columns + weft rows) that float over more than F crossings."""
+    n = 0
+    for A in (grid, grid.T):
+        for row in A:
+            run = 1
+            for c in range(1, len(row)):
+                run = run + 1 if row[c] == row[c - 1] else 1
+                if run == F + 1: n += 1
+    return n
+
+def float_repair(grid, F=5):
+    """constraint solve: wherever a thread floats over more than F crossings, toggle the crossing (insert a binding point)."""
     g = grid.copy(); n = 0
-    for axis in (1, 0):
-        A = g if axis == 1 else g.T
+    for A in (g, g.T):
         for r in range(A.shape[0]):
             run = 1
             for c in range(1, A.shape[1]):
@@ -315,83 +348,89 @@ def float_repair(grid, F=6):
 def look_B(t, refresh=1.0):
     G, g, ch, eh = state(t)
     final = t >= T_FINAL
-    rows = 64                                               # picks per repeat
-    bmp, need_cols, res = camel_bitmap(g, 200, rows)
-    # needle bank: the head has as many needles as the eye allows, in the same pick units (eye/camel ratio * camel width)
+    vc, ve = valuation(t)
+    rows = int(34 + 16 * math.log(vc))                        # resolution of the design paper grows with the valuation
+    d0, a0, a1, _ = camel_bitmap(g, 600, rows)
+    design, c0, c1, res = camel_bitmap(g, a1 - a0 + 1 + 34, rows)
+    ncols = c1 + 2                                            # cloth = left selvedge + camel + one end
+    design = design[:, :ncols]
+    camel_ends = c1 - c0 + 1
     ratio = eh / ch
-    needles = int(need_cols * ratio) if not final else need_cols + 1
-    needles = max(4, needles)
-    ncols = need_cols
-    design = bmp[:, :ncols]
-    lifted = design.copy(); lifted[:, needles:] = False   # no needle, no lift: the camel cannot pass there
-    cloth, binders = float_repair(lifted)
-    # pick clock: one pick per 1/8 beat
+    # the needle bank: the head has as many needles as the eye allows (eye/camel from the coevolution trace)
+    needles = int(round(camel_ends * ratio)) if not final else camel_ends + 1
+    bank = np.zeros(ncols, bool); bank[:c0 + needles] = True
+    # damask compile: camel = warp-faced satin, ground = weft-faced satin; a column with no needle can never lift
+    lifted = np.where(design, satin(rows, ncols, True), satin(rows, ncols, False))
+    # constraint solve inside the bank: figure/ground edges can create floats > 5; insert binding points until none remain
+    sub = lifted[:, bank]; binders = 0
+    for _ in range(4):
+        sub, n = float_repair(sub, F=5); binders += n
+        if float_violations(sub) == 0: break
+    lifted[:, bank] = sub; lifted[:, ~bank] = False           # no needle, no lift
+    viol = float_violations(lifted[:, bank]); unbound = int((~bank).sum())
     bp = BEATS[1] - BEATS[0]
-    pick = int(((t - 0.34) / bp) * 8) % rows if not final else rows
+    pick = int(((t - 0.34) / bp) * 8) % (rows + 16) if not final else rows
+    pick = min(pick, rows)
     img = np.zeros((H, W, 3), np.float32)
-    # --- the cloth, woven from real warp footage
     fr = warp_frames(); fi = int(t * 10) % len(fr)
-    warp = np.asarray(Image.fromarray((fr[fi] * 255).astype(np.uint8)).resize((560, 420)), np.float32) / 255
-    weft = np.asarray(Image.fromarray((fr[(fi + 7) % len(fr)] * 255).astype(np.uint8)).rotate(90, expand=True).resize((560, 420)), np.float32) / 255
-    cw, chh = 560, 420; ox, oy = 380, 70
-    cell_w = cw / max(ncols, 1); cell_h = chh / rows
+    cw, chh = 600, 432; ox, oy = 344, 76
+    warp = np.asarray(Image.fromarray((fr[fi] * 255).astype(np.uint8)).resize((cw, chh)), np.float32) / 255
+    weft = np.asarray(Image.fromarray((fr[(fi + 7) % len(fr)] * 255).astype(np.uint8)).rotate(90, expand=True).resize((cw, chh)), np.float32) / 255
+    cell_w = cw / ncols; cell_h = chh / rows
     yy, xx = np.mgrid[0:chh, 0:cw]
     ci = np.minimum((xx / cell_w).astype(int), ncols - 1); ri = np.minimum((yy / cell_h).astype(int), rows - 1)
-    up = cloth[rows - 1 - ri, ci] if True else None
-    woven = (rows - 1 - ri) < pick                          # cloth grows from the bottom
-    lum = np.where(up, .35 + .9 * warp, .10 + .45 * weft)
-    # thread relief
-    lum = lum * (.75 + .25 * np.cos((xx % cell_w) / cell_w * np.pi * 2) * 0 + .25 * np.sin(np.pi * (yy % cell_h) / cell_h))
-    unwoven = .05 + .5 * warp * (np.sin(xx / cell_w * np.pi) ** 2)   # bare warp above the fell
-    L = np.where(woven, lum, unwoven)
-    cloth_rgb = np.stack([L * .95, L * .86, L * .70], -1)
-    # columns with no needle: tinted red, the camel's unpassable part
-    nn = ci >= needles
-    cloth_rgb[nn & woven] = cloth_rgb[nn & woven] * np.array([1.0, .45, .4])
-    img[oy:oy + chh, ox:ox + cw] = cloth_rgb
-    # fell line and reed
-    img[oy + chh - int(pick * cell_h) - 1: oy + chh - int(pick * cell_h) + 1, ox:ox + cw] = (.9, .85, .6)
-    # --- the card chain: paper strip ledger (film 03 motif), scrolling up through the needle bank
+    pr = rows - 1 - ri
+    up = lifted[ri, ci]
+    woven = pr < pick
+    fx = (xx % cell_w) / cell_w; fy = (yy % cell_h) / cell_h
+    relief = np.where(up, .55 + .45 * np.sin(np.pi * fx), .55 + .45 * np.sin(np.pi * fy))
+    lum = np.where(up, (.42 + .75 * warp), (.06 + .30 * weft)) * relief
+    bare = (.04 + .55 * warp) * (np.sin(np.pi * fx) ** 2)
+    L = np.where(woven, lum, bare)
+    rgb = np.stack([L * .97, L * .88, L * .70], -1)
+    nn = ~bank[ci]
+    rgb[nn] = rgb[nn] * np.array([1.0, .42, .36]) + np.array([.10, 0, 0])
+    img[oy:oy + chh, ox:ox + cw] = rgb.clip(0, 1)
+    fy_ = oy + chh - int(pick * cell_h)
+    img[max(oy, fy_ - 2):fy_ + 1, ox:ox + cw] = (.95, .85, .55)
+    # the card chain: a paper strip ledger (album motif from film 03) running through the needle bank
     pim = Image.new('RGB', (330, H), (0, 0, 0)); pd = ImageDraw.Draw(pim)
-    f = font(11); fb = font(13)
-    card_h = 15; ncard = H // card_h + 2
-    off = ((t * 8 / bp) % 1) * card_h
-    hole_cols = min(ncols, 46)
-    for k in range(ncard):
-        p = pick - k
-        y = H - 60 - k * card_h + off
+    f = font(11); card_h = 14
+    off = ((t * 8 / bp) % 1) * card_h if not final else 0
+    step = ncols / 72
+    for k in range(H // card_h + 2):
+        p = pick - 1 - k
+        y = H - 40 - k * card_h + off
         if y < -card_h: break
-        paper = (222, 212, 186) if k % 2 else (214, 204, 178)
-        pd.rectangle([10, y, 320, y + card_h - 1], fill=paper)
-        if p < 0: continue
-        row = design[rows - 1 - (p % rows)]
-        sub = np.array_split(np.arange(ncols), hole_cols)
-        for j, cols in enumerate(sub):
-            if row[cols].any():
-                hx = 16 + j * 4.2
-                col = (20, 18, 16) if cols[0] < needles else (170, 30, 25)
-                pd.ellipse([hx, y + 4, hx + 3, y + 9], fill=col)
-        holes = int(row.sum()); passed = int(row[:needles].sum())
-        pd.text((214, y + 1), 'P%03d %2d/%2d' % (p, passed, holes), font=f, fill=(40, 36, 30) if passed == holes else (150, 25, 20))
-    # needle bank line
-    nb = 16 + (needles / ncols) * hole_cols * 4.2
+        pd.rectangle([8, y, 322, y + card_h - 2], fill=(226, 216, 190) if k % 2 else (216, 206, 180))
+        if p < 0 or p >= rows: continue
+        row = lifted[rows - 1 - p]; want = np.where(design[rows - 1 - p], satin(rows, ncols, True)[rows - 1 - p], satin(rows, ncols, False)[rows - 1 - p])
+        for j in range(72):
+            c = int(j * step)
+            if want[c]:
+                hx = 12 + j * 2.9
+                pd.rectangle([hx, y + 4, hx + 1.6, y + 8], fill=(24, 20, 16) if bank[c] else (190, 30, 24))
+        lost = int((want & ~bank).sum())
+        pd.text((226, y + 1), 'P%03d %s' % (p, ('-%d' % lost) if lost else 'ok'), font=f, fill=(150, 25, 20) if lost else (40, 36, 30))
+    nb = 12 + (c0 + needles) / step * 2.9
     pd.line([(nb, 0), (nb, H)], fill=(230, 60, 40) if not final else (90, 200, 120), width=2)
-    pim_a = np.asarray(pim, np.float32) / 255
-    img[:, :330] = np.maximum(img[:, :330], pim_a)
-    # labels
+    img[:, :330] = np.maximum(img[:, :330], np.asarray(pim, np.float32) / 255)
     lab = Image.new('L', (W, H), 0); ld = ImageDraw.Draw(lab)
-    text(ld, (ox, 20), 'JACQUARD HEAD  %d NEEDLES / CAMEL %d ENDS   BINDERS %d' % (needles, ncols, binders), fb, 230)
-    text(ld, (ox, 40), ('DEFICIT %d ENDS' % (ncols - needles)) if needles < ncols else 'SURPLUS %d END' % (needles - ncols), fb, 230)
-    img = np.maximum(img, (np.asarray(lab, np.float32) / 255)[..., None] * np.array([.95, .88, .7]))
-    return img.clip(0, 1), dict(needles=needles, ends=ncols, binders=binders, res=res, pick=pick)
+    fb = font(17)
+    text(ld, (ox, 10), 'JACQUARD HEAD: %d NEEDLES FOR A CAMEL OF %d ENDS' % (needles, camel_ends), fb, 255)
+    text(ld, (ox, 34), (('DEFICIT %d ENDS UNWOVEN' % unbound) if unbound else 'SURPLUS %d END' % (needles - camel_ends)) + '   BINDERS %d   FLOATS>5 %d' % (binders, viol), fb, 255)
+    img = np.maximum(img, (np.asarray(lab, np.float32) / 255)[..., None] * np.array([.98, .90, .72]))
+    return img.clip(0, 1), dict(needles=needles, camel_ends=camel_ends, unwoven=unbound, binders=binders, float_viol=viol, pick=pick)
 
 # ---------------------------------------------------------------- LOOK C: magnetised needle bends the beam (PAE:008 x IOW:S108)
-def dipole_deflect(q, c, m, soft=.25):
+def dipole_deflect(q, c, m, soft=.25, dmax=.45):
     """in-plane field of a dipole (moment m along +y) at c; the beam is displaced perpendicular to B (v x B, v into screen)."""
     r = q - c; r2 = (r ** 2).sum(-1, keepdims=True) + soft ** 2; rn = np.sqrt(r2)
     mv = np.array([0.0, m]); rh = r / rn
     B = (3 * (rh @ mv)[..., None] * rh - mv) / r2 ** 1.5
-    return np.stack([B[..., 1], -B[..., 0]], -1)            # v x B with v = -z
+    D = np.stack([B[..., 1], -B[..., 0]], -1)              # v x B with v = -z
+    n = np.linalg.norm(D, axis=-1, keepdims=True)
+    return D / (1 + n / dmax)                                 # finite beam energy: deflection saturates at dmax
 
 def precompensate(p, c, m, iters=40):
     """Sketchpad solve for drive q with q + D(q) = p (fixed point). Returns q, converged mask."""
@@ -409,10 +448,9 @@ def look_C(t, refresh=1.0, phosphor=None):
     P = P / ch                                                # world: camel height = 1
     eye_h = eh / ch if not final else 1.0 + 1.0 / (.46 * H)
     # Coevolution made physical: the needle's magnetisation answers the camel's growth (m ~ camel/eye - 1, the deficit)
-    m = .10 * (ch / eh - 1) * 4 if not final else 0.0
-    phr = ((t - 0.34) / ((BEATS[1] - BEATS[0]) * 32)) % 1
-    xoff = -2.2 + 1.6 * phr
-    P = P + np.array([xoff - P[:, 0].min(), 0])
+    # Coevolution made physical: the needle's magnetisation answers the camel's growth rate (Red Queen); a frozen camel = no field
+    m = 9.0 * max(growth_rate(t), 0.0) if not final else 0.0
+    P = P + np.array([1.35 - .30 - P[:, 0].max(), 0])         # the camel presses its nose to the eye, walking in place
     nc = np.array([1.35, eye_h * .5 + .05])                  # dipole sits in the eye
     s = .46 * H; cx, gy = W * .30, H * .78
     L = Image.new('L', (W, H), 0); d = ImageDraw.Draw(L)
@@ -437,20 +475,20 @@ def look_C(t, refresh=1.0, phosphor=None):
             for _ in range(70):
                 v = dipole_deflect(pts[-1][None], nc, 1.0)[0]; v = v / (np.linalg.norm(v) + 1e-9)
                 pts.append(pts[-1] + .035 * np.array([v[1], -v[0]]))
-            draw_poly(dd, to_px(np.array(pts), cx, gy, s), 90, 1)
+            draw_poly(dd, to_px(np.array(pts), cx, gy, s), 150, 1)
     eye, out = needle_strokes(eye_h, shaft=2.2, cx=nc[0])
     draw_poly(d, to_px(eye, cx, gy, s), 255, 2); draw_poly(d, to_px(out, cx, gy, s), 210, 2)
     dd.line([(20, gy), (W - 20, gy)], fill=110, width=1)
-    f = font(13)
-    text(dd, (20, 20), 'NEEDLE MOMENT m=%.3f   EYE/CAMEL %.3f   UNSAT JOINTS %d' % (m, eye_h, unsat), f, 220)
-    text(dd, (20, 40), 'drive solved so every joint lands; the lines between them bend', f, 160)
-    if final: text(d, (20, 60), 'DEMAGNETISED. EYE = CAMEL + 1 px', f, 255)
+    f = font(17)
+    text(d, (60, 44), 'NEEDLE MOMENT m=%.3f   EYE/CAMEL %.3f   UNSAT JOINTS %d' % (m, eye_h, unsat), f, 200)
+    text(dd, (60, 68), 'drive solved so every joint lands; the lines between them bend', f, 160)
+    if final: text(d, (60, 92), 'DEMAGNETISED. EYE = CAMEL + 1 px', f, 255)
     img = glow(L) + glow(D, P31 * .5) + glow(R, np.array([1.0, .25, .2]))
     return img, dict(m=m, unsat=unsat, ratio=eye_h, res=res)
 
-LOOKS = [('A', 'Specimen Tray', 'IOW:S205', 'competitive coevolution GA: 24 camels x 24 needles, 1 generation per beat', look_A),
-         ('B', 'Needle Bank', 'IOW:S047', 'Jacquard compiler: card holes, needle bank, float<=6 binder solver; 1948 warp footage', look_B),
-         ('C', 'Magnet Needle', 'IOW:S108', 'dipole field bends the vector beam; solver pre-compensates joint drive', look_C)]
+LOOKS = [('A', 'Specimen Tray', 'IOW:S205', 'competitive coevolution GA: 24 camel linkages x 24 needles, 1 generation per beat; gen-0 ghost at same scale', look_A),
+         ('B', 'Needle Bank', 'IOW:S047', 'damask compiler: camel=warp satin, ground=weft satin; needles=eye; float check; 1948 warp footage; card strip = ledger (03)', look_B),
+         ('C', 'Magnet Needle', 'IOW:S108', 'magnetised needle: dipole bends the vector beam; m = camel growth rate; solver pre-compensates joints, X = unsolvable', look_C)]
 
 def render(look, t):
     img, info = look(t)
@@ -480,7 +518,7 @@ def sheet():
             d.text((x + 2, y + chh + 4), f'{t:.2f}s  ' + ('DEFINING PASSAGE' if c == 2 else ''), font=font(12), fill=(240, 200, 120))
             for i, line in enumerate(wrap(lyr, 64)[:2]):
                 d.text((x + 2, y + chh + 20 + i * 15), line, font=font(11, SANS), fill=(210, 210, 210))
-            d.text((x + 2, y + chh + 52), f'{gid} / ' + ', '.join(f'{a}={v:.3g}' if isinstance(v, float) else f'{a}={v}' for a, v in info.items()), font=font(10), fill=(140, 140, 140))
+            d.text((x + 2, y + chh + 52), ', '.join(f'{a}={v:.3g}' if isinstance(v, float) else f'{a}={v}' for a, v in info.items() if a not in ('pick', 'gen')), font=font(10), fill=(140, 140, 140))
             log.append(dict(look=k, t=t, **{a: (float(v) if isinstance(v, (float, np.floating)) else int(v)) for a, v in info.items()}))
     S.save(f'{MUT}/mutation-sheet.jpg', quality=90)
     json.dump(log, open(f'{MUT}/sheet-measures.json', 'w'), indent=1)

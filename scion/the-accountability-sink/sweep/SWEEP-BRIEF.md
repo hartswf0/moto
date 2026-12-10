@@ -1,0 +1,63 @@
+# Layer 3 — the Atlas sweep
+
+Layers 1 and 2 tested 44 of the Atlas's 443 lineages. Layer 3 tests **every remaining
+lineage** (398, partitioned into 13 pools of ~31 in `sweep/pools.json`, dealt round-robin
+across families so each film gets lineages it would never have chosen) and then tests
+**groups** of them as ensembles.
+
+## Contract per film `NN` (work in `sweep/NN/`)
+
+### Stage S — singles (two agents per film, pool halves "a" and "b")
+For every lineage id in your half of `pools[NN]`:
+1. Read its verbatim text: `python3 sweep/scion_text.py ID` (any namespace).
+2. Extract **what it says**: its one mechanism / constraint / regime in ≤ 20 words,
+   in your own words, plus its "bland if" if it states one.
+3. Translate it onto THIS song: write `cell_<ID-sanitised>(c)` in
+   `sweep/NN/cells_<half>.py` returning a 480×270 uint8 frame, using only measured inputs
+   from `sweep/harness.py` (`ctx(film,t)`: lyric at t, beat phase, section, rms/onset
+   curves; `plate(film,i,at,query=...)`: archival frames, candidate/rights unchecked;
+   `search(q)`). The mechanism must be the lineage's mechanism, not a filter
+   with its name on it. A cell that would look the same for any other lineage FAILS.
+4. Render every cell at the film's defining moment `t_def` (choose it from the film's
+   `looks/LOOKS.md` or `mutations/MUTATIONS.md`, or `harness.moments(NN)[2]`; state it)
+   into `sweep/NN/singles-<half>.jpg` with `harness.grid(...)`.
+5. Write `sweep/NN/singles-<half>.json`: list of
+   `{id, title, family, says, mechanism_on_song, measured_inputs, t, strength 0-3, why}`.
+   `strength` is your honest first read; 0 = the lineage does not translate (say why — a
+   refusal with a reason is data, not failure).
+No lineage may be silently skipped: every id in the half gets a cell or an explicit
+`strength: 0` row with a reason.
+
+### Stage E — ensembles (one agent per film)
+Read both singles JSONs/sheets, the film's layer-1/2 picks, and BIBLE.md. Build **≥ 8
+ensembles** of 2–5 lineages (any from this film's sweep, its assigned swarms, or up to 2
+borrowed from other films' sweeps), each joined by a NAMED operator:
+- **DRIVE** — a measured signal produced by A sets a parameter of B.
+- **HOST/PARASITE** — B lives only on pixels/time A has produced; A pays.
+- **MATTE** — A's shape cuts B's image (state who owns the alpha).
+- **RELAY** — handoff on measured beats/lines; each lineage owns a span.
+- **CONTRADICTION** — two regimes fight for the frame; a measured rule decides the winner.
+- **SUCCESSION** — one lineage consumes another across song time (show 3 moments).
+- **CHORUS** — ≥ 4 lineages each own one channel (geometry / light / text / time).
+Requirements: at least one quintet; at least one ensemble spanning ≥ 3 namespaces; at
+least one using a strength-0 single that becomes viable only in combination.
+Render `sweep/NN/ensembles.jpg` with `harness.sheet` (row = ensemble, 3 measured moments),
+code in `sweep/NN/ensembles.py`, notes in `sweep/NN/ENSEMBLES.md` (operator, who pays,
+what the combination says that no single says), and a ≤ 10 s, ≤ 960×540
+`sweep/NN/out/ensemble-test.mp4` of the best one with the master excerpt muxed.
+
+### Stage V — independent critic (one agent per film)
+Has not seen the makers' reasoning. Looks at the sheets, reads the code. For each
+single and ensemble: does the image actually perform the lineage's mechanism (structural
+check against the verbatim text), is any claim unmeasured, any rule breached. Writes
+`sweep/NN/VERDICT.json` `{singles:[{id, verdict: real|nominal|refused, note}],
+ensembles:[{name, verdict: PASS|FAIL, note}], promote:[up to 3 names], breaches:[]}`.
+"nominal" = a filter wearing a lineage's name.
+
+## Hard rules (from SWARM-BRIEF.md, unchanged)
+- No synthesised likeness of any real person (no Buffett faces/bodies/voices); no fake
+  news, broadcasts, filings, obituaries or documents that could pass as real.
+- No identifiable private individuals used for satire; never *All My Babies* ironically.
+- The song is unaltered. Real public statements on screen need a source line.
+- Archive frames are candidates, rights unchecked; downloaded media stays in `out/`.
+- Do not edit other films' folders or layer-1/2 files. Commit nothing; the conductor does.

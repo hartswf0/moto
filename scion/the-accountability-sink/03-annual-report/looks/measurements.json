@@ -1,0 +1,112 @@
+{
+ "A_seam": {
+  "share_at_0": 0.5,
+  "share_at_end": 0.704,
+  "share_before_hits": [
+   0.651,
+   0.69,
+   0.72,
+   0.72
+  ],
+  "share_0p5s_after_hits": [
+   0.591,
+   0.63,
+   0.665,
+   0.68
+  ],
+  "rule": "share = clip(0.5 + (tape_left - tape_right)/2000 - 0.035*recoil/72, 0.30, 0.72)"
+ },
+ "contact_registration": [
+  {
+   "hit_frame": 279,
+   "sid": "eadc1a8a",
+   "src_peak_frame": 279,
+   "peak_is_local_max_pm6": true,
+   "peak_over_median": 3.91
+  },
+  {
+   "hit_frame": 462,
+   "sid": "92378b16",
+   "src_peak_frame": 19,
+   "peak_is_local_max_pm6": true,
+   "peak_over_median": 1.77
+  },
+  {
+   "hit_frame": 634,
+   "sid": "d74bbb01",
+   "src_peak_frame": 5,
+   "peak_is_local_max_pm6": true,
+   "peak_over_median": 1.82
+  },
+  {
+   "hit_frame": 794,
+   "sid": "1702537b",
+   "src_peak_frame": 214,
+   "peak_is_local_max_pm6": true,
+   "peak_over_median": 7.53
+  }
+ ],
+ "rest": {
+  "window_s": [
+   27.833,
+   33.083
+  ],
+  "workers_mean": 8.6,
+  "sleeper_mean": 0.041,
+  "ratio": 210.8,
+  "stillest_decile_of_each_hand_shot": [
+   3.17,
+   2.62,
+   10.73,
+   4.75,
+   1.27
+  ]
+ },
+ "B_tenancy": {
+  "half_life_s": 1.4,
+  "gain": 0.0025,
+  "share_1_frame_before_hits": [
+   0.109,
+   0.282,
+   0.765,
+   0.418
+  ],
+  "share_at_hits_plus_2": [
+   0.971,
+   0.986,
+   0.979,
+   0.977
+  ],
+  "share_rest_min": 0.389,
+  "share_last_frame": 0.791,
+  "share_at_moments": {
+   "M1": 0.971,
+   "M2": 0.53,
+   "M3": 0.977
+  }
+ },
+ "C_roll": {
+  "columns": 936,
+  "paid_columns": 55,
+  "worked_columns_motion_gt_2": 713,
+  "paid_fraction_of_worked": 0.077,
+  "playhead": "x = 12 + t/34.412*936 (structural; 1 px = 0.0368 s)"
+ },
+ "cuts": {
+  "cut_frames": [
+   101,
+   279,
+   462,
+   634,
+   794
+  ],
+  "allowed": [
+   101,
+   279,
+   462,
+   634,
+   794
+  ],
+  "all_cuts_on_measured_cues": true
+ }
+}
