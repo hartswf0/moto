@@ -114,3 +114,47 @@ The tithe holes lived in **screen space** and never healed. By 17–40 s about 3
   * The hump of the paper camel is never fully covered (31 tokens).
   * The dusk sky in the caravan shots is large and plain for about 2 s at a time.
   * No second critic pass has been run yet.
+
+## Content fix (2026-12-10, racial-caricature check)
+Where this section disagrees with the sections above, this section wins. The shot table above (Archive, "Ideas fused") describes the earlier cut.
+
+### Why
+1940s New Orleans carnival floats often used racist caricature, including blackface-style figures. At reel time 0:07–0:11 one float showed dark masked faces on a gilded cage. We cannot verify what these figures depict, so the album rule applies: remove it. I then checked every Rex source window the reel used, as shots, as camel fills, and as the needle background, for any figure that could read the same way.
+
+### How I checked
+* **The old reel at 1 fps.** I extracted all 57 frames with timestamps and read them in 2×2 tiles.
+* **Every Rex clip in `clips/` at 2 fps,** across the whole clip, as contact sheets. Then I pulled full-size frames (2× upscale of the 320×240 source) at about 40 candidate times and read each one.
+
+### Removed (source id: clip seconds used → reel time; reason)
+* **`260b7ebc` 0.0–3.9 → 165.175–169.111 s (reel 0:07.2–0:11.1). This is the float in question.** It shows a gilded birdcage float with dark masked faces on its side. It was also camel fill 1, at clip 0.3–5.3 s. That window includes the cage and, from 4.5 s, a float of "oriental" costumed riders, one with a dark face, next to sculpted apes. The fill appeared in the camel shots from 193 s and in the needle camel.
+* **`c64af8dd` 2.6–5.4 → 157.965–160.740 s (reel 0:00–0:02.8),** and camel fill 0. On the grape float, a rider in white with a dark-faced mask is visible at clip 3.5 s and 4.6 s, which is reel 0:01.
+* **`a2b68f44` 0.2–2.2 → 160.740–162.725 s (reel 0:02.8–0:04.8),** and camel fill 3. It shows white-robed, hooded mule handlers with dark faces in close-up (clip 0.5–1.5 s), and a masked rider in dark costume bending over the float (clip 2–4 s). Whatever they depict, they could read as caricature.
+* **`cffe70f3` 0.0–2.45 → 162.725–165.175 s (reel 0:04.8–0:07.2),** and camel fill 2. These are masked, costumed float riders: the "orange riders". Their faces cannot be verified at this resolution. Fill window 0.3–5.3 s also reached the checkered-shirt group and the title card.
+* **`d6f222be` 5.5–9.4 → 169.111–173.035 s (reel 0:11.1–0:15.1),** and camel fill 5. A sculpted dark face sits at the base of the float (clip 5.5 s), with turbaned riders above it.
+* **`1c9b670c` 7.0–12.5 s as the needle's background crowd (209.2 s to the end).** It shows costumed maskers marching (clip 4–11 s). They are small and dim, but they cannot be verified.
+
+Tithe tokens are cut from the live picture, so the paper ledger camel (162.7–193 s) no longer carries any pixels from the removed shots.
+
+### Replacement (same Rex 1941 film, Prelinger PD; cut points unchanged)
+| cut (s) | was | now | picture |
+|---|---|---|---|
+| 157.965 | c64af8dd 2.6 | `8bfdd568` 0.2 | pink arch float (no figures) over the packed Canal St crowd |
+| 160.740 | a2b68f44 0.2 | `3ab00958` 0.2 | crowd, sailors' group, streamers |
+| 162.725 | cffe70f3 0.0 | `7bc6e30c` 9.6 | balloon-and-pinwheel vendor cart in the Canal St crowd |
+| 165.175 | 260b7ebc 0.0 (cage) | `7bc6e30c` 13.0 | Canal St wide: the palm, the crowd, the street |
+| 169.111 | d6f222be 5.5 | `1c9b670c` 12.0 | crowd and brass band (griot retell flag kept) |
+| 173.035 | 4e207544 0.3 | `4e207544` 0.0 | unchanged shot, started 0.3 s earlier so that it ends before the costumed maskers enter |
+
+* **Fills.** `FILLS` is now a list of checked windows (clip, start, span) that ping-pong inside the window:
+  * 8bfdd568 0–3.5
+  * 7bc6e30c 9.6–12.0
+  * 3ab00958 0–3.3
+  * 7bc6e30c 13–16.5
+  * 4e207544 0–2.8
+  * 3140091e 0–6.5
+  * 91ebc064 0–2.3 (this stops before the harlequin masker enters)
+  * 1c9b670c 12–20.5
+* **Needle background:** `1c9b670c` 13.0–18.5 (crowd and brass band).
+* **Grade.** The two darker crowd wides get a gain of 1.18 (`7bc6e30c`) and 1.25 (`1c9b670c`).
+* **`260b7ebc` is not used anywhere now.** A first pass used its later Canal St crowd section (11.7–19.9 s), but at full size, after the push-in, it shows masked riders on the teal float and white-robed figures at its base. That section was dropped as well.
+* **Unchanged:** every cut time, the retell onsets, the Pixel Tithe, the camel filled with the parade, the paper needle ending and the hard cut on the master's last sample.

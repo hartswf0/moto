@@ -178,3 +178,13 @@ The critic called it watchable but lost interest at about 50 s (reel time), wher
 * **Not done (optional).** There is no homeostat needle re-centring after each question line. A drawn needle would be an overlay against amendment 2 ("no UI"), and the archive has no real homeostat. The BIBLE's homeostat and vector-HUD apparatus therefore stays absent: the drip-score water level and drain carry the "absorbs every disturbance" thesis.
 * **Rights.** Every clip is still a candidate whose rights are unchecked (Rule 4 ledger check outstanding), including the new 39d31cbb.
 * **Re-rendered.** The strip `reel/reel-strip.jpg` was made with fps=2 and tile 10x12. The audio is still the unaltered master excerpt, stream-copied.
+* **Strip check after the repair** (`reel-strip.jpg`).
+  * There is no burned-in type.
+  * Keysets appear twice: reel 16 s and 26 s.
+  * From reel 49.1 to 55.4 s, lit hands fill 0.62–0.97 of the frame, then the picture is hard black to 57.07 s.
+  * The outputs are now `out/reel.mp4` (57.04 s of picture, 57.07 s of AAC) and `out/cuts.json`, which lists the new cuts, the `door_steps` and `hard_black`.
+  * The earlier "Honest weak points" about the slit, the hairline and the cyan band no longer apply.
+* **Still weak.**
+  * 4774c7f6 (reel about 37.6–38.8 s) remains the darkest shot. Its source is a lit typewriter on a black field.
+  * b3ef2f32 still opens near-white.
+  * 39d31cbb (reel 21 s) rhymes with the opening faucet.

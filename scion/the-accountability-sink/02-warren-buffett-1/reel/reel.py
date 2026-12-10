@@ -60,13 +60,14 @@ STRONG = [t for t, s in ONS if s >= 0.35]
 # All sources are Prelinger Archives items carrying a public-domain dedication (see ../source-ledger.json):
 #   Rex 1941 amateur film (Prelinger Home Movies), Wonderful World Part II (camelsil), Time for Coffee (ee6406de).
 SHOTS = [
-    (157.965, "c64af8dd", 2.6, 1.0, 0.45, 0.10, False, 1.0),  # gold grape float: "resources of a Renaissance prince"
-    (160.740, "a2b68f44", 0.2, 1.0, 0.40, 0.08, False, 1.0),  # onset .44  ornate float, close
-    (162.725, "cffe70f3", 0.0, 1.0, 0.50, 0.08, False, 1.0),  # onset .42  orange riders; first tithe
-    (165.175, "260b7ebc", 0.0, 1.0, 0.50, 0.08, False, 1.0),  # onset .32  gold float passes
-    (169.111, "d6f222be", 5.5, 1.0, 0.30, 0.10, True, 1.0),   # onset .37  "Michelangelo gave us the ceiling"
-    (173.035, "4e207544", 0.3, 1.0, 0.45, 0.07, True, 1.0),   # onset .37  the crowd: "an annual meeting"
-    (175.984, "3140091e", 0.5, 1.0, 0.50, 0.08, False, 1.0),  # onset .32  red float through the crowd
+    # Content fix (2026-12-10): no float riders, masks or sculpted figures -- street crowds and abstract floats only.
+    (157.965, "8bfdd568", 0.2, 1.0, 0.45, 0.10, False, 1.0),  # pink arch float over the Canal St crowd: "Renaissance prince"
+    (160.740, "3ab00958", 0.2, 1.0, 0.40, 0.08, False, 1.0),  # onset .44  crowd, sailors, streamers
+    (162.725, "7bc6e30c", 9.6, 1.0, 0.45, 0.08, False, 1.0),  # onset .42  balloon-and-pinwheel cart in the crowd; first tithe
+    (165.175, "7bc6e30c", 13.0, 1.0, 0.45, 0.08, False, 1.0), # onset .32  Canal St, the palm and the crowd
+    (169.111, "1c9b670c", 12.0, 1.0, 0.45, 0.10, True, 1.0),  # onset .37  the crowd and the brass band: "Michelangelo"
+    (173.035, "4e207544", 0.0, 1.0, 0.45, 0.07, True, 1.0),   # onset .37  the crowd: "an annual meeting"
+    (175.984, "3140091e", 0.5, 1.0, 0.50, 0.08, False, 1.0),  # onset .32  red flower float through the crowd
     (178.898, "CARAVAN_DARK", 13.0, 1.0, 0.18, 0.05, False, 2.4),  # onset .28  "Still doesn't fit": empty caravan
     (181.696, "CAMEL_DARK", 23.6, 1.0, 0.0, 0.05, False, 1.18),    # onset .35  the camel, still only shadow
     (183.612, "ee6406de", 0.0, 1.0, 0.50, 0.08, False, 1.0),  # onset .28  "most disciplined possessor": coins
@@ -78,6 +79,7 @@ SHOTS = [
     (204.777, "CARAVAN", 12.2, 1.0, 0.18, 0.06, False, 2.4),  # onset .42  "your financial biography ... ending"
     (209.212, "NEEDLE", 0.0, 1.0, 0.0, 0.0, False, 1.0),      # onset .36  "increasing the size of the camel"
 ]
+GAIN = {"7bc6e30c": 1.18, "1c9b670c": 1.25}                 # the darker Canal St crowd wides
 SPECIAL = ("CAMEL", "CARAVAN", "CAMEL_DARK", "CARAVAN_DARK", "NEEDLE")
 
 # ------------------------------------------------------------------ decoding
@@ -367,11 +369,17 @@ def apply_tithe(f, t):
 
 
 # ------------------------------------------------------------------ the camel made of the parade
-FILLS = ["c64af8dd", "260b7ebc", "cffe70f3", "a2b68f44", "4e207544", "d6f222be", "91ebc064", "3140091e"]
+# (clip, start, span): only windows checked frame by frame to hold crowds, streets and abstract floats --
+# no float riders, masks or sculpted figures (content fix 2026-12-10; see REEL.md "Content fix").
+FILLS = [("8bfdd568", 0.0, 3.5), ("7bc6e30c", 9.6, 2.4), ("3ab00958", 0.0, 3.3), ("7bc6e30c", 13.0, 3.5),
+         ("4e207544", 0.0, 2.8), ("3140091e", 0.0, 6.5), ("91ebc064", 0.0, 2.3), ("1c9b670c", 12.0, 8.5)]
 
 
 def parade_fill(t, k, fill_i):
-    fill = place(frame_at(FILLS[fill_i % len(FILLS)], (t * 1.0) % 5 + 0.3, pingpong=True), 0.5, 0.5, 0.1, k + 7)
+    name, c0, span = FILLS[fill_i % len(FILLS)]
+    q = t % (2 * span)
+    q = q if q < span else 2 * span - q                        # ping-pong inside the checked window
+    fill = place(frame_at(name, c0 + q), 0.5, 0.5, 0.1, k + 7)
     fill = grade(fill, k, warm=0.06)
     fl = fill.mean(2, keepdims=True)
     return np.clip(fl + 1.5 * (fill - fl), 0, 255)            # saturate the loot
@@ -427,7 +435,7 @@ def needle_frame(t, k):
     camy = ey - tor_y * ch
     # background: the dusk sky and, low, the parade crowd watching
     bg = SKY.copy()
-    crowd = grade(place(frame_at("1c9b670c", 7.0 + d, pingpong=True), d / 5.6, 0.6, 0.05, k), k, warm=0.15)
+    crowd = grade(place(frame_at("1c9b670c", 13.0 + d), d / 5.6, 0.6, 0.05, k), k, warm=0.15)
     band = np.clip((yy[..., None] - 520) / 120, 0, 1).astype(np.float32)
     bg = bg * (1 - 0.85 * band) + crowd * 0.55 * 0.85 * band
     # camel: paper cut filled with the parade
@@ -494,7 +502,8 @@ def base(t, k):
         return needle_frame(t, k)
     img = frame_at(name, ct)
     coins = name == "ee6406de"
-    return grade(place(img, u, ya, push, k, zoom), k, warm=0.13 if coins else 0.04, gain=1.22 if coins else 1.0)
+    gain = 1.22 if coins else GAIN.get(name, 1.0)
+    return grade(place(img, u, ya, push, k, zoom), k, warm=0.13 if coins else 0.04, gain=gain)
 
 
 def render(t, k):

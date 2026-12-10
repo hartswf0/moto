@@ -139,3 +139,20 @@ I kept this passage. The intro is the obvious alternative, and the (nostalgia) i
 * **Rights.** All clips are unchecked. This blocks release.
 * **The hall shot (50.2 s)** is mostly the bright garden seen through the door. The bier reads only briefly.
 * **The coil is still 320×240 source.** Sharpening and grain hide the softness at 2 fps, but a close look still shows it.
+
+### Watched (v4 strip, `reel-strip.jpg`, 2 fps)
+The strip shows a different reveal under each burn:
+* paper fire under the chair;
+* the forge, now incandescent, under the sepia armchair;
+* lava under the welder;
+* the gilt frame burning into the receiving room;
+* the flame wall under the room;
+* the negative chair into the hand on wood.
+
+Through the breakdown, prints keep burning: the refinishing hands burn onto the wastebasket fire, and the intertitle, with no HAGHE-FILM line, burns open onto the empty receiving room. The full coil reveal arrives only at 67.8 s. After it, the tail alternates coil, forge, coil (with the room flash at 73.3 s), lava, and the coil cooling.
+
+Two things in the strip remain weak:
+* The intertitle holds for about 2.9 s before it ignites. This is in the quiet breakdown and it is toasting, so it is an intended stillness.
+* The hall shot at 50.2 s is mostly bright garden.
+
+File: `out/reel.mp4`, 1280×720, 24 fps, 58.444 s, 22.5 MB.
