@@ -55,19 +55,19 @@
   11.197697020958008,
   0.22279819007993765
  ],
- "B_t1.5": {
-  "observed_pairs": 0,
+ "B_t17.206": {
+  "observed_pairs": 6,
+  "orders_allowed": 5,
+  "acyclic": true
+ },
+ "B_t35.72": {
+  "observed_pairs": 15,
+  "orders_allowed": 7,
+  "acyclic": true
+ },
+ "B_t60.697": {
+  "observed_pairs": 21,
   "orders_allowed": 1,
-  "acyclic": true
- },
- "B_t30.48": {
-  "observed_pairs": 0,
-  "orders_allowed": 5040,
-  "acyclic": true
- },
- "B_t60.92": {
-  "observed_pairs": 0,
-  "orders_allowed": 5040,
   "acyclic": true
  },
  "H_asset_exists": false,

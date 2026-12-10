@@ -59,7 +59,7 @@ def chair_pos(k):
     return d + v * 0.62
 COFFIN = np.array([0.0, 0.0, 0.3])
 WALLZ, SIDEX, CEIL = 4.4, 5.4, 3.5
-CAM = np.array([0.0, 3.25, -8.3]); TGT = np.array([0.0, 0.75, 0.9]); FOC = 690.0
+CAM = np.array([0.0, 3.1, -6.9]); TGT = np.array([0.0, 0.85, 1.1]); FOC = 800.0
 fwd = TGT - CAM; fwd /= np.linalg.norm(fwd)
 right = np.cross([0, 1, 0], fwd); right /= np.linalg.norm(right)
 up = np.cross(fwd, right)
@@ -227,7 +227,7 @@ def draw_clerk(dr, k, state, u, s, col_suit, col_head, extra=None):
     c = chair_pos(k); d = desk_pos(k); v = d - c; v[1] = 0; v /= np.linalg.norm(v)
     tang = np.array([-v[2], 0, v[0]])
     lean = extra.get('lean', 0.0); lift = extra.get('lift', 0.0)
-    draw_box(dr, c - v * 0.05, (0.42, 0.45, 0.42), (70, 72, 70), yaw_to_center(k), 0, s=s)
+    draw_box(dr, c - v * 0.05, (0.36, 0.42, 0.36), (104, 107, 102), yaw_to_center(k), 0, s=s)
     hip = c + np.array([0, 0.48, 0]); knee = hip + v * 0.38 + np.array([0, 0.02 + 0.18 * lift, 0])
     foot = knee + np.array([0, -0.45 + 0.30 * lift, 0]) + v * (0.05 - 0.1 * lift)
     for side in (-1, 1):
@@ -428,7 +428,7 @@ class LookA:
         ink = self.St + self.I; wet = self.Wt
         fi = floor_sample(ink); fw = floor_sample(wet)
         base = np.array(self.cols['floor'], np.float32)
-        a = 1 - np.exp(-fi * 1.6)
+        a = 1 - np.exp(-fi * 4.0)
         inkc = np.array([28, 32, 52], np.float32)
         fl = base[None, None] * (1 - a[..., None]) + inkc[None, None] * a[..., None]
         sheen = np.clip(fw * 600, 0, 1)[..., None]
@@ -716,7 +716,7 @@ def label_cell(im, look, t, kind, lyric, prim):
     cell = Image.new('RGB', (480, 270 + 58), (18, 18, 18)); cell.paste(im, (0, 0))
     d = ImageDraw.Draw(cell); f = ImageFont.truetype(FONT, 11); fb = ImageFont.truetype(FONTB, 11)
     d.text((6, 274), f"{look.NAME}  x  {look.GRAFT}", font=fb, fill=(235, 235, 225))
-    d.text((6, 289), f"t={t:.2f}s [{kind}]  \"{lyric[:52]}\"", font=f, fill=(200, 200, 190))
+    d.text((6, 289), f"t={t:.2f}s [{kind}]  \"{lyric[:44 if len(kind) > 4 else 60]}\"", font=f, fill=(200, 200, 190))
     d.text((6, 304), f"primitive: {prim[:74]}", font=f, fill=(170, 190, 170))
     return cell
 
