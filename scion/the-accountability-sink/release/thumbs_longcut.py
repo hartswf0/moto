@@ -353,9 +353,9 @@ def V_C():
     a = np_img(c) * (1 + 0.035 * C.grain(H, W, 9)[..., None])
     c = from_np(a).convert('RGBA')
     gut = 10 * S
-    tw = 262 * S
+    tw = 258 * S
     th = int(tw * 9 / 16)
-    top = 104 * S
+    top = 240 * S
     rows = [4, 5, 4]
     d = ImageDraw.Draw(c)
     i = 0
@@ -373,8 +373,8 @@ def V_C():
             c.paste(hero(i, tw, th).convert('RGBA'), (x, y))
             d.rectangle([x, y + th - 7 * S, x + tw, y + th], fill=acc)
             i += 1
-    text_block(c, ['13 FILMS. ONE CUT.'], 40, 704, 96, (15, 12, 10), stroke_w=0, anchor_bottom=True,
-               shadow=False, max_w=930)
+    text_block(c, ['13 FILMS. ONE CUT.'], 34, 96, 134, (15, 12, 10), stroke_w=0,
+               shadow=False, max_w=1212)
     return c
 
 
@@ -382,19 +382,25 @@ def V_C():
 # D. THE SHADOW: his silhouette looms over the workers; the lenses glint
 # =====================================================================================
 def V_D():
+    """Like cast.render_shadow_wall, but framed for a thumbnail: a crisper, darker shadow set
+    higher so the whole pair of glasses clears the workers' heads."""
     cv = C.Canvas(W, H)
     s = W / 1700.0
-    view = (s, -260 * s, 0.0)
-    pal = {'wall_side': '#d2541e', 'wall_dark': '#3a0d08', 'step': '#6a2414'}
-    C.render_shadow_wall(cv, t=3.0, view=view, grow=1.0, glint=0.0, workers=7, pal=pal)
+    view = (s, -150 * s, 0.0)
+    pal = {'wall_side': '#e8701e', 'wall_dark': '#3a0d08', 'step': '#6a2414'}
+    C.render(cv, C.shadow_wall_bg(3.0), 'cutout', view, t=3.0, pal=pal)
+    k = 1.85
+    sv = (s * k, view[1] + s * (1235 - 500 * k), view[2] + s * (40 - 330 * k))
+    o = C.oracle(3.0, 'watch', blink=0.0, low=0.8, glare=0.0, flare=0.0)
+    C.cast_shadow(cv, o, sv, k=0.86, blur=3.0 * s * k + 2, t=3.0)
+    for i in range(7):
+        x = 170 + i * 300
+        C.render(cv, C.place(C.worker(3.0, 0.0, phase=i * 0.37, carry=(i % 3 != 2), name=f'w{i}', tone=i), x, 960, 0.9),
+                 'cutout', view, t=3.0, pal=pal)
     a = cv.rgb * (1 + 0.03 * C.grain(H, W, 4)[..., None])
     a = vignette_np(a, 0.4, 0.55, 0.4)
     c = from_np(a).convert('RGBA')
-    # small gold glints on the shadow's lenses (where the flare stars would sit), same transform
-    # as render_shadow_wall: k = 1.55 + 0.5 * grow
-    k, grow = 2.05, 1.0
-    s0, tx0, ty0 = view
-    sv = (s0 * k, tx0 + s0 * (1260 - 500 * k) - s0 * 120 * grow, ty0 + s0 * (60 - 300 * k + 90 * grow))
+    # gold glints on the shadow's lenses (where the cast's flare stars sit)
     o = C.oracle(3.0, 'watch', blink=0.0, low=0.8, glare=0.0, flare=1.0)
     glow = Image.new('RGBA', c.size, (0, 0, 0, 0))
     gd = ImageDraw.Draw(glow)
@@ -402,12 +408,12 @@ def V_D():
         if p.name.startswith('flare_star'):
             g = C.A(p.geom)
             gx, gy = g[:, 0].mean() * sv[0] + sv[1], g[:, 1].mean() * sv[0] + sv[2]
-            L, w_ = 70 * S, 9 * S
+            L, w_ = 92 * S, 11 * S
             gd.polygon([(gx - L, gy), (gx - w_, gy - w_), (gx, gy - L * 0.8), (gx + w_, gy - w_), (gx + L, gy),
-                        (gx + w_, gy + w_), (gx, gy + L * 0.8), (gx - w_, gy + w_)], fill=(255, 236, 160, 255))
+                        (gx + w_, gy + w_), (gx, gy + L * 0.8), (gx - w_, gy + w_)], fill=(255, 226, 120, 255))
     bloom = glow.filter(ImageFilter.GaussianBlur(14 * S))
     c.alpha_composite(bloom); c.alpha_composite(bloom); c.alpha_composite(glow)
-    text_block(c, ["WHO'S", 'RESPONSIBLE?'], 36, 118, 128, (255, 255, 255), max_w=820, leading=0.9)
+    text_block(c, ["WHO'S", 'RESPONSIBLE?'], 36, 112, 128, (255, 255, 255), max_w=780, leading=0.9)
     return c
 
 
@@ -463,7 +469,7 @@ def V_F():
     parts = C.sink(0.6, swirl=1.0, things=())
     s = H / 690.0
     dcx, dcy = 500.0, 430.0
-    cx, cy = 800 * S, 380 * S
+    cx, cy = 770 * S, 372 * S
     tx, ty = cx - dcx * s, cy - dcy * s
     pal = {'counter': '#ff4f9a', 'counter_dark': '#c22a6e'}
     cv = cast_render(parts, (s, tx, ty), paper('#ff4f9a'), pal=pal)
@@ -473,10 +479,10 @@ def V_F():
     tiles = []
     for i in range(n):
         u = i / (n - 1)
-        th = -1.15 + u * 2.15 * math.pi
-        r = 345 * S * math.exp(-2.1 * u) + 22 * S * (1 - u)
-        tw = int((205 - 150 * u ** 0.75) * S)
-        x = cx + r * math.cos(th) * 1.05; y = cy + r * 0.80 * math.sin(th)
+        th = -1.0 + u * 2.9 * math.pi
+        r = 400 * S * math.exp(-2.3 * u) + 10 * S
+        tw = int((250 - 190 * u ** 0.7) * S)
+        x = cx + r * math.cos(th) * 1.0; y = cy + r * 0.74 * math.sin(th)
         rot = -math.degrees(th) - 90 - 12
         tiles.append((i, x, y, tw, rot, u))
     for i, x, y, tw, rot, u in reversed(tiles):
@@ -495,7 +501,7 @@ def V_F():
         px, py = int(x - fr.width / 2), int(y - fr.height / 2)
         c.alpha_composite(shd, (px + 5 * S, py + 8 * S))
         c.alpha_composite(fr, (px, py))
-    vort = radial(H, W, cx / W, cy / H, 0.075) ** 1.5
+    vort = radial(H, W, cx / W, cy / H, 0.12) ** 1.2
     vm = Image.fromarray((np.clip(vort * 1.6, 0, 1) * 235).astype(np.uint8))
     dark = Image.new('RGBA', c.size, (10, 18, 26, 255)); dark.putalpha(vm)
     c.alpha_composite(dark)
@@ -527,7 +533,7 @@ def compare(paths, labels):
             d = ImageDraw.Draw(R)
             d.text((pad, 4), f'{w}x{h} on {nm}', font=fl, fill=fg)
             for i, im in enumerate(ims):
-                x = pad + i * (w + pad); y = 22 + pad
+                x = pad + i * (320 + pad); y = 22 + pad
                 R.paste(im.resize((w, h), Image.LANCZOS), (x, y))
                 d.text((x, y + h + 4), labels[i][:22], font=fl, fill=fg)
             blocks.append(R)
