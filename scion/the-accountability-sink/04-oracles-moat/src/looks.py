@@ -42,7 +42,7 @@ LOOKS = [
      'NEW: every leaded piece is a pinhole lens onto a shadow stage BEHIND the glass',
      ['each lit piece shows the whole play, inverted: 400 Hands of God',
       'closed pinholes: the moat stones and the cut-off lancets show no play',
-      'the last open pinholes: the icon\'s eyes still see']),
+      'the last open pinholes still project the play: the kneeler, inverted']),
     (look_d, 'D  The Voice-Lit Window',
      'each piece = a mel band by height; master energy held on the beat, thermal lag',
      ['MESA:M1 light as actor: the shouted line lights the upper registers',
@@ -56,9 +56,9 @@ def _font(path, size):
 
 
 def sheet():
-    cw, ch = 480, 270
+    cw, ch = 440, 353          # cells crop the frame to x150-810, y10-540 (window + floor); full frames in the mp4
     left, gap, lab = 250, 10, 62
-    head = 118
+    head = 124
     Wd = left + 3 * (cw + gap) + gap
     Hd = head + 4 * (ch + lab + gap) + 40
     S = Image.new('RGB', (Wd, Hd), (14, 13, 12))
@@ -70,7 +70,8 @@ def sheet():
            font=_font(FONT, 13), fill=(190, 184, 170))
     for j, m in enumerate(T.MOMENTS):
         x = left + gap + j * (cw + gap)
-        d.text((x, 88), f"{m['key']}  {m['t']:.2f} s  {m['name']}  ({m['src']})", font=_font(FONTB, 13), fill=(240, 200, 120))
+        d.text((x, 88), f"{m['key']}  {m['t']:.2f} s  {m['name']}", font=_font(FONTB, 14), fill=(240, 200, 120))
+        d.text((x, 104), f"{m['src']}", font=_font(FONT, 11), fill=(170, 160, 140))
     infos = {}
     for r, (mod, name, mech, prims) in enumerate(LOOKS):
         y = head + r * (ch + lab + gap)
@@ -86,11 +87,11 @@ def sheet():
             info = {}
             fr = mod.render(m['t'], info=info)
             infos[(name, m['key'])] = {k: v for k, v in info.items() if isinstance(v, (int, float))}
-            S.paste(Image.fromarray(fr).resize((cw, ch), Image.LANCZOS), (x, y))
+            S.paste(Image.fromarray(fr).crop((150, 10, 810, 540)).resize((cw, ch), Image.LANCZOS), (x, y))
             ly = T.lyric_at(m['t'])
-            d.text((x, y + ch + 4), f"{name.split()[0]} · {m['key']} · {m['t']:.2f} s · {m['lyric']}"[:88], font=_font(FONT, 11), fill=(225, 218, 200))
-            d.text((x, y + ch + 20), f"cue line @{ly['t0']:.2f} s: {ly['text']}"[:92], font=_font(FONT, 10), fill=(150, 146, 135))
-            d.text((x, y + ch + 36), prims[j][:96], font=_font(FONT, 10), fill=(240, 200, 120))
+            d.text((x, y + ch + 4), f"{name.split()[0]} · {m['key']} · {m['t']:.2f} s · {m['lyric']}"[:80], font=_font(FONT, 11), fill=(225, 218, 200))
+            d.text((x, y + ch + 20), f"cue line @{ly['t0']:.2f} s: {ly['text']}"[:84], font=_font(FONT, 10), fill=(150, 146, 135))
+            d.text((x, y + ch + 36), prims[j][:86], font=_font(FONT, 10), fill=(240, 200, 120))
     d.text((gap, Hd - 28), 'Every pixel rendered by code in 04-oracles-moat/src (no archive footage, by design). Times: ASR word onsets (../src/asr.json) and beats (../src/beatgrids.json).',
            font=_font(FONT, 12), fill=(150, 146, 135))
     LOOKS_DIR.mkdir(exist_ok=True)

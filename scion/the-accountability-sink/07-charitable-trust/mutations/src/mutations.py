@@ -633,12 +633,11 @@ def render_C(W_, A, t, s, Wd, Hd):
 # ================================================================= sheet, test, measurements
 BT = BG['beat_times']
 def beat_near(t): return min(BT, key=lambda b: abs(b - t))
-MOMENTS = None   # set in main(): beat 26 (print E mid-burn) · first beat at which print G is half-concealed (measured) · beat inside 'I'm finna face it'
+MOMENTS = None   # set in main(): beat 26 (print E mid-burn) · cue 30.48 (G intact, H described) · beat inside 'I'm finna face it'
 def moments(W_):
     hG = W_.hist[6]
-    tG = next(PLACE[6] + (i + 1) / FPS for i, (T, c) in enumerate(hG) if legible(c.astype(np.float32)) <= 0.5)
-    mid = min([b for b in BT if b >= tG])
-    return [beat_near(17.1), mid, beat_near(60.6)], tG
+    tG = next(PLACE[6] + (i + 1) / FPS for i, (T, c) in enumerate(hG) if legible(c.astype(np.float32)) <= 0.95)
+    return [beat_near(17.1), 30.48, beat_near(60.6)], tG      # middle = cue t0 'I saw my frame get refined', inside G's unfilled interval
 LOOKS = [
     ('A  GATE LEDGER', 'IOW:S126', 'edge lettering = the offset relation; strip = ledger (motif 03)'),
     ('B  STRATA', 'IOW:S184', 'burn-through holes -> observed relations -> Harris matrix'),
@@ -699,7 +698,7 @@ def main():
     global MOMENTS
     W_ = World(); ash = Ash(W_)
     MOMENTS, tG = moments(W_)
-    meas = dict(moments=MOMENTS, G_half_concealed_at=tG, placements=PLACE, ends=ENDS, P_single=W_.Ps, L_at_next_placement=W_.ledger_L, Lstar=LSTAR, genome=GEN)
+    meas = dict(moments=MOMENTS, G_ignition_L_below_0p95_at=tG, placements=PLACE, ends=ENDS, P_single=W_.Ps, L_at_next_placement=W_.ledger_L, Lstar=LSTAR, genome=GEN)
     if what in ('sheet', 'all'):
         stack = Stack(W_); meas['P_stack'] = stack.Ps
         meas.update(sheet(W_, stack, ash))

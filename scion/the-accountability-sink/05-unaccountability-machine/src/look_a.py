@@ -28,7 +28,7 @@ def trace():
     return _TR
 
 
-UNIT_C = [(160, 150), (450, 150), (160, 395), (450, 395)]
+UNIT_C = [(130, 140), (470, 140), (130, 395), (470, 395)]
 
 
 def frame(t):
@@ -53,7 +53,7 @@ def frame(t):
             mx, my = (x0 + x1) / 2, (y0 + y1) / 2
             nx, ny = -(y1 - y0), (x1 - x0)
             L = math.hypot(nx, ny) + 1e-9
-            off = 22 if i > j else -22
+            off = 34 if i > j else -34
             cx, cy = mx + nx / L * off, my + ny / L * off
             pts = [((1 - u) ** 2 * x0 + 2 * (1 - u) * u * cx + u * u * x1,
                     (1 - u) ** 2 * y0 + 2 * (1 - u) * u * cy + u * u * y1) for u in np.linspace(0, 1, 24)]
@@ -67,8 +67,8 @@ def frame(t):
                 d.line([qx * s, qy * s, (qx - 9 * math.cos(ang + sgn * 0.5)) * s, (qy - 9 * math.sin(ang + sgn * 0.5)) * s], fill=col, width=max(1, s))
     # units
     for i, (cx, cy) in enumerate(UNIT_C):
-        R = 96
-        box = [cx - 125, cy - 108, cx + 125, cy + 90]
+        R = 86
+        box = [cx - 112, cy - 104, cx + 112, cy + 86]
         d.rectangle([b * s for b in box], fill=PAPER, outline=INK, width=2 * s)
         px, py = cx, cy + 60
         # trough: annular sector, water wash
@@ -96,11 +96,11 @@ def frame(t):
         d.rectangle([(mx - 5) * s, (my - 5) * s, (mx + 5) * s, (my + 5) * s], fill=INK)
         d.ellipse([(px - 6) * s, (py - 6) * s, (px + 6) * s, (py + 6) * s], fill=INK)
         # uniselector + relay coil
-        uniselector(d, (cx + 92) * s, (cy - 72) * s, 26 * s, int(pos[i]), col=INK, lit=bool(out[i]), w=s)
-        coil = [(cx - 112) * s, (cy - 98) * s, (cx - 86) * s, (cy - 84) * s]
+        uniselector(d, (cx + 80) * s, (cy - 70) * s, 24 * s, int(pos[i]), col=INK, lit=bool(out[i]), w=s)
+        coil = [(cx - 100) * s, (cy - 94) * s, (cx - 74) * s, (cy - 80) * s]
         d.rectangle(coil, fill=RED if out[i] else PAPER, outline=INK, width=s)
-        d.text(((cx - 112) * s, (cy - 80) * s), "U%d" % (i + 1), fill=INK, font=font(11 * s, bold=True))
-        d.text(((cx + 70) * s, (cy - 36) * s), "%02d" % (pos[i] + 1), fill=INK, font=font(10 * s))
+        d.text(((cx - 100) * s, (cy - 76) * s), "U%d" % (i + 1), fill=INK, font=font(11 * s, bold=True))
+        d.text(((cx + 58) * s, (cy - 38) * s), "%02d" % (pos[i] + 1), fill=INK, font=font(10 * s))
     # pen recorder (right)
     rx0, rx1 = 610, 945
     span_s = 10.0
