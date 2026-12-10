@@ -1,0 +1,167 @@
+[
+ {
+  "id": "OUL:la-cite-raymond-queneau",
+  "title": "La Cité Raymond Queneau",
+  "family": "Potential media",
+  "says": "An unchanged picture sequence supports two coherent readings; a sonic event causes the switch. Keep silent control.",
+  "mechanism_on_song": "The relay frame on air at t (This is Coffee 1961, src 4.79 s) is locked and hashed (md5 identical in both panes). Sound A = master 61.76-65.46 (refrain 5); sound B = the master's own line 'Your workers made money... losing sleep' (25.68-28.86). The loudest onset of each is pinned as the CueClaim: under B the pot is a night-shift thermos, under A it is a wake.",
+  "measured_inputs": "relay table (looks/measurements.json), rms_curve, onset_curve over both windows, decoded-frame md5, lyric of record",
+  "t": 61.765,
+  "strength": 3,
+  "why": "Exact lineage mechanism; picture identity is proven by hash and both soundtracks are the unaltered master. Needs an A/B screening to be judged; the still can only point to the cue."
+ },
+ {
+  "id": "IOW:S135",
+  "title": "Diary of a Camper",
+  "family": "cinema",
+  "says": "Build film from replayable recorded events; keep camera/edit choices distinct from enacted events, never alter the events.",
+  "mechanism_on_song": "The swallows-chasing-an-intruder shot is the 'demo': entity events are frame-difference cells above threshold (122,854 enacted). A camper camera holds one fixed key on the stillest region and waits; the ledger reports events enacted vs seen (5,015, 4.1%), splices 0, refrain 5/12. The camper who waits for profit misses almost everything that happened.",
+  "measured_inputs": "6 fps frame differences of 34dfbaf9 (median-removed), stillness map, refrain index at t",
+  "t": 61.765,
+  "strength": 2,
+  "why": "Event/camera separation is real and measured; the frame itself is murky and the 'camping = making money in your sleep' reading depends on the caption."
+ },
+ {
+  "id": "IOW:S175",
+  "title": "ControlNet",
+  "family": "engineering",
+  "says": "A structural condition map is an explicit, testable constraint on synthesis; adherence must be verified, not assumed.",
+  "mechanism_on_song": "Condition = Sobel edges of the 1948 worker carrying a crate (What Is Business?, back to camera). Fog footage may only glow along those edges, with weight = master rms at t (0.63). Adherence measured: edge IoU 0.247 vs unconditioned baseline 0.079. The absent worker is the structure the dawn has to obey.",
+  "measured_inputs": "rms at t as weight, edge maps of 48e57102 and f96fce81, IoU",
+  "t": 61.765,
+  "strength": 1,
+  "why": "No neural model available: the 'generator' is a disclosed edge-guided relight, so only the contract-and-verification half of ControlNet is performed."
+ },
+ {
+  "id": "IOW:S178",
+  "title": "Houdini procedural assets",
+  "family": "engineering",
+  "says": "Package a procedure whose promoted parameters form a selective, verifiable public interface; reject invalid params.",
+  "mechanism_on_song": "HDA 'rest_row' generates 12 beds; promoted params come from measurement (count = 12 refrain onsets, spacing = 5.898 s period, bed length = template match per refrain, lit = refrains sung by t); hidden subnet params greyed. Conformance rejects count=13 (no 13th onset) and a name parameter ('W.B.').",
+  "measured_inputs": "refrain onsets, match scores, period, t",
+  "t": 61.765,
+  "strength": 1,
+  "why": "The interface/conformance logic is the lineage's, but the image is a diagram; no archival plate. Viable as an instrument panel in an ensemble."
+ },
+ {
+  "id": "OUL:oucipo",
+  "title": "Oucipo",
+  "family": "Potential media",
+  "says": "Price editorial attention in frames: six shots, durations 8,13,21,34,55,89; permutation decides who gets the longest look.",
+  "mechanism_on_song": "Six frozen shots (tank, bird, rafters, swallows, coffee, 1948 worker), straight cuts, laid from refrain 4 (55.867) so the 89-frame slot spans 61.33-65.04 s, i.e. the timed sung question. Edit A gives 89 f to the coffee; edit B to the worker. At t, edit B is on frame 10 of the worker's 89.",
+  "measured_inputs": "refrain onsets, t*24 frame index, fixed in-points (worker 7.7 s from LOOKS B)",
+  "t": 61.765,
+  "strength": 3,
+  "why": "Exact mechanism; the permutation is the argument ('which one of you deserves' the longest look) and both strips are on screen."
+ },
+ {
+  "id": "IOW:S186",
+  "title": "Blender MCP",
+  "family": "engineering",
+  "says": "Expose scene editing to language through narrow authorised operations; log diffs; refuse arbitrary code.",
+  "mechanism_on_song": "The t holder frame is segmented into objects (bright connected components). The sung line is the request; the gateway allows only move(obj,dy) with dy = -rms*30 and dim(obj); each op logs its pixel diff. add_figure('W.B.') is denied (likeness out of scope), exec(script) denied.",
+  "measured_inputs": "rms at t, lyric at t, segmentation of 232e5533 frame",
+  "t": 61.765,
+  "strength": 1,
+  "why": "Permission/diff structure is genuine but the visual is an ugly cut-out; the denied likeness op is the only point that belongs to this song."
+ },
+ {
+  "id": "IOW:S146",
+  "title": "Minecraft Generative Design Competition",
+  "family": "world",
+  "says": "Settlements whose sites and routes respond to actual terrain, not pasted templates; check access and collisions.",
+  "mechanism_on_song": "Terrain = the wheat field in Agriculture USA (b9c8fb34) read as heightmap; slope normalised per row for perspective; horizon measured (y=51). Twelve resting places, one per refrain, placed greedily on the flattest free ground; route joins them in refrain order; sites already sung are lit.",
+  "measured_inputs": "luminance heightmap, row-normalised slope, horizon row, refrain index at t",
+  "t": 61.765,
+  "strength": 2,
+  "why": "Real terrain-fitting; but luminance-as-height on a photographed field is a proxy, disclosed."
+ },
+ {
+  "id": "IOW:S249",
+  "title": "Sunspring",
+  "family": "cinema",
+  "says": "Ambiguous machine-written text becomes performable only through distinct human staging/interpretation choices.",
+  "mechanism_on_song": "The machine text is the ASR's reading of the refrain (timed 1 of 12, match 0.64). One script line, three takes: 'which one of you' staged to the 1948 shift worker, to the coffee that kept him up, to the barn swallows. Interpretation authorship labelled.",
+  "measured_inputs": "lyric at t, ASR match score from cues.json",
+  "t": 61.765,
+  "strength": 1,
+  "why": "The lyric is not generated text; the ASR-as-author bridge is thin. Stagings are legible but it reads as captioned plates."
+ },
+ {
+  "id": "OUL:ouarchpo",
+  "title": "Ouarchpo",
+  "family": "Potential media",
+  "says": "A formal itinerary (knight's tour) reorders how a visitor encounters a building's rooms.",
+  "mechanism_on_song": "A 3x4 building of 12 rooms, one per measured refrain; each room's program is the relay holder playing at that refrain's onset. A solved open knight's tour (1,7,9,2,8,10,3,12,6,4,11,5) sets the order in which refrains are heard: refrain 5 at t is heard in plan room 8 (Foggy Field), not room 5. All 11 moves legal.",
+  "measured_inputs": "refrain onsets, relay table, t",
+  "t": 61.765,
+  "strength": 3,
+  "why": "Exact mechanism, solved and drawn; it scrambles the relay's chronology while every refrain is still visited once, which is a real alternative to Succession."
+ },
+ {
+  "id": "IOW:S195",
+  "title": "The Society of Mind",
+  "family": "engineering",
+  "says": "Heterogeneous small agents cooperate with inspectable contributions; coordination is not cognition.",
+  "mechanism_on_song": "Five agents each read one measure and vote which relay holder 'deserves to rest' in the frame: STILL (least motion), LOUD (holder at loudest refrain), MATCH (best-matched refrain), NOW (holder at t), OLD (oldest source year). No coordinator; frame width = vote share; each vote printed.",
+  "measured_inputs": "per-clip motion, per-refrain mean rms, match scores, t, source years",
+  "t": 61.765,
+  "strength": 2,
+  "why": "Real partition by independent votes; the lyric's question is literally answered by a committee. Risk: reads like a dashboard."
+ },
+ {
+  "id": "IOW:S258",
+  "title": "NExT-GPT",
+  "family": "engineering",
+  "says": "Typed multimodal routes with round-trip and loss tests; failures logged, reversibility not assumed.",
+  "mechanism_on_song": "Audio->image: log spectrogram of refrain 5. Image->audio->image: the coffee frame read as a spectrum (rows = frequency), Griffin-Lim, back: L1 loss 0.094 printed. Image->text logged FAILED (no text in frame). Text route uses the lyric of record, not ASR.",
+  "measured_inputs": "master audio samples at refrain 5, holder frame at t, Griffin-Lim round trip",
+  "t": 61.765,
+  "strength": 2,
+  "why": "Routes and losses are real; the meaning on this song (the coffee survives as sound only as a blur) is thin."
+ },
+ {
+  "id": "IOW:S156",
+  "title": "The Sims Exchange storytelling community",
+  "family": "archive",
+  "says": "Preserve story albums as linked artifacts; distinguish originals, reconstructions and missing dependencies; invent nothing.",
+  "mechanism_on_song": "The relay as an album of pages; each page's dependency status is checked on disk (ORIGINAL = fetched file + CDN url). The bible's planned sparrow page is kept as an empty red MISSING DEPENDENCY slot instead of a lookalike; the look render is listed as RECONSTRUCTED. Page on air at t outlined.",
+  "measured_inputs": "os.path.exists on 13-eulogy/out clips and looks/motion-test.mp4, relay table, t",
+  "t": 61.765,
+  "strength": 2,
+  "why": "The missing sparrow is a striking, honest image of absence; otherwise a contact album."
+ },
+ {
+  "id": "IOW:S233",
+  "title": "Variantology 1",
+  "family": "archive",
+  "says": "Plural experimental arrangements from distinct historical sites' operations; resemblance is not lineage; no single theory.",
+  "mechanism_on_song": "Four time devices, each running its own operative principle on the same measured quantities at t: gnomon (refrain 5+0.00 of 12 as a day), clepsydra (cumulative rms = 46.9% of the song), punch time-card (4 refrains punched, 5th in progress), escapement (beat 161 phase 0.25). Kept apart, not merged.",
+  "measured_inputs": "refrain index and phase, cumulative rms, beat index/phase",
+  "t": 61.765,
+  "strength": 1,
+  "why": "Plurality is real but the devices are drawn icons, not archival operations; generic-looking."
+ },
+ {
+  "id": "IOW:S237",
+  "title": "Parallel I–IV",
+  "family": "world",
+  "says": "Find a rendered world's limits by documented navigation; distinguish depicted boundary from enforced one; keep failed traversals.",
+  "mechanism_on_song": "A virtual camera walks the Foggy Field record (native 426x240) east, reaching the enforced edge at the last refrain onset (103.05 s). Marked: depicted boundary = measured fog horizon; enforced boundary = pixel 426, end of record (inset map). At t the camera is at x 118-318.",
+  "measured_inputs": "refrain onsets as navigation clock, native frame width, horizon by max vertical gradient",
+  "t": 61.765,
+  "strength": 2,
+  "why": "Mechanism is the lineage's; at t_def the enforced edge is only visible in the inset, the full collision comes at the last refrain."
+ },
+ {
+  "id": "IOW:S270",
+  "title": "T ZERO",
+  "family": "world",
+  "says": "Pause at a deed, branch the history with an old/new swap, invalidate downstream artifacts, keep the source branch reproducible.",
+  "mechanism_on_song": "Deed slot = who sleeps: line 1 (0.18 s) 'You made money in your sleep' vs line 3 (25.68 s) workers 'losing sleep'. The branch swaps them: the 1948 worker at rest (frame of minimum measured motion). 7 of 8 downstream relay holders are marked STALE; altering the master audio is rejected as a forbidden canonical change.",
+  "measured_inputs": "lyric timings from cues.json, relay table, motion minimum of 48e57102, t",
+  "t": 61.765,
+  "strength": 2,
+  "why": "Branch/invalidation logic is exact and the swap is the song's own antithesis; the rest frame is dark and needs a better plate."
+ }
+]
