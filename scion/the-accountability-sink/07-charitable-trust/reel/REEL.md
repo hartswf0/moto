@@ -84,3 +84,20 @@ All clips come from movingimagearchive.com (Cineosis Lab) at the r2 URLs listed 
 * **The throne is weak footage.** It is centred and its seat is washed out by the 1941 colour stock. The best "empty throne" picture is still the b/w carved chair.
 * **"Refined" is partial.** The match of "I saw my frame get refined" to *The Photographer*'s frame shot lands, but the refinishing footage in *Something New From Something Old* (60bc215c, someone refinishing furniture) was not used.
 * **Rights and verification.** Rights are unchecked for every clip. No independent critic has watched the reel.
+
+## Iterations (watched as 2 fps strips)
+1. **Preview v1.**
+   * Prints burned almost completely within each 2.6 s shot, so the coil filled about half of every shot and the film read as one repeated image.
+   * The wildfire in-point landed on a smoky landscape with no flame.
+   * The crematorium room was murky.
+   * The intertitle was side-cropped ("amer waarin…").
+2. **Preview v2.**
+   * Fixed the in-points, added a contain-fit for the black intertitle card, lifted the room with a "sepialift" grade and backlit the card with the coil while it toasts.
+   * Added the throne afterimages to the tail.
+   * Prints still burned out, because the arrival map was not uniform: p was not the burnt fraction.
+   * There was a one-frame black dropout at 70.6 s, where the coil take ran into the clip's dark frame.
+3. **v3, final.**
+   * The arrival map is now rank-normalised, so p equals the burnt fraction. Each print is laid on its hit and is 35–62 % consumed by the next hit.
+   * The coil take is shortened to 4.1 s, which removes the dropout.
+   * Rendered in full.
+   * The crf 23 encode was 49 MB because of the grain. It was re-encoded two-pass at 2.9 Mb/s (audio stream copied), giving **22.1 MB**.
