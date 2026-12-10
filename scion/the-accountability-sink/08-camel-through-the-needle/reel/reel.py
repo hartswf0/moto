@@ -53,7 +53,7 @@ def db_at(t): return float(np.interp(t, _et, _db))
 C = dict(ceiling=onset_near(179.506), library=onset_near(182.444), coins=onset_near(184.812),
          eye1=onset_near(189.944), eye1b=onset_near(191.197), hands=onset_near(194.808),
          sewing=onset_near(198.558), scope=onset_near(201.53), coins2=onset_near(204.944),
-         eye2=onset_near(208.554), eye2b=onset_near(211.062), legs=onset_near(213.558), crt=onset_near(214.812),
+         eye2=onset_near(208.554), eye2b=onset_near(209.191), legs=onset_near(213.558), crt=onset_near(214.812),
          hit1=onset_near(218.562), hit2=onset_near(219.189))
 T_SLOW, T_FINAL, T_OFF = MU.T_SLOW, MU.T_FINAL, MU.T_FINAL_END     # 220.311 (beatgrid), 221.46 / 222.64 (cues.json)
 T_LAST = 226.836                                                   # beatgrids ending.last_audible_s
@@ -62,7 +62,7 @@ def kick(t, cuts=None, tau=.22):
     """decaying accent from the most recent measured onset (strength-weighted)."""
     v = 0.0
     for o, s in ONSETS:
-        if o <= t and t - o < 1.2: v = max(v, s * math.exp(-(t - o) / tau))
+        if s >= .45 and o <= t and t - o < 1.2: v = max(v, s * math.exp(-(t - o) / tau))
     return v
 
 # ---------------------------------------------------------------- archive (movingimagearchive.com, candidate, rights unchecked)
