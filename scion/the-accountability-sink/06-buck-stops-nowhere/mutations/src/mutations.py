@@ -554,7 +554,7 @@ def load_archive():
     return np.frombuffer(r, np.uint8).reshape(-1, 240, 320).astype(np.float32) / 255.0
 LAMP = np.array([-4.6, 3.1, -3.4])
 class LookC:
-    NAME = 'C  Colloquy of Mirrors'; GRAFT = 'IOW:S013 Colloquy of Mobiles (Pask)'; REFUSE = 1.6; EPS = 0.08
+    NAME = 'C  Colloquy of Mirrors'; GRAFT = 'IOW:S013 Colloquy of Mobiles (Pask)'; REFUSE = 1.3; EPS = 0.06
     PRIM = 'law of reflection, mirror normal per clerk; wall exposure (H&D) is the routing input'
     cols = dict(wall=(150, 154, 148), floor=(92, 94, 90), desk=(96, 98, 94), suit=(52, 56, 58), head=(170, 166, 158))
     def __init__(self):
@@ -670,7 +670,7 @@ class LookC:
 LOOKS = {'A': LookA, 'B': LookB, 'C': LookC}
 MOMENTS = [(41.84, 'cue', "The buck stops nowhere, pass it along,"),
            (70.96, 'cue', "Ask the person who checked the box."),
-           (98.20, 'ASR 95.89-100.87 (cues.json: untimed)', "A moment of silence for the greatest investor of our age—")]
+           (98.20, 'ASR 95.89, cue untimed', "A moment of silence for the greatest investor of our age—")]
 TEST_T0, TEST_DUR = 93.50, 12.0
 
 def run(look_key, want_times, want_range=None):
@@ -716,7 +716,7 @@ def label_cell(im, look, t, kind, lyric, prim):
     cell = Image.new('RGB', (480, 270 + 58), (18, 18, 18)); cell.paste(im, (0, 0))
     d = ImageDraw.Draw(cell); f = ImageFont.truetype(FONT, 11); fb = ImageFont.truetype(FONTB, 11)
     d.text((6, 274), f"{look.NAME}  x  {look.GRAFT}", font=fb, fill=(235, 235, 225))
-    d.text((6, 289), f"t={t:.2f}s [{kind}]  \"{lyric[:44 if len(kind) > 4 else 60]}\"", font=f, fill=(200, 200, 190))
+    d.text((6, 289), f"t={t:.2f}s [{kind}]  \"{lyric[:34 if len(kind) > 4 else 60]}\"", font=f, fill=(200, 200, 190))
     d.text((6, 304), f"primitive: {prim[:74]}", font=f, fill=(170, 190, 170))
     return cell
 

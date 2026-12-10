@@ -19,15 +19,15 @@ four units. The music's onset envelope adds a small continuous jitter.
 import numpy as np
 from common import FPS, NFR, LINES, is_question, audio_features, norm01
 
-C_DAMP, K_SPRING, GAIN = 2.2, 1.0, 3.2
+C_DAMP, K_SPRING, GAIN = 2.2, 1.0, 2.0
 BOUND, STEP_S, NPOS = 0.72, 0.30, 25
 SUB = 10
-NOISE = 0.5
-KICK0, KICK1 = 1.5, 5.0
+NOISE = 0.3
+KICK0, KICK1 = 1.0, 3.0
 DWELL_S = 0.40
 
 
-def table(seed=1954):
+def table(seed=1948):
     r = np.random.default_rng(seed)
     return r.uniform(-1, 1, size=(4, NPOS, 4))
 
@@ -49,7 +49,7 @@ def disturbances():
     return out
 
 
-def simulate(policy="auto", seed=1954, start_pos=(0, 0, 0, 0), operator_frames=(), x0=(0.3, -0.2, 0.1, -0.3)):
+def simulate(policy="auto", seed=1948, start_pos=(0, 0, 0, 0), operator_frames=(), x0=(0.3, -0.2, 0.1, -0.3)):
     """Return a trace dict with per-frame arrays (frame rate = FPS)."""
     U = table(seed)
     pos = np.array(start_pos, int)
