@@ -1,0 +1,47 @@
+{
+ "watchable": true,
+ "lost_interest_at_s": 271,
+ "best_moments": [
+  "0:29-0:33 the plate goes gold: vault door with a man from behind, bullion cart, coin pour, $100 sheets. A real money punch to end act I.",
+  "0:41-0:44 'EVERYBODY RELAX. / THIS A BARN.' cut in gold into the copper barn. Readable and on the beat, a strong lyric-of-record moment.",
+  "0:46-0:53 brand run on alternating plates: BNSF streamliner, DQ cone, Coca-Cola sign, burgers/malts sign, jet, jewels. Lands one per beat as claimed.",
+  "1:12-1:16 back of the drawn head, then a push in to ticker-tape lenses ('BURN', 'WIDOW', 'CAMEL' in reverse). The most sinister the Oracle gets.",
+  "1:48-1:51 and 3:25-3:26 his vast shadow with opaque glasses over a line of tiny walking workers. The best device for his presence; the white flare streak at 3:25.5 is great.",
+  "2:00-2:15 the 'THIS IS BILL.' money avalanche: $100 plate, bill stacks, coin pile, coins into the drawn palm, armoured truck, Franklin, coin spout. A dense, real money passage.",
+  "2:25-2:30 palace staircase, rotunda, coffered ceiling, then the red banquet table. A good gilded-hall run.",
+  "3:03-3:20 sink/water act: dam spillway, flooded houses, the drawn draining sink with coins and frog, funnel drain, then 'THIS A GRAVE.' over the crematorium hall. The strongest thematic stretch.",
+  "3:39-3:42 the frog on high flame, glowing, then the archival pan catching fire (4:01). The boil payoff is felt.",
+  "3:46-4:04 act VI is genuinely fast: CLOSED bank, shacks, Rotary banquet in colour, 1932 dance, haloed Oracle, sundae, DQ, gold chute, yacht, red banquet table in full colour, vault door.",
+  "4:23-4:27 first full colour: the grey little house, then the empty rocking chair with the Cherry Coke can on red. An earned palette release."
+ ],
+ "dead_spots": [
+  "4:31.7-4:44.95 the closing 'dollar field' is the weakest passage in the film and it is the ending. The house glyphs don't read as houses even at 1280x720, and the frames at 4:33/4:36/4:39 look like sand or sensor noise. There is no visible count toward a million. The re-flow targets (ticker, DQ, coin, pour) are grainy smears, and it ends on 3.2 s of a dim brown grain pour (4:41.75-end) that repeats the 0:07-0:09 opening grain shot. The 'one power short' hard cut lands on mush, not on a reveal.",
+  "4:11.6-4:17.9 'strata slam' passage: one continuous ~6.3 s run of sliding plates (my scene detector found no cut). It replays act II plates (barn under trees, silo, smokestacks, teal girders, NYC boxcar), so it reads as a recap, not an escalation.",
+  "0:36.1-0:39.8 barn plank wall with 'EVERYBODY RELAX.' typing in: one shot, ~3.7 s hold.",
+  "1:00.4-1:03.7 engraved barn under trees: ~3.3 s hold, right before the Oracle arrives. The second act sags here.",
+  "0:12.6-0:17.8 silo/elevator plate: same image across ~3 s plus a near-identical neighbour. Slow for an opening that should hook.",
+  "1:30-2:00 the act III middle loops one kit (front bust, frog in pot, burner-knob hand, typing hands, time clocks, shadow) in a near-fixed rotation. By the third pot/burner/frog cycle it feels like a preset.",
+  "2:35.5-2:38 the window-silhouette preset repeats the 0:00-0:02 opener almost exactly (same framing, same blinds, same pose)."
+ ],
+ "content_flags": [
+  "4:24 (shot ~4:23.5-4:24.5, and again at ~4:29): colour stock of the little house with a telephone pole whose crossarm and diagonal brace read unmistakably as a GALLOWS standing beside the house. In an American archival context, right at the colour 'release', this will be read as a lynching/gallows image. Re-frame or replace.",
+  "3:44.0-3:45.8 1932 costume-dance banquet (gold engraving): the burin turns faces into dark masses and some dancers hold placards. I could not confirm or clear a blackface/minstrel performer at this resolution. Inspect the native source frame by frame before keeping it; cut it if any figure is in dark makeup or minstrel costume.",
+  "0:51 archival card '38,500 PERSONS DIE / 70,000 DISABLED FOR LIFE' sits inside the Berkshire brand run next to insurance. It reads as an on-screen statistic about a Berkshire company, which edges toward a 'fake document' under the brief. Cut it, or make it clearly diegetic.",
+  "3:32.5-3:34 Porky-Pig-style figural piggy bank in colour: a recognisable Warner character likeness (rights, not racism).",
+  "Brand marks shown verbatim: Coca-Cola sign 0:49, Dairy Queen ads 0:48, 3:59, 4:37. That is expected under the brief, but log them for clearance."
+ ],
+ "must_fix": [
+  "Rebuild the ending (4:31.7-4:44.95). The house-glyph field must read as LITTLE HOUSES: larger glyphs (at least 12-16 px at 720p), fewer of them, and a legible running count (e.g. engraved numerals ticking toward 1,000,000 and cut at 100,000). Each re-flow target must be a sharp image, not a noisy smear. Do not end on the dim grain pour, which repeats 0:07 and leaves the hard cut landing on mush; end on the strongest reveal (the fortune as a skyline of houses, or the Oracle's lenses full of houses) at full brightness.",
+  "Replace or re-frame the 4:23.5-4:24.5 (and ~4:29) colour shot of the house beside the telephone pole. The pole's crossarm and brace read as a gallows in the film's first full-colour moment.",
+  "Verify the 1932 costume-dance banquet (3:44.0-3:45.8) frame by frame at native resolution for any blackface or minstrel figure. The engraving makes faces into dark blobs, so it can't be cleared from the render. If in doubt, swap in another excess shot (the red banquet table or the Rotary dais already work).",
+  "Fix 'THIS HOW YOU SAVE.' at 3:31-3:33: the line overflows the frame and the T and the full stop touch or clip both edges. Set it to at most 80% of frame width, like the BARN/BERKSHIRE/GRAVE lines.",
+  "Make the Oracle sinister rather than cuddly. The front bust (round potato head, simple U-grin, flat face) recurs about 10 times (1:13, 1:18, 1:30, 2:00, 2:31, 2:39, 2:52, 2:55, 3:14, 3:45, 3:50) in nearly the same framing, and 'smile' at 2:38.5-2:39.5 has closed happy eyes, which is pure grandpa. Per the director's note: hooded flat eyes behind the lenses, one raised brow, head tilt or 3/4 view, hard underlight from below. Vary the framing every time (extreme low angle, tiny figure under a huge shadow, ECU lens only). Delete the closed-eye smile bust.",
+  "Fix the window silhouette (0:00-0:02, 2:35.5-2:38). The ear-level glasses arms read as headphones on a child or teddy bear, not Buffett. Add white hair wisps, thin glasses arms over the ears, the Coke can in hand and a newspaper edge. Do not reuse the identical framing at 2:35; change the scale or angle (tiny at the window with his shadow filling the room).",
+  "Break the remaining holds over 2.5 s: 0:36.1-0:39.8 (barn with typing lyric), 1:00.4-1:03.7 (barn under trees), 0:12.6-0:17.8 (silo plate), and the 4:11.6-4:17.9 continuous strata run. Cut on onsets inside each, or replace the act VII strata recap with plates not seen in act II so the reverse zoom reveals something new.",
+  "Break the act III preset loop (1:30-2:00): frog, burner hand, bust, typing and clocks cycle in a fixed order. Drop one cycle and make each burner turn reveal something different (the shadow growing, the workers vanishing as he folds the paper, a coin into the palm per click).",
+  "'THIS IS BILL.' at 2:00-2:01.5 is gold type on a gold dollar and nearly unreadable. Add a dark bevel or shadow, or set it on a darker plate.",
+  "Cut the '38,500 PERSONS DIE / 70,000 DISABLED FOR LIFE' card at 0:51; it reads as a factual claim inside the Berkshire brand run.",
+  "Soft-source mush to replace or tighten: the hand-pump plate at 3:42-3:43.5 (a pure texture smear at full size), the crowd/bank-run plate at 3:40.5-3:42, and the Rotary colour banquet at 3:43-3:44 (soft under grain). Crop tighter or use a sharper copy."
+ ],
+ "_note": "critic verdict on the v7 cut (before the repair); saved verbatim by the repair pass"
+}
