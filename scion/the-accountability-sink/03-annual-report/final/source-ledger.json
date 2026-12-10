@@ -1,0 +1,925 @@
+{
+ "film": "03 The Oracle's Annual Report (final)",
+ "note": "All archival items are candidates; rights unchecked (FINAL-BRIEF: log everything, clear later). Drawn cast from ../../cast/cast.py is original code, not archival. Time-card type is drawn in code.",
+ "audio": {
+  "master": ".masters/03.ogg",
+  "sha256": "2c0d65567118c25c16d63c758838978b1a7d8c47e2320bface54a909adb35a3a",
+  "treatment": "unaltered; AAC 192k mux; lag 0 samples vs master"
+ },
+ "clips": [
+  {
+   "id": "db558592-6df5-54d2-99d1-418d7586996e",
+   "title": "Using the Bank",
+   "year": 1947,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/eebcca1d-a50f-529f-9595-7e0b827a3aed/v5-windowed-clip-split-1/clips/db558592-6df5-54d2-99d1-418d7586996e.mp4",
+   "page": "https://www.movingimagearchive.com/sources/using-the-bank-eebcca1d",
+   "resolution": "320x240",
+   "library_window": [
+    159.99,
+    187.59
+   ],
+   "used_in_out": [
+    [
+     160.59,
+     161.97
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 0.975,
+     "t_out": 2.357,
+     "shot": "M1 the vault door; a man in a suit walks in, back to us (Oracle stand-in)"
+    }
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": {
+    "item": "Usingthe1947",
+    "file": "Usingthe1947.mpeg",
+    "res": "640x480",
+    "host": "archive.org",
+    "note": "download host refused by proxy; movingimagearchive copy used"
+   }
+  },
+  {
+   "id": "5b5fe38d-fd13-5b24-8228-3526b3d98aee",
+   "title": "The Money Story",
+   "year": 2000,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/82014bf3-d98a-51d7-ad00-88618760cd57/v4-conditional-luna-1/clips/5b5fe38d-fd13-5b24-8228-3526b3d98aee.mp4",
+   "page": "https://www.movingimagearchive.com/sources/the-money-story-82014bf3",
+   "resolution": "320x240",
+   "library_window": [
+    1205.97,
+    1210.18
+   ],
+   "used_in_out": [
+    [
+     1205.97,
+     1206.67
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 3.262,
+     "t_out": 3.959,
+     "shot": "M2 a hand plunges into a heap of new coins"
+    }
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": {
+    "item": "themoneystory_202308",
+    "file": "themoneystory.m4v",
+    "res": "654x486",
+    "host": "archive.org",
+    "note": "download host refused by proxy; movingimagearchive copy used"
+   }
+  },
+  {
+   "id": "98bec736-20c7-5c6b-9d27-29ab8fc40861",
+   "title": "Master Hands",
+   "year": "n.d. (1936 per shortlist, unverified)",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/59f4a585-187e-55f7-aded-8f1308c51606/... (clip file 98bec736-20c7-5c6b-9d27-29ab8fc40861.mp4, as cached by the reel)",
+   "page": "https://www.movingimagearchive.com/sources/master-hands",
+   "resolution": "1920x1080",
+   "archive_shot": [
+    335.417,
+    353.375
+   ],
+   "what": "molten iron into the mould, sparks (crop 900,440,720x405 of 1920x1080)",
+   "used_in_out": [
+    [
+     349.72,
+     351.2
+    ],
+    [
+     351.72,
+     352.19
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 4.226,
+     "t_out": 5.712,
+     "shot": "F1 the sodium lamp strikes: molten iron into the mould"
+    },
+    {
+     "t_in": 23.359,
+     "t_out": 23.835,
+     "shot": "W5 molten iron, close"
+    }
+   ],
+   "rights": "unverified"
+  },
+  {
+   "id": "d2ed8576-825b-5268-b68f-df604d74fbad",
+   "title": "Look to Lockheed for Leadership (Part I)",
+   "year": 1940,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/8ea27ccd-4b2d-5dfd-8323-01c004a2976b/v4-conditional-luna-1/clips/d2ed8576-825b-5268-b68f-df604d74fbad.mp4",
+   "page": "https://www.movingimagearchive.com/sources/look-to-lockheed-for-leadership-part-i-8ea27ccd",
+   "resolution": "320x240",
+   "library_window": [
+    539.27,
+    546.08
+   ],
+   "used_in_out": [
+    [
+     539.47,
+     540.41
+    ],
+    [
+     543.27,
+     544.23
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 5.712,
+     "t_out": 6.653,
+     "shot": "W1 the night shift pours through the factory gate"
+    },
+    {
+     "t_in": 29.025,
+     "t_out": 29.989,
+     "shot": "O6 his shadow falls over the gate at the shift change; two lens glints"
+    }
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": {
+    "item": "19454looktolockheedforleadershipvwr",
+    "file": "19454 Look To Lockheed For Leadership_vwr.mov",
+    "res": "960x540",
+    "host": "archive.org",
+    "note": "metadata title match (auto, confirm): '\"LOOK TO LOCKHEED FOR LEADERSHIP\"  1940s LOCKHEED AIRCRAFT CO. PROMOTIONAL FILM  P-38  VEGA 19454'; download host refused by proxy (try=000); movingimagearchive copy used"
+   }
+  },
+  {
+   "id": "92378b16-5aa1-57c3-8678-fed5d106aec5",
+   "title": "Master Hands",
+   "year": "n.d. (1936 per shortlist, unverified)",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/59f4a585-187e-55f7-aded-8f1308c51606/... (clip file 92378b16-5aa1-57c3-8678-fed5d106aec5.mp4, as cached by the reel)",
+   "page": "https://www.movingimagearchive.com/sources/master-hands",
+   "resolution": "1920x1080",
+   "archive_shot": [
+    987.083,
+    1006.75
+   ],
+   "what": "spring coiling / gloved hand at the grinder",
+   "used_in_out": [
+    [
+     988.48,
+     989.45
+    ],
+    [
+     999.25,
+     999.9
+    ],
+    [
+     1003.48,
+     1004.48
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 6.653,
+     "t_out": 7.616,
+     "shot": "F2 a spring coils, red hot"
+    },
+    {
+     "t_in": 19.23,
+     "t_out": 19.876,
+     "shot": "SLAM 2: sparks at the grinder"
+    },
+    {
+     "t_in": 25.414,
+     "t_out": 26.408,
+     "shot": "T4 the push: sparks inside you"
+    }
+   ],
+   "rights": "unverified"
+  },
+  {
+   "id": "db4f1c89-4f01-5b13-aeca-bcdf139b8bf8",
+   "title": "Master Hands",
+   "year": "n.d. (1936 per shortlist, unverified)",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/59f4a585-187e-55f7-aded-8f1308c51606/... (clip file db4f1c89-4f01-5b13-aeca-bcdf139b8bf8.mp4, as cached by the reel)",
+   "page": "https://www.movingimagearchive.com/sources/master-hands",
+   "resolution": "see reel/out/clips",
+   "archive_shot": [
+    435.208,
+    460.625
+   ],
+   "what": "bare forearms packing sand moulds",
+   "used_in_out": [
+    [
+     438.21,
+     439.64
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 7.616,
+     "t_out": 9.044,
+     "shot": "T1 your hand, rented: sand moulds inside your outline"
+    }
+   ],
+   "rights": "unverified"
+  },
+  {
+   "id": "704b05e2-14e3-52b2-86c6-6495d8d320b7",
+   "title": "Fire",
+   "year": 1946,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5890b601-cfbb-5de6-8921-ff9c07bd2606/v4-conditional-luna-1/clips/704b05e2-14e3-52b2-86c6-6495d8d320b7.mp4",
+   "page": "https://www.movingimagearchive.com/sources/fire-5890b601",
+   "resolution": "320x240",
+   "library_window": [
+    297.16,
+    304.13
+   ],
+   "used_in_out": [
+    [
+     298.16,
+     299.11
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 9.044,
+     "t_out": 9.996,
+     "shot": "K1 a pot on the gas ring, nobody there (the frog's pot heats)"
+    }
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": {
+    "item": "factvwi-Fitchburg_WI_Police_and_Fire_Commission_5-19-21",
+    "file": "Fitchburg_WI_Police_and_Fire_Commission_5-19-21.HD.mov",
+    "res": "1280x720",
+    "host": "archive.org",
+    "note": "metadata title match (auto, confirm): 'Fitchburg, WI Police and Fire Commission 5-19-21'; download host refused by proxy (try=000); movingimagearchive copy used"
+   }
+  },
+  {
+   "id": "e45bdf96-35aa-5ce1-9673-28df7d6e5e53",
+   "title": "Master Hands",
+   "year": "n.d. (1936 per shortlist, unverified)",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/59f4a585-187e-55f7-aded-8f1308c51606/... (clip file e45bdf96-35aa-5ce1-9673-28df7d6e5e53.mp4, as cached by the reel)",
+   "page": "https://www.movingimagearchive.com/sources/master-hands",
+   "resolution": "1920x1080",
+   "archive_shot": [
+    1106.5,
+    1118.42
+   ],
+   "what": "hands feeding a punch press",
+   "used_in_out": [
+    [
+     1112.5,
+     1113.45
+    ],
+    [
+     1115.1,
+     1115.56
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 9.996,
+     "t_out": 10.948,
+     "shot": "T2 closer: punch-press hands inside your outline"
+    },
+    {
+     "t_in": 20.968,
+     "t_out": 21.432,
+     "shot": "W3 hands feeding the punch press"
+    }
+   ],
+   "rights": "unverified"
+  },
+  {
+   "id": "eadc1a8a-6989-5d12-915d-920f2c1493a2",
+   "title": "Master Hands",
+   "year": "n.d. (1936 per shortlist, unverified)",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/59f4a585-187e-55f7-aded-8f1308c51606/... (clip file eadc1a8a-6989-5d12-915d-920f2c1493a2.mp4, as cached by the reel)",
+   "page": "https://www.movingimagearchive.com/sources/master-hands",
+   "resolution": "1920x1080",
+   "archive_shot": [
+    1006.75,
+    1053.33
+   ],
+   "what": "hand on a turret-lathe chuck (only clip time >= 30 s; faces in the first 26 s)",
+   "used_in_out": [
+    [
+     1044.69,
+     1044.84
+    ],
+    [
+     1044.84,
+     1045.62
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 11.436,
+     "t_out": 11.584,
+     "shot": "T3 ECU, the outline frays"
+    },
+    {
+     "t_in": 11.584,
+     "t_out": 12.365,
+     "shot": "SLAM 1: lathe contact; the outline tears"
+    }
+   ],
+   "rights": "unverified"
+  },
+  {
+   "id": "91eea98b-fe85-5806-96d4-eb07a812682e",
+   "title": "Golden Gate City",
+   "year": null,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/f9fc6af6-d0f2-52be-a167-aa5fb0429486/v3-ffmpeg-openclip-1/clips/91eea98b-fe85-5806-96d4-eb07a812682e.mp4",
+   "page": "https://www.movingimagearchive.com/sources/golden-gate-city-f9fc6af6",
+   "resolution": "320x240",
+   "library_window": [
+    263.26,
+    267.67
+   ],
+   "used_in_out": [
+    [
+     264.06,
+     265.01
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 12.365,
+     "t_out": 13.317,
+     "shot": "M3 molten silver poured at the Mint (the same gesture, but it is money)"
+    }
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": {
+    "item": "0965_Golden_Gate_City_San_Francisco_01_41_34_18",
+    "file": "0965_Golden_Gate_City_San_Francisco_01_41_34_18.m4v",
+    "res": "640x480",
+    "host": "archive.org",
+    "note": "download host refused by proxy; movingimagearchive copy used"
+   }
+  },
+  {
+   "id": "c2a64396-35f2-5689-b9e7-7e73ca25524f",
+   "title": "Letter From an Airline Pilot (Part I)",
+   "year": null,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/1f1664ea-dd71-5e69-819f-06ee8b66c146/v4-conditional-luna-1/clips/c2a64396-35f2-5689-b9e7-7e73ca25524f.mp4",
+   "page": "https://www.movingimagearchive.com/sources/letter-from-an-airline-pilot-part-i-1f1664ea",
+   "resolution": "320x240",
+   "library_window": [
+    731.97,
+    738.44
+   ],
+   "used_in_out": [
+    [
+     733.47,
+     734.27
+    ],
+    [
+     736.17,
+     736.63
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 13.317,
+     "t_out": 14.118,
+     "shot": "W2 the shift streams out of the hangar"
+    },
+    {
+     "t_in": 21.92,
+     "t_out": 22.384,
+     "shot": "W4 the shift, closer: faces in overalls"
+    }
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": {
+    "item": "letter_from_an_airline_pilot_1",
+    "file": "letter_from_an_airline_pilot_1.mpeg",
+    "res": "640x480",
+    "host": "archive.org",
+    "note": "metadata title match (auto, confirm): 'Letter From an Airline Pilot  (Part I)'; download host refused by proxy (try=000); movingimagearchive copy used"
+   }
+  },
+  {
+   "id": "6f4290de-896e-5789-b74b-e21ba53652c4",
+   "title": "Golden Gate City",
+   "year": null,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/f9fc6af6-d0f2-52be-a167-aa5fb0429486/v3-ffmpeg-openclip-1/clips/6f4290de-896e-5789-b74b-e21ba53652c4.mp4",
+   "page": "https://www.movingimagearchive.com/sources/golden-gate-city-f9fc6af6",
+   "resolution": "320x240",
+   "library_window": [
+    270.67,
+    273.34
+   ],
+   "used_in_out": [
+    [
+     270.97,
+     271.61
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 14.118,
+     "t_out": 14.756,
+     "shot": "M4 a bin brimming with silver dollars"
+    }
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": {
+    "item": "0965_Golden_Gate_City_San_Francisco_01_41_34_18",
+    "file": "0965_Golden_Gate_City_San_Francisco_01_41_34_18.m4v",
+    "res": "640x480",
+    "host": "archive.org",
+    "note": "download host refused by proxy; movingimagearchive copy used"
+   }
+  },
+  {
+   "id": "1702537b-cb85-53f4-b4bc-213cb1207920",
+   "title": "Master Hands",
+   "year": "n.d. (1936 per shortlist, unverified)",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/59f4a585-187e-55f7-aded-8f1308c51606/... (clip file 1702537b-cb85-53f4-b4bc-213cb1207920.mp4, as cached by the reel)",
+   "page": "https://www.movingimagearchive.com/sources/master-hands",
+   "resolution": "1920x1080",
+   "archive_shot": [
+    424.792,
+    435.208
+   ],
+   "what": "a hand slapping sand into a mould",
+   "used_in_out": [
+    [
+     425.79,
+     426.45
+    ],
+    [
+     432.93,
+     433.27
+    ],
+    [
+     433.67,
+     435.05
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 14.756,
+     "t_out": 15.418,
+     "shot": "F3 a hand slaps sand into the mould"
+    },
+    {
+     "t_in": 32.705,
+     "t_out": 33.041,
+     "shot": "T6 ECU, the seams give"
+    },
+    {
+     "t_in": 33.041,
+     "t_out": 34.417,
+     "shot": "SLAM 4: sand slapped; the outline tears; hard cut"
+    }
+   ],
+   "rights": "unverified"
+  },
+  {
+   "id": "e5836bb8-7520-512e-b073-7f7395b7b3bc",
+   "title": "The Money Story",
+   "year": 2000,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/82014bf3-d98a-51d7-ad00-88618760cd57/v4-conditional-luna-1/clips/e5836bb8-7520-512e-b073-7f7395b7b3bc.mp4",
+   "page": "https://www.movingimagearchive.com/sources/the-money-story-82014bf3",
+   "resolution": "320x240",
+   "library_window": [
+    1384.83,
+    1393.66
+   ],
+   "used_in_out": [
+    [
+     1385.33,
+     1386.1
+    ],
+    [
+     1391.83,
+     1392.32
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 15.418,
+     "t_out": 16.184,
+     "shot": "M5 uncut sheets of $100 bills"
+    },
+    {
+     "t_in": 31.904,
+     "t_out": 32.392,
+     "shot": "M9 the $100 note, giant close-up"
+    }
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": {
+    "item": "themoneystory_202308",
+    "file": "themoneystory.m4v",
+    "res": "654x486",
+    "host": "archive.org",
+    "note": "download host refused by proxy; movingimagearchive copy used"
+   }
+  },
+  {
+   "id": "1dccd3c3-d89e-5245-93c5-9cc9926ee391",
+   "title": "Dordrecht",
+   "year": 1926,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/dordrecht/clips/0000133320-0000140280.mp4",
+   "page": "https://www.movingimagearchive.com/sources/dordrecht",
+   "resolution": "1440x1080",
+   "library_window": [
+    133.32,
+    140.28
+   ],
+   "used_in_out": [
+    [
+     134.32,
+     135.13
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 17.786,
+     "t_out": 18.599,
+     "shot": "M6 a hand spins the wheel of a steel safe door"
+    }
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": null
+  },
+  {
+   "id": "f036a407-5e00-5560-8dca-048d7c97a21f",
+   "title": "Open and Operating",
+   "year": 2007,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/d1430518-4aa1-5a05-8708-f26fe2b05dca/v5-windowed-clip-split-1/clips/f036a407-5e00-5560-8dca-048d7c97a21f.mp4",
+   "page": "https://www.movingimagearchive.com/sources/open-and-operating-d1430518",
+   "resolution": "320x240",
+   "library_window": [
+    903.96,
+    918.96
+   ],
+   "used_in_out": [
+    [
+     906.96,
+     907.45
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 21.432,
+     "t_out": 21.92,
+     "shot": "M7 the trading floor from above"
+    }
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": null
+  },
+  {
+   "id": "43c87583-10fb-523e-b0df-8c110700d4f4",
+   "title": "Where the Bankers Bank",
+   "year": 1989,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/c6ede672-e09d-5af5-8b37-ed2056fb03cf/v4-conditional-luna-1/clips/43c87583-10fb-523e-b0df-8c110700d4f4.mp4",
+   "page": "https://www.movingimagearchive.com/sources/where-the-bankers-bank-c6ede672",
+   "resolution": "320x240",
+   "library_window": [
+    462.66,
+    470.24
+   ],
+   "used_in_out": [
+    [
+     465.66,
+     466.0
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 22.384,
+     "t_out": 22.721,
+     "shot": "M8 a counting room heaped with wrapped bricks of cash"
+    }
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": {
+    "item": "gov.frb.stlouis.fr-36-f",
+    "file": "gov.frb.stlouis.fr-36-f.mpeg",
+    "res": "640x480",
+    "host": "archive.org",
+    "note": "download host refused by proxy; movingimagearchive copy used"
+   }
+  },
+  {
+   "id": "b60d2e57-d7cc-51f9-acb4-9017e5a750ed",
+   "title": "Drive-in Intermission 2",
+   "year": null,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/0f97c265-75fa-57c4-ae75-86475f64e839/v4-conditional-luna-1/clips/b60d2e57-d7cc-51f9-acb4-9017e5a750ed.mp4",
+   "page": "https://www.movingimagearchive.com/sources/drive-in-intermission-2-0f97c265",
+   "resolution": "320x240",
+   "library_window": [
+    179.66,
+    191.11
+   ],
+   "used_in_out": [
+    [
+     184.66,
+     185.12
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 23.835,
+     "t_out": 24.3,
+     "shot": "B1 a Dairy Queen cone floats in a starfield (drive-in ad)"
+    }
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": null
+  },
+  {
+   "id": "8fc42ff9-39f7-56be-b459-789c0b67dabe",
+   "title": "Tornado",
+   "year": null,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/tornado/clips/0000733866-0000740607.mp4",
+   "page": "https://www.movingimagearchive.com/sources/tornado",
+   "resolution": "640x480",
+   "library_window": [
+    733.87,
+    737.24
+   ],
+   "used_in_out": [
+    [
+     734.87,
+     735.35
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 24.3,
+     "t_out": 24.776,
+     "shot": "B2 DRINK Coca-Cola sign"
+    }
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": null
+  },
+  {
+   "id": "35524093-a584-53c3-b759-6d8d4808359a",
+   "title": "Safety: Harm Hides at Home",
+   "year": null,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/dcd9fd10-8196-5f4b-acd6-2050942b4e7b/v4-conditional-luna-1/clips/35524093-a584-53c3-b759-6d8d4808359a.mp4",
+   "page": "https://www.movingimagearchive.com/sources/safety-harm-hides-at-home-dcd9fd10",
+   "resolution": "320x240",
+   "library_window": [
+    453.89,
+    456.46
+   ],
+   "used_in_out": [
+    [
+     454.89,
+     455.37
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 24.776,
+     "t_out": 25.252,
+     "shot": "K3 the pan bursts into flame"
+    }
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": {
+    "item": "SafetyHarmHidesAtHome.cc",
+    "file": "SafetyHarmHidesAtHome.cc.m4v",
+    "res": "640x480",
+    "host": "archive.org",
+    "note": "metadata title match (auto, confirm): 'Safety - Harm Hides At Home'; download host refused by proxy (try=000); movingimagearchive copy used"
+   }
+  },
+  {
+   "id": "7b113361-dcd7-5e8c-9782-c0668f1b2cb1",
+   "title": "Care of the Skin",
+   "year": 1949,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/care-of-the-skin/clips/0000075976-0000081081.mp4",
+   "page": "https://www.movingimagearchive.com/sources/care-of-the-skin",
+   "resolution": "640x480",
+   "library_window": [
+    75.98,
+    81.09
+   ],
+   "used_in_out": [
+    [
+     76.98,
+     77.35
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 27.005,
+     "t_out": 27.376,
+     "shot": "S1 hands under the tap; the basin drains"
+    }
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": {
+    "item": "0200_Care_of_the_Skin_E00107_19_00_45_23",
+    "file": "0200_Care_of_the_Skin_E00107_19_00_45_23.m4v",
+    "res": "640x480",
+    "host": "archive.org",
+    "note": "metadata title match (auto, confirm): 'Care of the Skin'; download host refused by proxy (try=000); movingimagearchive copy used"
+   }
+  },
+  {
+   "id": "aebd6237-6955-553d-ac18-75ddf5fc5712",
+   "title": "Welding Operator, The",
+   "year": 1942,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/25ec4d83-569e-5375-9ab9-e699026c4b9e/v4-conditional-luna-1/clips/aebd6237-6955-553d-ac18-75ddf5fc5712.mp4",
+   "page": "https://www.movingimagearchive.com/sources/welding-operator-the-25ec4d83",
+   "resolution": "320x240",
+   "library_window": [
+    597.5,
+    604.24
+   ],
+   "used_in_out": [
+    [
+     598.5,
+     599.12
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 27.957,
+     "t_out": 28.572,
+     "shot": "S3 the funnel swirl"
+    }
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": {
+    "item": "WeldingO1942",
+    "file": "WeldingO1942.mpeg",
+    "res": "640x480",
+    "host": "archive.org",
+    "note": "metadata title match (auto, confirm): 'Welding Operator, The'; download host refused by proxy (try=000); movingimagearchive copy used"
+   }
+  },
+  {
+   "id": "f9d2bac5-f443-5630-a3ba-f3a234659d6f",
+   "title": "Boulder Dam",
+   "year": null,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/770252fd-07f5-5ae3-a9cc-309f65a8a525/v4-conditional-luna-1/clips/f9d2bac5-f443-5630-a3ba-f3a234659d6f.mp4",
+   "page": "https://www.movingimagearchive.com/sources/boulder-dam-770252fd",
+   "resolution": "320x240",
+   "library_window": [
+    1746.51,
+    1756.51
+   ],
+   "used_in_out": [
+    [
+     1750.51,
+     1750.96
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 28.572,
+     "t_out": 29.025,
+     "shot": "S4 inside the penstock at Boulder Dam: a man small in the bore"
+    }
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": {
+    "item": "ccoro_000136",
+    "file": "ccoro_000136_access.HD.mov",
+    "res": "720x540",
+    "host": "archive.org",
+    "note": "metadata title match (auto, confirm): 'G. Manley Cole #9 Trip to Death Valley and Boulder Dam'; download host refused by proxy (try=000); movingimagearchive copy used"
+   }
+  },
+  {
+   "id": "713208f9-55d9-5920-b371-8b389ce3b195",
+   "title": "1936 Pittsburgh Flood (Part II)",
+   "year": 1936,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/58c6ea95-cec2-585d-a4ff-334145fdc41a/v4-conditional-luna-1/clips/713208f9-55d9-5920-b371-8b389ce3b195.mp4",
+   "page": "https://www.movingimagearchive.com/sources/1936-pittsburgh-flood-part-ii-58c6ea95",
+   "resolution": "320x240",
+   "library_window": [
+    64.5,
+    72.58
+   ],
+   "used_in_out": [
+    [
+     67.5,
+     67.98
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 30.465,
+     "t_out": 30.941,
+     "shot": "S5 the flood: a town smashed by the water"
+    }
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": {
+    "item": "0623_1936_Pittsburgh_Flood_21_27_32_00",
+    "file": "0623_1936_Pittsburgh_Flood_21_27_32_00_3mb.mp4",
+    "res": "640x480",
+    "host": "archive.org",
+    "note": "metadata title match (auto, confirm): '1936 Pittsburgh Flood'; download host refused by proxy (try=000); movingimagearchive copy used"
+   }
+  },
+  {
+   "id": "d74bbb01-9435-54e3-af6c-076e2ac2e115",
+   "title": "Master Hands",
+   "year": "n.d. (1936 per shortlist, unverified)",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/59f4a585-187e-55f7-aded-8f1308c51606/... (clip file d74bbb01-9435-54e3-af6c-076e2ac2e115.mp4, as cached by the reel)",
+   "page": "https://www.movingimagearchive.com/sources/master-hands",
+   "resolution": "1920x1080",
+   "archive_shot": [
+    824.792,
+    832.5
+   ],
+   "what": "hands seating cylinder liners",
+   "used_in_out": [
+    [
+     825.69,
+     826.65
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 30.941,
+     "t_out": 31.904,
+     "shot": "T5 liners inside your outline: they work, you rest"
+    }
+   ],
+   "rights": "unverified"
+  },
+  {
+   "id": "0f4dd907-3ad7-5e5c-905c-174711b8c7f6",
+   "title": "Hi Diddle Diddle",
+   "year": 1943,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/df507914-fbb7-5b4a-815e-1de974224243/v4-conditional-luna-1/clips/0f4dd907-3ad7-5e5c-905c-174711b8c7f6.mp4",
+   "page": "https://www.movingimagearchive.com/sources/hi-diddle-diddle-df507914",
+   "resolution": "320x240 (upscaled 2x to a 640x480 plate, GrabCut matte; built by the reel, cache read-only)",
+   "archive_shot": [
+    2035.32,
+    2037.49
+   ],
+   "what": "a man's ringed hand at rest at a gaming-table rail; hand only, no face",
+   "used_in_out": [
+    [
+     2035.32,
+     2037.49
+    ]
+   ],
+   "where_used": [
+    {
+     "t_in": 0.0,
+     "t_out": 0.975,
+     "shot": "N1 you, at rest (the photographed hand)"
+    },
+    {
+     "t_in": 2.357,
+     "t_out": 3.262,
+     "shot": "N2 \"masterpiece\": the gold spot strikes the hand"
+    },
+    {
+     "t_in": 7.616,
+     "t_out": 9.044,
+     "shot": "T1 your hand, rented: sand moulds inside your outline"
+    },
+    {
+     "t_in": 9.996,
+     "t_out": 10.948,
+     "shot": "T2 closer: punch-press hands inside your outline"
+    },
+    {
+     "t_in": 11.436,
+     "t_out": 11.584,
+     "shot": "T3 ECU, the outline frays"
+    },
+    {
+     "t_in": 25.414,
+     "t_out": 26.408,
+     "shot": "T4 the push: sparks inside you"
+    },
+    {
+     "t_in": 30.941,
+     "t_out": 31.904,
+     "shot": "T5 liners inside your outline: they work, you rest"
+    },
+    {
+     "t_in": 32.705,
+     "t_out": 33.041,
+     "shot": "T6 ECU, the seams give"
+    },
+    {
+     "shot": "frozen for tears at SLAM 1 / SLAM 4"
+    }
+   ],
+   "rights": "unverified"
+  }
+ ]
+}

@@ -258,7 +258,7 @@ _BASE = {  # cut paper: saturated Bass reds / oxblood / cream / mustard / teal
     "trunk": "#5c3a1e", "lawn": "#6f9a45", "step": "#b9ab92",
     # coins / hand
     "coin": "#b06a33", "coin_dark": "#6f3d1a", "coin_hi": "#e0a26a", "patina": "#5f8f7a",
-    "hand": "#e7b48f", "hand_shade": "#c48a66", "sleeve": "#3b3a52",
+    "hand": "#e7b48f", "hand_shade": "#c48a66", "sleeve": "#3b3a52", "shawl": "#9a5a48", "shawl_stripe": "#d9b77a",
     # sink
     "steel": "#b9c1c4", "steel_dark": "#7d878b", "steel_hi": "#eef2f2", "drain": "#2a2f33",
     "swirl": "#e8f6f8", "counter": "#d9cbb0", "counter_dark": "#a8977a", "tap": "#c9cfd1",
@@ -843,13 +843,15 @@ def frog(t=0.0, heat=0.2, blink=None, lid=0.12, pot="enamel", look=(0.0, 0.0), s
     # ---- burner + flames (behind the pot bottom) ----
     if pot is not None and flame:
         add(F("burner", rrect(cx - 250, bot + 22, cx + 250, bot + 48, 12), "burner"))
+        roar = smoothstep(0.6, 1.0, heat)
+        fcol = ("flame", "#ff7a1a", min(1.0, roar * 3))   # blue gas -> roaring orange
         for k in range(9):
             x = cx - 216 + k * 54
             fl = 0.75 + 0.25 * math.sin(t * 17 + k * 2.1) * math.sin(t * 7.3 + k)
-            h = (34 + 100 * heat) * fl + 8
-            sway = 8 * math.sin(t * 9 + k)
-            add(F(f"flame{k}", flame_tongue(x, bot + 30, 42, h, sway), "flame", tags={"glow", "flat"}, alpha=0.95))
-            add(F(f"flamec{k}", flame_tongue(x, bot + 28, 20, h * 0.5, sway * 0.6), "flame_core", tags={"glow", "flat"}, alpha=0.9 * (0.4 + heat)))
+            h = (26 + 70 * heat + 260 * roar ** 1.5) * fl + 8
+            sway = (8 + 22 * roar) * math.sin(t * 9 + k)
+            add(F(f"flame{k}", flame_tongue(x, bot + 30, 42 + 34 * roar, h, sway), fcol, tags={"glow", "flat"}, alpha=0.95))
+            add(F(f"flamec{k}", flame_tongue(x, bot + 28, 20 + 14 * roar, h * 0.5, sway * 0.6), "flame_core", tags={"glow", "flat"}, alpha=0.9 * (0.4 + heat)))
     if pot is not None:
         for sgn in (-1, 1):
             add(S(f"handle{sgn}", ellipse(cx + sgn * (rx + 6), cy + 58, 44, 24), "handle", 15, tags={"closed"}))
@@ -888,6 +890,17 @@ def frog(t=0.0, heat=0.2, blink=None, lid=0.12, pot="enamel", look=(0.0, 0.0), s
             rr = (2 + 7 * heat) * (0.5 + 0.8 * u) * r0.uniform(0.6, 1.3)
             add(S(f"gbub{i}", ellipse(x, y, rr), "bubble", max(1.5, rr * 0.35), tags={"closed", "detail", "flat"}, alpha=0.85))
 
+    # ---- steam column (behind the frog's head) at a rolling boil ----
+    boil = smoothstep(0.62, 0.95, heat)
+    if boil > 0 and pot is not None:
+        for k in range(16):
+            r0 = rng_for("col", k)
+            u = cyc(t, r0.uniform(1.6, 2.4), r0.uniform())
+            x0 = cx + r0.uniform(-260, 260) * (1 - 0.5 * u) + 30 * math.sin(t * 1.3 + k)
+            y0 = wy - 40 - u * 620
+            rr = (40 + 120 * u) * r0.uniform(0.7, 1.2)
+            add(F(f"col{k}", fluff(ellipse(x0, y0, rr, rr * 0.8), rr * 0.12, hseed("col", k), scallops=8), "steam",
+                  alpha=boil * 0.55 * math.sin(math.pi * u) ** 0.6, blur=4 + 6 * u, tags={"flat", "noline", "nosil", "keepcolor"}))
     # ---- frog, above the waterline ----
     i_up = len(parts)
     head = path("M 345 600 C 326 560 316 505 326 462 C 338 418 382 398 432 396 C 470 394 530 394 568 396 "
@@ -903,7 +916,13 @@ def frog(t=0.0, heat=0.2, blink=None, lid=0.12, pot="enamel", look=(0.0, 0.0), s
         add(F(f"eyeball{sgn}", ellipse(ex, ey - 2, 46, 44), "eye_white", tags={"flat", "silhole"}))
         lx, ly = look[0] * 9, look[1] * 7
         add(F(f"iris{sgn}", ellipse(ex + lx, ey + ly, 33, 33), "iris", clip=f"eyeball{sgn}", tags={"flat", "detail"}))
-        add(F(f"pupil{sgn}", ellipse(ex + lx, ey + ly, 20 - 4 * heat, 18 - 4 * heat), "pupil", clip=f"eyeball{sgn}", tags={"flat", "detail"}))
+        pin = smoothstep(0.7, 1.0, heat)       # the pupils shrink to pinpoints; the smile does not move
+        add(F(f"pupil{sgn}", ellipse(ex + lx, ey + ly, 20 - 4 * heat - 11 * pin, 18 - 4 * heat - 10 * pin), "pupil", clip=f"eyeball{sgn}", tags={"flat", "detail"}))
+        if pin > 0:
+            for v in range(5):   # bloodshot
+                a0 = v * 1.26 + 0.3
+                add(S(f"vein{sgn}{v}", np.array([(ex + 44 * math.cos(a0), ey - 2 + 42 * math.sin(a0)), (ex + 30 * math.cos(a0 + 0.2), ey - 2 + 28 * math.sin(a0 + 0.2)), (ex + 24 * math.cos(a0 - 0.1), ey - 2 + 22 * math.sin(a0 - 0.1))]),
+                      "frog_hot", (2.5, 1), alpha=pin, clip=f"eyeball{sgn}", tags={"flat", "detail", "keepcolor"}))
         add(F(f"glint{sgn}", ellipse(ex + lx - 10, ey + ly - 10, 7, 6), "glint", clip=f"eyeball{sgn}", tags={"flat", "detail", "noline"}))
         add(F(f"glint2{sgn}", ellipse(ex + lx + 9, ey + ly + 9, 3, 3), "glint", clip=f"eyeball{sgn}", tags={"flat", "detail", "noline"}))
         # upper lid: a skin cap whose edge drops with L (0 open .. 1 shut)
@@ -978,6 +997,24 @@ def frog(t=0.0, heat=0.2, blink=None, lid=0.12, pot="enamel", look=(0.0, 0.0), s
                 add(S(f"spop{i}", ellipse(x, y, rr * (1.2 + 1.5 * v), rr * (1.2 + 1.5 * v) * 0.45), "bubble", 1.5,
                       tags={"closed", "detail", "flat"}, alpha=1 - v, clip="interior"))
 
+        if boil > 0:   # a rolling boil: domes heave up all over the surface, foam, spitting drops
+            for i in range(int(10 + 16 * boil)):
+                r0 = rng_for("rb", i)
+                u = cyc(t, r0.uniform(0.35, 0.7), r0.uniform())
+                x = cx + r0.uniform(-290, 290); y = wy + r0.uniform(-26, 30)
+                if abs(x - cx) < 130 and y < wy + 10: x += 150 * np.sign(x - cx + 1e-3)
+                rr = r0.uniform(18, 40) * boil * math.sin(math.pi * u)
+                if rr > 2:
+                    add(F(f"rbd{i}", ellipse(x, y - rr * 0.35, rr, rr * 0.55), "water_hi", alpha=0.85, clip="interior", tags={"flat", "detail"}))
+                    add(S(f"rbs{i}", ellipse(x, y - rr * 0.35, rr, rr * 0.55, a0=math.pi * 1.1, a1=math.pi * 1.9), "steam", (1, 3, 1), clip="interior", tags={"flat", "detail", "keepcolor"}))
+            for i in range(int(12 * boil)):
+                r0 = rng_for("spit", i)
+                u = cyc(t, r0.uniform(0.5, 0.9), r0.uniform())
+                x = cx + r0.uniform(-300, 300) + r0.uniform(-60, 60) * u
+                y = wy - 4 - 160 * r0.uniform(0.6, 1.2) * (u - u * u) * 4 * 0.5
+                add(F(f"spit{i}", ellipse(x, y, 6, 8), "water_hi", alpha=boil * (1 - u), tags={"flat", "detail"}))
+            add(S("foam", np.column_stack([np.linspace(cx - rx + 44, cx + rx - 44, 60), wy + 46 + 6 * np.sin(np.linspace(0, 40, 60) + t * 9)]), "steam", (3, 9, 3), alpha=0.8 * boil, clip="interior", tags={"flat", "detail", "keepcolor"}))
+
     # ---- the pot's front wall ----
     if pot == "enamel":
         body = _pot_body()
@@ -997,6 +1034,18 @@ def frog(t=0.0, heat=0.2, blink=None, lid=0.12, pot="enamel", look=(0.0, 0.0), s
         lip = np.vstack([ellipse(cx, cy, rx, ry, a0=0, a1=math.pi, n=70), ellipse(cx, cy + 3, rx - 14, ry - 9, a0=math.pi, a1=0, n=70)])
         add(F("rim_front", lip, "glass_pot", alpha=0.8))
 
+    if pot is not None and flame and roar > 0:   # in FRONT of the pot: flames roar up its belly and lick round the sides
+        for k in range(7):
+            x = cx - 240 + k * 80
+            fl = 0.65 + 0.35 * math.sin(t * 15 + k * 2.7) * math.sin(t * 5.1 + k)
+            h = (60 + 300 * roar) * fl
+            add(F(f"flamef{k}", flame_tongue(x, bot + 36, 64, h, 26 * math.sin(t * 8 + k)), "#ff7a1a", tags={"glow", "flat", "nosil"}, alpha=0.8 * roar))
+            add(F(f"flamefc{k}", flame_tongue(x, bot + 34, 30, h * 0.55, 14 * math.sin(t * 8 + k)), "flame_core", tags={"glow", "flat", "nosil"}, alpha=0.85 * roar))
+            for k, sgn in enumerate((-1, -1, 1, 1)):
+                x = cx + sgn * (rx - 40 - 40 * (k % 2))
+                fl = 0.7 + 0.3 * math.sin(t * 13 + k * 1.9)
+                add(F(f"flamelick{k}", flame_tongue(x, bot + 10, 60, (120 + 260 * roar) * fl, 30 * math.sin(t * 7 + k) + sgn * 40), "#ff7a1a", tags={"glow", "flat", "nosil"}, alpha=0.85 * roar))
+                add(F(f"flamelickc{k}", flame_tongue(x, bot + 10, 26, (60 + 140 * roar) * fl, 14 * math.sin(t * 7 + k) + sgn * 20), "flame_core", tags={"glow", "flat", "nosil"}, alpha=0.8 * roar))
     # ---- arms draped over the rim (like a bath) ----
     if arms and pot is not None:
         for sgn in (-1, 1):
@@ -1015,7 +1064,7 @@ def frog(t=0.0, heat=0.2, blink=None, lid=0.12, pot="enamel", look=(0.0, 0.0), s
         pass
 
     # ---- steam ----
-    ns = int(1 + 8 * heat) if steam is None else steam
+    ns = int(1 + 8 * heat + 10 * smoothstep(0.6, 1.0, heat)) if steam is None else steam
     for k in range(ns):
         r0 = rng_for("st", k)
         u = cyc(t, r0.uniform(2.6, 3.8), r0.uniform())
@@ -1038,19 +1087,34 @@ def frog(t=0.0, heat=0.2, blink=None, lid=0.12, pot="enamel", look=(0.0, 0.0), s
 ORACLE_BOX = (120, 70, 880, 1100)
 
 EXPR = {   # brow raise / tilt(+ = inner ends up = kindly; - = inner down = menace), eyes, grin, open, glare
+    # --- the MASK: kindly grandpa registers, front and level (use them as the disguise) ---
     "smile":    dict(raise_=0, tilt=0.35, eyes="smile", grin=1.0, open=0.0, glare=0.15, lop=0.0),
     "laugh":    dict(raise_=16, tilt=0.6, eyes="closed", grin=1.2, open=0.8, glare=0.1, lop=0.0),
     "wink":     dict(raise_=8, tilt=0.3, eyes="wink", grin=1.1, open=0.0, glare=0.15, lop=0.25),
     "surprise": dict(raise_=28, tilt=0.5, eyes="open", grin=0.1, open=0.5, glare=0.1, lop=0.0),
     "listen":   dict(raise_=4, tilt=0.2, eyes="open", grin=0.55, open=0.0, glare=0.2, lop=0.1),
-    "sly":      dict(raise_=-10, tilt=-0.8, eyes="side", grin=1.15, open=0.0, glare=0.3, lop=0.7, menace=0.6),
-    "oracle":   dict(raise_=-12, tilt=-0.75, eyes="none", grin=1.3, open=0.0, glare=1.0, lop=0.2, menace=1.0),
     "chew":     dict(raise_=6, tilt=0.4, eyes="smile", grin=0.5, open=0.0, glare=0.15, lop=0.0, chew=1.0),
+    # --- the MAN under it (the default): 3/4, tilted, from below, hooded eyes, hard underlight ---
+    "watch":    dict(raise_=-4, tilt=-0.35, eyes="hooded", grin=1.1, open=0.0, glare=0.3, lop=0.35, menace=0.85,
+                     brow_up=26, yaw=0.34, roll=0.07, low=0.45),
+    "sly":      dict(raise_=-10, tilt=-0.8, eyes="hooded_side", grin=1.15, open=0.0, glare=0.3, lop=0.7, menace=1.0,
+                     brow_up=34, yaw=-0.4, roll=-0.09, low=0.35),
+    "lean":     dict(raise_=-6, tilt=-0.5, eyes="hooded", grin=1.2, open=0.0, glare=0.45, lop=0.3, menace=0.9,
+                     brow_up=20, yaw=0.22, roll=0.1, low=0.15, lean=1.0),
+    "oracle":   dict(raise_=-12, tilt=-0.75, eyes="none", grin=1.3, open=0.0, glare=1.0, lop=0.25, menace=1.0,
+                     brow_up=14, yaw=0.24, roll=0.05, low=0.6, lens="ticker"),
+    "gold":     dict(raise_=-12, tilt=-0.75, eyes="none", grin=1.25, open=0.0, glare=1.0, lop=0.3, menace=1.0,
+                     brow_up=20, yaw=-0.3, roll=-0.06, low=0.5, lens="gold"),
+    "flare":    dict(raise_=-12, tilt=-0.75, eyes="none", grin=1.3, open=0.0, glare=1.0, lop=0.25, menace=1.0,
+                     brow_up=14, yaw=0.1, roll=0.03, low=0.7, lens="white", flare=1.0),
 }
+MASK_EXPR = ("smile", "laugh", "wink", "surprise", "listen", "chew")
+SINISTER_EXPR = ("watch", "sly", "lean", "oracle", "gold", "flare")
 
-TICKER = ["412,330.00 +1.2", "  KO  61.04 +0.3", "AXP 233.17 +0.9", "OXY  58.22 +0.4",
-          "AAPL 191.45 +2.1", "  BAC 34.86 +0.6", " CVX 155.30 +0.2", "KHC  33.71 -0.1",
-          "  +12.8%  +6.4%", "MCO 410.62 +0.5", "    31,500 1958", "  ∞  forever  ∞"]
+# invented, obviously fake quotes (no real ticker symbols): the cast's own market
+TICKER = ["FROG  98.6 +4.0", "HEAT 212.0 +1.5", "SINK  0.00 -9.9", "  31,500  1958", "WIDOW 0.02 -0.0",
+          "CAMEL 1.00 +0.1", "  +12.8%  +6.4%", "YOU   ---  -3.2", "BURN  +1 notch", "  9,999,999.99",
+          "HOUSE 31.5 +0.0", "  forever  +∞"]
 
 def brow_shape(x0, y0, x1, y1, arch, th, tufts, seed):
     c = bez((x0, y0), (lerp(x0, x1, .3), y0 - arch), (lerp(x0, x1, .7), y1 - arch), (x1, y1), 34)
@@ -1076,12 +1140,44 @@ def fluff(poly, amp, seed, sway=0.0, scallops=14):
 def _sym(fn):
     return [fn(-1), fn(1)]
 
-def oracle(t=0.0, expr="smile", look=(0.0, 0.0), blink=None, glare=None, ticker=None, talk=0.0,
+def _head_xf(pts, depth, yaw, low, roll, lean, cx=500.0, R=205.0, eye_y=430.0):
+    """2.5-D head camera.  low: seen from below (forehead recedes, jaw and chin come forward and
+    widen).  yaw: 3/4 turn on a head cylinder of radius R ('surface' points wrap round it; a number is
+    a flat plane that far in front of the axis: glasses, nose).  roll: head tilt about the neck.
+    lean: head pushed toward the camera."""
+    p = A(pts).astype(np.float64).copy()
+    x, y = p[:, 0] - cx, p[:, 1]
+    if low:
+        y = np.where(y < eye_y, eye_y + (y - eye_y) * (1 - 0.4 * low), eye_y + (y - eye_y) * (1 + 0.2 * low))
+        x = x * (1 + 0.24 * low * np.clip((y - eye_y) / 300.0, -0.8, 1.4))
+    if yaw:
+        if depth == "surface" or depth == "ear":
+            xs = np.clip(x, -R, R); ex = x - xs
+            th = np.arcsin(xs / R) + yaw
+            if depth == "surface": th = np.clip(th, -math.pi / 2, math.pi / 2)
+            x = R * np.sin(th) + ex * math.cos(yaw)
+        else:
+            x = x * math.cos(yaw) + float(depth) * math.sin(yaw)
+    p[:, 0] = x + cx; p[:, 1] = y
+    if lean: p = T(p, 0, 30 * lean, 1 + 0.18 * lean, pivot=(cx, 720.0))
+    if roll: p = T(p, rot=roll, pivot=(cx, 720.0))
+    return p
+
+def _depth_of(name):
+    if name.startswith(("nose", "nostril", "ul_nose")): return 265.0
+    if name.startswith(("lens", "glare", "tick", "frame", "bridge", "flare", "gold")): return 225.0
+    if name.startswith(("ear",)): return "ear"
+    return "surface"
+
+def oracle(t=0.0, expr="watch", look=(0.0, 0.0), blink=None, glare=None, ticker=None, talk=0.0,
            breathe=True, suit=True, **over):
     """THE ORACLE, front bust (variant a cut paper / c bold line, same geometry).
-    expr: key of EXPR (smile laugh wink surprise listen sly oracle chew) -- override any field
-    with keyword args (raise_=, tilt=, grin=, open=, glare=, lop=).  glare=1 hides the eyes behind
-    lens glare that shows mirrored scrolling numbers (ticker= list of strings)."""
+    expr: the MASK (smile laugh wink surprise listen chew: front, level, cosy) or the MAN
+    (watch [default] sly lean oracle gold flare: 3/4, tilted, from below, hooded eyes, underlight).
+    Override any field by keyword: raise_ tilt grin open glare lop menace (underlight 0..1)
+    brow_up (one brow raised) yaw (3/4 turn, +- 0.45) roll (head tilt) low (camera below, 0..1)
+    lean (leans in) lens (None | 'ticker' | 'white' | 'gold': opaque, the eyes are gone)
+    flare (0..1 white flare on a beat).  ticker= list of strings for the lens reflection."""
     E = dict(EXPR[expr]); E.update(over)
     if glare is not None: E["glare"] = glare
     cx = 500.0
@@ -1115,6 +1211,7 @@ def oracle(t=0.0, expr="smile", look=(0.0, 0.0), blink=None, glare=None, ticker=
     # ---------------- head ----------------
     H0 = len(parts)
     add(F("neck", path("M 420 600 L 580 600 L 574 700 C 580 740 596 770 612 790 L 388 790 C 404 770 420 740 426 700 Z"), "skin_shade"))
+    parts[-1].z = -1     # the neck sits behind the collar
     for sgn in (-1, 1):
         ex = cx + sgn * 196
         add(F(f"ear{sgn}", ellipse(ex, 492, 36, 66, rot=sgn * 0.16), "skin"))
@@ -1123,8 +1220,6 @@ def oracle(t=0.0, expr="smile", look=(0.0, 0.0), blink=None, glare=None, ticker=
                 "C 532 734 468 734 438 724 C 364 700 312 628 302 548 C 294 470 316 390 320 306 C 324 198 394 130 500 130 Z")
     add(F("face", face, "skin"))
     add(F("face_shade", path("M 640 300 C 700 420 690 600 600 720 L 740 760 L 760 300 Z"), "skin_shade", clip="face", tags={"flat", "noline"}, alpha=0.75))
-    if E.get("menace", 0) > 0:   # underlight: the jowls and sockets go dark
-        add(F("menace_shade", path("M 300 330 L 700 330 L 700 470 C 600 440 400 440 300 470 Z"), "skin_shade", clip="face", tags={"flat", "noline", "nosil"}, alpha=0.5 * E["menace"], blur=10))
     add(F("jowl", path("M 400 690 C 450 760 550 760 600 690 C 560 730 440 730 400 690 Z"), "skin_shade", clip="face", tags={"flat", "noline"}, alpha=0.6))
     # forehead lines
     for k in range(3):
@@ -1152,8 +1247,10 @@ def oracle(t=0.0, expr="smile", look=(0.0, 0.0), blink=None, glare=None, ticker=
         sw = 5 * math.sin(t * 1.1 + k * 1.3)
         add(S(f"crown{k}", bez((x0, 126), (x0 - 10 + sw, 96), (x0 + 16 + sw, 78), (x0 + 30 + sw * 1.5, 88 - 4 * (k % 2)), 14), "hair", (7, 1.5), tags={"detail", "keepcolor"}))
     # cheeks
-    for sgn in (-1, 1):
-        add(F(f"cheek{sgn}", ellipse(cx + sgn * 122, 566 - 6 * E["grin"], 44, 26), "cheek", alpha=0.45, tags={"flat", "noline", "nosil"}, blur=6))
+    mn = float(E.get("menace", 0.0))
+    if mn < 0.3:   # rosy cheeks belong to the mask only
+        for sgn in (-1, 1):
+            add(F(f"cheek{sgn}", ellipse(cx + sgn * 122, 566 - 6 * E["grin"], 44, 26), "cheek", alpha=0.45 * (1 - mn / 0.3), tags={"flat", "noline", "nosil"}, blur=6))
     # nose
     add(F("nose", path("M 478 430 C 472 480 448 520 452 552 C 458 582 542 582 548 552 C 552 520 528 480 522 430 Z"), "nose"))
     for sgn in (-1, 1):
@@ -1173,11 +1270,23 @@ def oracle(t=0.0, expr="smile", look=(0.0, 0.0), blink=None, glare=None, ticker=
     add(S("mouth", upper, "ink", (3, 10, 3)))
     for sgn, c in ((-1, lc), (1, rc)):   # corner tucks
         add(S(f"tuck{sgn}", bez(c, (c[0] + sgn * 10, c[1] - 2), (c[0] + sgn * 14, c[1] - 12), (c[0] + sgn * 10, c[1] - 22), 10), "ink", (5, 1.5), tags={"detail"}))
-        add(S(f"fold{sgn}", bez((cx + sgn * 56, 556), (cx + sgn * 100, 572), (cx + sgn * 120, 604 - 10 * g), (c[0] + sgn * 26, c[1] + 26), 20), "skin_shade", (2, 7, 3), tags={"detail"}))
+        add(S(f"fold{sgn}", bez((cx + sgn * 56, 556), (cx + sgn * 96, 568), (cx + sgn * 112, 590 - 10 * g), (c[0] + sgn * 12, c[1] - 6), 20), "skin_shade", (2, 7, 3), tags={"detail"}))
     add(S("lip", bez((cx - 34, mid + 24 + 60 * op), (cx - 10, mid + 32 + 60 * op), (cx + 10, mid + 32 + 60 * op), (cx + 34, mid + 24 + 60 * op), 12), "skin_shade", (1.5, 5, 1.5), tags={"detail"}))
     add(S("chin", bez((cx - 40, 712), (cx - 14, 722), (cx + 14, 722), (cx + 40, 712), 12), "skin_shade", (1.5, 5, 1.5), tags={"detail"}))
-    add(S("dchin", bez((cx - 110, 728), (cx - 50, 772), (cx + 50, 772), (cx + 110, 728), 20), "skin_shade", (1.5, 6, 1.5), tags={"detail"}))
+    add(S("dchin", bez((cx - 110, 728), (cx - 50, 772), (cx + 50, 772), (cx + 110, 728), 20), "skin_shade", (1.5, 6, 1.5), clip="!suit" if suit else None, tags={"detail"}))
 
+    # ---------------- hard underlight (the man under the mask) ----------------
+    if mn > 0:
+        UL = "#2a2238"   # cold violet shadow: reads as shadow, not as hair
+        add(F("ul_top", path("M 280 80 L 720 80 L 720 452 C 620 480 380 480 280 452 Z"), UL, clip="face", alpha=0.36 * mn, blur=26, tags={"flat", "noline", "nosil"}))
+        for sgn in (-1, 1):   # the sockets fall into shadow; the eyes sit in two dark pits
+            add(F(f"ul_sock{sgn}", ellipse(cx + sgn * 104, 428, 84, 52), UL, clip="face", alpha=0.62 * mn, blur=14, tags={"flat", "noline", "nosil"}))
+            # the brows throw their shadow UP the forehead
+            add(F(f"ul_browsh{sgn}", ellipse(cx + sgn * 110, 300 - E["raise_"] - (E.get("brow_up", 0) if sgn > 0 else 0), 96, 30, rot=-sgn * 0.12), UL, clip="face", alpha=0.5 * mn, blur=12, tags={"flat", "noline", "nosil"}))
+        add(F("ul_nose_sh", path("M 470 300 L 530 300 L 520 470 L 480 470 Z"), UL, clip="face", alpha=0.4 * mn, blur=14, tags={"flat", "noline", "nosil"}))
+        for k, (x, y, rx_, ry_) in enumerate(((500, 706, 150, 44), (cx - 150, 640, 60, 70), (cx + 150, 640, 60, 70), (500, 600, 70, 22))):
+            add(F(f"ul_lit{k}", ellipse(x, y, rx_, ry_), "#ffd79a", clip="face", alpha=0.42 * mn, blur=22, tags={"flat", "noline", "nosil"}))
+        add(F("ul_hair", path("M 300 60 L 700 60 L 700 330 L 300 330 Z"), UL, clip="hair_cap", alpha=0.22 * mn, blur=20, tags={"flat", "noline", "nosil"}))
     # ---------------- eyes (small, behind the big lenses) ----------------
     eyes = E["eyes"]
     lk = (look[0] * 10, look[1] * 6)
@@ -1185,8 +1294,19 @@ def oracle(t=0.0, expr="smile", look=(0.0, 0.0), blink=None, glare=None, ticker=
         ex, ey = cx + sgn * 102, 432
         mode = eyes
         if eyes == "wink": mode = "closed" if sgn < 0 else "smile"
-        if shut > 0.5 and mode in ("open", "side", "smile"): mode = "closed"
-        if mode == "smile":
+        if shut > 0.5 and mode in ("open", "side", "smile", "hooded", "hooded_side"): mode = "closed"
+        if mode in ("hooded", "hooded_side"):   # flat heavy lid, half an iris, watching: the smile stops here
+            sx = lk[0] + (13 if mode == "hooded_side" else 0)
+            lid = ey - 3 + (5 if sgn > 0 and E.get("brow_up", 0) < 10 else 0)
+            ew = ellipse(ex, ey + 2, 31, 15, n=60)
+            ew = np.column_stack([ew[:, 0], np.maximum(ew[:, 1], lid + (ew[:, 0] - ex) * 0.05 * sgn)])
+            add(F(f"eyew{sgn}", ew, "eye_white", tags={"silhole"}))
+            add(F(f"pupil{sgn}", ellipse(ex + sx, ey + 4 + lk[1], 12, 12), "eye", clip=f"eyew{sgn}", tags={"detail"}))
+            add(F(f"glintp{sgn}", ellipse(ex + sx + 4, ey + 1, 3, 2.5), "eye_white", clip=f"eyew{sgn}", tags={"detail", "flat", "noline"}))
+            add(S(f"lidup{sgn}", np.array([(ex - 36, lid + 1 - 3 * sgn), (ex, lid), (ex + 36, lid + 1 + 3 * sgn)]), "eye", (5, 8, 5)))
+            add(S(f"hood{sgn}", bez((ex - 34, lid - 12), (ex - 10, lid - 22), (ex + 14, lid - 20), (ex + 40, lid - 6), 14), "skin_shade", (1.5, 5, 2.5), tags={"detail"}))
+            add(S(f"bag{sgn}", bez((ex - 26, ey + 26), (ex - 6, ey + 34), (ex + 12, ey + 34), (ex + 30, ey + 24), 12), "skin_shade", (1, 4, 1), tags={"detail"}))
+        elif mode == "smile":
             add(S(f"eye{sgn}", bez((ex - 32, ey + 8), (ex - 14, ey - 18), (ex + 14, ey - 18), (ex + 32, ey + 8), 16), "eye", (4, 12, 4), tags={"silhole"}))
             add(S(f"crow{sgn}", bez((ex + sgn * 34, ey + 4), (ex + sgn * 44, ey + 14), (ex + sgn * 46, ey + 20), (ex + sgn * 44, ey + 28), 8), "skin_shade", (2, 1), tags={"detail"}))
         elif mode == "closed":
@@ -1198,9 +1318,18 @@ def oracle(t=0.0, expr="smile", look=(0.0, 0.0), blink=None, glare=None, ticker=
             add(S(f"lidup{sgn}", bez((ex - 30, ey + 2), (ex - 12, ey - 20 + (8 if mode == "side" else 0)), (ex + 12, ey - 20 + (8 if mode == "side" else 0)), (ex + 30, ey + 2), 16), "eye", (2, 6, 2), tags={"detail"}))
     # ---------------- glasses ----------------
     gl = float(E["glare"])
+    lensm = E.get("lens")
+    LCOL = {"ticker": "#07130c", "white": "#fffcef", "gold": "#e2a72e"}
     for sgn in (-1, 1):
         lx = cx + sgn * 104
         rot = sgn * 0.06
+        if lensm in LCOL:   # opaque: no eyes at all
+            add(F(f"lens{sgn}", superellipse(lx, 430, 92, 78, 3.0, 120, rot), LCOL[lensm], alpha=1.0,
+                  tags={"flat", "noline", "silhole", "keepcolor"} | ({"glow"} if lensm == "white" else set())))
+            if lensm == "gold":
+                add(F(f"goldlow{sgn}", np.array([(lx - 120, 470), (lx + 120, 440), (lx + 120, 540), (lx - 120, 540)]), "#7a4710", alpha=0.75, clip=f"lens{sgn}", blur=8, tags={"flat", "noline", "nosil", "keepcolor"}))
+                add(F(f"goldhi{sgn}", np.array([(lx - 110, 390), (lx + 120, 350), (lx + 120, 372), (lx - 110, 418)]), "#fff1b8", alpha=0.9, clip=f"lens{sgn}", blur=3, tags={"flat", "noline", "nosil", "keepcolor"}))
+            continue
         add(F(f"lens{sgn}", superellipse(lx, 430, 92, 78, 3.0, 120, rot), "lens", alpha=0.14 + 0.84 * gl, tags={"flat", "noline", "silhole"}))
         if E.get("menace", 0) > 0:   # the brow's shadow falls across the lens
             add(F(f"lensshadow{sgn}", np.array([(lx - 110, 330), (lx + 110, 330), (lx + 110, 400 + 20 * E["menace"]), (lx - 110, 380 + 30 * E["menace"])]),
@@ -1208,17 +1337,31 @@ def oracle(t=0.0, expr="smile", look=(0.0, 0.0), blink=None, glare=None, ticker=
     for sgn in (-1, 1):
         lx = cx + sgn * 104
         # glare streaks
-        for k, (off, wd) in enumerate(((-40, 22), (2, 9), (34, 30))):
+        for k, (off, wd) in enumerate(((-40, 22), (2, 9), (34, 30)) if lensm not in ("ticker", "gold") else ()):
             g0 = np.array([(lx - 120 + off, 520), (lx - 120 + off + wd, 520), (lx + 40 + off + wd, 330), (lx + 40 + off, 330)])
-            add(F(f"glare{sgn}{k}", g0, "lens_glare", alpha=0.18 + 0.55 * gl, clip=f"lens{sgn}", tags={"flat", "noline", "nosil"}))
-        if gl > 0.5:
+            add(F(f"glare{sgn}{k}", g0, "lens_glare", alpha=(0.18 + 0.55 * gl) * (0.45 if E["eyes"].startswith("hooded") else 1.0), clip=f"lens{sgn}", tags={"flat", "noline", "nosil"}))
+        if lensm == "ticker" or (lensm is None and gl > 0.5):
             lines = ticker or TICKER
-            off = (t * 34) % 30
+            sp = 40.0
+            off = (t * 46) % sp
             items = []
-            for k in range(7):
-                s_ = lines[(k + int(t * 34 / 30)) % len(lines)]
-                items.append((s_, lx, 372 + k * 30 - off, 22, "mono"))
-            add(TX(f"tick{sgn}", items, "#2f7f3a", alpha=min(1, (gl - 0.5) * 2.2), clip=f"lens{sgn}", tags={"mirror", "flat", "nosil", "keepcolor"}))
+            for k in range(6):
+                s_ = lines[(k + int(t * 46 / sp) + (3 if sgn > 0 else 0)) % len(lines)]
+                items.append((s_, lx, 352 + k * sp - off, 31, "mono"))
+            col = "#93ffb4" if lensm == "ticker" else "#1d6a2c"
+            add(TX(f"tick{sgn}", items, col, alpha=1.0 if lensm == "ticker" else min(1, (gl - 0.5) * 2.2), clip=f"lens{sgn}",
+                   tags={"mirror", "flat", "nosil", "keepcolor"} | ({"glow"} if lensm == "ticker" else set())))
+        fl = float(E.get("flare", 0.0))
+        if fl < 0.02: fl = 0.0
+        if lensm == "gold" or fl > 0:   # the glint: a four-point star on the upper rim of the lens
+            k_ = max(fl, 0.55 if lensm == "gold" else 0.0)
+            gx, gy = lx + 46 * (1 if sgn < 0 else 0.6), 372
+            L_ = 70 + 260 * k_
+            star = np.array([(gx - L_, gy), (gx - 16, gy - 12), (gx, gy - L_ * 0.45), (gx + 16, gy - 12), (gx + L_, gy), (gx + 16, gy + 12), (gx, gy + L_ * 0.45), (gx - 16, gy + 12)])
+            add(F(f"flare_star{sgn}", star, "#fff6d8", alpha=min(1.0, 0.4 + k_) if lensm == "gold" else min(1.0, 1.5 * k_), tags={"glow", "flat", "noline", "keepcolor", "nosil"}))
+        if fl > 0:
+            add(F(f"flare_lens{sgn}", superellipse(lx, 430, 92, 78, 3.0, 120, rot), "#fffef6", alpha=fl, tags={"glow", "flat", "noline", "keepcolor", "nosil"}))
+            add(F(f"flare_bloom{sgn}", superellipse(lx, 430, 150, 130, 3.0, 120, rot), "#fff2c8", alpha=0.55 * fl, blur=26, tags={"glow", "flat", "noline", "keepcolor", "nosil"}))
     for sgn in (-1, 1):
         lx = cx + sgn * 104
         rot = sgn * 0.06
@@ -1227,11 +1370,14 @@ def oracle(t=0.0, expr="smile", look=(0.0, 0.0), blink=None, glare=None, ticker=
     add(S("bridge", bez((cx - 22, 420), (cx - 10, 404), (cx + 10, 404), (cx + 22, 420), 12), "frame", 13))
     # ---------------- brows (on top of the frame) ----------------
     rz, tl = E["raise_"], E["tilt"]
+    bu = float(E.get("brow_up", 0.0))
     for sgn in (-1, 1):
-        inner = (cx + sgn * 30, 340 - rz - 26 * tl)
-        outer = (cx + sgn * 190, 352 - rz + 14 * tl - 8)
+        up = bu if sgn > 0 else 0.0     # one brow raised and arched: the skeptic, the appraiser
+        tl_ = tl if sgn < 0 or bu < 1 else max(tl, -0.1)
+        inner = (cx + sgn * 30, 340 - rz - 26 * tl_ - up * 0.55)
+        outer = (cx + sgn * 190, 352 - rz + 14 * tl_ - 8 - up * 0.8)
         pts = (inner, outer) if sgn > 0 else (outer, inner)
-        add(F(f"brow{sgn}", brow_shape(pts[0][0], pts[0][1], pts[1][0], pts[1][1], 26, 30, 8, hseed("brow", sgn)), "brow"))
+        add(F(f"brow{sgn}", brow_shape(pts[0][0], pts[0][1], pts[1][0], pts[1][1], 26 + up * 0.9, 30, 8, hseed("brow", sgn)), "brow"))
         for k in range(4):   # stray brow hairs
             bx = lerp(inner[0], outer[0], 0.15 + 0.2 * k); byy = lerp(inner[1], outer[1], 0.15 + 0.2 * k) - 34
             add(S(f"browhair{sgn}{k}", bez((bx, byy + 14), (bx + sgn * 6, byy), (bx + sgn * 16, byy - 6), (bx + sgn * 24, byy - 4), 8), "brow", (4, 1), tags={"detail"}))
@@ -1239,6 +1385,36 @@ def oracle(t=0.0, expr="smile", look=(0.0, 0.0), blink=None, glare=None, ticker=
     for p in parts[H0:]:
         if p.geom is not None: p.geom = T(p.geom, 0, hy + (by + 26) * 0.5 + 22)
         if p.text: p.text = [(st, x, y + hy + (by + 26) * 0.5 + 22, sz, fn) for st, x, y, sz, fn in p.text]
+    # camera: 3/4, tilt, from below, leaning in
+    yaw, low, roll, lean = (float(E.get(k, 0.0)) for k in ("yaw", "roll", "low", "lean")) if False else \
+        (float(E.get("yaw", 0.0)), float(E.get("low", 0.0)), float(E.get("roll", 0.0)), float(E.get("lean", 0.0)))
+    if yaw or low or roll or lean:
+        for i, p in enumerate(parts):
+            head_ = i >= H0
+            d = _depth_of(p.name) if head_ else "suit"
+            yw, rl, ln = (yaw, roll, lean) if head_ else (yaw * 0.35, roll * 0.25, 0.0)
+            def xf(g, d=d, yw=yw, rl=rl, ln=ln):
+                return _head_xf(g, 0.0 if d == "suit" else d, yw, low, rl, ln)
+            if p.geom is not None:
+                p.geom = [xf(g) for g in p.geom] if isinstance(p.geom, list) else xf(p.geom)
+            if p.text:
+                q = xf(np.array([(x, y) for _, x, y, _, _ in p.text]))
+                p.text = [(st, float(q[j, 0]), float(q[j, 1]), sz * (1 + 0.1 * low), fn) for j, (st, x, y, sz, fn) in enumerate(p.text)]
+    if yaw:
+        for sgn in (-1, 1):
+            hyy = 22.0
+            a_ = _head_xf(np.array([(cx + sgn * 206, 410 + hyy)]), 225.0, yaw, low, roll, lean)[0]
+            b_ = _head_xf(np.array([(cx + sgn * 190, 452 + hyy)]), "ear", yaw, low, roll, lean)[0]
+            near = sgn * yaw < 0       # the side turned toward us shows the whole arm
+            if near:
+                add(S(f"templearm{sgn}", np.array([a_, lerp(a_, b_, 0.5) + (0, -4), b_]), "frame", (11, 9, 7)))
+        for p in parts:
+            if p.name.startswith("temple") and not p.name.startswith("templearm"): p.alpha = 0.0
+    if yaw or low or roll or lean:
+        if low > 0:   # from below: we see the nostrils and the underside of the chin
+            for sgn in (-1, 1):
+                q = _head_xf(ellipse(cx + sgn * 20, 574 + 22, 9 * (0.4 + low), 4 * (0.4 + low), rot=sgn * 0.35), 265.0, yaw, low, roll, lean)
+                add(F(f"nostrilhole{sgn}", q, "skin_shade", alpha=0.9, tags={"detail", "flat", "noline"}))
     return parts
 
 def oracle_profile(t=0.0, expr="smile", blink=None, suit=True, **over):
@@ -1305,8 +1481,9 @@ def oracle_profile(t=0.0, expr="smile", blink=None, suit=True, **over):
     return parts
 
 def oracle_back(t=0.0, turn=0.0, suit=True):
-    """THE ORACLE from behind (turnaround): white back hair, the ears, and the glasses
-    wider than the head poking out on both sides."""
+    """THE ORACLE from behind: a bald crown with a few combed strands, a white horseshoe fringe low
+    round the back, flyaway wisps catching the light, the ears, the thin glasses arms running over
+    the ears and hooking behind them, and the lenses (wider than his head) poking out both sides."""
     by = 3.0 * math.sin(t * TAU * 0.25) - 26
     parts, zc = [], [0]
     def add(p): p.z = zc[0]; zc[0] += 1; parts.append(p)
@@ -1315,36 +1492,57 @@ def oracle_back(t=0.0, turn=0.0, suit=True):
         add(F("suit", T(path("M 130 1100 C 140 930 210 852 330 818 C 382 804 420 790 442 772 L 558 772 "
                             "C 580 790 618 804 670 818 C 790 852 860 930 870 1100 Z"), 0, by), "suit"))
         add(S("seam", T(np.array([(500, 800), (500, 1100)]), 0, by), "suit_shade", 4, tags={"detail"}))
-        add(F("collar", T(path("M 436 760 C 470 776 530 776 564 760 L 570 800 C 530 812 470 812 430 800 Z"), 0, by), "shirt"))
-    add(F("neck", path("M 420 600 L 580 600 L 584 780 C 540 790 460 790 416 780 Z"), "skin_shade"))
+        add(F("collar", T(path("M 382 786 C 440 800 560 800 618 786 L 640 826 C 560 846 440 846 360 826 Z"), 0, by), "shirt"))
+    # glasses first: from behind the fronts are hidden by the head, only the lens ends poke out
     for sgn in (-1, 1):
-        add(F(f"ear{sgn}", ellipse(cx + sgn * 196, 492, 36, 66, rot=sgn * 0.16), "skin"))
-        add(S(f"templeb{sgn}", np.array([(cx + sgn * 200, 412), (cx + sgn * 188, 430), (cx + sgn * 182, 470), (cx + sgn * 186, 520)]), "frame", (12, 10)))
-    # glasses first: from behind they are behind the head
+        lx = cx + sgn * 166 - 16 * turn
+        add(F(f"frame{sgn}", [superellipse(lx, 414, 100, 84, 3.2, 140), superellipse(lx, 414, 84, 68, 3.2, 140)], "frame"))
+        add(F(f"lens{sgn}", superellipse(lx, 414, 84, 68, 3.2, 140), "lens", alpha=0.35, tags={"flat", "noline", "silhole"}))
+    # the head from behind: a broad bald dome narrowing into the nape (no chin)
+    skull = path("M 500 132 C 600 132 672 200 678 306 C 684 400 676 470 656 530 C 640 576 626 600 622 630 "
+                 "L 628 760 L 372 760 L 378 630 C 374 600 360 576 344 530 C 324 470 316 400 322 306 C 328 200 400 132 500 132 Z")
     for sgn in (-1, 1):
-        lx = cx + sgn * 150 - 10 * turn
-        add(F(f"frame{sgn}", [superellipse(lx, 440, 104, 90, 3.0, 140), superellipse(lx, 440, 90, 76, 3.0, 140)], "frame"))
-        add(F(f"lens{sgn}", superellipse(lx, 440, 90, 76, 3.0, 140), "lens", alpha=0.3, tags={"flat", "noline", "silhole"}))
-    add(F("skull", path("M 500 130 C 606 130 680 200 684 310 C 688 420 680 520 650 600 C 610 680 560 700 500 700 "
-                        "C 440 700 390 680 350 600 C 320 520 312 420 316 310 C 320 200 394 130 500 130 Z"), "skin"))
-    add(F("hair_back", fluff(path("M 500 126 C 610 126 690 200 694 310 C 700 420 686 520 652 600 "
-                                  "C 600 652 540 666 500 666 C 460 666 400 652 348 600 C 314 520 300 420 306 310 C 310 200 390 126 500 126 Z"), 12, hseed("hb2"), 2 * math.sin(t * 1.2)), "hair"))
-    add(F("crown_bald", fluff(ellipse(500, 214, 104, 66), 6, hseed("crownb"), scallops=10), "skin"))
-    for k in range(9):   # thin strands combed back over the crown
-        u = k / 8
-        x0 = lerp(380, 620, u)
-        add(S(f"strand{k}", bez((lerp(430, 570, u), 150), (x0 + (x0 - 500) * 0.1, 190), (x0 + (x0 - 500) * 0.15, 240), (x0 + (x0 - 500) * 0.2, 290), 18), "hair", (2, 5, 3), tags={"keepcolor", "detail"}))
-    for k in range(7):
-        u = k / 6
-        x0 = lerp(350, 650, u)
-        add(S(f"comb{k}", bez((x0 + (x0 - 500) * 0.2, 290), (x0 + (x0 - 500) * 0.2, 400), (x0 + (x0 - 500) * 0.15, 540), (lerp(420, 580, u), 650), 18), "hair_shade", (1, 3, 1), clip="hair_back", tags={"detail", "flat"}))
-
+        add(F(f"ear{sgn}", ellipse(cx + sgn * 186, 470, 26, 56, rot=sgn * 0.25), "skin"))
+        add(S(f"earrim{sgn}", ellipse(cx + sgn * 188, 470, 17, 42, rot=sgn * 0.25, a0=-1.4 if sgn > 0 else 1.7, a1=1.4 if sgn > 0 else 4.5), "skin_shade", (1.5, 5, 1.5), tags={"detail"}))
+    add(F("skull", skull, "skin"))
+    add(F("crown_hi", ellipse(cx - 30, 230, 110, 70, rot=-0.2), "#fff1dc", alpha=0.45, clip="skull", blur=18, tags={"flat", "noline", "nosil"}))
+    add(F("skull_shade", path("M 600 200 C 690 320 690 520 600 690 L 720 700 L 720 200 Z"), "skin_shade", alpha=0.45, clip="skull", tags={"flat", "noline"}))
+    add(F("nape", path("M 360 640 L 640 640 L 640 780 L 360 780 Z"), "skin_shade", alpha=0.55, clip="skull", tags={"flat", "noline"}))
+    for k in range(2):   # an old man's neck folds
+        add(S(f"neckfold{k}", bez((410, 690 + 26 * k), (460, 700 + 26 * k), (540, 700 + 26 * k), (590, 690 + 26 * k), 16), "skin_shade", (1, 4, 1), tags={"detail"}))
+    # white horseshoe fringe: ear to ear round the back, at ear level, ragged at the nape
+    fr = path("M 310 352 C 370 318 436 304 500 302 C 564 304 630 318 690 352 C 712 400 712 470 690 520 "
+              "C 676 566 650 596 632 616 L 630 652 C 560 640 440 640 370 652 L 368 616 C 350 596 324 566 310 520 C 288 470 288 400 310 352 Z")
+    add(F("fringe", fluff(fr, 16, hseed("fringe"), 2 * math.sin(t * 1.2), scallops=30), "hair"))
+    for sgn in (-1, 1):   # tufts puffing out over the ears: the head is WIDER at the hair than at the dome
+        puff = ellipse(cx + sgn * 196, 430, 40, 70, rot=sgn * 0.3)
+        add(F(f"puff{sgn}", fluff(puff, 12, hseed("bpuff", sgn), 2 * math.sin(t * 1.3 + sgn), scallops=12), "hair"))
+    r_ = rng_for("fringe_lines")
+    for k in range(11):   # short strokes falling down and in toward the nape
+        x0 = lerp(350, 650, k / 10) + r_.uniform(-8, 8); y0 = 350 + 60 * abs(k / 10 - 0.5) ** 1.5 * 2 + r_.uniform(0, 20)
+        x1 = lerp(x0, 500, 0.35)
+        if k % 2: continue
+        add(S(f"comb{k}", bez((x0, y0), (x0 + (x1 - x0) * 0.2, y0 + 60), (x1, y0 + 120), (x1, y0 + 160 - 40 * abs(k / 10 - 0.5)), 16), "hair_shade", (0.8, 2.2, 0.8), alpha=0.7, clip="fringe", tags={"detail", "flat"}))
+    # three thin strands combed back over the bald crown
+    for k in range(3):
+        x0 = 462 + 38 * k
+        add(S(f"strand{k}", bez((x0 - 16, 150), (x0 - 8, 220), (x0 + 6, 290), (x0 + 14 * (k - 1), 360), 16), "hair", (1.2, 3, 1.2), alpha=0.7, tags={"keepcolor", "detail"}))
+    # the glasses arms: from the hinge, over the top of each ear, tip hooked down behind it
     for sgn in (-1, 1):
-        for k in range(3):
-            x0, y0 = cx + sgn * (180 + 8 * k), 300 + 80 * k
-            add(S(f"fly{sgn}{k}", bez((x0, y0), (x0 + sgn * 50, y0 - 14), (x0 + sgn * 70, y0 + 8 + 4 * math.sin(t + k)), (x0 + sgn * 80, y0 + 30), 12), "hair", (3, 1), tags={"detail", "keepcolor"}))
+        ex = cx + sgn * 186
+        arm = np.array([(ex + sgn * 66, 404), (ex + sgn * 30, 410), (ex + sgn * 4, 418), (ex - sgn * 12, 436), (ex - sgn * 18, 470), (ex - sgn * 14, 506)])
+        add(S(f"arm{sgn}", arm, "frame", (10, 9, 8, 7, 6, 5), tags={"keepcolor"}))
+    # flyaway wisps catching the light: a few off the crown, more off the fringe over the ears
+    for k, (x0, a_, ln) in enumerate(((452, -0.5, 1.0), (498, 0.1, 1.3), (548, 0.6, 0.9))):
+        sw = 5 * math.sin(t * 1.1 + k * 1.3)
+        add(S(f"crownw{k}", bez((x0, 136), (x0 + 30 * a_ + sw, 136 - 34 * ln), (x0 + 60 * a_ + sw, 136 - 50 * ln), (x0 + 90 * a_ + sw * 1.5, 136 - 44 * ln), 14), "hair", (5, 1.2), tags={"detail", "keepcolor"}))
+    for sgn in (-1, 1):
+        for k in range(4):
+            x0, y0 = cx + sgn * (168 + 6 * k), 380 + 46 * k
+            add(S(f"fly{sgn}{k}", bez((x0, y0), (x0 + sgn * 46, y0 - 22), (x0 + sgn * 66, y0 + 2 + 4 * math.sin(t + k)), (x0 + sgn * 80, y0 + 22), 12), "hair", (3.5, 1), tags={"detail", "keepcolor"}))
     for p in parts:
-        if p.name not in ("suit", "seam", "collar") and p.geom is not None: p.geom = T(p.geom, 0, 22 + (by + 26) * 0.5)
+        if p.name not in ("suit", "seam", "collar") and p.geom is not None: p.geom = T(p.geom, 0, 40 + (by + 26) * 0.5)
+        if p.name == "collar": p.z = zc[0] + 1
     return parts
 
 # ---------------- props of the Oracle (generic colours, no logos) ----------------
@@ -1380,8 +1578,10 @@ def cherry_can(cx=500.0, cy=520.0, s=1.0, rot=0.0, name="can", drops=True, t=0.0
             parts.append(F(f"{name}_drop{k}", ellipse(x, y, r0.uniform(2.5, 5), r0.uniform(3.5, 7)), "can_hi", alpha=0.7, clip=f"{name}_body", tags={"detail", "flat", "noline", "nosil"}))
     return place(parts, X, Y, s, rot)
 
-def burger_bag(cx=500.0, cy=520.0, w=300.0, h=380.0, crumple=0.0, mark=True, name="bag"):
-    """the breakfast bag: brown kraft paper, folded top, red band with a golden double hump."""
+def burger_bag(cx=500.0, cy=520.0, w=300.0, h=380.0, crumple=0.0, mark=False, name="bag", band=True):
+    """the breakfast bag: brown kraft paper, folded top, a plain red band (generic, no mark).
+    mark=True adds a hand-drawn golden double hump that READS AS A REAL TRADEMARK: off by default,
+    only for a film that has cleared it."""
     x0, x1, y0, y1 = cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2
     parts = []
     r0 = rng_for(name)
@@ -1394,8 +1594,9 @@ def burger_bag(cx=500.0, cy=520.0, w=300.0, h=380.0, crumple=0.0, mark=True, nam
     parts.append(F(f"{name}_body", body, "bag"))
     parts.append(F(f"{name}_side", np.array([(x1 - 46, y0 + 60), (x1, y0 + 60), (x1 + 6, y1), (x1 - 40, y1)]), "bag_dark", clip=f"{name}_body", tags={"flat", "noline"}))
     parts.append(F(f"{name}_fold", rrect(x0, y0 + 56, x1, y0 + 74, 3), "bag_dark", clip=f"{name}_body", alpha=0.7, tags={"flat", "noline"}))
-    if mark:
+    if band or mark:
         parts.append(F(f"{name}_band", rrect(x0 - 6, cy - 10, x1 + 6, cy + 70, 2), "bag_red", clip=f"{name}_body", tags={"flat"}))
+    if mark:
         hump = np.vstack([bez((cx - 50, cy + 52), (cx - 48, cy - 10), (cx - 6, cy - 10), (cx, cy + 30), 14),
                           bez((cx, cy + 30), (cx + 6, cy - 10), (cx + 48, cy - 10), (cx + 50, cy + 52), 14)[1:]])
         parts.append(S(f"{name}_mark", hump, "arch", 12, tags={"detail", "keepcolor"}))
@@ -1458,38 +1659,307 @@ def ukulele(cx=500.0, cy=520.0, s=1.0, rot=-0.5, strum=0.0, t=0.0, name="uke"):
 
 # ---------------- the hand with the can ----------------
 
-HAND_BOX = (250, 160, 1000, 900)
+HAND_BOX = (250, 262, 1050, 762)
+
+def _bony_finger(x_root, y, length, th, curl, seed, name, role="hand", bend=0.0, dir=math.pi):
+    """a long old finger lying across, root at the right, tip to the left: three phalanges that
+    thin between swollen knuckles, a long nail, the tip curling round (curl) the far edge."""
+    r0 = rng_for(name, seed)
+    L = [0.42, 0.33, 0.25]
+    xs, ys = [x_root], [y]
+    for k, l in enumerate(L):   # segment ends, each bends a little more
+        ang = dir + bend * (k + 1) * 0.08 + (curl if k == 2 else 0.0)
+        xs.append(xs[-1] + l * length * math.cos(ang)); ys.append(ys[-1] + l * length * math.sin(ang))
+    spine = np.column_stack([xs, ys])
+    # sample along the spine; width swells at the joints (u = 0, .42, .75) and thins between
+    n = 60
+    u = np.linspace(0, 1, n)
+    pts = np.column_stack([np.interp(u * 3, np.arange(4), spine[:, 0]), np.interp(u * 3, np.arange(4), spine[:, 1])])
+    cum = np.concatenate([[0], np.cumsum([0.42, 0.33, 0.25])])
+    joints = cum[:-1]
+    w = th * (0.86 - 0.18 * u)
+    for j in joints[1:]:
+        w = w + th * 0.16 * np.exp(-((u - j) / 0.05) ** 2)
+    w = w * (1 - 0.35 * np.clip((u - 0.9) / 0.1, 0, 1) ** 2)
+    parts = [S(name, pts, role, w * 2, tags=set())]
+    for k, j in enumerate(joints[1:]):   # knuckle wrinkles
+        i = int(j * (n - 1))
+        px, py = pts[i]
+        for q in (-1, 0, 1):
+            parts.append(S(f"{name}_wr{k}{q}", bez((px + 6 * q - 3, py - th * 0.7), (px + 6 * q - 7, py - th * 0.2), (px + 6 * q - 7, py + th * 0.2), (px + 6 * q - 3, py + th * 0.7), 8),
+                           "hand_shade", (0.8, 2.6, 0.8), tags={"detail", "flat"}))
+    tx, ty = pts[-6]
+    ang = math.atan2(pts[-1][1] - pts[-8][1], pts[-1][0] - pts[-8][0])
+    parts.append(F(f"{name}_nail", ellipse(tx + 4 * math.cos(ang), ty + 4 * math.sin(ang) - th * 0.15, th * 0.62, th * 0.42, rot=ang), "#efd9c4", tags={"detail"}))
+    return parts
 
 def oracle_hand_can(t=0.0, lift=0.0, tilt=0.0, squeeze=0.0):
-    """the Oracle's hand round a cherry cola: an old, freckled grip, cuff and suit sleeve off
-    the right edge.  lift 0..1 raises and tilts toward an unseen mouth (top-left)."""
-    ang = -0.55 * lift + tilt
-    dy = -120 * lift
+    """the Oracle's hand round a cherry cola: long, bony, spotted old fingers wrapped across the can,
+    tips curling round its far edge, thumb over the top; the can and hand fill the frame, the cuff and
+    sleeve are a sliver at the right.  lift 0..1 raises and tilts toward an unseen mouth (top-left).
+    In silhouette the light shows between the fingers and round the curled tips."""
+    ang = -0.5 * lift + tilt
+    dy = -110 * lift
     parts = []
-    # sleeve & cuff behind
-    parts.append(F("sleeve", path("M 700 500 L 1500 330 L 1500 880 L 700 700 Z"), "suit"))
-    parts.append(F("cuff", path("M 660 520 L 730 504 L 740 712 L 664 700 Z"), "shirt"))
-    parts.append(F("cufflink", ellipse(706, 610, 10, 12), "tie_dot", tags={"detail"}))
-    parts.append(F("hand_back", path("M 560 470 C 600 450 660 460 690 500 C 706 550 712 650 690 720 C 660 750 600 756 560 730 Z"), "hand"))
-    parts += cherry_can(500, 520, 1.0, name="can", t=t)
-    # four fingers wrapping the front of the can, tips to the left
+    parts.append(F("sleeve", path("M 880 330 L 1300 250 L 1300 900 L 880 760 Z"), "suit"))
+    parts.append(F("cuff", path("M 830 372 L 900 356 L 908 744 L 836 730 Z"), "shirt"))
+    parts.append(F("cufflink", ellipse(868, 560, 10, 13), "tie_dot", tags={"detail"}))
+    cs = 1.28
+    parts += cherry_can(520, 520, cs, name="can", t=t)
+    # back of the hand behind the knuckles: veined, spotted, thin skin over tendons
+    back = path("M 640 446 C 680 420 720 404 760 412 C 800 420 830 440 856 470 C 866 540 866 610 852 660 "
+                "C 820 690 760 712 700 706 C 670 700 650 690 640 680 Z")
+    parts.append(F("hand_back", back, "hand"))
+    for k in range(4):   # the big knuckles at the finger roots
+        parts.append(F(f"knuckle{k}", ellipse(686 - 6 * k, 470 + 50 * k, 30, 24), "hand"))
+        parts.append(S(f"knwr{k}", ellipse(690 - 6 * k, 470 + 50 * k, 16, 10, a0=2.4, a1=3.9), "hand_shade", (1, 3, 1), tags={"detail", "flat"}))
     for k in range(4):
-        y = 514 + k * 56 + (4 if k == 3 else 0)
-        ln = 210 - 14 * abs(k - 1.3) - (24 if k == 3 else 0)
-        x1 = 640 - 4 * k; x0 = x1 - ln
-        f = path(f"M {x1} {y-26} L {x0+26} {y-30+squeeze*4} C {x0+4} {y-30} {x0-6} {y-10} {x0-4} {y+4} "
-                 f"C {x0-2} {y+22} {x0+12} {y+30} {x0+30} {y+28} L {x1} {y+30} Z")
-        parts.append(F(f"finger{k}", f, "hand"))
-        parts.append(F(f"nail{k}", ellipse(x0 + 14, y - 2, 13, 15, rot=0.2), "hand_shade", alpha=0.7, tags={"detail"}))
-        for j, kx in enumerate((x0 + 62, x0 + 130)):
-            parts.append(S(f"knuck{k}{j}", bez((kx, y - 16), (kx - 5, y - 4), (kx - 5, y + 6), (kx, y + 16), 8), "hand_shade", (1.5, 4, 1.5), tags={"detail", "flat"}))
-    parts.append(F("thumb", path("M 640 480 C 620 452 600 440 580 446 C 566 452 568 470 584 486 Z"), "hand"))
+        parts.append(S(f"tendon{k}", bez((842, 430 + 70 * k), (790, 440 + 62 * k), (730, 456 + 56 * k), (676, 470 + 52 * k), 14), "hand_shade", (1, 4, 1.5), tags={"detail", "flat"}))
+    parts.append(S("vein", bez((846, 520), (800, 500), (760, 560), (712, 540), 16), "#9fb0c8", (2, 5, 2), alpha=0.6, tags={"detail", "flat", "nosil"}))
+    # four long fingers stacked across the front of the can, small light gaps between them
+    sp = 50
+    for k in range(4):
+        y = 470 + k * sp + 3 * squeeze * k
+        ln = (338, 358, 346, 300)[k]
+        parts += _bony_finger(686 - 6 * k, y, ln, 21 - 1.2 * k, curl=-1.1 + 0.1 * k, seed=k, name=f"finger{k}", bend=0.6)
+        if k < 3:   # the gap between this finger and the next lets light through in silhouette
+            gy = y + sp / 2
+            parts.append(S(f"fgap{k}", np.array([(650, gy), (560, gy + 3), (400, gy + 10)]), "can_dark", (2, 5, 3), alpha=0.5, tags={"detail", "flat", "silhole"}))
+    # the thumb over the top of the can, its tip toward us
+    parts += _bony_finger(730, 430, 250, 25, curl=0.5, seed=9, name="thumb", bend=-0.8, dir=math.pi + 0.42)
     r0 = rng_for("spots")
-    for k in range(7):   # age spots
-        parts.append(F(f"spot{k}", ellipse(r0.uniform(590, 680), r0.uniform(450, 680), r0.uniform(4, 9), r0.uniform(3, 7)), "hand_shade", alpha=0.55, tags={"detail", "flat", "noline", "nosil"}))
-    for k in range(3):   # tendons / wrinkles on the back of the hand
-        parts.append(S(f"tendon{k}", bez((690, 500 + k * 50), (660, 505 + k * 52), (640, 515 + k * 50), (620, 520 + k * 48), 10), "hand_shade", (1, 3, 1), tags={"detail", "flat"}))
-    return place(parts, 0, dy, 1.0, ang, pivot=(700.0, 600.0))
+    for k in range(14):   # age spots and freckles on the back of the hand and the fingers
+        x = r0.uniform(470, 840); y = r0.uniform(420, 700)
+        parts.append(F(f"spot{k}", ellipse(x, y, r0.uniform(3, 9), r0.uniform(3, 7), rot=r0.uniform(0, 3)), "#a8693f", alpha=0.45, tags={"detail", "flat", "noline", "nosil"}))
+    return place(parts, 0, dy, 1.0, ang, pivot=(760.0, 600.0))
+
+# ---------------- the Oracle's hands at work (he never does anything wrong) ----------------
+
+def stack(base, *more):
+    """concatenate part lists so each later list draws in front of everything before it."""
+    out = list(base)
+    z = max([p.z for p in out], default=0) + 1
+    for m in more:
+        for p in m: p.z = z + p.z
+        out += m
+        z = max([p.z for p in out], default=0) + 1
+    return out
+
+def oracle_hand(pose="flat", t=0.0, name="oh", cuff=True):
+    """the Oracle's old hand in local units (wrist at (0,0), fingers toward -x).  pose:
+    'flat'  back of the hand, fingers out long and relaxed (stroking a lid);
+    'pinch' thumb and index pinching (a knob), the other fingers curled under;
+    'palm'  palm up and open (receiving coins).  Long bony fingers, age spots, a white cuff and
+    the navy sleeve behind the wrist."""
+    parts = []
+    if cuff:
+        parts.append(F(f"{name}_sleeve", path("M 60 -120 L 520 -170 L 520 170 L 60 120 Z"), "suit"))
+        parts.append(F(f"{name}_cuff", path("M 10 -92 L 80 -100 L 86 100 L 14 92 Z"), "shirt"))
+        parts.append(F(f"{name}_link", ellipse(48, 0, 9, 11), "tie_dot", tags={"detail"}))
+    if pose == "palm":
+        palm = path("M 20 -70 C -60 -86 -150 -80 -200 -60 C -226 -30 -226 30 -200 64 C -140 84 -60 84 20 70 Z")
+        parts.append(F(f"{name}_palm", palm, "hand"))
+        parts.append(F(f"{name}_hollow", ellipse(-100, 4, 80, 40), "hand_shade", alpha=0.45, clip=f"{name}_palm", blur=8, tags={"flat", "noline", "nosil"}))
+        for k, (p0, p1, p2, p3) in enumerate((((-190, -30), (-130, -10), (-60, -20), (0, -40)), ((-190, 20), (-120, 30), (-60, 20), (-10, 0)), ((-60, -60), (-80, -10), (-70, 30), (-30, 60)))):
+            parts.append(S(f"{name}_pl{k}", bez(p0, p1, p2, p3, 12), "hand_shade", (1, 3.5, 1), tags={"detail", "flat"}))
+        for k in range(4):   # fingers point left, tips curling up a little (cupped)
+            y = -48 + 32 * k
+            parts += _bony_finger(-196, y, (210, 232, 222, 180)[k], 17 - k, curl=-0.5, seed=20 + k, name=f"{name}_f{k}", bend=-0.4)
+        parts += _bony_finger(-20, -66, 190, 21, curl=-0.4, seed=29, name=f"{name}_th", bend=-0.6, dir=math.pi + 0.55)
+    else:
+        back = path("M 20 -76 C -40 -90 -110 -84 -150 -64 C -170 -30 -170 30 -150 66 C -110 84 -40 84 20 76 Z")
+        parts.append(F(f"{name}_back", back, "hand"))
+        for k in range(4):
+            parts.append(S(f"{name}_ten{k}", bez((10, -54 + 36 * k), (-40, -52 + 34 * k), (-90, -52 + 34 * k), (-140, -54 + 36 * k), 12), "hand_shade", (1, 3.5, 1.5), tags={"detail", "flat"}))
+        parts.append(S(f"{name}_vein", bez((14, 10), (-30, -6), (-60, 30), (-100, 14), 14), "#9fb0c8", (2, 4, 2), alpha=0.6, tags={"detail", "flat", "nosil"}))
+        if pose == "flat":
+            for k in range(4):
+                y = -54 + 36 * k
+                parts.append(F(f"{name}_kn{k}", ellipse(-150, y, 22, 18), "hand"))
+                parts += _bony_finger(-150, y, (260, 286, 276, 226)[k], 16 - k, curl=0.25, seed=30 + k, name=f"{name}_f{k}", bend=0.5 + 0.25 * (k - 1.5), dir=math.pi + 0.08 * (k - 1.5))
+            parts += _bony_finger(-30, -74, 170, 20, curl=0.2, seed=39, name=f"{name}_th", bend=0.3, dir=math.pi + 0.5)
+        else:   # pinch: index and thumb forward, the rest curled into the palm
+            for k in range(1, 4):
+                y = -20 + 30 * k
+                parts.append(F(f"{name}_curl{k}", path(f"M -150 {y-18} C -200 {y-20} -224 {y-4} -224 {y+12} C -224 {y+30} -196 {y+34} -150 {y+20} Z"), "hand"))
+                parts.append(S(f"{name}_cw{k}", np.array([(-196, y - 14), (-198, y + 20)]), "hand_shade", (1, 2.5, 1), tags={"detail", "flat"}))
+            parts += _bony_finger(-150, -40, 200, 17, curl=0.55, seed=41, name=f"{name}_idx", bend=0.4)
+            parts += _bony_finger(-40, -76, 210, 20, curl=0.6, seed=42, name=f"{name}_th", bend=0.2, dir=math.pi + 0.28)
+    r0 = rng_for(name, "spots")
+    for k in range(10):
+        parts.append(F(f"{name}_sp{k}", ellipse(r0.uniform(-180, 10), r0.uniform(-60, 60), r0.uniform(3, 8), r0.uniform(3, 6)), "#a8693f", alpha=0.45, tags={"detail", "flat", "noline", "nosil"}))
+    return parts
+
+def pot_lid(cx=500.0, cy=540.0, rx=340.0, ry=72.0, glass=True, name="lid"):
+    """a domed lid on the pot (glass by default, so the frog shows through), with a knob."""
+    dome = np.vstack([ellipse(cx, cy, rx + 6, ry + 4, a0=0, a1=math.pi, n=60), ellipse(cx, cy - 10, rx + 6, ry + 300, a0=math.pi, a1=TAU, n=80)])
+    parts = [F(f"{name}_dome", dome, "glass_pot" if glass else "pot", alpha=0.32 if glass else 1.0, tags={"flat"} if glass else set()),
+             S(f"{name}_rim", ellipse(cx, cy, rx + 6, ry + 4), "frame", 10, tags={"closed"}),
+             F(f"{name}_hi", path(f"M {cx-280} {cy-60} C {cx-260} {cy-220} {cx-160} {cy-330} {cx-40} {cy-360} L {cx-44} {cy-336} C {cx-150} {cy-310} {cx-236} {cy-210} {cx-258} {cy-56} Z"), "steam", alpha=0.7, tags={"flat", "noline", "nosil"}),
+             S(f"{name}_edge", ellipse(cx, cy - 10, rx + 6, ry + 300, a0=math.pi, a1=TAU, n=80), "glass_pot", 5, alpha=0.9, tags={"flat", "detail"}),
+             F(f"{name}_knobstem", rrect(cx - 18, cy - 396, cx + 18, cy - 366, 4), "frame"),
+             F(f"{name}_knob", ellipse(cx, cy - 404, 52, 20), "frame")]
+    return parts
+
+STROKE_BOX = (40, 60, 1240, 960)
+
+def oracle_stroke_lid(t=0.0, heat=0.5, period=3.2):
+    """his hand strokes the glass lid of the frog's pot, slow and fond, while the frog smiles
+    up through the glass.  Back-and-forth along the dome every `period` s."""
+    u = 0.5 - 0.5 * math.cos(TAU * t / period)
+    a = math.pi * lerp(1.6, 1.36, u)        # the hand rides the dome's curve, fingers along its tangent
+    px, py = 500 + 346 * math.cos(a), 530 + 372 * math.sin(a)
+    tx_, ty_ = 346 * math.sin(a), -372 * math.cos(a)
+    rot = math.atan2(-ty_, -tx_)
+    return stack(frog(t, heat=heat, arms=False), pot_lid(),
+                 place(oracle_hand("flat", t, name="sh"), px + 230, py + 6, 0.95, rot, pivot=(-230.0, -6.0)))
+
+BURNER_BOX = (40, 120, 1160, 1260)
+
+def stove_knob(cx=500.0, cy=1120.0, r=70.0, turn=0.0, name="knob"):
+    """the burner knob on the stove front: notch ticks round it and a pointer; turn 0..1 = off..high."""
+    parts = [F(f"{name}_panel", rrect(cx - 600, cy - 140, cx + 700, cy + 220, 10), "burner"),
+             F(f"{name}_plate", ellipse(cx, cy, r + 30, r + 30), "can_metal", tags={"flat"})]
+    for k in range(9):   # notches (no words): small ticks, a tiny flame at the high end
+        a = math.radians(-220 + 260 * k / 8)
+        p0 = (cx + (r + 38) * math.cos(a), cy + (r + 38) * math.sin(a)); p1 = (cx + (r + 54 + 8 * (k % 2 == 0)) * math.cos(a), cy + (r + 54 + 8 * (k % 2 == 0)) * math.sin(a))
+        parts.append(S(f"{name}_tick{k}", np.array([p0, p1]), "can_hi", 5, tags={"detail", "flat", "keepcolor"}))
+    a = math.radians(40)
+    parts += [F(f"{name}_hiflame", flame_tongue(cx + (r + 78) * math.cos(a), cy + (r + 78) * math.sin(a) + 14, 22, 34), "flame_core", tags={"flat"})]
+    ang = math.radians(-220 + 260 * turn)
+    knob = [F(f"{name}_body", ellipse(0, 0, r, r), "frame"), F(f"{name}_grip", rrect(-r * 0.95, -18, r * 0.95, 18, 10), "can_dark"),
+            S(f"{name}_pointer", np.array([(r * 0.25, 0), (r * 0.9, 0)]), "can_hi", 8, tags={"keepcolor"})]
+    parts += place(knob, cx, cy, 1.0, ang)
+    return parts
+
+def oracle_burner(t=0.0, turn=0.5, heat=None):
+    """his hand turns the burner knob up a notch while the frog, above, keeps smiling.
+    turn 0..1 (animate it in notches); heat follows turn unless given."""
+    h = (0.15 + 0.85 * turn) if heat is None else heat
+    ang = math.radians(-220 + 260 * turn)
+    hp = place(oracle_hand("pinch", t, name="bh"), 0, 0, 0.82, 0.0)
+    return stack(stove_knob(500, 1120, 70, turn), frog(t, heat=h),
+                 place(hp, 500 + 70 + 150, 1120 + 10, 1.0, (ang - math.radians(-90)) * 0.35, pivot=(-220, 0)))
+
+PALM_BOX = (40, 80, 1180, 820)
+
+def coins_to_palm(t=0.0, k=0.5, n=7, close=0.0):
+    """coins sliding off a ledge into his upturned palm and stacking: k 0..1 how many have arrived
+    (in order), close 0..1 the fingers fold over them at the end."""
+    parts = []
+    parts.append(F("ledge", np.array([(-200, 200), (520, 300), (520, 330), (-200, 230)]), "wood"))
+    parts.append(F("ledge_top", np.array([(-200, 186), (520, 286), (520, 300), (-200, 200)]), "wood_hi", tags={"flat"}))
+    hand = oracle_hand("palm", t, name="ph")
+    for p in hand:
+        if close > 0 and "_f" in p.name and p.geom is not None:   # fingers fold up and back over the coins
+            p.geom = T(p.geom, rot=0.5 * close, pivot=(-196, 0), sx=1 - 0.6 * close)
+    parts = stack(parts, place(hand, 900, 560, 1.15, 0.0))
+    for i in range(n):
+        u = float(np.clip(k * n - i, 0, 1))
+        if u <= 0:   # still waiting on the ledge
+            x, y = 380 - 60 * (i - k * n), 268 - 8 * (i - k * n); spin, tilt = 0.4, 0.4
+            if x < -150: continue
+        elif u < 1:  # slide off the end, fall, land in the palm
+            if u < 0.4:
+                v = u / 0.4; x, y = lerp(380, 520, v), lerp(268, 290, v); spin, tilt = 0.4, 0.4
+            else:
+                v = (u - 0.4) / 0.6
+                x, y = lerp(520, 790, v), lerp(290, 552 - 10 * i, v * v); spin, tilt = 0.4 + 6 * v, lerp(0.4, 0.42, v)
+        else:        # stacked in the palm
+            x, y = 790 + 6 * math.sin(i * 1.7), 552 - 10 * i; spin, tilt = 0.0, 0.38
+        parts = stack(parts, coin(x, y, 40, spin=spin, tilt=tilt, seed=i, name=f"pc{i}"))
+    return parts
+
+# ---------------- his shadow on the wall behind the workers ----------------
+
+def worker(t=0.0, x=0.0, phase=0.0, carry=True, name="w", tone=0):
+    """a small working figure (hard hat, overalls), walking with a box.  Generic, dignified,
+    no ethnic features: a shape and a gait."""
+    skins = ("#e0b08a", "#b07a52", "#7a4e32", "#d8a070")
+    u = (t * 1.4 + phase) % 1.0
+    sw = math.sin(u * TAU)
+    bob = 4 * abs(math.cos(u * TAU))
+    y0 = 0 - bob
+    parts = []
+    for sgn in (-1, 1):
+        hip = (x + 4 * sgn, y0 - 150)
+        foot = (x + 34 * sgn * sw, 0)
+        knee = (lerp(hip[0], foot[0], 0.5) + 10, -75 - bob * 0.5)
+        parts.append(S(f"{name}_leg{sgn}", np.array([hip, knee, foot]), "suit_shade", (26, 22, 20)))
+        parts.append(F(f"{name}_boot{sgn}", ellipse(foot[0] + 10, -6, 20, 10), "ink"))
+    parts.append(F(f"{name}_body", rrect(x - 30, y0 - 270, x + 30, y0 - 140, 18), "#3e6f8c"))
+    parts.append(F(f"{name}_strap", rrect(x - 22, y0 - 262, x + 22, y0 - 200, 6), "#2f5872", tags={"flat"}))
+    parts.append(F(f"{name}_head", ellipse(x + 4, y0 - 300, 26, 30), skins[tone % 4]))
+    parts.append(F(f"{name}_hat", np.vstack([ellipse(x + 4, y0 - 312, 32, 24, a0=math.pi, a1=TAU, n=30), [(x + 42, y0 - 310), (x - 34, y0 - 310)]]), "load2"))
+    if carry:
+        parts.append(F(f"{name}_box", rrect(x + 10, y0 - 250, x + 84, y0 - 190, 4), "bag"))
+        parts.append(S(f"{name}_arm", np.array([(x + 4, y0 - 250), (x + 30, y0 - 214), (x + 40, y0 - 210)]), "#3e6f8c", (18, 16)))
+    else:
+        parts.append(S(f"{name}_arm", np.array([(x, y0 - 250), (x - 20 * sw, y0 - 200), (x - 26 * sw, y0 - 170)]), "#3e6f8c", (18, 16)))
+    return parts
+
+SHADOW_BOX = (0, 0, 1920, 1080)
+
+def shadow_wall_bg(t=0.0):
+    """a factory wall (brick courses, a high window band) and the floor."""
+    parts = [F("swall", np.array([(-20, -20), (1940, -20), (1940, 860), (-20, 860)]), "wall_side", tags={"flat"}),
+             F("sfloor", np.array([(-20, 860), (1940, 860), (1940, 1100), (-20, 1100)]), "step", tags={"flat"})]
+    for j in range(18):
+        y = 40 + j * 46
+        parts.append(S(f"course{j}", np.array([(-20, y), (1940, y)]), "wall_dark", 2, alpha=0.25, tags={"detail", "flat"}))
+    return parts
+
+def cast_shadow(cv, parts, view, k=0.72, blur=5.0, col="#1d1420", glint=True, t=0.0):
+    """throw a character's shadow onto whatever is already on the canvas: the union of its parts
+    multiplied in (silhouette holes, such as the lenses, stay lit).  glint adds the glasses' glint."""
+    tmp = Canvas(cv.W, cv.H, bg=np.ones((cv.H, cv.W, 3), np.float32))
+    render(tmp, parts, "silhouette", view, t=t, pal={"ink": "#000000"}, opts={"rim_light": 0.0})
+    m = 1.0 - tmp.rgb.mean(axis=2)
+    if blur > 0: m = cv2.GaussianBlur(m, (0, 0), blur)
+    m = np.clip(m, 0, 1)[..., None]
+    cv.rgb = cv.rgb * (1 - k * m) + _c(col)[None, None, :] * k * m * 0.5
+    return m
+
+def render_shadow_wall(cv, t=0.0, view=None, grow=0.0, workers=6, style="cutout", expr="watch", glint=0.0, pal=None):
+    """THE ORACLE AS A SHADOW: the factory wall, his head and shoulders thrown huge across it (3/4,
+    from below, the glasses' lenses the only light in the dark), and small workers walking under it.
+    grow 0..1 lets the shadow loom larger and lean in; glint 0..1 flares the lenses.  Draws straight
+    onto the canvas (the shadow is a multiply, not parts)."""
+    W, H = cv.W, cv.H
+    view = view or fit(SHADOW_BOX, W, H, 0.0)
+    render(cv, shadow_wall_bg(t), style, view, t=t, pal=pal)
+    s0, tx0, ty0 = view
+    k = 1.55 + 0.5 * smoothstep(0, 1, grow)
+    o = oracle(t, expr, blink=0.0, low=0.8, glare=0.0, flare=0.0)
+    sv = (s0 * k, tx0 + s0 * (1260 - 500 * k) - s0 * 120 * grow, ty0 + s0 * (60 - 300 * k + 90 * grow))
+    m = cast_shadow(cv, o, sv, k=0.78, blur=4.0 * s0 * k + 2, t=t)
+    if glint > 0.02:   # the lenses flare in the shadow
+        g = [p for p in oracle(t, expr, blink=0.0, low=0.8, flare=glint) if p.name.startswith("flare")]
+        render(cv, g, "silhouette", sv, t=t)
+    for i in range(workers):
+        x = (150 + i * 330 + 70 * t) % 2200 - 150
+        render(cv, place(worker(t, 0.0, phase=i * 0.37, carry=(i % 3 != 2), name=f"w{i}", tone=i), x, 900, 1.0), style, view, t=t, pal=pal)
+    return cv
+
+def _fist(cx, cy, s=1.0, side=1, name="fist", over_edge=True, rot=0.0):
+    """an old fist seen from behind (back of the hand toward us): four knuckle bumps, the fingers
+    curled over an edge (paper) or round a can, the thumb on our side.  Reads in silhouette by
+    its knuckle bumps and the light gap between thumb and fingers."""
+    parts = []
+    back = path("M -34 -6 C -36 -30 -20 -42 0 -42 C 22 -42 38 -30 36 -6 L 32 40 C 20 52 -20 52 -30 40 Z")
+    parts.append(F(f"{name}_back", back, "hand"))
+    for k in range(4):   # knuckles along the top, fingers curling over
+        x = -24 + 16 * k
+        parts.append(F(f"{name}_k{k}", ellipse(x, -40 + 3 * abs(k - 1.5), 10, 12), "hand"))
+        if over_edge:
+            parts.append(F(f"{name}_tip{k}", rrect(x - 7, -62, x + 7, -36, 6), "hand"))
+    thumb = path("M -30 4 C -52 0 -62 -14 -58 -30 C -54 -40 -44 -38 -42 -28 C -40 -18 -34 -12 -26 -12 Z")
+    parts.append(F(f"{name}_thumb", thumb if side > 0 else mirror(thumb, 0.0), "hand"))
+    parts.append(S(f"{name}_tend", bez((-14, 40), (-12, 10), (-10, -10), (-8, -30), 10), "hand_shade", (1, 3, 1), tags={"detail", "flat"}))
+    parts.append(S(f"{name}_tend2", bez((12, 40), (12, 10), (14, -10), (16, -30), 10), "hand_shade", (1, 3, 1), tags={"detail", "flat"}))
+    parts.append(F(f"{name}_spot", ellipse(4, 10, 5, 4), "hand_shade", alpha=0.6, tags={"detail", "flat", "noline", "nosil"}))
+    out = parts if side > 0 else place(parts, 0, 0, 1.0)
+    return place(out, cx, cy, s, rot)
 
 # ---------------- the silhouette at the desk (variant b) ----------------
 
@@ -1525,21 +1995,36 @@ def oracle_desk(t=0.0, pose="paper", turn=0.0, lamp=True, sip=None, skyline=True
     k = 0.56
     hx, hy = 960 - 500 * k, 236
     man = place(head, hx, hy, k, rot=0.03 * turn, pivot=(0.0, 0.0), prefix="m_")
-    if pose == "paper":
+    if pose == "paper":   # the broadsheet held open IN FRONT of him, against the light; his fists on its edges
         rustle = 4 * math.sin(t * 2.1) * math.sin(t * 0.7)
-        addl(newspaper(960, 540 + rustle, 600, 340, rot=0.02 * math.sin(t * 0.9), name="np", print_alpha=0.6))
+        sag = 10 + 3 * math.sin(t * 1.3)
+        pw, ptop, pbot = 400, 520 + rustle, 830
+        sheet = np.array([(960 - pw, ptop + sag), (960, ptop - 4), (960 + pw, ptop + sag), (960 + pw - 8, pbot), (960, pbot + 6), (960 - pw + 8, pbot)])
+        addl(newspaper(960, (ptop + pbot) / 2, 2 * pw, pbot - ptop, rot=0.0, name="np", print_alpha=0.55))
         for p in parts:
+            if p.name == "np_sheet": p.geom = sheet
             if p.name.startswith("np_"): p.tags |= {"nosil", "silshow"}
-        for sgn in (-1, 1):   # hands at the edges of the sheet, elbows out past the chair
-            add(S(f"arm{sgn}", np.array([(960 + sgn * 120, 800), (960 + sgn * 270, 740), (960 + sgn * 292, 620 + rustle)]), "suit", (48, 40, 32)))
-            add(F(f"handp{sgn}", ellipse(960 + sgn * 296, 612 + rustle, 24, 32), "hand"))
+        add(S("np_fold", np.array([(960, ptop - 4), (962, pbot + 6)]), "news_ink", 3, alpha=0.4, tags={"nosil", "silshow", "detail", "flat"}))
+        for sgn in (-1, 1):   # sleeves: shoulder -> elbow (down and out) -> fist at the paper's edge
+            sh = (960 + sgn * 170, 730); el = (960 + sgn * 300, 830); fx, fy = 960 + sgn * (pw - 26), 640 + rustle
+            add(S(f"arm{sgn}", np.array([sh, lerp(np.array(sh), np.array(el), 0.5) + (sgn * 8, 0), el, lerp(np.array(el), np.array((fx, fy)), 0.6), (fx, fy + 30)]), "suit", (74, 70, 62, 54, 46)))
+            add(F(f"cuffp{sgn}", ellipse(fx, fy + 40, 30, 16, rot=sgn * 0.3), "shirt"))
+            addl(_fist(fx, fy, 1.0, sgn, name=f"fist{sgn}", over_edge=True, rot=sgn * 1.5708))
     addl(man)
-    if pose == "coke":
+    if pose == "coke":   # the can lifted beside his head in a fist, tipping toward his mouth; never hidden by the head
         s_ = (0.5 - 0.5 * math.cos(min(1, cyc(t, 5.0) * 2.4) * TAU)) if sip is None else sip
-        hand = (1150 - 20 * s_, 720 - 220 * s_)
-        add(S("arm1", np.array([(1060, 780), (1200, 770 - 30 * s_), hand]), "suit", (46, 40, 32)))
-        addl(cherry_can(hand[0] - 10 * s_, hand[1] - 30, 0.36, rot=-1.15 * s_ + 0.05, name="hcan", drops=False))
-        add(F("hhand", ellipse(hand[0] + 6, hand[1] - 10, 24, 30, rot=-0.3), "hand"))
+        hx_, hy_ = 1190 - 50 * s_, 700 - 200 * s_
+        rot = -0.15 - 0.6 * s_
+        add(S("arm1", np.array([(1110, 735), (1220, 790), (1270, 770 - 40 * s_), (hx_ + 26, hy_ + 64)]), "suit", (74, 66, 56, 48)))
+        add(F("cuffc", ellipse(hx_ + 18, hy_ + 58, 30, 18, rot=0.5), "shirt"))
+        cs = 0.42
+        addl(cherry_can(hx_, hy_ - 20, cs, rot=rot, name="hcan", drops=False))
+        rim = [F("hcan_lid", ellipse(0, -170, 80, 18), "can_metal", tags={"detail"}),
+               S("hcan_rimhole", ellipse(0, -164, 70, 10), "can_hi", 7, tags={"detail", "silhole", "closed"}),
+               S("hcan_shine", np.array([(-52, -120), (-52, 120)]), "can_hi", 14, tags={"detail", "silhole"}),
+               S("hcan_base", ellipse(0, 168, 84, 14, a0=0, a1=math.pi), "can_hi", 6, tags={"detail", "silhole"})]
+        addl(place(rim, hx_, hy_ - 20, cs, rot))
+        addl(_fist(hx_ + 6, hy_ + 18, 1.0, 1, name="cfist", over_edge=False, rot=rot - 1.5708))
     # chair back in front of him
     add(F("chair", path("M 790 1080 L 800 720 C 800 660 840 640 960 640 C 1080 640 1120 660 1120 720 L 1130 1080 Z"), "cushion"))
     for i in range(3):
@@ -1558,7 +2043,7 @@ def oracle_desk(t=0.0, pose="paper", turn=0.0, lamp=True, sip=None, skyline=True
         addl(cherry_can(1300, 806, 0.26, name="dcan", drops=False))
     for k in range(5):
         add(F(f"stack{k}", rrect(1420 + 3 * (k % 2), 830 - 12 * k, 1620 - 2 * (k % 3), 840 - 12 * k, 2), "newsprint"))
-    addl(burger_bag(1700, 790, 110, 130, name="dbag", mark=True))
+    addl(burger_bag(1700, 790, 110, 130, name="dbag"))
     return parts
 
 # =====================================================================================
@@ -1589,20 +2074,25 @@ def camel(t=0.0, walk=True, speed=1.0, load=0, blink=None, chew=True, head_turn=
         off = 0.0 if near else 0.5
         for name, hip, front in (("hind", (352 + (0 if near else 22), 540 + bob), False), ("fore", (612 + (0 if near else 22), 540 + bob), True)):
             p = (TAU * (ph + off)) % TAU if walk else 0.5 * math.pi
-            th1 = (0.36 * math.cos(p) if walk else 0.0) + (0.04 if front else -0.06)
+            th1 = ((0.24 if front else 0.3) * math.cos(p) if walk else 0.0) + (0.02 if front else -0.06)
             swing = math.sin(p - math.pi) if (walk and p > math.pi) else 0.0
-            bend = (1.15 if front else 0.8) * swing
+            bend = (0.85 if front else 0.6) * swing
             L1, L2 = (150, 170) if front else (160, 165)
             k = (hip[0] + L1 * math.sin(th1), hip[1] + L1 * math.cos(th1))
             th2 = th1 - bend
             f = (k[0] + L2 * math.sin(th2), k[1] + L2 * math.cos(th2))
-            lift = 26 * swing
+            lift = 30 * swing
             # keep the stance foot on the ground
             dyf = ground - 16 - f[1]
             k = (k[0], k[1] + dyf * 0.5); f = (f[0], f[1] + dyf - lift)
-            add(S(f"{name}{near}_up", np.array([hip, k]), col, (84 if not front else 64, 36)))
-            add(S(f"{name}{near}_lo", np.array([k, f]), col, (34, 24)))
-            add(F(f"{name}{near}_knee", ellipse(k[0], k[1], 19, 21), col))
+            # ONE continuous tapered limb (thigh -> knobbly knee -> thin cannon -> fetlock): no ball joints
+            n1, n2 = 12, 12
+            pts = np.vstack([np.column_stack([np.linspace(hip[0], k[0], n1), np.linspace(hip[1], k[1], n1)]),
+                             np.column_stack([np.linspace(k[0], f[0], n2), np.linspace(k[1], f[1], n2)])[1:]])
+            u = np.linspace(0, 1, len(pts))
+            w0 = 84 if not front else 64
+            wd = np.interp(u, [0, 0.3, 0.47, 0.5, 0.53, 0.75, 0.95, 1.0], [w0, 44, 36, 40, 34, 25, 24, 28])
+            add(S(f"{name}{near}_leg", pts, col, wd))
             add(F(f"{name}{near}_foot", ellipse(f[0] + 12, f[1] + 6, 32, 13), "camel_dark" if near else "camel_dark"))
     if True:
         add(F("shadow", ellipse(500, ground + 4, 300, 16), "ink", alpha=0.18, tags={"flat", "noline", "nosil"}, blur=6))
@@ -1695,7 +2185,7 @@ def little_house(t=0.0, lights=0.0, smoke=1.0, tree=True, wind=1.0, snow=False, 
         parts.append(p)
     lit = float(np.clip(lights, 0, 1))
     win_role = ("window", "window_lit", lit)
-    add(F("lawn", path("M 60 790 C 200 740 800 730 1000 780 L 1000 880 L 60 880 Z"), "lawn"))
+    add(F("lawn", path("M 60 770 C 200 706 800 690 1000 740 L 1000 880 L 60 880 Z"), "lawn"))
     add(F("shadow", ellipse(560, 760, 380, 26), "ink", alpha=0.18, tags={"flat", "noline", "nosil"}, blur=8))
     # smoke first (behind the chimney top)
     for k in range(int(6 * smoke)):
@@ -1724,7 +2214,8 @@ def little_house(t=0.0, lights=0.0, smoke=1.0, tree=True, wind=1.0, snow=False, 
         add(S(f"shingle{k}", np.array([p0, p1]), "roof_dark", 3, tags={"detail", "flat"}))
     add(F("front", np.array([(240, 450), (400, 290), (560, 450), (560, 722), (240, 722)]), "wall"))
     add(F("gable_trim", path("M 226 462 L 400 270 L 574 462 L 560 470 L 400 300 L 240 470 Z"), "roof_dark"))
-    add(F("found", rrect(232, 706, 568, 734, 2), "step"))
+    add(F("found", rrect(232, 706, 568, 748, 2), "step"))
+    add(F("found_side", np.array([(560, 706), (846, 668), (846, 716), (560, 748)]), "step"))
     add(F("found_side", np.array([(560, 706), (850, 668), (850, 694), (560, 734)]), "step"))
     # door with a little hood, front windows, round gable window
     add(F("door", rrect(368, 586, 432, 722, 4), "door"))
@@ -1794,24 +2285,49 @@ def widows_coins(t=0.0, offer=0.0, drop=0.0, floor=None):
     parts = []
     tipr = -0.22 * offer
     hand = []
-    hand.append(F("shawl", path("M 760 520 C 820 500 930 490 1010 500 L 1010 830 L 800 830 C 820 790 800 760 812 720 "
-                                "C 790 680 800 640 776 600 C 770 570 776 548 760 520 Z"), "sleeve"))
+    # an old woman's arm in a worn, fringed woollen shawl (warm faded madder with woven stripes) -- never a suit
+    shawl = path("M 760 500 C 830 470 930 462 1010 470 L 1010 860 L 790 860 C 812 800 790 760 806 716 "
+                 "C 784 676 796 630 772 596 C 764 560 772 530 760 500 Z")
+    hand.append(F("shawl", shawl, "shawl"))
+    for k in range(6):   # woven stripes
+        x = 800 + 36 * k
+        hand.append(S(f"stripe{k}", bez((x, 470), (x + 14, 600), (x - 6, 740), (x + 16, 860), 14), "shawl_stripe", (5, 9, 5), alpha=0.75, clip="shawl", tags={"detail", "flat"}))
+    hand.append(S("hem", bez((760, 500), (780, 600), (772, 720), (790, 860), 16), "shawl_stripe", 10, tags={"detail"}))
+    for k in range(14):   # knotted fringe hanging off the edge, swaying
+        y = 520 + k * 24
+        x = 768 + 6 * abs(math.sin(k * 0.9)) + (12 if y > 700 else 0)
+        sw = 5 * math.sin(t * 2.2 + k * 0.7)
+        hand.append(S(f"fringe{k}", bez((x, y), (x - 10, y + 8), (x - 22 + sw, y + 20), (x - 30 + sw, y + 34), 8), "shawl_stripe", (4, 2), tags={"detail"}))
+        hand.append(F(f"knot{k}", ellipse(x - 2, y + 2, 4, 4), "shawl_stripe", tags={"detail", "flat"}))
+    # the shawl's end falls in a drape below the wrist, fringed
+    drape = path("M 800 690 C 790 760 760 820 716 880 L 760 900 C 800 860 850 830 900 810 L 880 700 Z")
+    hand.append(F("drape", drape, "shawl"))
     for k in range(4):
-        hand.append(S(f"fold{k}", bez((800 + k * 50, 520), (820 + k * 50, 620), (810 + k * 50, 720), (830 + k * 50, 820), 12), "ink", (2, 5, 2), alpha=0.35, tags={"detail", "flat"}))
-    for k in range(10):
-        x = 790 + k * 2; y = 600 + k * 24
-        hand.append(S(f"fringe{k}", np.array([(x, y), (x - 26 + 4 * math.sin(t * 2 + k), y + 10)]), "sleeve", 4, tags={"detail"}))
-    hand.append(F("wrist", path("M 680 590 C 720 576 760 572 790 580 L 800 700 C 770 710 730 712 690 704 Z"), "hand_shade"))
+        hand.append(S(f"dstripe{k}", bez((812 + 18 * k, 700), (800 + 18 * k, 770), (780 + 22 * k, 830), (750 + 30 * k, 890), 12), "shawl_stripe", (3, 6, 3), alpha=0.75, clip="drape", tags={"detail", "flat"}))
+    for k in range(9):
+        p = lerp(np.array((720.0, 884.0)), np.array((900.0, 810.0)), k / 8)
+        sw = 4 * math.sin(t * 2.0 + k)
+        hand.append(S(f"dfringe{k}", np.array([p, p + (-4 + sw, 34)]), "shawl_stripe", (4, 2), tags={"detail"}))
+    # thin wrist with the wrist bone showing
+    hand.append(F("wrist", path("M 690 596 C 720 584 760 580 790 586 L 798 690 C 770 700 730 702 696 696 Z"), "hand_shade"))
+    hand.append(F("wristbone", ellipse(770, 600, 16, 11), "hand", tags={"detail"}))
     # four fingers, palm up, fanning left; tips curl up a little (cupped)
     for k in range(4):
         by0 = 600 + k * 34
         L = (230, 250, 236, 200)[k]
         tipx = 420 - L; tipy = by0 - 10 - 6 * (3 - k)
         f = np.array([(430, by0 + 6), (lerp(430, tipx, 0.55), by0 + 8 + 4 * k), (tipx + 18, tipy + 8), (tipx, tipy - 10)])
-        hand.append(S(f"finger{k}", bez(*f, n=22), "hand", (40 - 2 * k, 34 - 2 * k, 26 - 2 * k)))
-        for j, u in enumerate((0.42, 0.7)):
-            p = bez(*f, n=22)[int(u * 21)]
-            hand.append(S(f"crease{k}{j}", np.array([(p[0] - 2, p[1] - 14 + 2 * k), (p[0] + 2, p[1] + 14 - 2 * k)]), "hand_shade", 2.5, tags={"detail", "flat"}))
+        fb = bez(*f, n=30)
+        u = np.linspace(0, 1, 30)
+        wf = (30 - 2 * k) * (1 - 0.3 * u) + 5 * np.exp(-((u - 0.45) / 0.06) ** 2) + 4 * np.exp(-((u - 0.72) / 0.05) ** 2)
+        hand.append(S(f"finger{k}", fb, "hand", wf))
+        for j, uu in enumerate((0.45, 0.72)):   # wrinkled joints
+            p = fb[int(uu * 29)]
+            for q in (-1, 1):
+                hand.append(S(f"crease{k}{j}{q}", np.array([(p[0] + 3 * q - 2, p[1] - 11 + 2 * k), (p[0] + 3 * q + 2, p[1] + 11 - 2 * k)]), "hand_shade", 2.0, tags={"detail", "flat"}))
+        if k == 2:   # a thin, worn wedding band
+            p = fb[4]
+            hand.append(S("ring", np.array([(p[0] + 3, p[1] - 13), (p[0] - 1, p[1] + 13)]), "#c9a43e", 6, tags={"detail", "keepcolor"}))
     hand.append(F("palm", path("M 400 600 C 420 570 520 566 620 572 C 680 576 720 586 740 610 C 760 650 750 690 720 708 "
                                "C 640 730 520 736 440 724 C 392 716 380 650 400 600 Z"), "hand"))
     hand.append(F("palm_hollow", ellipse(560, 646, 120, 46), "hand_shade", alpha=0.45, clip="palm", tags={"flat", "noline", "nosil"}, blur=8))
@@ -1821,6 +2337,12 @@ def widows_coins(t=0.0, offer=0.0, drop=0.0, floor=None):
                                           ((440, 680), (520, 700), (600, 700), (660, 690)),
                                           ((600, 600), (620, 640), (650, 680), (690, 700)))):
         hand.append(S(f"line{k}", bez(p0, p1, p2, p3, 12), "hand_shade", (1, 3.5, 1), tags={"detail", "flat"}))
+    r_ = rng_for("widow_spots")
+    for k in range(12):   # age spots on the palm heel and the wrist
+        hand.append(F(f"wspot{k}", ellipse(r_.uniform(560, 790), r_.uniform(590, 700), r_.uniform(3, 7), r_.uniform(2.5, 5)), "#a8693f", alpha=0.4, tags={"detail", "flat", "noline", "nosil"}))
+    for k in range(6):    # the fine criss-cross of an old palm
+        x0 = r_.uniform(460, 680); y0 = r_.uniform(610, 700)
+        hand.append(S(f"wcross{k}", np.array([(x0, y0), (x0 + r_.uniform(-30, 30), y0 + r_.uniform(10, 24))]), "hand_shade", (0.8, 2, 0.8), alpha=0.8, tags={"detail", "flat"}))
     for k in range(3):
         hand.append(S(f"wvein{k}", bez((700, 610 + k * 24), (730, 608 + k * 26), (760, 612 + k * 24), (790, 620 + k * 22), 10), "hand_shade", (1, 3, 1), tags={"detail", "flat"}))
     hand = place(hand, rot=tipr, pivot=(760.0, 640.0))
@@ -1856,7 +2378,7 @@ CHAIR_BOX = (120, 60, 1000, 960)
 def empty_chair(t=0.0, rock=1.0, decay=0.0, props=True, period=2.2):
     """the rocking chair, side view.  rock = amplitude (radians-ish x 0.12); decay = 1/s
     damping (0 keeps it rocking forever -- nobody stops it).  Rolls on its runners."""
-    R = 1300.0
+    R = 950.0
     C = (520.0, 900.0 - R)
     th = 0.11 * rock * math.sin(TAU * t / period) * math.exp(-decay * t)
     parts, zc = [], [0]
@@ -1870,7 +2392,7 @@ def empty_chair(t=0.0, rock=1.0, decay=0.0, props=True, period=2.2):
                     np.array([(lerp(604, 636, u * 0) + lerp(0, 60, u) - 30 + 30, lerp(540, 540, u)), (lerp(604, 636, u * 0) + lerp(0, 60, u) + 38, lerp(200, 200, u))]) * 0 +
                     np.array([(600 + 64 * u * 0 + 40 * u - 12, 548), (660 + 40 * u - 12, 190)]), "wood", 12))
     ch.append(S("toprail", bez((640, 160), (670, 120), (720, 118), (742, 150), 12), "wood", 30))
-    ch.append(S("rocker_far", ellipse(C[0] + 30, C[1], R, R, a0=math.pi / 2 - 0.26, a1=math.pi / 2 + 0.25, n=60), "wood_dark", 24))
+    ch.append(S("rocker_far", ellipse(C[0] + 30, C[1], R, R, a0=math.pi / 2 - 0.4, a1=math.pi / 2 + 0.36, n=60), "wood_dark", 24))
     ch.append(S("leg_far_f", np.array([(420, 560), (404, 880)]), "wood_dark", 22))
     ch.append(S("leg_far_b", np.array([(650, 560), (676, 880)]), "wood_dark", 22))
     # seat + cushion
@@ -1888,10 +2410,16 @@ def empty_chair(t=0.0, rock=1.0, decay=0.0, props=True, period=2.2):
     ch.append(S("leg_f", np.array([(390, 570), (370, 884)]), "wood", 26))
     ch.append(S("leg_b", np.array([(630, 570), (654, 884)]), "wood", 26))
     ch.append(S("stretcher", np.array([(380, 740), (642, 740)]), "wood", 14))
-    ch.append(S("rocker", ellipse(C[0], C[1], R, R, a0=math.pi / 2 - 0.27, a1=math.pi / 2 + 0.26, n=70), "wood", 30))
-    ch.append(S("grain", ellipse(C[0], C[1], R - 6, R - 6, a0=math.pi / 2 - 0.2, a1=math.pi / 2 + 0.1, n=40), "wood_hi", 3, tags={"detail", "flat"}))
+    # squat it: a rocker sits low, its runners long and curved (never a high chair)
+    for p in ch:
+        if p.geom is not None: p.geom = T(p.geom, sy=0.8, pivot=(520.0, 900.0))
+    ch.append(S("rocker", ellipse(C[0], C[1], R, R, a0=math.pi / 2 - 0.41, a1=math.pi / 2 + 0.37, n=80), "wood", (22, 34, 22)))
+    ch.append(S("grain", ellipse(C[0], C[1], R - 6, R - 6, a0=math.pi / 2 - 0.3, a1=math.pi / 2 + 0.2, n=40), "wood_hi", 3, tags={"detail", "flat"}))
+    for sgn in (-1, 1):   # the curled toes of the runners
+        a_ = math.pi / 2 + sgn * 0.39
+        ch.append(F(f"runner_toe{sgn}", ellipse(C[0] + R * math.cos(a_), C[1] + R * math.sin(a_) - 6, 16, 16), "wood"))
     if props:   # the folded paper left on the seat, the can left on the floor
-        ch += newspaper(520, 486, 190, 40, rot=-0.06, name="seatpaper", print_alpha=0.5)
+        ch += newspaper(520, 900 - (900 - 486) * 0.8, 190, 32, rot=-0.06, name="seatpaper", print_alpha=0.5)
     # roll: rotate about runner circle centre, slide by R*theta
     ch = place(ch, -R * th, 0, 1.0, th, pivot=C)
     # floor shadow (moves with the roll) -- underneath

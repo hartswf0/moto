@@ -89,55 +89,80 @@ W, H = 1120, 630
 
 def sheet_oracle():
     cells = []
-    for st in ("cutout", "line"):
-        cells.append((frame(C.oracle(0.3, "smile", blink=0), st, W, H, C.ORACLE_BOX), f"(a/c) front - {st}"))
-        cells.append((frame(C.oracle_profile(0.3, "smile", blink=0), st, W, H, C.ORACLE_BOX), f"profile - {st}"))
-        cells.append((frame(C.oracle_back(0.3), st, W, H, C.ORACLE_BOX), f"back - {st}"))
-        cells.append((frame(C.oracle(0.3, "smile", blink=0), "silhouette" if st == "cutout" else "glass", W, H, C.ORACLE_BOX),
-                      "front - silhouette (lens holes)" if st == "cutout" else "front - leaded glass"))
+    cells.append((frame(C.oracle(2.0, blink=0), "cutout", W, H, C.ORACLE_BOX), "(a) front 3/4 - 'watch' (the default): tilted, from below, hooded, underlit"))
+    cells.append((frame(C.oracle_profile(0.3, "smile", blink=0), "cutout", W, H, C.ORACLE_BOX), "profile - cutout"))
+    cells.append((frame(C.oracle_back(0.3), "cutout", W, H, C.ORACLE_BOX), "back - bald crown, wisps, arms over the ears"))
+    cells.append((frame(C.oracle(2.0, "flare", blink=0), "silhouette", W, H, C.ORACLE_BOX), "front - silhouette, lenses flare"))
+    cells.append((frame(C.oracle(2.0, "sly", blink=0), "line", W, H, C.ORACLE_BOX), "(c) sly 3/4 - line"))
+    cells.append((frame(C.oracle_profile(0.3, "smile", blink=0), "line", W, H, C.ORACLE_BOX), "profile - line"))
+    cells.append((frame(C.oracle_back(0.3), "silhouette", W, H, C.ORACLE_BOX), "back - silhouette: glasses poke out both sides"))
+    cells.append((frame(C.oracle(2.0, "oracle", blink=0), "glass", W, H, C.ORACLE_BOX), "front - leaded glass, ticker lenses"))
     contact(cells, os.path.join(HERE, "sheet-oracle-turnaround.jpg"), "THE ORACLE - turnaround",
-            "one geometry, four media.  Cues only: glasses wider than the face, brows, white wisps, the grin.  Never a likeness.")
+            "the man under the mask is the default view: 3/4, head tilted, shot from below, hard underlight.  Cues only, never a likeness.")
 
 def sheet_oracle_expr():
     cells = []
-    for i, e in enumerate(("smile", "laugh", "wink", "surprise", "listen", "sly", "chew", "oracle")):
-        st = "line" if i % 2 == 0 else "cutout"
-        cells.append((frame(C.oracle(2.0, e, blink=0), st, W, H, (170, 80, 830, 820)), f"{e} - {st}"))
-    contact(cells, os.path.join(HERE, "sheet-oracle-expressions.jpg"), "THE ORACLE - expressions",
-            "charming on top: smile / laugh / wink / chew.  sinister underneath: sly (side glance, lopsided grin), oracle (lens glare full of mirrored numbers).")
+    for e in ("smile", "laugh", "wink", "chew"):
+        cells.append((frame(C.oracle(2.0, e, blink=0), "cutout", W, H, (170, 80, 830, 820)), f"MASK: {e} (front, level, cosy - the disguise)"))
+    for i, e in enumerate(("watch", "sly", "lean", "oracle", "gold", "flare")):
+        st = "line" if i in (1, 4) else "cutout"
+        cells.append((frame(C.oracle(2.0, e, blink=0), st, W, H, (150, 60, 850, 860)), f"MAN: {e} - {st}"))
+    cells.append((frame(C.oracle(2.0, "watch", blink=0, low=1.0), "cutout", W, H, (200, 250, 800, 1150), margin=0.0), "looming: low=1, camera at his chest, head over us"))
+    cells.append((frame(C.oracle(2.0, "oracle", blink=0, low=1.0, yaw=-0.3), "cutout", W, H, (230, 260, 770, 560), margin=0.0), "the lenses fill the frame (glare)"))
+    contact(cells, os.path.join(HERE, "sheet-oracle-expressions.jpg"), "THE ORACLE - the mask and the man",
+            "top row: the kindly mask.  Below: the smile that never reaches the eyes - hooded flat eyes, one brow up, 3/4, from below, underlight; opaque lenses (ticker / gold / white flare).")
 
 def sheet_oracle_parts():
     cells = []
-    gl_box = (270, 300, 730, 560)
-    cells.append((frame(C.oracle(1.0, "smile", blink=0), "cutout", W, H, gl_box, margin=0.0), "the glasses - kind"))
-    cells.append((frame(C.oracle(1.0, "oracle"), "cutout", W, H, gl_box, margin=0.0), "the glasses - reflecting numbers (mirrored)"))
-    cells.append((frame(C.oracle(1.0, "oracle"), "line", W, H, gl_box, margin=0.0), "the glasses - line"))
-    cells.append((frame(C.oracle_hand_can(0.5, lift=0.2), "cutout", W, H, C.HAND_BOX, margin=0.0), "the hand with the cherry cola"))
-    cells.append((frame(C.oracle_desk(1.0, "paper"), "silhouette", W, H, C.DESK_BOX, margin=0.0), "(b) silhouette from behind - the paper"))
-    cells.append((frame(C.oracle_desk(2.0, "coke", sip=1.0), "silhouette", W, H, C.DESK_BOX, margin=0.0, sil="ember"), "(b) silhouette - the sip"))
+    gl_box = (230, 250, 770, 560)
+    cells.append((frame(C.oracle(1.0, "oracle", yaw=0.0, low=0.3, roll=0.0), "cutout", W, H, gl_box, margin=0.0), "the glasses - opaque ticker (invented quotes)"))
+    cells.append((frame(C.oracle(1.0, "gold", yaw=0.0, low=0.3, roll=0.0), "cutout", W, H, gl_box, margin=0.0), "the glasses - gold glint"))
+    cells.append((frame(C.oracle(1.0, "flare", yaw=0.0, low=0.3, roll=0.0), "line", W, H, gl_box, margin=0.0), "the glasses - flare white on a beat"))
+    cells.append((frame(C.oracle_hand_can(0.5, lift=0.0), "cutout", W, H, C.HAND_BOX, margin=0.0), "the hand: long bony spotted fingers round the can"))
+    cells.append((frame(C.oracle_desk(1.0, "paper"), "silhouette", W, H, (420, 150, 1500, 758), margin=0.0), "(b) from behind - the paper held in front, fists on its edges"))
+    cells.append((frame(C.oracle_desk(2.0, "coke", sip=0.6), "silhouette", W, H, (520, 200, 1400, 695), margin=0.0, sil="ember"), "(b) the can lifted in a fist (rim + shine cut as light)"))
     cells.append((frame(C.oracle_desk(1.0, "paper"), "cutout", W, H, C.DESK_BOX, margin=0.0, canvas_bg=C.bg_glow(W, H, "#f6e2b0", "#d08a50")), "(b) same desk in cut paper"))
-    cells.append((frame(C.oracle_hand_can(0.5, lift=0.2), "silhouette", W, H, C.HAND_BOX, margin=0.0, sil="cold"), "the hand - silhouette"))
+    cells.append((frame(C.oracle_hand_can(0.5, lift=0.3), "silhouette", W, H, C.HAND_BOX, margin=0.0, sil="cold"), "the hand - silhouette (fingers read past the can)"))
     props = (C.burger_bag(250, 520, 300, 380) + C.newspaper(700, 520, 520, 380, rot=0.04) +
              C.cherry_can(1060, 540, 1.0) + C.ukulele(1380, 560, 0.62, rot=-0.45))
-    cells.append((frame(props, "cutout", W, H, (60, 240, 1600, 860)), "props - cut paper"))
+    cells.append((frame(props, "cutout", W, H, (60, 240, 1600, 860)), "props - cut paper (bag: plain red band, no mark)"))
     cells.append((frame(props, "line", W, H, (60, 240, 1600, 860)), "props - line"))
     cells.append((frame(props, "glass", W, H, (60, 240, 1600, 860)), "props - glass"))
     cells.append((frame(props, "silhouette", W, H, (60, 240, 1600, 860), sil="dawn"), "props - silhouette"))
     contact(cells, os.path.join(HERE, "sheet-oracle-parts.jpg"), "THE ORACLE - parts and traces",
             "mostly we see parts: the glasses, the hand round the can, the back of the head at the window; bag, paper, can, ukulele.")
 
+def shadow_frame(t, W, H, grow=0.0, glint=0.0, style="cutout"):
+    cv = C.Canvas(W, H, bg=C.bg_paper(W, H, "cutout", color="#cdb48e"))
+    C.render_shadow_wall(cv, t, grow=grow, glint=glint, style=style)
+    C.finish(cv, style)
+    return cv.array()
+
+def sheet_oracle_hands():
+    cells = []
+    cells.append((frame(C.oracle_stroke_lid(0.4, heat=0.45), "cutout", W, H, C.STROKE_BOX), "his hand strokes the glass lid; the frog smiles up through it"))
+    cells.append((frame(C.oracle_stroke_lid(1.9, heat=0.6), "silhouette", W, H, C.STROKE_BOX, sil="ember"), "stroking the lid - silhouette"))
+    cells.append((frame(C.oracle_burner(1.0, turn=0.55), "cutout", W, H, C.BURNER_BOX), "he turns the burner up a notch"))
+    cells.append((frame(C.oracle_burner(1.0, turn=0.7), "line", W, H, (280, 860, 1120, 1260), margin=0.0), "the notch - close (line)"))
+    cells.append((frame(C.coins_to_palm(1.0, k=0.55), "cutout", W, H, C.PALM_BOX), "coins slide off the ledge into his palm"))
+    cells.append((frame(C.coins_to_palm(1.0, k=1.0, close=0.8), "line", W, H, C.PALM_BOX), "...stack, and the fingers fold over them"))
+    cells.append((shadow_frame(0.6, W, H), "his shadow on the wall behind the workers"))
+    cells.append((shadow_frame(3.0, W, H, grow=1.0, glint=0.5), "the shadow looms and leans in; the lenses glint"))
+    contact(cells, os.path.join(HERE, "sheet-oracle-hands.jpg"), "THE ORACLE - what his hands do (he is never seen doing anything wrong)",
+            "stroke the pot lid / turn the burner up a notch / receive the coins / a shadow over the workers.")
+
 def sheet_frog():
     cells = []
     for h in (0.0, 0.35, 0.7, 1.0):
-        cells.append((frame(C.frog(1.3, heat=h, blink=0), "cutout", W, H, C.FROG_BOX), f"cut paper - heat {h:.2f} (still fine)"))
+        cells.append((frame(C.frog(1.3, heat=h, blink=0), "cutout", W, H, C.FROG_BOX if h < 0.8 else (0, -160, 1000, 1000)), f"cut paper - heat {h:.2f} (still fine)" if h < 0.8 else "heat 1.0: rolling boil, roaring flames, pinpoint pupils - same smile"))
     cells.append((frame(C.frog(1.3, heat=0.5, blink=0), "line", W, H, C.FROG_BOX), "line - heat .5"))
-    cells.append((frame(C.frog(1.3, heat=0.6, pot="glass", blink=0), "glass", W, H, C.FROG_BOX), "glass - see-through pot, legs, rising bubbles"))
+    cells.append((frame(C.frog(1.3, heat=0.85, pot="glass", blink=0), "glass", W, H, (0, -160, 1000, 1000)), "glass - see-through pot at .85: boiling"))
     cells.append((frame(C.frog(1.3, heat=0.4, pot="glass", blink=0), "cutout", W, H, C.FROG_BOX), "cut paper - glass pot"))
-    cells.append((frame(C.frog(1.3, heat=0.8, blink=0), "silhouette", W, H, C.FROG_BOX, sil="ember"), "silhouette - eyes and grin cut out"))
+    cells.append((frame(C.frog(1.3, heat=0.92, blink=0), "silhouette", W, H, (0, -160, 1000, 1000), sil="ember"), "silhouette - rolling boil, steam column, the grin cut out"))
     for i, b in enumerate((0.0, 0.5, 1.0, 0.5)):
         cells.append((frame(C.frog(0.0, heat=0.3, blink=b), "line", W, H, (300, 240, 700, 520), margin=0.02), f"blink {b}"))
     contact(cells, os.path.join(HERE, "sheet-frog.jpg"), "THE FROG - in the pot, as the water heats",
-            "heat drives skin (green -> lime -> boiled red), steam, bubbles, flame, sweat.  The smile never changes.")
+            "heat drives skin (green -> gold -> boiled red), steam, bubbles, flame, sweat; from .62 a rolling boil and a steam column, from .6 roaring flames, from .7 pinpoint pupils.  The smile never changes.")
 
 def sheet_support():
     cells = []
@@ -175,8 +200,8 @@ def _kitchen(t):
 
 def T_frog_heat(i, W=1920, H=1080):
     t = i / FPS
-    heat = 0.08 + 0.86 * (t / 6.0) ** 1.2
-    box = lerp_box((-80, 60, 1080, 1000), (170, 200, 830, 950), t / 6.0)
+    heat = 0.08 + 0.92 * (t / 6.0) ** 1.2
+    box = lerp_box((-80, 60, 1080, 1000), (60, -60, 940, 980), t / 6.0)
     return frame(_kitchen(t) + C.frog(t, heat=heat), "cutout", W, H, box, t=t, margin=0.0)
 
 def T_frog_glass(i, W=1920, H=1080):
@@ -188,22 +213,36 @@ def T_frog_line(i, W=1920, H=1080):
     return frame(C.frog(t, heat=0.3), "line", W, H, (220, 200, 780, 640), t=t, margin=0.02)
 
 def _oracle_seq(t):
-    """0-1.6 smile (blink) | 1.6-2.4 wink | 2.4-5 the glare comes down: brows lower, numbers scroll."""
-    if t < 1.6: return C.oracle(t, "smile")
-    if t < 2.4: return C.oracle(t, "wink", blink=0)
-    k = C.smoothstep(2.4, 3.2, t)
-    return C.oracle(t, "smile", eyes="smile" if k < 0.7 else "none", glare=0.15 + 0.85 * k, raise_=-10 * k,
-                    tilt=0.35 - 0.95 * k, grin=1.0 + 0.25 * k, lop=0.15 * k, blink=0)
+    """0-1.2 the mask: smile, a wink | 1.2-2.4 the mask slips: he turns 3/4, the head tilts, the camera
+    drops below him, one brow goes up, the eyes go flat and hooded, the underlight comes on |
+    2.6-3.4 the lenses go opaque with numbers | 3.9 they flare white on the beat | 4.4 gold glint."""
+    if t < 0.7: return C.oracle(t, "smile")
+    if t < 1.2: return C.oracle(t, "wink", blink=0)
+    k = C.smoothstep(1.2, 2.4, t)
+    W_ = C.EXPR["watch"]
+    over = dict(yaw=W_["yaw"] * k, roll=W_["roll"] * k, low=0.7 * k, menace=k, brow_up=26 * k, raise_=-6 * k,
+                tilt=0.35 - 0.8 * k, grin=1.0 + 0.2 * k, lop=0.35 * k, blink=0)
+    if t < 2.6: return C.oracle(t, "watch" if k > 0.35 else "smile", **over)
+    over["eyes"] = "none"
+    if t < 3.4:
+        g = C.smoothstep(2.6, 3.3, t)
+        return C.oracle(t, "watch", glare=0.3 + 0.7 * g, lens=("ticker" if g > 0.8 else None), **over)
+    fl = math.exp(-((t - 3.9) / 0.18) ** 2)
+    return C.oracle(t, "watch", glare=1.0, lens=("gold" if t > 4.4 else "ticker"), flare=fl, **over)
 
 def T_oracle_glare(i, W=1920, H=1080):
     t = i / FPS
-    box = lerp_box((120, 60, 880, 1100), (230, 250, 770, 600), C.smoothstep(2.2, 4.6, t))
+    box = lerp_box((120, 60, 880, 1100), (250, 230, 830, 620), C.smoothstep(2.2, 4.6, t))
     return frame(_oracle_seq(t), "cutout", W, H, box, t=t, margin=0.0, canvas_bg=C.bg_paper(W, H, "cutout", color="#e9d3a8"))
 
 def T_oracle_line(i, W=1920, H=1080):
+    """the sly look, boiling line: he turns his head slowly across us, then leans in from below."""
     t = i / FPS
-    e = "laugh" if 1.4 < t < 2.8 else ("chew" if t >= 2.8 else "smile")
-    return frame(C.oracle(t, e, talk=0.0), "line", W, H, (150, 70, 850, 900), t=t, margin=0.03)
+    yaw = -0.4 + 0.75 * C.smoothstep(0.2, 2.4, t)
+    lean = C.smoothstep(2.4, 3.6, t)
+    o = C.oracle(t, "sly", yaw=yaw, roll=-0.09 + 0.17 * C.smoothstep(0.2, 2.4, t), lean=lean, low=0.35 + 0.4 * lean, look=(-1.0 + 2 * C.smoothstep(0.4, 2.2, t), 0))
+    box = lerp_box((150, 70, 850, 900), (220, 160, 780, 760), lean)
+    return frame(o, "line", W, H, box, t=t, margin=0.03)
 
 def T_oracle_desk(i, W=1920, H=1080):
     t = i / FPS
@@ -216,8 +255,28 @@ def T_oracle_desk(i, W=1920, H=1080):
 def T_hand_can(i, W=1920, H=1080):
     t = i / FPS
     lift = C.smoothstep(0.8, 2.0, t) - C.smoothstep(2.8, 3.8, t)
-    return frame(C.oracle_hand_can(t, lift=lift), "cutout", W, H, (150, 60, 1000, 980), t=t, margin=0.0,
+    sq = C.smoothstep(0.2, 0.6, t) * (1 - C.smoothstep(3.6, 3.9, t))
+    return frame(C.oracle_hand_can(t, lift=lift, squeeze=sq), "cutout", W, H, (200, 120, 1060, 820), t=t, margin=0.0,
                  canvas_bg=C.bg_paper(W, H, "cutout", color="#d8c49a"))
+
+def T_stroke(i, W=1920, H=1080):
+    t = i / FPS
+    return frame(C.oracle_stroke_lid(t, heat=0.35 + 0.1 * t / 5, period=3.4), "cutout", W, H, C.STROKE_BOX, t=t, margin=0.02)
+
+def T_burner(i, W=1920, H=1080):
+    """three notches: click, click, click; the frog's heat follows; the camera tilts up from the knob."""
+    t = i / FPS
+    turn = 0.25 + sum(0.18 * C.smoothstep(a, a + 0.25, t) for a in (0.8, 2.0, 3.2))
+    box = lerp_box((240, 820, 1160, 1260), (20, 100, 1180, 1250), C.smoothstep(3.4, 5.0, t))
+    return frame(C.oracle_burner(t, turn=turn, heat=0.2 + 0.8 * C.smoothstep(0.8, 4.8, t)), "cutout", W, H, box, t=t, margin=0.0)
+
+def T_coins_palm(i, W=1920, H=1080):
+    t = i / FPS
+    return frame(C.coins_to_palm(t, k=C.smoothstep(0.3, 3.8, t) * 1.0, close=C.smoothstep(4.0, 4.8, t)), "cutout", W, H, C.PALM_BOX, t=t, margin=0.0)
+
+def T_shadow(i, W=1920, H=1080):
+    t = i / FPS
+    return shadow_frame(t, W, H, grow=C.smoothstep(0.5, 5.0, t), glint=0.6 * math.exp(-((t - 4.6) / 0.2) ** 2))
 
 def T_camel_walk(i, W=1920, H=1080):
     t = i / FPS
@@ -255,6 +314,7 @@ TESTS = {   # name: (fn, seconds)
     "oracle-glare": (T_oracle_glare, 5.0), "oracle-line": (T_oracle_line, 4.0), "oracle-desk": (T_oracle_desk, 6.0),
     "hand-can": (T_hand_can, 4.0), "camel-walk": (T_camel_walk, 5.0), "chair": (T_chair, 5.0),
     "sink": (T_sink, 6.0), "coins": (T_coins, 4.0), "house": (T_house, 4.0),
+    "stroke-lid": (T_stroke, 5.0), "burner": (T_burner, 5.0), "coins-palm": (T_coins_palm, 5.0), "shadow-wall": (T_shadow, 6.0),
 }
 
 def _work(args):
@@ -283,7 +343,7 @@ def run_test(name, pool):
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
     if what in ("sheets", "all"):
-        names = sys.argv[2:] or ["oracle", "oracle_expr", "oracle_parts", "frog", "support"]
+        names = sys.argv[2:] or ["oracle", "oracle_expr", "oracle_parts", "oracle_hands", "frog", "support"]
         for n in names: globals()["sheet_" + n]()
     if what in ("tests", "all"):
         names = sys.argv[2:] if what == "tests" and len(sys.argv) > 2 else list(TESTS)

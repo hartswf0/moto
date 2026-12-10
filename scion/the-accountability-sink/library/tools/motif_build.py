@@ -6,15 +6,27 @@ import motif_verdicts as MV
 LIB = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); M = f"{LIB}/out/motif"
 K = json.load(open(f"{M}/vkeys.json")); C = json.load(open(f"{M}/cands.json")); I = json.load(open(f"{M}/info.json"))
 P = json.load(open(f"{M}/picks.json")); IA = json.load(open(f"{M}/ia.json")); TRIED = json.load(open(f"{M}/ia-tried.json"))
-CUT = {128: "Out West (1918) - source carries racist content elsewhere; cut whole source as the wealth pass did"}
+CUT = {128: "Out West (1918) - source carries racist content elsewhere; cut whole source as the wealth pass did",
+       # repair pass (critic, 2026-12-10), verified on the 1-fps dense sheets (library/dense/):
+       193: "Wathen World's Fair 1939-40 amateur film - frames 0-1.3 s of the window are Frank Buck's 'JUNGLELAND' stage (Black performers in 'tribal' costume and face paint, a white man in a pith helmet): colonial human-zoo exhibition imagery. Whole source cut",
+       194: "Wathen World's Fair 1939-40 amateur film - same 'Jungleland' attraction ('exotic' turbaned camel handler). Whole source cut",
+       6: "De Joodsche invalide (1939) - source dropped entirely: a film of the Amsterdam Jewish invalids' hospital whose residents were deported in 1943; a boiling pot / typing insert from it must never sit in a money-and-slow-boil album",
+       16: "The Penwiper (1926) - the clay figures are long-beaked birds, not frogs",
+       169: "Getting Acquainted With Engineering - a drawn classroom with seated figures, not an empty chair",
+       176: "16mm Projector: Operating Technique - a man setting out chairs, not an empty chair",
+       165: "Hearing - Transportation, HUD (FY2010) - people stand or walk in every 1-fps frame (0-58 s); no empty window (cropping to the lower half would leave only the witness table)",
+       167: "Subcommittee on Contracting hearing room filling up - people in every frame; not an empty chair",
+       181: "Moonwalk One camels - dominated by kneeling blanketed people, camels barely legible in the dusk",
+       208: "Just Imagine (1930) - the 'coins' are rings and discs, not coins"}
+JOODSCHE_ALL = True  # repair: every De Joodsche invalide clip is cut by source (see CUT[6])
 TAGMAP = {"FROG": "frog", "SINK": "sink", "WORKERS": "workers", "LITTLE HOUSE": "littlehouse", "LITTLE_HOUSE": "littlehouse",
           "CLOCKS": "clock", "EMPTY_CHAIRS": "empty-chair", "CAMELS": "camel", "COINS": "coins"}
 SUB = [("frog", r"\bfrog|\btoad|tadpole"), ("pot", r"\bpot\b|saucepan|\bpan\b|boil"), ("water", r"water|flood|spillway|weir|hose|pump"),
        ("drain", r"drain|funnel|pipe mouth|culvert"), ("pipes", r"pipe|penstock|plumbing|tunnel"), ("flood", r"flood"),
-       ("faucet", r"tap|faucet|basin|sink"), ("water-tower", r"water tower|water tank|tank on"), ("dam", r"\bdam\b|spillway|penstock"),
-       ("hands", r"hand"), ("line", r"assembly line|\bline\b|rows of women|factory"), ("timeclock", r"time.?clock|time card|clocking"),
-       ("switchboard", r"switchboard|operator"), ("typing", r"typ(ing|ewriter)"), ("miners", r"miner|\bmine\b|swinging a pick"),
-       ("railroad", r"rail|track"), ("shift", r"shift"), ("mobilehome", r"trailer|mobile home"), ("suburb", r"tract|subdivision|suburb|row-houses|identical"),
+       ("faucet", r"\btaps?\b|faucet|basin|washstand|\bsinks?\b(?!')"), ("water-tower", r"water tower|water tank|tank on"), ("dam", r"\bdam\b|spillway|penstock"),
+       ("hands", r"(?<!sweep )\bhands?\b(?![- ]pump| at \d)"), ("line", r"assembly line|\bline\b|rows of women|factory"), ("timeclock", r"time.?clock|time card|clocking"),
+       ("switchboard", r"switchboard|telephone operator|toll|jack field|\bjacks\b"), ("typing", r"typ(ing|ewriter)"), ("miners", r"miner|\bmine\b|swinging a pick"),
+       ("railroad", r"\brail(road|way|s)?\b|railroad|section gang|\btrack (crew|worker)|on the track|on the rails"), ("shift", r"shift"), ("mobilehome", r"trailer|mobile home"), ("suburb", r"tract|subdivision|suburb|row-houses|identical"),
        ("shack", r"shack"), ("hearing", r"hearing|dais|committee"), ("cartoon", r"cartoon|animated|claymation|drawn"),
        ("silhouette", r"silhouette"), ("brand", r"cigarette pack|brand camel"), ("widow", r"widow|palm|offering")]
 def sim(a, b):
@@ -25,6 +37,7 @@ out, cuts = [], []
 for i, (q, fr, use, extra, win) in sorted(MV.V.items()):
     k = K[i]; c = C[k]; inf = I[k]
     if i in CUT: cuts.append(f"{k[:8]} {CUT[i]}"); continue
+    if JOODSCHE_ALL and "Joodsche" in C[k]["sourceTitle"]: cuts.append(f"{k[:8]} {CUT[6]}"); continue
     dur = inf["dur"]; t = fr if isinstance(fr, float) else [dur * .15, inf["match_off"], dur * .85][fr]
     a, b = win if win else (0.0, dur)
     if not win:  # usable window: around the checked frame, whole shot if short
@@ -39,7 +52,7 @@ for i, (q, fr, use, extra, win) in sorted(MV.V.items()):
     if "littlehouse" in tags and "LITTLE HOUSE" in extra: pass
     for name, rx in SUB:
         if name == "widow" and "coins" not in tags: continue
-        if re.search(rx, use, re.I) and name not in tags: tags.append(name)
+        if re.search(rx, use.replace("accountability sink", "").replace("Master Hands", ""), re.I) and name not in tags: tags.append(name)
     s0 = c["startSeconds"]
     e = dict(id=k, source_url=c["videoUrl"], source_page=f"https://www.movingimagearchive.com/sources/{c['sourceSlug']}",
              source_slug=c["sourceSlug"], title=c["sourceTitle"], year=c.get("sourceYear"),

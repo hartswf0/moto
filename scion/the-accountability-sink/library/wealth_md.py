@@ -1,9 +1,9 @@
 import json, os, collections
 L = "/home/user/moto/scion/the-accountability-sink/library"
 d = json.load(open(f"{L}/wealth.json")); C = {r["id"][:8]: r for r in d["clips"]}
-TOP = ["db558592","e5836bb8","5b5fe38d","91eea98b","6f4290de","8d13b8fc","b4153531","54555588","45cc7bca","f942c683",
-       "4c951b23","f221f77a","43c87583","f036a407","9af58e95","b2077a9a","a43e2358","2343b254","1dccd3c3","32d6cbbc",
-       "be4773ce","e6f21a58","99084d6e","7c8cecb3","b60d2e57"]
+TOP = ["db558592","e5836bb8","b7c2d9ea","72f206a1","c7589243","5b5fe38d","91eea98b","6f4290de","8d13b8fc","f221f77a",
+       "43c87583","8287cff3","f036a407","9af58e95","72581186","799360eb","86990282","8a16625d","70ca4d78","4c951b23",
+       "54555588","45b6dc95","edfe5b00","b60d2e57","33e35faa"]
 assert len(TOP) == 25 and all(t in C for t in TOP)
 tags = collections.Counter(t for r in d["clips"] for t in r["tags"])
 sheets = collections.Counter(r["sheet"] for r in d["clips"])
@@ -20,20 +20,48 @@ for n, t in enumerate(TOP, 1):
     o.append(f"| {n} | [frames/wealth-{t}.jpg](frames/wealth-{t}.jpg) | `{t}` | {r['title']} ({r['year'] or 'n.d.'}) | {r['in']:.1f}-{r['out']:.1f} | {r['resolution']} | {r['quality']} | {r['why']} |")
 o += ["", "### Oracle stand-ins (tag `oracle`, quality 4+)", "",
       ", ".join(f"`{r['id'][:8]}` {r['title'][:30]}" for r in d["clips"] if "oracle" in r["tags"] and r["quality"] >= 4), "",
-      "Most are from behind or in silhouette. `daa2de30` (magnate photograph), `43305b4d`, `3b9d2889` and `623f5067` show a face. Use those as the older-executive *type* (gilded/boardroom), not as the Oracle himself. Use these only as presence. Per FINAL-BRIEF, no photoreal Buffett and no invented quotes. Clips `95873538` and `adf899c9` reveal a face outside the given window, so keep strictly to in/out.", "",
+      "After the repair audit every `oracle` clip is an older suited man seen from behind, in silhouette or hidden behind a newspaper, checked at 5 frames across the window. Face-showing executives are flagged `face-never-as-oracle` (" + ", ".join(f"`{r['id'][:8]}`" for r in d["clips"] if "face-never-as-oracle" in r.get("flags", [])) + "): never cut them so they read as Buffett. `real-person` / `real-person-possible`: " + ", ".join(f"`{r['id'][:8]}`" for r in d["clips"] if any(f.startswith("real-person") for f in r.get("flags", []))) + ". `95873538`, `adf899c9`, `99d694a8`, `4937833a` reveal a face outside their window: keep strictly to in/out.", "",
       "### Tag counts", "", ", ".join(f"{k} {v}" for k, v in tags.most_common()), "",
       "### Notes and cautions", "",
       "- `brand-*` tags mark the **category stand-in** (soft-serve, candy, freight, underwear/textiles, batteries, mobile homes, private jets, jewellery, paint, ketchup, insurance). Only these show the real brand on screen: Dairy Queen (`b60d2e57`), Coca-Cola (`dd6054fd`, `8fc42ff9`) and Heinz Ketchup billboard (`53451974`). The `brand-bnsf` rail clips are Southern Pacific / Northern Pacific / generic freight; Northern Pacific is a BNSF predecessor.",
-      "- `fac7b687` 'golden discs' are dried apricots, and `2715c6a1` 'gold nugget' is a brass fitting. Both are visual stand-ins only.",
+      "- Real bullion: `b7c2d9ea` (bars on a mint hand-cart), `72f206a1` (stamped bars), `c7589243` (gold ingots in a chest, colour), `47af3fa7` (racks of silver ingots), `cc451c40` (modern ingots). `fac7b687` is apricots and is no longer tagged gold.",
+      "- Every record has `caricature_checked` (1 s frame sweep across in/out for all cartoon/ad/food/banquet/gilded/pre-1946 clips; His Royal Highness 1932 at 0.5 s and 2x) and `display` (native width, 2x clean-scale limit, whether it can fill 1280x720 / 1920x1080).",
       "- Cut after viewing: " + "; ".join(d["cuts"]) + ".",
       f"- `sharper_source_pending`: {sum('sharper_source_pending' in r for r in d['clips'])} clips have a higher-resolution archive.org master (item and file recorded per clip; most are 640x480 Prelinger `.mpeg`, e.g. Usingthe1947.mpeg, WorkingD1957.mpeg, WhatMake1952.mpeg, themoneystory.m4v). The proxy refused the download host, so the movingimagearchive copy is used for now. The title matches are automatic and should be confirmed before fetching.",
       "",
       "### Gaps", "",
-      "- No real gold-bullion bar stacks or Fort Knox; gold comes as coins, molten pours and proof coins.",
-      "- No true ticker-tape close-up; the exchange is covered by the 1949 brokerage board, the 2007 NYSE floor and 1920s Wall Street crowds.",
-      "- No yacht or private rail-car interiors (exteriors and decks only); no cigar close-up of quality 4+.",
+      "- No Fort Knox and no vault wall of gold bars: bullion now exists as a cart of bars, stamped bars, a chest of gold ingots and racks of silver ingots (all 320x240).",
+      "- No private (owner's) rail car: rail luxury is Pullman dining/club/lounge cars (`8a16625d`, `684c2166`, `ea60da45`, `8e9000a2`) and empty parlor-car chairs (`70ca4d78`, `4fe175d4`).",
+      "- No yacht interior found in either index; luxury at sea is liner exteriors (`7507294e`, `919c8ebd` HD) and gilded restaurant salons (`c07aa821`, `e9b6df36`). No cigar close-up of quality 4+.",
       "- No genuine ads for See's, GEICO, BNSF, Fruit of the Loom, Duracell, McDonald's, Clayton, NetJets, Borsheims or Benjamin Moore; these use category stand-ins.",
-      "- 263 of 307 clips are 320x240. HD (1440/1920x1080) exists only for the Dutch 1920s-30s scans.",
+      f"- {sum(r['resolution']=='320x240' for r in d['clips'])} of {d['count']} clips are 320x240. HD (1440/1920x1080) exists only for the Dutch 1920s-30s scans, including the new palace staircase 72581186 and liner hull 919c8ebd.",
+      "",
+      "### Repair (2026-12-10, after the critic's review)", "",
+      "Tools: `wealth_audit.py` (N frames across each in/out window), `wealth_caricature.py` (frame sweep at a fixed step), `wealth_repair.py` (every per-clip change, applied by `wealth_build.py`), `wealth_checked.json` (sweep record). Audit sheets: `out/audit/`.", "",
+      "- **Oracle re-tag.** All 34 oracle clips re-viewed at 5 frames across the window. 21 lost the tag (faces, a title card, an embrace, an engineer, a dispatcher, Scrooge, a governor, filler); Scrooge 4bb3d3a6 / b797139a / 113d96c1 and the paymaster 3b9d2889 moved to `miser`; b4153531 has no figure at all and is now `oracle-pov` (empty window). 4 cut. Added 3 new from-behind stand-ins (45b6dc95 bank door, 14aa57e5 Berlin bowler, 0f96f83c newsstand). The tag now holds 14 clips, all from behind / silhouette / behind a newspaper.",
+      "- **Flags.** `face-never-as-oracle` on daa2de30, 43305b4d, 623f5067, 90f13ef7, 99e8bb82, 8cf063dd, f73e5c2f, b456d5fe, 34342ac0. `real-person` on 989261aa (appears to be Coolidge); `real-person-possible` on 4937833a.",
+      "- **False tags fixed** (each checked on frames): a3034e31, 35daf50f, 3577ed25, 07b7316e, e7b5d9bf (now FROG motif), d799093a, 8b702d41, fac7b687, 0451f1e7, 12c2bf84, 98d1535d; 2715c6a1 cut. Tag counts and the best-of list were regenerated.",
+      "- **Caricature check.** 143 risky clips (cartoons, ads, food, banquets, gilded, everything before 1946, drive-in, Hi Diddle) swept at 1 frame per second across the whole in/out (1387 frames), plus the 41 new clips (347 frames). His Royal Highness 32d6cbbc swept at 0.5 s over the whole clip with a 2x zoom: a white-tie banquet crowd with no minstrel or blackface figure, so it is kept. 59865b80 (the crowded court) is cut on doubt. Man of Action, Working Dollars and What Makes Us Tick figures were checked at 2x zoom. Nothing racist was found. The result is in each record's `caricature_checked` field.",
+      "- **Missing money shots, new CLIP and live search pass** (6 themes, 49 live queries; 46 picked, all downloaded and viewed; 6 cut): bullion b7c2d9ea, 72f206a1, c7589243, 47af3fa7, cc451c40. Gilded interiors 72581186 (HD palace staircase), 799360eb, c8187763, d0efafc1, 86990282, 8ffeee5d, 925ae363, ec168197, c6383b20, 21cda815, e60ea75b. Rail luxury 8a16625d, 684c2166, ea60da45, c534a258, d8867220, 8e9000a2, 70ca4d78, 4fe175d4. Ticker and exchange 8287cff3 (real ticker tape), 0755ead4, 165014b7, a27c3714, 221ee09a, 4c8387b0. Liners and salons 7507294e, 919c8ebd, c07aa821, e9b6df36, 3e4c7c03. Fort Knox, a wall of gold bars, a private owner's rail car and yacht interiors were not found in either index.",
+      "- **mansion-gilded cleaned up.** Skyscrapers moved to office-training. Slapstick and melodrama were cut: The Rink 438aed25, Fatty 32e54764, Poor Little Rich Girl ece823f7 / 2b9d9548 / e125bd97 / fd536605, plus the dog 7e5bca13 and e3e74ccf. The six drive-in filler cards were down-rated to q2.",
+      "- **Window drift.** In/out windows tightened on 99d694a8, 4937833a, 95873538, 5d37ccd0, 3e64c953, 8204d5eb, 64da8189, 8cf063dd, d799093a, fac7b687, f942c683, f221f77a, b2077a9a, 7c8cecb3, 99084d6e, a71b33dd, b58f0372, a601e0db, 2343b254 and 10 new clips. 54555588 was re-checked and holds only the from-behind driver. Every contact frame is now taken from the middle of the final window.",
+      "- **Sharp sources.** Retried archive.org downloads on 2026-12-10 (Usingthe1947.mpeg, themoneystory.m4v): the proxy still refuses `dn*.archive.org` (HTTP 403). Masters for the top films were confirmed by hand from metadata and recorded as `sharper_source_pending` with `confirmed: by hand`: Using the Bank, The Money Story, Golden Gate City, Inside the Fed, Where the Bankers Bank, This Is My Railroad, What Is A Corporation? (2048x1536), We Drivers, Auto-Lite on Parade, Sixth Chair, Where the Sun Reigns, Communications Primer, Spanish Empire in the New World and Years of Grandeur. Most are 640x480, which would double the usable size. Until they can be fetched, every record carries `display` (2x clean-scale limit).",
+      "",
+      "Per-film display plan for 320x240 clips (until the masters arrive): never more than 640x480 on screen unless the film's own texture covers the upscale.", "",
+      "| film | how 320x240 archive is shown |", "|---|---|",
+      "| 01 copper engraving | full frame allowed only through the engraving/halftone line filter + gold grain (texture hides upscale) |",
+      "| 02 Bass cutouts | archive inside cut-paper windows/shapes at <=2x (<=640x480) |",
+      "| 03 foundry hands | night-blue grain; archive as <=2x insets, the HD Dutch scans (1dccd3c3, 4c951b23, 72581186) may fill |",
+      "| 04 leaded glass | archive seen through glass panes (each pane <=2x), refraction hides scale |",
+      "| 05 sink-machine | archive plays on relay-panel CRT/monitor props inside the machine, <=2x |",
+      "| 06 office palindrome | archive in office frames (file cards, windows, monitors) <=2x, grey grain |",
+      "| 07 burning prints | archive as printed photographs that burn; print size <=2x, flame/paper texture |",
+      "| 08 vector CRT | archive converted to phosphor scanlines; full frame allowed (CRT texture) |",
+      "| 09 glass calf | archive reflected in shards, each shard <=2x |",
+      "| 10 dollhouse | archive in dollhouse windows/TVs/portraits, naturally <=2x |",
+      "| 11 workers' pixels | archive deliberately pixelated (pixel grid is the medium); full frame allowed |",
+      "| 12 revolving door / Scher type | archive inside letterforms and door panes, <=2x, hard black/white |",
+      "| 13 dawn relay | natural colour, no tricks: only 640x480+ clips or <=2x framed; prefer the 1920/1440 Dutch scans and the 640x480 sources |",
       "<!-- /WEALTH SECTION -->", ""]
 sec = "\n".join(o); p = f"{L}/LIBRARY.md"
 if os.path.exists(p):
