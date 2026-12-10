@@ -142,7 +142,7 @@ Tithe tokens are cut from the live picture, so the paper ledger camel (162.7–1
 | 160.740 | a2b68f44 0.2 | `3ab00958` 0.2 | crowd, sailors' group, streamers |
 | 162.725 | cffe70f3 0.0 | `7bc6e30c` 9.6 | balloon-and-pinwheel vendor cart in the Canal St crowd |
 | 165.175 | 260b7ebc 0.0 (cage) | `7bc6e30c` 13.0 | Canal St wide: the palm, the crowd, the street |
-| 169.111 | d6f222be 5.5 | `1c9b670c` 12.0 | crowd and brass band (griot retell flag kept) |
+| 169.111 | d6f222be 5.5 | `8bfdd568` 0.0 | the opening crowd shot returns, reframed (griot retell flag kept) |
 | 173.035 | 4e207544 0.3 | `4e207544` 0.0 | unchanged shot, started 0.3 s earlier so that it ends before the costumed maskers enter |
 
 * **Fills.** `FILLS` is now a list of checked windows (clip, start, span) that ping-pong inside the window:
@@ -153,8 +153,19 @@ Tithe tokens are cut from the live picture, so the paper ledger camel (162.7–1
   * 4e207544 0–2.8
   * 3140091e 0–6.5
   * 91ebc064 0–2.3 (this stops before the harlequin masker enters)
-  * 1c9b670c 12–20.5
-* **Needle background:** `1c9b670c` 13.0–18.5 (crowd and brass band).
-* **Grade.** The two darker crowd wides get a gain of 1.18 (`7bc6e30c`) and 1.25 (`1c9b670c`).
+* **Needle background:** `8bfdd568`, ping-ponging over 0–3.4 s (the plain crowd under the pink arch).
+* **Grade.** The darker Canal St wide (`7bc6e30c`) gets a gain of 1.18.
 * **`260b7ebc` is not used anywhere now.** A first pass used its later Canal St crowd section (11.7–19.9 s), but at full size, after the push-in, it shows masked riders on the teal float and white-robed figures at its base. That section was dropped as well.
+* **`1c9b670c` is not used anywhere now.** The second pass tried its crowd-and-band section (12–21 s) for the 169.1 s shot. It shows "Fiesta" ethnic-costume walkers (sombrero-type hats) in mid-ground, which could read as ethnic caricature, so it was dropped from the shot, the fills and the needle.
 * **Unchanged:** every cut time, the retell onsets, the Pixel Tithe, the camel filled with the parade, the paper needle ending and the hard cut on the master's last sample.
+
+### Verification
+* **Re-rendered** `out/reel.mp4`: 56.77 s, 1280×720, 24 fps, about 31.5 MB, with the master excerpt muxed untouched by `harness.write_reel`.
+* **Rebuilt `reel-strip.jpg`** (2 fps, 10×12) and read it.
+* **Read the new reel at 1 fps,** every second, in 2×2 tiles.
+* **Read full 1280×720 frames at:**
+  * every former float time: 1.5, 3.5, 5.5, 7.5, 9.0, 10.5, 12.0 and 13.5 s;
+  * the camel fills: 36, 39, 41.5, 44 and 48 s;
+  * the needle and eye: 52, 54 and 56.3 s.
+* **Result.** I found no float rider, mask, sculpted head or dark-faced costumed figure anywhere, including inside the camel fills, the ledger-camel tokens and the needle's eye.
+* **Remaining uncertainty.** The sources are 320×240, so distant crowds can't be resolved face by face. These are crowd wides (8bfdd568, 7bc6e30c, 3ab00958), the red-costumed walking group in 3ab00958 at mid-distance, and the white-draped mules at the base of the teal float (91ebc064, at 191.9 s and in fills). I saw nothing there that reads as caricature, but I could not verify individual faces.
