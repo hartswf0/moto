@@ -17,8 +17,8 @@ Frame/sample exactness:
     card after a film fills exactly the frames up to F_{k+1}. Total = round(T_total * 24) frames.
     Each film's audio is its own master decoded and placed unaltered (no gain, no resample,
     no fade); silence on the cards. One AAC 192k encode of the whole track.
-Video: every segment is encoded with identical libx264 settings to Annex-B H.264 (in-band
-SPS/PPS per segment), byte-concatenated and muxed at exactly 24 fps -> no joins glitches.
+Video: every segment is encoded with identical libx264 settings (same SPS/PPS, checked) to its
+own MP4, then joined with the concat demuxer as a stream copy -> no re-encode at the joins.
 """
 import json
 import os
@@ -39,7 +39,7 @@ FINAL = os.path.join(OUT, "accountability-sink-album.mp4")
 W, H, FPS, SR = 1280, 720, 24, 48000
 SPF = SR // FPS  # 2000 samples per frame
 OPEN_S, GAP_S, END_S = 4.0, 2.0, 6.0
-CRF, PRESET = 23, "slow"
+CRF, PRESET = 25, "slow"  # crf 23 measured ~1.2 GB; 25 lands in the 600-900 MB target
 X264 = "keyint=96:min-keyint=24:scenecut=40:bframes=3:ref=4"
 
 # (folder id, title shown on cards/chapters). Director-approved playlist order.
@@ -250,12 +250,13 @@ def render_cards(films):
 # ----------------------------------------------------------------------------- build
 def x264_args():
     return ["-c:v", "libx264", "-preset", PRESET, "-crf", str(CRF), "-pix_fmt", "yuv420p",
-            "-profile:v", "high", "-level", "4.0", "-x264-params", X264, "-an", "-f", "h264"]
+            "-profile:v", "high", "-level", "4.0", "-x264-params", X264, "-an",
+            "-video_track_timescale", "12288", "-f", "mp4"]
 
 
-def count_frames(h264):
-    out = subprocess.check_output(["ffprobe", "-v", "error", "-count_packets", "-show_entries",
-                                   "stream=nb_read_packets", "-of", "csv=p=0", h264])
+def count_frames(seg):
+    out = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets",
+                                   "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", seg])
     return int(out.strip())
 
 
@@ -295,7 +296,7 @@ def build():
     byn = {f["n"]: f for f in films}
     parts = []
     for i, (kind, key, n) in enumerate(seg):
-        out = os.path.join(TMP, f"seg{i:02d}-{kind}-{key}.h264")
+        out = os.path.join(TMP, f"seg{i:02d}-{kind}-{key}.mp4")
         parts.append(out)
         if os.path.exists(out) and os.path.exists(out + ".ok"):
             continue
@@ -311,11 +312,10 @@ def build():
         got = count_frames(out)
         assert got == n, (out, got, n)
         open(out + ".ok", "w").write(str(n))
-    video = os.path.join(TMP, "video.h264")
-    with open(video, "wb") as w:
+    video = os.path.join(TMP, "concat.txt")
+    with open(video, "w") as w:
         for p in parts:
-            with open(p, "rb") as r:
-                shutil.copyfileobj(r, w, 1 << 24)
+            w.write(f"file '{p}'\n")
 
     # audio: float32 stereo, each master decoded and placed at its film's first frame
     audio = os.path.join(TMP, "audio.f32")
@@ -335,7 +335,7 @@ def build():
             w.write(pcm)
             print(f"audio {f['folder']}: {n} samples ({n / SR:.3f} s) at {start}", flush=True)
 
-    run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", video,
+    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", video,
          "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", audio,
          "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
          "-metadata", "title=The Accountability Sink", "-metadata", "artist=Treblo",
