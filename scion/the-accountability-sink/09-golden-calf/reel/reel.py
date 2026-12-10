@@ -172,7 +172,7 @@ def _hit(q, i):
 SRC = {   # key: (loader, colour?, start offset s)
     'lava_fountain': (lambda: np.stack(harness.clip('09', 5, 'molten gold pouring', w=FW, h=FH)), True, 0.0),
     'lava_flow': (lambda: np.stack(harness.clip('09', 6, 'molten gold pouring', w=FW, h=FH)), True, 0.0),
-    'money_melt': (lambda: np.stack(harness.clip('09', 7, 'molten gold pouring', w=FW, h=FH)), True, 2.2),
+    'money_melt': (lambda: np.stack(harness.clip('09', 7, 'molten gold pouring', w=FW, h=FH)), True, 5.0),
     'sparks_pour': (lambda: clip_pillar(_hit('sparks foundry night', 0)['videoUrl']), False, 0.0),
     'ladle_pour': (lambda: np.stack(harness.clip('09', 2, 'molten steel pour ladle', w=FW, h=FH, max_s=19)), False, 10.6),
     'horse_statue': (lambda: clip_pillar(_hit('equestrian statue being made sculptor', 1)['videoUrl'], max_s=30), False, 3.0),
@@ -249,13 +249,13 @@ def build_shots():
         (T0, c['A1'], 'full', 'lava_fountain', (1.00, 1.12, 640, 360, 640, 330)),
         (c['A1'], c['A2'], 'full', 'ladle_pour', (1.08, 1.0, 600, 360, 680, 360)),
         (c['A2'], DROP, 'calf_forge', 'lava_flow', (1.0, 1.08, 660, 400, 660, 410)),
-        (DROP, IGN, 'calf_cool', None, (1.05, 1.75, 660, 410, 900, 330)),
+        (DROP, IGN, 'calf_cool', None, (1.05, 1.6, 660, 410, 880, 320)),
         (IGN, c['C1'], 'calf_blaze', 'lava_flow', (1.45, 1.10, 700, 430, 660, 400)),
         (c['C1'], c['C2'], 'full', 'horse_statue', (1.0, 1.10, 640, 360, 600, 380)),
         (c['C2'], c['C3'], 'calf_blaze', 'sparks_pour', (1.7, 1.55, 860, 300, 930, 300)),
         (c['C3'], c['C4'], 'full', 'sparks_pour', (1.12, 1.0, 640, 360, 640, 360)),
         (c['C4'], c['C5'], 'calf_blaze', 'money_melt', (1.35, 1.35, 520, 420, 780, 400)),
-        (c['C5'], c['C6'], 'full', 'banknotes', (1.0, 1.15, 640, 360, 640, 400)),
+        (c['C5'], c['C6'], 'full', 'ladle_pour', (1.15, 1.0, 640, 360, 600, 380)),
         (c['C6'], c['C7'], 'full', 'money_melt', (1.0, 1.1, 640, 360, 680, 340)),
         (c['C7'], c['C8'], 'calf_blaze', 'banknotes', (1.0, 1.15, 640, 380, 680, 400)),
         (c['C8'], c['C9'], 'full', 'horse_statue', (1.15, 1.25, 640, 330, 640, 300)),
@@ -371,7 +371,7 @@ def shade(s, t, mode, fsm, e, light, heat=0.0, flash=0.0, spec_gain=1.0, lens_ga
     if heat > 0:
         col = col + blackbody(heat * (0.35 + 0.65 * s.nz ** 6))
     if flash > 0:
-        fl = (np.clip(s.nz, 0, 1) ** 260)[..., None] * flash * (0.12 + e) * 4.0
+        fl = (np.clip(s.nz, 0, 1) ** 90)[..., None] * flash * (0.12 + e) * 4.0
         col = col + fl * np.array([1.0, 0.93, 0.8])
     # bevel: seams dark, inner ring catches a thin line of light
     col[s.edge] *= 0.18
@@ -409,8 +409,8 @@ YY, XX = np.mgrid[0:H, 0:W]
 VIG = (1 - 0.38 * (((XX - W / 2) / (W / 2)) ** 2 + ((YY - H / 2) / (H / 2)) ** 2) ** 1.3).astype(np.float32)
 
 
-def finish(img, i, grain=0.03):
-    g = GRAIN[i % 6]
+def finish(img, i, grain=0.015):
+    g = GRAIN[(i // 2) % 6]
     g = np.repeat(np.repeat(g, 2, 0), 2, 1)
     img = img * VIG[..., None] + grain * g[..., None] * (0.3 + img.mean(-1, keepdims=True))
     return (np.clip(img, 0, 1) * 255).astype(np.uint8)
@@ -471,9 +471,9 @@ def render(i):
 
     spec_gain = 0.7 + 1.3 * onset_env(t, 0.18, 0.35)
     if kind == 'calf_cool':
-        heat0 = math.exp(-(t - DROP) / 5.0)
-        flash = onset_env(t, 0.20, 0.30)
-        scene += embers(t, 1.0, DROP)[..., None] * np.array([1.0, 0.55, 0.15])
+        heat0 = 0.16 + 0.84 * math.exp(-(t - DROP) / 6.5)   # cools to a dull ember, never to nothing
+        flash = 2.6 * onset_env(t, 0.24, 0.30)
+        scene += embers(t, 1.8, DROP)[..., None] * np.array([1.0, 0.55, 0.15])
     for s in SH:
         hx, hy = s.home
         alpha = 1.0
@@ -507,7 +507,7 @@ def render(i):
     img = np.asarray(up(img, box=box), np.float32) / 255.0
     img = bloom(img, 0.7 if kind != 'calf_cool' else 1.0, 0.6 if kind != 'calf_cool' else 0.25)
     img = img + cutk * 0.6
-    return finish(img, i, 0.035)
+    return finish(img, i, 0.018)
 
 
 def flying_layer(t, box, leaving=False):

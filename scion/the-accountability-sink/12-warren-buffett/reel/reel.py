@@ -77,8 +77,10 @@ EDL = [
     (58.665, 'cash_bundles', 0.9, (-1, 0), 1.0),
     (63.286, 'cash_riffle', 0.4, (0, 1), 1.0),
     (64.819, 'pack', 0.2, (1, 0), 1.0),
-    (67.884, 'vault', 5.0, (0, -1), 1.0),
-    (70.972, 'door', 0.0, (0, 0), 1.00),        # pass 1: the source event (passers-by, then empty)
+    (67.884, 'vault', 5.7, (0, -1), 1.0),
+    (70.972, 'door', -1, (0, 0), 1.00),        # pass 1: the empty door, artist loop
+    (72.504, 'vault', 12.4, (0, 1), 1.0),       # a vault door swings shut
+    (75.593, 'door', -1, (0, 0), 1.05),         # pass 1b
     (77.125, 'moon_press', 0.3, (1, 0), 1.0),
     (78.658, 'door', -1, (0, 0), 1.10),         # pass 2: artist loop, empty
     (80.585, 'bulbs', 3.3, (-1, 0), 1.0),
@@ -178,12 +180,13 @@ def levels(g):
     lo, hi = np.percentile(g[::8, ::8], (1.5, 99.3))
     if hi - lo < 0.25:
         hi = lo + 0.25
-    return np.clip((g - lo) / (hi - lo), 0, 1)
+    g = np.clip((g - lo) / (hi - lo), 0, 1)
+    return g * g * (3 - 2 * g) * 0.6 + g * 0.4          # gentle S-curve: deeper blacks, cleaner mids
 
 def finish(g, i, flash=0.0, vig=True):
     """luminance (0..1+) -> graded RGB uint8, grain, flash bloom."""
     gr = np.kron(GRAIN[i % 8], np.ones((2, 2), np.float32))
-    g = g + gr * 0.028
+    g = g + gr * 0.016
     if flash > 0:
         g = g + flash * (0.55 * g + 0.45)
     if vig:
@@ -326,7 +329,7 @@ def wall_frame(t, i):
         out = out * (1 - w) + 255 * w
         out = out * (0.86 + 0.25 * s)
     gr = np.kron(GRAIN[(i + 3) % 8], np.ones((2, 2), np.float32))[..., None]
-    out = out + gr * 6
+    out = out + gr * 4
     return np.clip(out, 0, 255).astype(np.uint8)
 
 # ------------------------------------------------------------------ main render
