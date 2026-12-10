@@ -263,7 +263,7 @@ Satire and commentary. Warren Buffett appears only as a drawn caricature, a silh
 **Title:** Can a $157B Camel Fit Through a Needle? | Camel Through the Needle
 
 **A/B alternates:**
-- Camel Through the Needle: Warren Buffett vs. Matthew 19:24 | Cool Radio
+- Camel Through the Needle: Warren Buffett vs. Matthew 19:24 (satire)
 - Warren Buffett, a Camel and a Spreadsheet | Camel Through the Needle
 
 **Logline:** A green vector screen draws a needle, then a camel, then a spreadsheet that ticks $157,000,000,000 up by one. The camel never fits.
@@ -574,7 +574,7 @@ Satire and commentary. Warren Buffett appears only as a drawn caricature, a silh
 
 ### 12. Warren Buffett (track id 12, 1:53)
 
-**Title:** "Mr. Buffett! Who's Responsible?" | Warren Buffett · Cool Radio (satire)
+**Title:** "Mr. Buffett! Who's Responsible?" | Warren Buffett (satire)
 
 **A/B alternates:**
 - Press Flashes at an Empty Revolving Door | Warren Buffett (Cool Radio)

@@ -86,7 +86,7 @@ V = [
 
  dict(folder="08-camel-through-the-needle", title_song="Camel Through the Needle", dur="3:49",
   title='Can a $157B Camel Fit Through a Needle? | Camel Through the Needle',
-  alt=['Camel Through the Needle: Warren Buffett vs. Matthew 19:24 | Cool Radio',
+  alt=['Camel Through the Needle: Warren Buffett vs. Matthew 19:24 (satire)',
        'Warren Buffett, a Camel and a Spreadsheet | Camel Through the Needle'],
   logline='A green vector screen draws a needle, then a camel, then a spreadsheet that ticks $157,000,000,000 up by one. The camel never fits.',
   body=[
@@ -212,7 +212,7 @@ V = [
         "gospel choir", "Kodachrome food footage", "steak stake", "billionaire breakfast"]),
 
  dict(folder="12-warren-buffett", title_song="Warren Buffett", dur="1:53",
-  title='"Mr. Buffett! Who\'s Responsible?" | Warren Buffett · Cool Radio (satire)',
+  title='"Mr. Buffett! Who\'s Responsible?" | Warren Buffett (satire)',
   alt=['Press Flashes at an Empty Revolving Door | Warren Buffett (Cool Radio)',
        'Where Does the Money Go? | Warren Buffett, a Cool Radio satire'],
   logline='The press pack shouts at a revolving door that nobody comes out of. The questions pile up into a wall: who\'s responsible?',
