@@ -10,6 +10,8 @@ Clips per film: 01 135, 02 101, 03 27, 04 81, 05 42, 06 69, 07 52, 08 157, 09 59
 
 Clip resolutions (as delivered by movingimagearchive.com): 320x240 276, 640x480 59, 1920x1080 16, 1440x1080 11, 1438x1080 5, 720x480 3, 360x240 2, 640x360 1, see reel/out/clips 1, 320x240 (upscaled 2x to a 640x480 plate, GrabCut matte; built by the reel, cache read-only) 1, 1280x720 (decoded 640x360) 1, 426x240 1. Most of the archive is 320x240, which is why the films lean on engraving, glass, paper, CRT and other treatments that hide upscaling.
 
+**Reconciling with the release copy.** [release/RIGHTS.md](../release/RIGHTS.md) counts **1,071 ledger clip entries from 236 source films**; those are the figures quoted in the release copy. This aggregation reads the same ledgers but drops the 3 `removed_in_repair` rows in 06 and groups source films by source page (falling back to title), which gives 1,068 rows and 239 source films. The difference is bookkeeping, not missing footage.
+
 The clip-level table, one row per clip id, is [sources.csv](sources.csv) (columns: clip id, title, year, collection, films, resolution, clip URL, source page, ledger rights, rights-pass status, archive-stated rights, sharper archive.org master if known).
 
 ## Contents

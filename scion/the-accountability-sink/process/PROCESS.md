@@ -1,6 +1,22 @@
 # THE ACCOUNTABILITY SINK: how it was made
 
-*The process record for 13 music videos (and one 36-minute album film) made for the album THE ACCOUNTABILITY SINK by Cool Radio. Written after the fact from the repository, its git history, the agents' own notes and the critics' verdicts. Where something failed, this says so.*
+> You made money in your sleep.
+> They called it a masterpiece.
+> Your workers made money losing sleep.
+> Tell me which one of you deserves to rest in peace.
+>
+> *(tracks 03 and 13, [lyrics.md](../lyrics.md))*
+
+Dearly beloved. This is the paperwork behind the funeral: how thirteen songs by Cool Radio became thirteen music videos and one 36-minute album film. It is pieced together from the repository, its git history, the agents' own notes and the critics' verdicts. Where something failed, it says so. Nobody signed a thing, so here is the ledger anyway.
+
+> **Context note (2026-12-10).** Warren Buffett died on December 1, 2026, at 96 (Berkshire Hathaway announcement, reported by AP, CNN and Axios; recorded in [release/VOICE.md](../release/VOICE.md)). The songs were written while he was alive. The slate's rules ([BIBLE.md](../BIBLE.md)) treat him as "a living public figure as far as this slate assumes", and the early release copy said so too. The film build in this repository is dated 2026-12-09/10 and ran on that working assumption until the context change was recorded on 2026-12-10. The album is now released as a **satirical counter-eulogy**, and every "he is alive / the funeral is the bit" line in the copy is withdrawn.
+>
+> The guard-rails kept throughout:
+> * he appears only as a drawn caricature or an archival stand-in seen from behind;
+> * no footage, photograph or recording of him is used;
+> * no words are put in his mouth beyond his published quotes, with sources;
+> * nothing mocks his family, their grief, the burial or his body;
+> * nothing is styled as news or as an official obituary.
 
 Companion documents in this folder:
 
@@ -18,7 +34,7 @@ Companion documents in this folder:
 
 ## 0. The goal
 
-Thirteen satirical songs about Warren Buffett and the "accountability sink" (Dan Davies' term for a system that absorbs blame so that nobody is responsible). The brief was one finished music video per song, plus a release pack, made almost entirely by AI agents writing code: no generative video, no synthetic likeness. Every frame is either drawn by deterministic Python (PIL / numpy / OpenCV) or cut from public-domain-leaning archive film, and every cut is timed from measurements of the unaltered master.
+Thirteen satirical songs: Luke 12 and Matthew 19 read over Warren Buffett's balance sheet, and then the machine. "He calls it a sink, 'cause it's like a septic tank." Dan Davies' accountability sink is a system that absorbs blame, so that "Responsibility travels downward, profit travels up." The album's frame is a funeral: eulogy, sermon, roast. The brief was one finished music video per song, plus a release pack, made almost entirely by AI agents writing code: no generative video, no synthetic likeness. Every frame is either drawn by deterministic Python (PIL / numpy / OpenCV) or cut from public-domain-leaning archive film, and every cut is timed from measurements of the unaltered master.
 
 The creative engine is **SCION**: a library ("Atlas") of 443 *lineages*. Each is a prompt that names a method or a maker (Max Ernst's collage grammar, Ashby's homeostat, Perec's *Life A User's Manual*, Bresson's hands...) and turns it into a thesis, native primitives, a hard proof scene, invariants and an acceptance bar. A lineage is a constraint generator, not a style filter. The Atlas lives in two sibling repositories:
 
@@ -304,7 +320,7 @@ Sources for all 13 finals: [SOURCES.md](SOURCES.md).
 * **Thumbnails.** 14 thumbnails at 1280x720 plus a 3000x3000 cover, chosen by a 2 fps scan of every film ([`thumbs.py`](https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/release/thumbs.py)). They were tested at 168x94 and 320x180 on white and dark backgrounds ([thumbs-mobile.jpg](../release/thumbs-mobile.jpg)), and six long-cut variants were made ([`thumbs_longcut.py`](https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/release/thumbs_longcut.py)).
 * **The long cut.** One continuous album film, **36:44** and 820.7 MB at 1280x720: a 4 s album card, the 13 films in playlist order with 2 s silent interstitials, and a 6 s end card. Each film's audio is its own master, placed frame- and sample-exactly ([`longcut.py`](https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/release/longcut.py)). YouTube chapters come from ffprobe durations ([`chapters.py`](https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/release/chapters.py)).
 * **Rights pass.** [`rights_pass.py`](https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/release/rights_pass.py) read every source page: **224 of 236 source films are cleared on record** (the archive page states public domain), and **12 need a decision**. This is evidence for a human sign-off, not a legal opinion.
-* **Critic → repair.** Title changes added "(satire)" and the line "Warren Buffett is alive. This is satire, not a death notice." where a title could read as a death notice. Four thumbnails were rebuilt.
+* **Critic → repair.** "(satire)" was added to titles that could read as a death notice. Four thumbnails were rebuilt. The repair also added the line "Warren Buffett is alive. This is satire, not a death notice." That line was **withdrawn** on 2026-12-10, after the context change above. [release/VOICE.md](../release/VOICE.md) now governs all copy: lyrics are quoted verbatim from `lyrics.md`, the voice is the album's funeral/sermon/roast register, and the closing line is a dated counter-eulogy note.
 * **Artist name.** Set to Cool Radio across the pack.
 
 **Still open (publishing gates in RELEASE.md):**
