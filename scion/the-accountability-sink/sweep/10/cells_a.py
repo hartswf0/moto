@@ -758,7 +758,7 @@ META = {
    inputs='flush times from beatgrid (16-beat rule), t_def; computed PSNR', strength=2,
    why='"The machine remained the same" vs a machine that only imitates its own frames: the audit form fits. The predictor is a declared stand-in, so the model claim is structural.'),
  'ALL:108': dict(f=cell_ALL_108, says='Preserve a performance while changing the hand: 48 slots at i/6 s, held 4 frames at 24 fps, editions comparable slot by slot.',
-   mos='The 8 s ending at t_def ("Here lies" ×3 → puppet show) mapped to 48 slots of an archival marionette clip; three code hands labelled as one maker\'s studies; decisive slots at measured H1/H2/H3/P carry variants; slot 47 shown in two editions.',
+   mos='The 8 s ending at t_def ("Here lies" ×3 → puppet show) mapped to 48 slots of an archival marionette clip; three code hands labelled as one maker\'s studies; decisive slots at measured H2/H3/P carry variants (H1 falls 0.58 s before the window); slot 47 shown in two editions.',
    inputs='downloaded 8 s of plate(marionette #3) → 48 frames; H, P; t_def', strength=2,
    why='Slot arithmetic exact; "different hands" cannot honestly be many contributors here, and the code hands say so.'),
  'IOW:S172': dict(f=cell_IOW_S172, says='A 2D image prior proposes 3D structure; inspect from unspecified views; never claim hidden geometry is correct.',
