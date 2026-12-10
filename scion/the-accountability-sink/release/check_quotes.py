@@ -59,12 +59,17 @@ def corpus():
 
 CORPUS = corpus()
 ALLOW_N = [norm(a).strip(STRIP) for a in ALLOW]
+# Names, not quotes: song titles (from lyrics.md headings) and the book's term.
+NAMES_N = [norm(re.sub(r"^\d+\.\s*|\s*\(\d+:\d+\)$", "", l[3:])).strip(STRIP)
+           for l in open(os.path.join(ROOT, "lyrics.md"), encoding="utf-8") if l.startswith("## ")] + ["accountability sink"]
 
 
 def verbatim(q):
     qn = norm(q.replace(" / ", " "))
     whole = qn.strip(STRIP)
     if whole in ALLOW_N:
+        return "allowlist"
+    if whole in NAMES_N:
         return "allowlist"
     frags = [f.strip(STRIP) for f in qn.split("...")]
     frags = [f for f in frags if f]
@@ -189,7 +194,7 @@ def main():
             errs.append(f"{where}: missing the disclaimer")
 
     print(f"quoted strings checked: {len(qs)} ({len(uniq)} distinct): "
-          f"{kinds['lyrics']} verbatim in lyrics.md, {kinds['allowlist']} allowlisted Buffett quotes")
+          f"{kinds['lyrics']} verbatim in lyrics.md, {kinds['allowlist']} allowlisted (published Buffett quotes, song titles, the book term)")
     print(f"archive counts: {clip_n:,} clips / {src_n:,} source films (RIGHTS.md); runtime {lc['total']}; "
           f"{len(block)} chapters match out/chapters.txt")
     if errs:

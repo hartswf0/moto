@@ -523,62 +523,58 @@ def track_no(folder):
     return int(folder[:2])
 
 
-# ---- YouTube-native descriptions (2026-12-10 rewrite) -------------------------
-# Not an artist statement. Above the fold: the song's own best lines. Then links,
-# then the full lyrics (what people open a music-video description for), then a
-# one-line credit, a short satire note, three hashtags. No exegesis, no "On screen:".
-HOOK = {
-    "03-annual-report": ["You made money in your sleep.", "Your workers made money losing sleep."],
-    "01-oracle-of-omaha": ["Everybody relax. This Berkshire.", "Same biblical problem, considerably larger infrastructure."],
-    "02-warren-buffett-1": ["They said you were humble because breakfast cost $3.",
-                            "My brother, that's not humility—that's a billionaire cosplaying as one of his blue-collars."],
-    "08-camel-through-the-needle": ["Warren heard that passage and immediately began researching undervalued manufacturers of needles."],
-    "07-charitable-trust": ["You cannot make a king.", "You can only ask."],
-    "04-oracles-moat": ["This is not a song. Please watch our video on YouTube.",
-                        "Good evening, shareholders—I mean mourners. Old habits."],
-    "09-golden-calf": [],
-    "05-unaccountability-machine": ["He calls it a sink, 'cause it's like a septic tank."],
-    "10-unaccountability-machine-1": ["Responsibility travels downward, profit travels up.",
-                                      "Every department gets the blame; only Omaha gets the cup."],
-    "06-buck-stops-nowhere": ["Bring the coffin in, set it by the pew,", "Nobody say a word 'til the paperwork comes through."],
-    "11-empty-plate": ["The farmer raised the cattle, the butcher made the cut,", "The chef prepared the dinner—Warren owned the hut."],
-    "12-warren-buffett": ["Mr. Buffett! I'm sorry, I'll be brief,", "But we have to know: where's the responsibility?"],
-    "13-eulogy": ["You made money in your sleep.", "Tell me which one of you deserves to rest in peace."],
+# ---- YouTube descriptions, utility-first (2026-12-10, final) -----------------
+# Line 1-2 (above "...more"): what the video is, in plain words. Then links, then
+# chapters (long cut), then two short plain paragraphs, credits, satire note.
+# No lyric performance, no exegesis. Lyrics and process live behind links.
+GHB = "https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/"
+LYRICS_URL = GHB + "lyrics.md"
+SOURCES_URL = GHB + "process/SOURCES.md"
+CODE_URL = "https://github.com/hartswf0/moto/tree/ccr-0144d672-iu1vok/scion/the-accountability-sink"
+ATLAS_URL = "https://github.com/hartswf0/bolas"
+LEDGER_URL = SOURCES_URL
+
+SCREEN = {
+    "03-annual-report": "Archival foundry and bank film with drawn animation. A drawn hand turns up the heat under a frog in a pot.",
+    "01-oracle-of-omaha": "Engraved-copper animation of Luke 12. The barns turn into Berkshire Hathaway companies, and the camera ends on one small house.",
+    "02-warren-buffett-1": "Paper-cutout titles over a 1941 New Orleans parade. A camel made of ledger paper tries to fit through the eye of a needle.",
+    "08-camel-through-the-needle": "Green vector-screen animation: a needle, a camel, and a spreadsheet cell that counts up to 157 billion.",
+    "07-charitable-trust": "Index cards, photos and archival film burn on a hotplate, one after another.",
+    "04-oracles-moat": "The Luke 12 sermon as a leaded stained-glass window, acted by silhouette puppets.",
+    "09-golden-calf": "Instrumental. A calf of glowing glass shards builds itself and walks through a trading floor and a parade of brands.",
+    "05-unaccountability-machine": "A machine the size of a wall: a switchboard, a conveyor of small workers, relays and gauges over a septic tank.",
+    "10-unaccountability-machine-1": "A six-storey dollhouse of marionettes. A red buck goes down to the basement sink. Coins go up to a gold cup on the roof.",
+    "06-buck-stops-nowhere": "Grey office film from the 1920s to the 1950s. A red spot of light, the buck, jumps from desk to desk.",
+    "11-empty-plate": "A funeral banquet in red with an empty chair at the head of the table. The farmer, the butcher and the chef pass the meal down the line.",
+    "12-warren-buffett": "Newsreel cameras and flash guns point at a revolving door. Nobody comes through it.",
+    "13-eulogy": "Archival mint, foundry, switchboard and time-clock film. A drawn shadow grows over the workers.",
 }
+HOOK = {k: [] for k in SCREEN}  # kept for validate(); no lyric hooks in descriptions now
 
-YT_NOTE = ("Satire. Warren Buffett died on December 1, 2026, at 96. He's shown only as a drawing or a stand-in "
-           "seen from behind: no real footage, photos or recordings of him, and his quoted words come from his "
-           "published letters and interviews. Not affiliated with Berkshire Hathaway, his family, or any brand shown.")
-
-
-def song_lyrics(folder):
-    """Lyrics of record for one track, stage-direction-only lines dropped."""
-    n = int(folder[:2])
-    txt = open(os.path.join(ROOT, "lyrics.md"), encoding="utf-8").read()
-    out, on = [], False
-    for ln in txt.splitlines():
-        if ln.startswith("## "):
-            on = ln[3:5] == f"{n:02d}"
-            continue
-        if on and ln.strip() and not re.match(r"^\s*\[.*\]\s*$", ln):
-            out.append(ln)
-    return out
+NOTE = ("Satire and commentary. Warren Buffett died on December 1, 2026, at 96. Not affiliated with or endorsed by "
+        "Berkshire Hathaway, the Buffett family, or any brand shown in the historical footage.")
+NO_LIKENESS = ("No real footage, photo or voice recording of Warren Buffett appears. He appears only as a drawn "
+               "caricature or as a stand-in seen from behind. The lyrics quote only his published words.")
+CREDITS = ["CREDITS", f"Music and direction: {ARTIST}", f"Animation, design and edit: {ANIM_CREDIT}"]
 
 
 def description(v, chapter_t):
-    hook = HOOK[v["folder"]] or ["No words on this one. The sermon stops; the calf goes up."]
-    clips, sources = film_counts(v["folder"])
-    lyr = song_lyrics(v["folder"])
-    parts = hook + ["",
-        f"{v['title_song']} by {ARTIST}. Track {track_no(v['folder'])} of {ALBUM}, "
-        f"a counter-eulogy for Warren Buffett (1930–2026), written after he died.", "",
-        f"Whole album as one film (this song at {chapter_t}): {LONGCUT_URL}",
-        f"All 13 videos: {PLAYLIST_URL}",
-        f"How we made it: {MAKING_OF_URL}", "",
-        "LYRICS"] + (lyr or ["(instrumental)"]) + ["",
-        f"Song: {ARTIST}. Pictures: {clips} shots from {sources} archival films ({ARCHIVE_HOST}). "
-        f"Shot list: {LEDGER_URL}", "",
-        YT_NOTE, "", " ".join(v["hashtags"][:3])]
+    f = v["folder"]
+    clips, sources = film_counts(f)
+    parts = [
+        f"Music video for \"{v['title_song']}\" by {ARTIST}. Track {track_no(f)} of {ALBUM}, a satirical album "
+        f"about Warren Buffett (1930–2026) and the \"accountability sink.\"",
+        SCREEN[f], "",
+        f"Full album as one film (this song starts at {chapter_t}): {LONGCUT_URL}",
+        f"All 13 videos (playlist): {PLAYLIST_URL}",
+        f"Lyrics: {LYRICS_URL}",
+        f"How we made it: {MAKING_OF_URL}",
+        f"Archival shot list: {SOURCES_URL}", "",
+        f"Pictures: {clips} shots from {sources} archival films from the Internet Archive and the Moving Image Archive. "
+        + NO_LIKENESS, ""] + CREDITS
+    if v["quotes"]:
+        parts += ["Quoted or referenced: " + " ".join(v["quotes"])]
+    parts += ["", NOTE, "", " ".join(v["hashtags"][:3])]
     return "\n".join(parts)
 
 
@@ -594,23 +590,35 @@ def longcut_body():
     return [p.format(clips=fmt_n(_R["clips"]), sources=fmt_n(_R["sources"])) for p in LONGCUT["body"]]
 
 
-LC_HOOK = ["Warren Buffett, 1930–2026.", "Good evening, shareholders—I mean mourners. Old habits."]
+LC_HOOK = []
 
 
 def longcut_description(chs):
-    lyr = song_lyrics("13-eulogy")
-    parts = LC_HOOK + ["",
-        f"{ALBUM}, the whole album as one film. 13 songs by {ARTIST}, written after he died. "
-        f"36 minutes.", "",
-        "Everybody relax. This a barn.", "Everybody relax. This Berkshire.",
-        "Same biblical problem, considerably larger infrastructure.", "",
-        f"Each song as its own video, with lyrics: {PLAYLIST_URL}",
-        f"How we made it (the SCION swarms, the prompts, every archive clip): {MAKING_OF_URL}", ""]
+    parts = [
+        "A 36-minute animated visual album about Warren Buffett (1930–2026) and the \"accountability sink\": "
+        "a system that absorbs blame so that no person is responsible.",
+        f"13 satirical songs by {ARTIST}, cut to {fmt_n(_R['clips'])} shots of archival business, banking and labor film.", "",
+        f"All 13 videos (playlist): {PLAYLIST_URL}",
+        f"How we made it (process, prompts, critics): {MAKING_OF_URL}",
+        f"Lyrics: {LYRICS_URL}",
+        f"Archival shot list: {SOURCES_URL}",
+        f"Code and SCION prompts: {CODE_URL}",
+        f"SCION Atlas: {ATLAS_URL}", ""]
     parts += [f"{c['t']} {c['label'].split(' — ')[0]}" for c in chs] + [""]
-    parts += lyr + ["",
-        f"Songs: {ARTIST}. Pictures: {fmt_n(_R['clips'])} shots from {fmt_n(_R['sources'])} archival films "
-        f"({ARCHIVE_HOST}), one drawn Oracle, one frog who thinks the water's fine. Shot list: {LEDGER_URL}", "",
-        YT_NOTE, "", "#CoolRadio #WarrenBuffett #TheAccountabilitySink"]
+    parts += [
+        "ABOUT THIS VIDEO",
+        "Warren Buffett died on December 1, 2026, at 96. Cool Radio wrote these songs after his death. "
+        "The tributes told a familiar story: the $31,500 house in Omaha, the Cherry Coke, the pledge to give the fortune away.", "",
+        "This album looks at the machine under that story. The economist Dan Davies calls it an accountability sink: "
+        "a system that routes blame away from the people who decide. In the songs, profit goes up to Omaha and blame goes down to the workers.", "",
+        f"The pictures are {fmt_n(_R['clips'])} shots from {fmt_n(_R['sources'])} archival films, made from 1917 to 2019: "
+        "industrial films, typing pools, foundry night shifts and bank training films. "
+        "The sources are the Internet Archive and the Moving Image Archive. " + NO_LIKENESS, ""]
+    parts += CREDITS + [
+        "Quoted or referenced in the lyrics: Luke 12; Matthew 19; Mark 8; Mark 12; Dan Davies, The Unaccountability Machine (2024); "
+        "David Graeber, Bullshit Jobs (2018); Warren Buffett's Berkshire Hathaway shareholder letters, his 2010 Giving Pledge letter, "
+        "and his words quoted in The New York Times (2006).", "",
+        NOTE.replace(" Warren Buffett died on December 1, 2026, at 96.", ""), "", "#WarrenBuffett #TheAccountabilitySink #CoolRadio #VisualAlbum #Satire"]
     return "\n".join(parts)
 
 
@@ -673,7 +681,7 @@ def main():
     lc_tags = (["Warren Buffett", "Cool Radio", "The Accountability Sink", "satire"] + LONGCUT["tags"])[:15]
     lc_desc = longcut_description(chs)
     errs += validate("longcut", LONGCUT["title"], LONGCUT["alt"], LONGCUT["logline"], lc_tags, LONGCUT["hashtags"],
-                     lc_desc, LC_HOOK[1:])
+                     lc_desc, LC_HOOK)
     longcut = dict(title=LONGCUT["title"], alt_titles=LONGCUT["alt"], logline=LONGCUT["logline"],
                    description=lc_desc, tags=lc_tags, hashtags=LONGCUT["hashtags"],
                    pinned_comment=LONGCUT["pinned"], thumbnail="release/thumbs/00-longcut.jpg",
