@@ -312,7 +312,8 @@ def render(t):
     else:
         cid, d, u = active
         k = top_k(cid)
-        below = stack[-1] if d < 0 else (stack[-1] if stack else None)
+        # resting stack still contains `cid` while it is being excavated
+        below = (stack[-2] if len(stack) > 1 else None) if d < 0 else (stack[-1] if stack else None)
         if d < 0:
             # excavation: plate `cid` swings up; lens zooms from k to k-1
             phi = 100 * G.smooth(u / 0.5)

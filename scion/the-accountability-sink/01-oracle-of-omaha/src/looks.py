@@ -193,5 +193,5 @@ if __name__ == '__main__':
         print(measure()[0])
     if what in ('motion', 'all'):
         print(motion('A'))
-    if what == 'motionC':
+    if what in ('motionC', 'all'):
         print(motion('C', name='motion-test-C.mp4'))
