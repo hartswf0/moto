@@ -1,0 +1,53 @@
+{
+ "note": "film frames at 24 fps; src frames counted from the shot valid-range start at 24 fps; native speed",
+ "segments": [
+  {
+   "kind": "establish",
+   "film_f0": 101,
+   "film_f1": 279,
+   "sid": "e2da5e75-aac3-567c-84c8-0b7e570ed647",
+   "src_f0": 0,
+   "contact_src_f": null
+  },
+  {
+   "kind": "hit1",
+   "film_f0": 279,
+   "film_f1": 462,
+   "sid": "eadc1a8a-6989-5d12-915d-920f2c1493a2",
+   "src_f0": 279,
+   "contact_src_f": 279,
+   "contact_prominence": 8.8,
+   "score": 2.914
+  },
+  {
+   "kind": "hit2",
+   "film_f0": 462,
+   "film_f1": 634,
+   "sid": "92378b16-5aa1-57c3-8678-fed5d106aec5",
+   "src_f0": 19,
+   "contact_src_f": 19,
+   "contact_prominence": 15.04,
+   "score": 0.768
+  },
+  {
+   "kind": "hit3",
+   "film_f0": 634,
+   "film_f1": 794,
+   "sid": "d74bbb01-9435-54e3-af6c-076e2ac2e115",
+   "src_f0": 5,
+   "contact_src_f": 5,
+   "contact_prominence": 6.73,
+   "score": 0.68
+  },
+  {
+   "kind": "hit4",
+   "film_f0": 794,
+   "film_f1": 825,
+   "sid": "1702537b-cb85-53f4-b4bc-213cb1207920",
+   "src_f0": 214,
+   "contact_src_f": 214,
+   "contact_prominence": 37.8,
+   "score": 6.53
+  }
+ ]
+}
