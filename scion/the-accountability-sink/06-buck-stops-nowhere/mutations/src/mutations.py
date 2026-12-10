@@ -523,8 +523,10 @@ class LookB:
     def draw_tape(self, im, t):
         """the ledger strip lies on the floor in the foreground plane, running left from the punch head at x=0.8"""
         dr = ImageDraw.Draw(im)
-        z0, z1 = -2.55, -2.15; xh = 1.2
-        def P(x, z): return tuple(proj(np.array([x, 0.004, z]))[0])
+        z0, z1 = -2.62, -2.30; xh = 1.2; TY = 0.32
+        def P(x, z): return tuple(proj(np.array([x, TY, z]))[0])
+        for xl in (-3.6, -1.2):
+            draw_box(dr, np.array([xl, 0, (z0 + z1) / 2]), (0.06, TY, 0.3), (70, 70, 68), 0, 0)
         dr.polygon([P(-5.4, z0), P(xh, z0), P(xh, z1), P(-5.4, z1)], fill=(232, 228, 210), outline=(170, 165, 150))
         f = ImageFont.truetype(MONO, 10)
         for r in self.rows:
@@ -532,18 +534,18 @@ class LookB:
             if x < -5.4 or x > xh: continue
             for c in range(NCOL):
                 z = z0 + 0.03 + (z1 - z0 - 0.06) * c / (NCOL - 1)
-                q = proj(np.array([x, 0.004, z]))[0]; rr = 2.6
+                q = proj(np.array([x, TY, z]))[0]; rr = 2.8
                 if r['holes'][c]:
                     dr.ellipse([q[0] - rr * 1.3, q[1] - rr * 0.8, q[0] + rr * 1.3, q[1] + rr * 0.8], fill=(30, 30, 28) if r['live'] else (90, 86, 78))
                 elif c in (8,):
                     pass
             # time stamp of the row: 03:14 + event time (ledger)
-            q = proj(np.array([x, 0.004, z0 - 0.06]))[0]
+            q = proj(np.array([x, TY, z0 - 0.02]))[0]
             st = 3 * 3600 + 14 * 60 + r['t']
             if (r['i'] % 3) == 0:
                 dr.text((q[0] - 14, q[1]), '%02d:%02d:%02d' % (st // 3600, (st // 60) % 60, int(st % 60)), font=f, fill=(60, 60, 56))
         # punch head / comparator
-        draw_box(dr, np.array([xh + 0.25, 0, (z0 + z1) / 2]), (0.5, 0.38, 0.62), (70, 74, 72), 0, 0)
+        draw_box(dr, np.array([xh + 0.25, 0, (z0 + z1) / 2]), (0.5, TY + 0.22, 0.62), (70, 74, 72), 0, 0)
 
 # ================================================================ LOOK C: Colloquy of Mirrors (IOW:S013)
 ARCH_CLIP = os.path.join(OUT, 'clips', '6bce1199.mp4')
@@ -670,7 +672,7 @@ class LookC:
 LOOKS = {'A': LookA, 'B': LookB, 'C': LookC}
 MOMENTS = [(41.84, 'cue', "The buck stops nowhere, pass it along,"),
            (70.96, 'cue', "Ask the person who checked the box."),
-           (98.20, 'ASR 95.89, cue untimed', "A moment of silence for the greatest investor of our age—")]
+           (98.20, 'ASR 95.89, cue untimed', "A moment of silence for the greatest...")]
 TEST_T0, TEST_DUR = 93.50, 12.0
 
 def run(look_key, want_times, want_range=None):
@@ -716,7 +718,7 @@ def label_cell(im, look, t, kind, lyric, prim):
     cell = Image.new('RGB', (480, 270 + 58), (18, 18, 18)); cell.paste(im, (0, 0))
     d = ImageDraw.Draw(cell); f = ImageFont.truetype(FONT, 11); fb = ImageFont.truetype(FONTB, 11)
     d.text((6, 274), f"{look.NAME}  x  {look.GRAFT}", font=fb, fill=(235, 235, 225))
-    d.text((6, 289), f"t={t:.2f}s [{kind}]  \"{lyric[:34 if len(kind) > 4 else 60]}\"", font=f, fill=(200, 200, 190))
+    d.text((6, 289), f"t={t:.2f}s [{kind}]  \"{lyric[:42 if len(kind) > 4 else 60]}\"", font=f, fill=(200, 200, 190))
     d.text((6, 304), f"primitive: {prim[:74]}", font=f, fill=(170, 190, 170))
     return cell
 
