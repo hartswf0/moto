@@ -1,0 +1,62 @@
+{
+ "A@0.18": {
+  "holder": "5968b39b",
+  "colonised": 0.0
+ },
+ "A@25.68": {
+  "holder": "d9902e1d",
+  "colonised": 0.54
+ },
+ "A@61.76": {
+  "holder": "232e5533",
+  "colonised": 0.137
+ },
+ "B@0.18": {
+  "evening": 0,
+  "refrain_rep": -6,
+  "routine_progress": 0.009
+ },
+ "B@25.68": {
+  "evening": 4,
+  "refrain_rep": -2,
+  "routine_progress": 0.347
+ },
+ "B@61.76": {
+  "evening": 10,
+  "refrain_rep": 4,
+  "routine_progress": 1.0
+ },
+ "C@0.18": {
+  "yaw": 0.0,
+  "pitch": -2.8,
+  "roll": 0.0,
+  "clock_in_view": false,
+  "sector": "5968b39b"
+ },
+ "C@25.68": {
+  "yaw": 57.07,
+  "pitch": 2.21,
+  "roll": 0.0,
+  "clock_in_view": false,
+  "sector": "d9902e1d"
+ },
+ "C@61.76": {
+  "yaw": 174.71,
+  "pitch": 21.4,
+  "roll": 119.97,
+  "clock_in_view": true,
+  "sector": "232e5533"
+ },
+ "D@0.18": {
+  "mean_glow": 0.003,
+  "depositing": true
+ },
+ "D@25.68": {
+  "mean_glow": 0.168,
+  "depositing": true
+ },
+ "D@61.76": {
+  "mean_glow": 0.718,
+  "depositing": false
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "N_plate": 89513,
+ "M_sources": 90000,
+ "wage_px": 487,
+ "slots": [
+  [
+   67.348,
+   "farmer"
+  ],
+  [
+   68.148,
+   "farmer"
+  ],
+  [
+   68.949,
+   "butcher"
+  ],
+  [
+   69.749,
+   "butcher"
+  ],
+  [
+   70.549,
+   "chef"
+  ],
+  [
+   71.349,
+   "chef"
+  ],
+  [
+   72.149,
+   "chef"
+  ],
+  [
+   72.949,
+   "chef"
+  ],
+  [
+   73.749,
+   "farmer"
+  ],
+  [
+   74.55,
+   "butcher"
+  ],
+  [
+   75.35,
+   "chef"
+  ]
+ ],
+ "receipts": [
+  {
+   "who": "farmer",
+   "shot": "0c5e0923",
+   "t_shot": 2.0,
+   "px_out": 29837,
+   "px_kept": 163,
+   "issued": 74.75,
+   "hash": "7fe664",
+   "prev": "GENESIS"
+  },
+  {
+   "who": "butcher",
+   "shot": "3cd1694d",
+   "t_shot": 4.0,
+   "px_out": 29838,
+   "px_kept": 162,
+   "issued": 75.55,
+   "hash": "a69588",
+   "prev": "7fe664"
+  },
+  {
+   "who": "chef",
+   "shot": "3a4a1687",
+   "t_shot": 3.0,
+   "px_out": 29838,
+   "px_kept": 162,
+   "issued": 76.35,
+   "hash": "cc34ab",
+   "prev": "a69588"
+  }
+ ],
+ "moments": [
+  {
+   "t0": 60.44,
+   "t1": 63.76,
+   "text": "Everybody relax, this a stake."
+  },
+  {
+   "t0": 69.98,
+   "t1": 73.14,
+   "text": "The chef prepared the dinner\u2014Warren owned the hut."
+  },
+  {
+   "t0": 76.24,
+   "t1": 81.18,
+   "text": "Somehow, the richest man was the one who brought an empty plate."
+  }
+ ],
+ "one_hand_per_pair": true,
+ "audit": [
+  {
+   "t": 60.44,
+   "remaining": 90000,
+   "flying": 0,
+   "landed": 0,
+   "total": 90000,
+   "conserved": true,
+   "plate_multiset_equals_moved": true,
+   "carried_offscreen": 0,
+   "owner_px_contributed": 0,
+   "N_plate": 89513
+  },
+  {
+   "t": 70.28,
+   "remaining": 50216,
+   "flying": 9946,
+   "landed": 29838,
+   "total": 90000,
+   "conserved": true,
+   "plate_multiset_equals_moved": true,
+   "carried_offscreen": 0,
+   "owner_px_contributed": 0,
+   "N_plate": 89513
+  },
+  {
+   "t": 74.14,
+   "remaining": 16637,
+   "flying": 9708,
+   "landed": 63655,
+   "total": 90000,
+   "conserved": true,
+   "plate_multiset_equals_moved": true,
+   "carried_offscreen": 0,
+   "owner_px_contributed": 0,
+   "N_plate": 89513
+  },
+  {
+   "t": 77.14,
+   "remaining": 487,
+   "flying": 0,
+   "landed": 89513,
+   "total": 90000,
+   "conserved": true,
+   "plate_multiset_equals_moved": true,
+   "carried_offscreen": 0,
+   "owner_px_contributed": 0,
+   "N_plate": 89513
+  },
+  {
+   "t": 78.74,
+   "remaining": 487,
+   "flying": 0,
+   "landed": 89513,
+   "total": 90000,
+   "conserved": true,
+   "plate_multiset_equals_moved": true,
+   "carried_offscreen": 0,
+   "owner_px_contributed": 0,
+   "N_plate": 89513
+  }
+ ],
+ "sheet": "/home/user/moto/scion/the-accountability-sink/11-empty-plate/looks/test-sheet.jpg",
+ "lossy_chain_area_px": 1734,
+ "motion": {
+  "path": "/home/user/moto/scion/the-accountability-sink/11-empty-plate/looks/motion-test.mp4",
+  "audio_ss": 69.98,
+  "dur": 11.208333333333334
+ }
+}
