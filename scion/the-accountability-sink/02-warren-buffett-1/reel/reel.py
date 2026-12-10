@@ -65,7 +65,7 @@ SHOTS = [
     (160.740, "3ab00958", 0.2, 1.0, 0.40, 0.08, False, 1.0),  # onset .44  crowd, sailors, streamers
     (162.725, "7bc6e30c", 9.6, 1.0, 0.45, 0.08, False, 1.0),  # onset .42  balloon-and-pinwheel cart in the crowd; first tithe
     (165.175, "7bc6e30c", 13.0, 1.0, 0.45, 0.08, False, 1.0), # onset .32  Canal St, the palm and the crowd
-    (169.111, "1c9b670c", 12.0, 1.0, 0.45, 0.10, True, 1.0),  # onset .37  the crowd and the brass band: "Michelangelo"
+    (169.111, "8bfdd568", 0.0, 1.0, 0.30, 0.12, True, 1.0),   # onset .37  the opening crowd returns, re-told: "Michelangelo"
     (173.035, "4e207544", 0.0, 1.0, 0.45, 0.07, True, 1.0),   # onset .37  the crowd: "an annual meeting"
     (175.984, "3140091e", 0.5, 1.0, 0.50, 0.08, False, 1.0),  # onset .32  red flower float through the crowd
     (178.898, "CARAVAN_DARK", 13.0, 1.0, 0.18, 0.05, False, 2.4),  # onset .28  "Still doesn't fit": empty caravan
@@ -79,7 +79,7 @@ SHOTS = [
     (204.777, "CARAVAN", 12.2, 1.0, 0.18, 0.06, False, 2.4),  # onset .42  "your financial biography ... ending"
     (209.212, "NEEDLE", 0.0, 1.0, 0.0, 0.0, False, 1.0),      # onset .36  "increasing the size of the camel"
 ]
-GAIN = {"7bc6e30c": 1.18, "1c9b670c": 1.25}                 # the darker Canal St crowd wides
+GAIN = {"7bc6e30c": 1.18}                 # the darker Canal St crowd wides
 SPECIAL = ("CAMEL", "CARAVAN", "CAMEL_DARK", "CARAVAN_DARK", "NEEDLE")
 
 # ------------------------------------------------------------------ decoding
@@ -372,7 +372,7 @@ def apply_tithe(f, t):
 # (clip, start, span): only windows checked frame by frame to hold crowds, streets and abstract floats --
 # no float riders, masks or sculpted figures (content fix 2026-12-10; see REEL.md "Content fix").
 FILLS = [("8bfdd568", 0.0, 3.5), ("7bc6e30c", 9.6, 2.4), ("3ab00958", 0.0, 3.3), ("7bc6e30c", 13.0, 3.5),
-         ("4e207544", 0.0, 2.8), ("3140091e", 0.0, 6.5), ("91ebc064", 0.0, 2.3), ("1c9b670c", 12.0, 8.5)]
+         ("4e207544", 0.0, 2.8), ("3140091e", 0.0, 6.5), ("91ebc064", 0.0, 2.3)]
 
 
 def parade_fill(t, k, fill_i):
@@ -435,7 +435,7 @@ def needle_frame(t, k):
     camy = ey - tor_y * ch
     # background: the dusk sky and, low, the parade crowd watching
     bg = SKY.copy()
-    crowd = grade(place(frame_at("1c9b670c", 13.0 + d), d / 5.6, 0.6, 0.05, k), k, warm=0.15)
+    crowd = grade(place(frame_at("8bfdd568", 3.4 - abs(3.4 - d % 6.8)), d / 5.6, 0.6, 0.05, k), k, warm=0.15)
     band = np.clip((yy[..., None] - 520) / 120, 0, 1).astype(np.float32)
     bg = bg * (1 - 0.85 * band) + crowd * 0.55 * 0.85 * band
     # camel: paper cut filled with the parade
