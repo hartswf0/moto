@@ -4,11 +4,12 @@
     python3 -I reel.py --procs 1
     python3 -I reel.py --frames 0,100,279    # write out/probe-<n>.jpg stills only
 
-The sleeper ("you") is PHOTOGRAPHED (revision 2): a 35mm close-up of a hand at rest in the dark
-(Mental Hospital, 1953, candidate, rights unchecked; hand only, no face), keyed into a matte with a
-signed distance field. The workers are archival HANDS only (Master Hands, n.d./1936, candidate,
-rights unchecked). The Tenant Hand idea from looks/LOOKS.md D, made into cinema: the real hand's
-outline is a window onto the workers' footage, and on slams 1 and 4 the night tears open along that
+"You" is PHOTOGRAPHED (revision 3): a 35mm close-up of a man's ringed hand resting at the rail
+of a gaming table (Hi Diddle Diddle, 1943, movingimagearchive.com clip 0f4dd907, candidate, rights
+unchecked; hand only, no face), matted with GrabCut and a signed distance field. The workers are
+archival HANDS only (Master Hands, n.d./1936, candidate, rights unchecked). The Tenant Hand idea from
+looks/LOOKS.md D, made into cinema: the real hand's outline is a window onto the workers' footage,
+and on slams 1 and 4 the night tears open along that
 outline (paper / burning emulsion), not a glass shatter. Every cut is on a measured onset of the
 unaltered master (computed below with librosa, cached in out/onsets.json, quoted in REEL.md). The
 only type on screen is diegetic: a time card.
@@ -155,60 +156,79 @@ def grade_sodium(g, gain=1.0):
     hot = np.clip(g - 0.72, 0, None)[..., None] * np.array([0.3, 0.6, 1.1], np.float32)
     return (rgb + hot) * gain
 
-# =========================================================================== the sleeper's hand (PHOTOGRAPHED)
-# Revision 2: "you" is no longer drawn. It is a real 35mm close-up of a hand at rest in the dark
-# (Mental Hospital, 1953, movingimagearchive.com clip 4ffceaf3, candidate, rights unchecked): hand
-# only, no face. Its lit skin is keyed into a matte (luminance key, temporal smoothing, signed
-# distance field) and the workers' footage plays inside that real silhouette.
+# =========================================================================== "you": the hand (PHOTOGRAPHED)
+# Revision 3: the Revision-2 plate (Mental Hospital, 1953: a patient's hands) is REMOVED. Patients and
+# private people in vulnerable settings are not material for satire. "You" is now a man's ringed hand
+# resting at the padded rail of a gaming table, a chip under one fingertip (Hi Diddle Diddle, 1943,
+# a studio feature; movingimagearchive.com clip 0f4dd907, candidate, rights unchecked; public-domain
+# marked on archive.org). Hand only: no face, no identifiable person. The 320x240 file is upscaled 2x
+# (Lanczos, light unsharp) to a 640x480 plate, matted with GrabCut seeded by a hand polygon, then
+# temporally smoothed and turned into a signed distance field; the workers play inside that outline.
 def _noise(shape, sigma, seed):
     from scipy.ndimage import gaussian_filter
     r = np.random.default_rng(seed).standard_normal(shape).astype(np.float32)
     n = gaussian_filter(r, sigma)
     return (n - n.mean()) / (n.std() + 1e-6)
 
-PLATE_ID = '4ffceaf3'
-PLATE_URL = R2 + 'mental-hospital/clips/0000034701-0000038405.mp4'
-PW, PH = 640, 480                               # plate pixels (the "world" for the night shots)
+PLATE_ID = '0f4dd907'
+PLATE_URL = R2 + 'df507914-fbb7-5b4a-815e-1de974224243/v4-conditional-luna-1/clips/0f4dd907-3ad7-5e5c-905c-174711b8c7f6.mp4'
+PLATE_SPAN = (1, 51)                            # film frames used: frame 0 is a dissolve in, 51-52 the next shot (a face)
+PW, PH = 640, 480                               # plate pixels (the 320x240 file upscaled 2x)
 PVIEW = 600.0                                   # plate pixels across the frame at camera z = 1
-HAND_C = (330.0, 300.0)                         # the hands' mass (matte centroid, lower hand)
+HAND_C = (450.0, 200.0)                         # the hand's mass (matte centroid, knuckles)
+# seed polygon for GrabCut (plate px): the hand, wrist off the top/right edges, fingertips on the rail
+HAND_POLY = [(180, 240), (200, 265), (240, 322), (290, 332), (340, 342), (380, 347), (470, 334), (520, 324),
+             (600, 292), (640, 272), (640, 0), (410, 0), (330, 55), (260, 125)]
 
 def _plate_src():
     p = os.path.join(OUT, 'clips', PLATE_ID + '.mp4')
     if not os.path.exists(p):
-        subprocess.run(['curl', '-s', '-o', p, PLATE_URL], check=True)
+        subprocess.run(['curl', '-sf', '-o', p, PLATE_URL], check=True)
     return p
 
 def build_plate():
-    """Unique 24 fps film frames of the hand (the 29.97 telecine's repeated fields dropped), the
-    keyed matte, and its signed distance (src px, > 0 outside the hand). Cached."""
-    p = os.path.join(CACHE, 'plate_v2.npz')
+    """The hand's film frames (2x upscaled), its GrabCut matte (per frame, temporally smoothed) and the
+    signed distance (plate px, > 0 outside the hand). Cached."""
+    p = os.path.join(CACHE, 'plate_v3.npz')
     if os.path.exists(p):
         d = np.load(p)
         return d['g'], d['m'], d['sdf']
+    import cv2
     from scipy import ndimage as nd
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', _plate_src(), '-f', 'rawvideo', '-pix_fmt', 'gray', '-'],
-                         capture_output=True, check=True).stdout
-    a = np.frombuffer(raw, np.uint8).reshape(-1, PH, PW).astype(np.float32) / 255
-    a = a[:-1]                                  # the last frame is the next shot
-    keep = [0] + [i for i in range(1, len(a)) if np.abs(a[i, 100:400, 100:500] - a[i - 1, 100:400, 100:500]).mean() > 0.004]
-    a = a[keep]
-    a[:, :, 596:] *= np.clip((606 - np.arange(596, PW)) / 10.0, 0, 1)   # the gate edge (a white strip) is cut away
-    # luminance key on the lit skin, soft, then temporally smoothed (sigma 1.2 frames) so it breathes, not boils
-    k = np.stack([np.clip((nd.gaussian_filter(f, 2.2) - 0.055) / 0.05, 0, 1) for f in a])
-    k = nd.gaussian_filter1d(k, 1.2, axis=0)
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', _plate_src(), '-vf', f'scale={PW}:{PH}:flags=lanczos,unsharp=5:5:0.6',
+                          '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.uint8).reshape(-1, PH, PW)[PLATE_SPAN[0]:PLATE_SPAN[1]].copy()
+    base = np.zeros((PH, PW), np.uint8); cv2.fillPoly(base, [np.array(HAND_POLY, np.int32)], 1)
+    ker = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
+    seed = np.full((PH, PW), cv2.GC_BGD, np.uint8)
+    seed[cv2.dilate(base, ker(18)) > 0] = cv2.GC_PR_BGD
+    seed[base > 0] = cv2.GC_PR_FGD
+    core = cv2.erode(base, ker(28)) > 0
+    hard = []
+    for f in a:
+        gf = f.astype(np.float32) / 255
+        bl = cv2.GaussianBlur(gf, (0, 0), 2)
+        sd = np.sqrt(np.maximum(cv2.GaussianBlur(gf * gf, (0, 0), 3) - cv2.GaussianBlur(gf, (0, 0), 3) ** 2, 0))
+        im = np.dstack([f, (bl * 255).astype(np.uint8), np.clip(sd * 1275, 0, 255).astype(np.uint8)])   # grey, smooth grey, felt texture
+        m = seed.copy()
+        m[core & (bl > 70 / 255)] = cv2.GC_FGD
+        m[bl < 35 / 255] = cv2.GC_BGD
+        cv2.grabCut(im, m, None, np.zeros((1, 65)), np.zeros((1, 65)), 6, cv2.GC_INIT_WITH_MASK)
+        hard.append(((m == cv2.GC_FGD) | (m == cv2.GC_PR_FGD)).astype(np.float32))
+    k = nd.gaussian_filter1d(np.array(hard), 1.2, axis=0)          # breathes, does not boil
     ms, sdfs = [], []
     for f in k:
-        b = f > 0.5
+        b = nd.gaussian_filter(f, 1.0) > 0.5
         lab, n = nd.label(b)
         if n:
             sz = nd.sum(b, lab, range(1, n + 1))
-            b = np.isin(lab, 1 + np.nonzero(sz > 2500)[0])
-        b = nd.binary_closing(b, iterations=3)
+            b = lab == (1 + int(np.argmax(sz)))
+        b = nd.binary_opening(b, iterations=2)
         b = nd.binary_fill_holes(b)
         sd = nd.distance_transform_edt(~b) - nd.distance_transform_edt(b)
         sd = nd.gaussian_filter(sd.astype(np.float32), 1.5)
         ms.append(np.clip(0.5 - sd / 1.6, 0, 1)); sdfs.append(sd)
-    g = (a * 255).astype(np.uint8); m = (np.array(ms) * 255).astype(np.uint8); sdf = np.array(sdfs).astype(np.float16)
+    g = a; m = (np.array(ms) * 255).astype(np.uint8); sdf = np.array(sdfs).astype(np.float16)
     np.savez(p, g=g, m=m, sdf=sdf)
     return g, m, sdf
 
@@ -226,8 +246,8 @@ def plate_noise(name):
     return _pn[name]
 
 def plate_time(t):
-    """Global time -> plate frame (float). The 3.7 s take is played forward and back on a slow sine,
-    so the hand's own small movements read as sleep-breathing (no visible reversal: speed -> 0 there)."""
+    """Global time -> plate frame (float). The 2.1 s take is played forward and back on a slow sine,
+    so the hand's own small movements read as breathing at rest (no visible reversal: speed -> 0 there)."""
     span = NPL - 1.0
     return span * (0.5 - 0.5 * math.cos(2 * math.pi * t / 9.0 + 0.4))
 
@@ -263,7 +283,7 @@ MOON = np.array([0.74, 0.84, 1.02], np.float32)
 GILT = np.array([1.30, 0.90, 0.46], np.float32)
 
 def night(t, cam, gold=0.0, tenant=None, tear_amt=0.0, spill_gain=1.0, want_sdf=False):
-    """The photographed sleeping hand through the camera, toned as moonlit night. tenant = sodium
+    """The photographed resting hand through the camera, toned as moonlit night. tenant = sodium
     footage to show inside the hand's real outline; tear_amt frays the outline outward (ragged,
     fibrous, along the matte edge). Returns (rgb, hole[, sdf_out in output px])."""
     A, sc = plate_affine(cam)
@@ -273,9 +293,14 @@ def night(t, cam, gold=0.0, tenant=None, tear_amt=0.0, spill_gain=1.0, want_sdf=
     (hx, hy), _ = to_screen(cam, *HAND_C)
     r2 = ((xx - hx) / (W * 0.55 * cam['z'] ** 0.4)) ** 2 + ((yy - hy) / (H * 0.6 * cam['z'] ** 0.4)) ** 2
     spot = np.exp(-r2 * 1.4) * gold
+    # night key: the moon falls on the hand; the felt and the rail fall away into blue-black
+    # (a soft pool built from the hand's own matte, so the photograph is only re-lit, nothing painted)
+    pool = _warp(np.asarray(Image.fromarray(m8).filter(ImageFilter.GaussianBlur(26)), np.uint8), A, res=Image.BILINEAR)
+    mm = _warp(m8, A, res=Image.BILINEAR)
+    lit = g * (0.36 + 0.34 * pool + 0.30 * mm)
     # moonlight toning of the real B&W emulsion: blue-black shadows, cool silver skin
-    base = (g ** 1.08)[..., None] * MOON * 1.05 + np.array([0.010, 0.014, 0.028], np.float32)
-    gilt = (np.clip(g * 1.25, 0, 1.4) ** 0.85)[..., None] * GILT
+    base = (lit ** 1.15)[..., None] * MOON * 1.08 + np.array([0.008, 0.012, 0.026], np.float32)
+    gilt = (np.clip(lit * 1.3, 0, 1.4) ** 0.85)[..., None] * GILT
     img = base * (1 - spot[..., None]) + gilt * spot[..., None]
     hole = None
     sdo = None
@@ -284,7 +309,7 @@ def night(t, cam, gold=0.0, tenant=None, tear_amt=0.0, spill_gain=1.0, want_sdf=
     if tenant is not None:
         low = _warp((plate_noise('low') * 255).astype(np.uint8), A, res=Image.BILINEAR)
         fib = _warp((plate_noise('fib') * 255).astype(np.uint8), A, res=Image.BILINEAR)
-        rim = 2.6 * sc                                   # a thin band of real skin stays at the edge
+        rim = 3.2 * sc                                   # a band of real skin stays at the edge (the fingers' outline)
         reach = tear_amt * sc * (5 + 30 * low ** 2) + tear_amt * sc * 4 * (fib - 0.5)
         eff = sdo + rim - reach                          # < 0: the footage shows
         hole = np.clip(0.5 - eff / (1.0 + 0.6 * sc), 0, 1)
@@ -294,13 +319,20 @@ def night(t, cam, gold=0.0, tenant=None, tear_amt=0.0, spill_gain=1.0, want_sdf=
         tex = np.clip(tex, 0.6, 1.5)
         # a double exposure: the workers inside, the real hand's skin still printed over them
         inside = tenant * (0.62 + 0.38 * tex[..., None]) * (0.75 + 0.45 * g[..., None]) + (g ** 1.5)[..., None] * MOON * 0.14
+        # the outline must read as FINGERS whatever the footage does: the footage is shaded down just
+        # inside the edge (a dark contour, like the hand's own thickness) ...
+        depth = np.clip(-eff, 0, None) / (7.0 * sc)
+        inside = inside * (0.38 + 0.62 * (1 - np.exp(-depth ** 1.3)))[..., None]
         lum = float(tenant.mean())
         spill = np.asarray(Image.fromarray((hole * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(40 * sc ** 0.5)), np.float32) / 255
         img = img + spill[..., None] * SODIUM * (0.10 + 0.9 * lum) * spill_gain * (0.25 + 0.9 * g[..., None])
         img = img * (1 - hole[..., None]) + inside * hole[..., None]
+        # ... and the skin rim outside it carries a cool edge light (moon on the fingers' sides)
+        edge = np.exp(-((sdo + 0.45 * rim) / (0.55 * rim + 1.0)) ** 2) * (1 - hole) * (1 - min(1.0, tear_amt * 1.5))
+        img = img + edge[..., None] * MOON * (0.30 + 0.45 * lum) * (0.5 + 0.8 * g[..., None])
         # the seam: a burning, fibrous line where the outline gives (only while it frays)
         seam = np.exp(-(eff / (0.8 + 0.5 * sc)) ** 2) * (0.35 + 0.65 * fib)
-        img = img + seam[..., None] * SODIUM * (0.25 + 2.6 * tear_amt)
+        img = img + seam[..., None] * SODIUM * (0.25 + 2.6 * tear_amt) * min(1.0, 0.25 + 3 * tear_amt)
     if want_sdf:
         return img, hole, sdo
     return img, hole
@@ -432,7 +464,7 @@ def _tear_noise():
         _tn['rips'] = [(rng.uniform(-math.pi, math.pi), rng.uniform(0.5, 1.0), rng.uniform(0.02, 0.05)) for _ in range(7)]
     return _tn
 
-def tear(base_rgb, frozen_rgb, sdo, center, dt, power=1.0):
+def tear(base_rgb, frozen_rgb, sdo, center, dt, power=1.0, span=0.6):
     """The frozen night (the last frame of the hand shot) tears open ALONG THE HAND'S OUTLINE:
     sdo is that frame's signed distance to the real matte (output px). The rip starts at the edge
     of the hand and runs outward with a ragged front and a few long tear lines, like paper or a film
@@ -443,15 +475,15 @@ def tear(base_rgb, frozen_rgb, sdo, center, dt, power=1.0):
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     th = np.arctan2(yy - cy, xx - cx)
     k = max(0.0, dt - 0.01)
-    R = power * 900 * min(k / 0.6, 1.6) ** 1.6            # accelerating, like a rip running     # front distance from the outline
+    R = power * 900 * min(k / span, 1.6) ** 1.6           # accelerating, like a rip running: front distance from the outline
     rip = np.zeros((H, W), np.float32)
     for a0, amp, wd in n['rips']:
         d = np.angle(np.exp(1j * (th - a0)))
         rip = np.maximum(rip, amp * np.exp(-(d / (wd * (1 + 2 * k))) ** 2))
-    rip_len = power * 700 * min(k / 0.35, 1.8) ** 1.2                  # tear lines run ahead of the front
+    rip_len = power * 700 * min(k / (0.58 * span), 1.8) ** 1.2         # tear lines run ahead of the front
     eff = sdo - R * (0.55 + 0.45 * n['low']) - rip * rip_len * (0.7 + 0.3 * n['fib']) - 10 * (n['fib'] - 0.5)
     # a slight outward lift of the remaining paper near the front (it curls away)
-    s = 1 + 0.05 * min(1.0, k / 0.3)
+    s = 1 + 0.05 * min(1.0, k / (0.5 * span))
     A = (1 / s, 0, cx - cx / s, 0, 1 / s, cy - cy / s)
     fz = np.asarray(Image.fromarray((np.clip(frozen_rgb, 0, 1) * 255).astype(np.uint8)).transform((W, H), Image.AFFINE, A, resample=Image.BILINEAR), np.float32) / 255
     keep = np.clip(eff / 1.5, 0, 1)                                     # 1 = the night still there
@@ -459,8 +491,8 @@ def tear(base_rgb, frozen_rgb, sdo, center, dt, power=1.0):
     lip = np.clip(1 - np.abs(eff - 2.5) / (2.5 + 3 * n['fib']), 0, 1) * (n['fib'] > 0.42)
     burn = np.exp(-(np.clip(-eff, 0, None) / 14.0)) * (1 - keep)          # glowing just inside the rip
     out = base_rgb * (1 - keep[..., None]) + fz * (1 - 0.75 * char[..., None]) * keep[..., None]
-    out = out + burn[..., None] * SODIUM * 1.3 * math.exp(-k / 0.9)
-    out = out + lip[..., None] * np.array([1.25, 1.05, 0.80], np.float32) * (0.6 + 0.4 * math.exp(-k / 0.6))
+    out = out + burn[..., None] * SODIUM * 1.3 * math.exp(-k / (1.5 * span))
+    out = out + lip[..., None] * np.array([1.25, 1.05, 0.80], np.float32) * (0.6 + 0.4 * math.exp(-k / span))
     return out
 
 # =========================================================================== the edit (all cut times measured)
@@ -473,33 +505,33 @@ def sm(x):
 T_LAMP = CUES['right_in']                         # 4.226 s: section boundary (beatgrids) = beat 9
 assert abs(T_LAMP - on(4.226)) < 1e-6
 # each entry: (t_in, kind, spec). t_in is measured (on() asserts it) or a slam attack.
-EDL = [   # night cameras are in PLATE pixels (640x480 film frame; z 1 = 600 px across the frame)
-    (0.0,        'night',  dict(name='N1 you, asleep (the photographed hand)', cam0=dict(z=1.0, cx=320, cy=250), cam1=dict(z=1.22, cx=325, cy=270), gold=(0, 0))),
-    (on(2.357),  'night',  dict(name='N2 "masterpiece": the spot comes on', cam0=dict(z=1.45, cx=310, cy=300), cam1=dict(z=1.55, cx=318, cy=300), gold=(1.0, 1.0), snap=True)),
-    (on(3.262),  'night',  dict(name='N3 gilt knuckle and nail, ECU',      cam0=dict(z=2.3, cx=420, cy=175, rot=-0.04), cam1=dict(z=2.5, cx=430, cy=180, rot=-0.035), dof=True, focus=(440, 190), gold=(1.15, 1.0))),
+EDL = [   # night cameras are in PLATE pixels (640x480 plate; z 1 = 600 px across the frame; views stay inside the plate)
+    (0.0,        'night',  dict(name='N1 you, at rest (the photographed hand)', cam0=dict(z=1.06, cx=335, cy=245), cam1=dict(z=1.28, cx=360, cy=230), gold=(0, 0))),
+    (on(2.357),  'night',  dict(name='N2 "masterpiece": the spot comes on', cam0=dict(z=1.45, cx=385, cy=220), cam1=dict(z=1.55, cx=390, cy=222), gold=(1.0, 1.0), snap=True)),
+    (on(3.262),  'night',  dict(name='N3 gilt fingertip on the chip, ECU', cam0=dict(z=1.95, cx=290, cy=262, rot=-0.04), cam1=dict(z=2.1, cx=298, cy=262, rot=-0.035), dof=True, focus=(225, 255), gold=(1.15, 1.0))),
     (T_LAMP,     'foot',   dict(name='F pour: the lamp strikes (metal only, no figure)', key='cast', c0=14.3, z=(1.04, 1.14), p0=(0.3, 0.2), p1=(0.0, 0.1), lamp=True)),
     (on(6.188),  'foot',   dict(name='F a hand and a rod over the molten spout', key='rod', c0=11.5, z=(1.05, 1.15), p0=(-0.3, -0.3), p1=(-0.2, -0.2), gain=1.45)),
-    (on(7.616),  'tenant', dict(name='T1 your hand, rented',              key='sand', c0=3.0, cam0=dict(z=1.05, cx=320, cy=255), cam1=dict(z=1.22, cx=315, cy=270), fz=(1.05, 1.12))),
+    (on(7.616),  'tenant', dict(name='T1 your hand, rented',              key='sand', c0=3.0, cam0=dict(z=1.06, cx=335, cy=245), cam1=dict(z=1.22, cx=350, cy=240), fz=(1.05, 1.12))),
     (on(9.044),  'foot',   dict(name='F spring coiling',                  key='spring', c0=1.4, z=(1.12, 1.24), p0=(-0.3, 0.0), p1=(0.2, 0.0))),
-    (on(9.996),  'tenant', dict(name='T2 closer',                         key='press', c0=6.0, cam0=dict(z=1.7, cx=320, cy=310, rot=0.03), cam1=dict(z=1.95, cx=315, cy=315, rot=0.02), fz=(1.15, 1.2))),
+    (on(9.996),  'tenant', dict(name='T2 closer',                         key='press', c0=6.0, cam0=dict(z=1.7, cx=395, cy=235, rot=0.03), cam1=dict(z=1.95, cx=400, cy=240, rot=0.02), fz=(1.15, 1.2))),
     (on(10.948), 'foot',   dict(name='F lathe, approach',                 key='lathe', c0=30.0, z=(1.18, 1.3), p0=(0.2, 0.3), p1=(0.0, 0.5))),
-    (on(11.436), 'tenant', dict(name='T3 ECU, the outline frays',         key='lathe', c0=38.13 + (on(11.436) - 11.625), cam0=dict(z=1.5, cx=315, cy=300), cam1=dict(z=1.75, cx=310, cy=305), fz=(1.1, 1.1), crack=(0.4, 1.0), cont=True)),
+    (on(11.436), 'tenant', dict(name='T3 ECU, the outline frays',         key='lathe', c0=38.13 + (on(11.436) - 11.625), cam0=dict(z=1.5, cx=375, cy=245), cam1=dict(z=1.75, cx=370, cy=250), fz=(1.1, 1.1), crack=(0.4, 1.0), cont=True)),
     (SL[0],      'foot',   dict(name='SLAM 1: lathe contact; the outline tears', key='lathe', c0=38.13 + (SL[0] - 11.625), z=(1.1, 1.2), p0=(0, 0), p1=(0.1, -0.1), slam=0, shatter=True, cont=True)),
     (on(12.365), 'foot',   dict(name='F sand moulds',                     key='sand', c0=8.0, z=(1.1, 1.22), p0=(-0.4, 0.2), p1=(0.3, 0.0))),
     (on(14.118), 'foot',   dict(name='F a hand in the mould',             key='slap', c0=1.0, z=(1.2, 1.08), p0=(0.0, -0.3), p1=(0.0, 0.3))),
     (on(15.720), 'foot',   dict(name='F pour again: the stream, close', key='stream', c0=18.95, z=(1.05, 1.12), p0=(0.0, 0.1), p1=(0.1, 0.0))),
     (on(16.672), 'card',   dict(name='C the time card: OUT stamped on the onset', rows=0, stamp_at=on(17.148), rip=False, cam0=dict(z=1.15, cx=760, cy=760, rot=-0.10, ox=0, oy=0), cam1=dict(z=1.7, cx=1050, cy=720, rot=-0.05, ox=0, oy=0))),
-    (on(17.786), 'night',  dict(name='N4 you, still asleep',              cam0=dict(z=1.25, cx=330, cy=265), cam1=dict(z=1.36, cx=330, cy=275), gold=(0.0, 0.25))),
+    (on(17.786), 'night',  dict(name='N4 you, still asleep',              cam0=dict(z=1.25, cx=350, cy=232), cam1=dict(z=1.36, cx=355, cy=235), gold=(0.0, 0.25))),
     (SL[1],      'foot',   dict(name='SLAM 2: sparks',                    key='spring', c0=12.19 + (SL[1] - 19.25), z=(1.05, 1.2), p0=(0.2, 0.0), p1=(0.0, 0.2), slam=1)),
-    (on(20.968), 'night',  dict(name='D1 you (gilt, still)',              cam0=dict(z=1.4, cx=320, cy=290), cam1=dict(z=1.46, cx=322, cy=292), gold=(0.9, 0.9))),
+    (on(20.968), 'night',  dict(name='D1 you (gilt, still)',              cam0=dict(z=1.4, cx=370, cy=225), cam1=dict(z=1.46, cx=372, cy=227), gold=(0.9, 0.9))),
     (on(22.384), 'foot',   dict(name='D2 pour (metal only)',              key='cast', c0=16.3, z=(1.1, 1.18), p0=(0.2, 0.3), p1=(0.0, 0.2))),
-    (on(23.371), 'night',  dict(name='D3 you, ECU',                       cam0=dict(z=2.3, cx=425, cy=178, rot=0.02), cam1=dict(z=2.4, cx=430, cy=182, rot=0.02), dof=True, focus=(440, 190), gold=(0.95, 0.95))),
+    (on(23.371), 'night',  dict(name='D3 you, the ring, ECU',             cam0=dict(z=1.95, cx=478, cy=205, rot=0.02), cam1=dict(z=2.05, cx=482, cy=207, rot=0.02), dof=True, focus=(605, 190), gold=(0.95, 0.95))),
     (on(24.311), 'foot',   dict(name='D4 press',                          key='press', c0=8.6, z=(1.25, 1.35), p0=(0.0, 0.0), p1=(0.2, 0.1))),
-    (on(24.776), 'night',  dict(name='D5 you, wide',                      cam0=dict(z=1.05, cx=320, cy=255), cam1=dict(z=1.09, cx=320, cy=258), gold=(0.85, 0.85))),
+    (on(24.776), 'night',  dict(name='D5 you, wide',                      cam0=dict(z=1.06, cx=335, cy=245), cam1=dict(z=1.1, cx=338, cy=244), gold=(0.85, 0.85))),
     (on(25.252), 'foot',   dict(name='D6 spring',                         key='spring', c0=6.0, z=(1.4, 1.5), p0=(0.0, 0.0), p1=(0.1, 0.0))),
-    (on(25.414), 'tenant', dict(name='T4 the push: sparks inside you',     key='spring', c0=16.4, cam0=dict(z=1.2, cx=320, cy=280), cam1=dict(z=2.8, cx=300, cy=330), fz=(1.1, 1.2), gold=(0.6, 0.2), crack=(0.0, 0.9))),
+    (on(25.414), 'tenant', dict(name='T4 the push: sparks inside you',     key='spring', c0=16.4, cam0=dict(z=1.2, cx=340, cy=240), cam1=dict(z=2.4, cx=400, cy=265), fz=(1.1, 1.2), gold=(0.6, 0.2), crack=(0.0, 0.9))),
     (SL[2],      'card',   dict(name='SLAM 3: REST IN PEACE stamped',     rows=2, rip=True, cam0=dict(z=1.12, cx=760, cy=1080, rot=0.05, ox=0, oy=0), cam1=dict(z=1.22, cx=760, cy=1070, rot=0.045, ox=0, oy=0), slam=2)),
-    (on(27.620), 'tenant', dict(name='HOLD: voice-free; you sleep, they work', key='liners', c0=0.9, cam0=dict(z=1.05, cx=320, cy=255), cam1=dict(z=2.2, cx=310, cy=335), fz=(1.3, 1.7), fp=(-0.6, 1.0), hold=True)),
+    (on(27.620), 'tenant', dict(name='HOLD: voice-free; you sleep, they work', key='liners', c0=0.9, cam0=dict(z=1.06, cx=335, cy=245), cam1=dict(z=1.9, cx=385, cy=270), fz=(1.3, 1.7), fp=(-0.6, 1.0), hold=True)),
     (SL[3],      'foot',   dict(name='SLAM 4: sand slapped; the outline tears; hard cut', key='slap', c0=8.92 + (SL[3] - 33.083), z=(1.05, 1.16), p0=(0, 0), p1=(0, 0.1), slam=3, shatter=True)),
 ]
 SEGS = []
@@ -564,6 +596,9 @@ def seg_gamma(s):
         _gam[k] = float(np.clip(math.log(0.26) / math.log(max(m, 1e-3)), 0.62, 1.0))
     return _gam[k]
 
+# slam 1 rips in ~0.4 s; slam 4 (rev 3) is slower so the rip is still running at the hard cut (master end)
+TEAR = {0: dict(power=1.0, span=0.6), 3: dict(power=0.42, span=1.4)}
+
 _frozen = {}
 def frozen_night(si):
     """The previous shot's last frame (the tenant/ECU night) frozen at the slam: what tears."""
@@ -593,7 +628,7 @@ def render_tenant(s, t, want_keep=False, extra=(0, 0)):
     if 'crack' in s:                              # the outline frays toward the slam (ragged, fibrous, glowing)
         tear = lerp(*s['crack'], x) ** 1.5
     if s.get('hold'):
-        tear = 0.9 * sm((t - 31.2) / (SL[3] - 31.2))   # last 1.8 s before slam 4: the seams start to give
+        tear = 0.5 * sm((t - 31.2) / (SL[3] - 31.2))   # last 1.8 s before slam 4: the seams start to give (rev 3: less, so slam 4 has night left to tear)
     img, hole, sdo = night(t, cam, gold=gold, tenant=ten, tear_amt=tear, want_sdf=True)
     (hx2, hy2), _ = to_screen(cam, *HAND_C)
     if want_keep:
@@ -662,7 +697,7 @@ def render(f):
             dt = t - s['t0']
             rgb, sdo, center = frozen_night(s['i'])
             if dt < 1.6:
-                img = tear(img, rgb, sdo, center, dt, power=1.0 if s['slam'] == 0 else 0.42)
+                img = tear(img, rgb, sdo, center, dt, **TEAR[s['slam']])
     if s.get('slam') is not None or s['kind'] == 'card' and s.get('slam') is not None:
         fl = flash(t)
         img = img + fl * np.array([1.0, 0.92, 0.8], np.float32) * 0.9
