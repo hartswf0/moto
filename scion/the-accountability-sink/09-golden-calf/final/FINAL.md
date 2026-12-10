@@ -332,3 +332,247 @@ It is not a sepia wash: blacks are crushed and the highlights are molten.
 | 165 | 249.545 | 251.983 | 2.44 | mos | pane mosaic: silver_pour + gate |
 | 166 | 251.983 | 254.102 | 2.12 | cast | cast: frog |
 | 167 | 254.102 | 256.302 | 2.20 | mos | pane mosaic: gold_pour |
+
+## Repair (v4, after the critic's WATCH.json)
+The critic's verdict is saved in `WATCH.json`. Every must_fix, dead spot and content flag was addressed in `final.py` and `calf3d.py`, not patched over the old render. The film was re-rendered in full (172 shots, 1280x720, 24 fps, H.264 crf 24, the master muxed unaltered as AAC, 256.30 s, 100 MB). The strips were rebuilt and full frames around every changed passage were checked.
+
+**Oracle restaged** (`oracle_shot`, `STAGES`). There are 8 cast Oracle shots and the push-in is used only once.
+| t | stage | lenses hold |
+|---|---|---|
+| 50.97 | push (the only push-in, from below) | the calf |
+| 53.15 | worm's-eye: chin and the underside of the glasses fill the top of the frame, keystone warp | the calf |
+| 100.36 | tilt: 3/4, head tilted, one brow cocked, leaning in from the frame edge | worker desks |
+| 121.09 | worm's-eye (mirrored) | the giant in the glass town |
+| 140.50 | under: hard underlight, the face black above the mouth, only the grin, chin and lenses read | the herd |
+| 167.44 | tilt (mirrored) | the boiling frog |
+| 191.45 | under (mirrored), flare x2.2 | the calf |
+| 225.26 | worm's-eye | gate workers |
+
+The lenses are now opaque GOLD mirrors and blow to white, with spill, on strong onsets. The tie and face are graded almost without the source colour, so the red polka-dot tie and the pale face no longer read.
+
+**Act III has new mechanisms (55.4-79 s).**
+- Four SMASH shots: the idol charges head-on through a clean plate, which cracks on the onset and bursts into flying, falling panes to reveal the next plate. They are floor->Dairy Queen 58.6, Coke billboard->Coke sign 63.3, streamliner->freight 67.6, and burger->jewels 74.4.
+- Four INSIDE shots: the plate is refracted inside the shards of a big calf on black. They are NYSE 55.4, Chevrolet chorus 60.3, digits 69.4 and jewels 75.8.
+- The chorus line now appears only inside the shards, shrunk well below 2x.
+- The smeared ticker was replaced by a sharp plate of the American Stock Exchange facade (`amex`, from the same NYSE source window).
+- Every brand plate is clean and full frame. The act ends on hard cuts to the assembly line (ash) and desks (ash).
+
+**Voronoi thinned.**
+- 64 of the 172 shots are now clean full-frame plates (`plate()`): cover-scaled, sharpened, a slow push, and at most a few hairline cracks.
+- Money is graded in deep gold (40 plates). Workers are graded in ASH, a black->umber->bone ramp in the same palette with the gold drained out (24 plates), so bullion cutting to clerks is a hard contrast.
+- The gold bars (39.5, 219 s), uncut sheets (45, 151, 221 s), coins, vault, ingot chest, silver bin, yacht, limousine, jet and liner are all clean plates. Yacht and limousine are lifted so the wealth reads.
+- Only 13 pane mosaics remain, kept as the money-vs-workers juxtaposition device, with lighter panes and no near-black panes.
+- `idolise` now applies only in act V.
+
+**Grey flash frames removed.** The cut accent is now a gain on what is already lit plus a gold bloom from the highlights, so black stays black. The opening crack mosaic always has one pane present at the cut, so the 2.2 s frame is no longer an empty grey frame.
+
+**The Reckoning rebuilt (234-256.3 s).**
+- `calf3d.Instance` gained `offset/spin/hide`, and `fall_state()` scripts every shard. On each onset of 0.40 or more (234-251.5 s), a batch peels off, top first, and falls into a molten drain drawn in the floor under the idol (`draw_drain`: a projected ring, turning grate, and a molten gold swirl going down). Shards vanish as they pass the drain mouth, and the bodiless legs stand last.
+- The idol is shown in five HERO angles, lit clean against black from above (base 1.6, spec 1.7), cut against drain, outflow and penstock plates, the sink cast, and gate workers.
+- Then the rocking chair (246.6 s), the legs going (247.9 s), and top-down the last shards swirling into the drain (250.1 s).
+- The film ends on the empty drain still glowing with the melted idol (252.5 s->fade 253.3-255.2 s). The frog is no longer the last image.
+
+**Act VI back of head (209.9-212.7 s).** It is now HIM:
+- glasses frames as thin gold rims
+- white crown wisps lit by the idol's glow
+- ears and fringe rim-lit
+- a raised Cherry Coke can in his fist, its red edge catching the light
+- the camera drifts across him while the tiny cooling calf stays far right
+
+The rest of the old 4.3 s hold is now a cooling close-up of the calf's head. The opening 4.24 s quiet hold was split in two, so no hold in act VI is over 2.32 s.
+
+**The second instance of each repeated preset now differs.**
+- The can at 178.6 s is buckled: its waist pinched and dented, a different hand angle and framing.
+- The wall at 158.5 s: the shadow-hands fold a newspaper, and the workers below vanish one per onset.
+- The palm at 186.0 s closes on the last coin above a sink that drains as you watch.
+
+**Desk and window (82.1, 197.2 s).** He is moved off-centre left and rim-lit from the window. The blazing calf fills the right half of the glass, and at 197 s it is red-hot.
+
+**Intensity.** The mean cut is 1.60 s in the first half and 1.39 s in the second. Act V runs at 1.24 s. Act VII outside the ignition (218.4-246.6 s) runs at 1.17 s, with 24 shots and a maximum of 1.51 s. The only hold over 2.5 s is the final drain image (252.5-256.3 s), which runs into the fade and the silence after 253.3 s.
+
+**Content flags.** Every source window used, all 61 sources, was re-checked frame by frame at source resolution (8 frames per window, 320x240 contact sheets). This includes the chorus line, the gate and rail-gang crowds, the NYSE floor, the brokerage, the banquets, the restaurant and the flood crowds. No caricature was found. The ledger was regenerated, with the new uses (clean plate, smash pane, revealed plate, inside the shards) recorded per shot.
+
+**Still weak.**
+- The Oracle's cut-paper face is cast.py's drawing. Its menace comes from staging, the underlight and the lenses. In the worm and tilt shots the lower face is still fairly lit.
+- The INSIDE shots read as a gold calf with busy facets. Only the digits plate is clearly legible inside the shards. NYSE and the chorus read mainly as texture.
+- Gold plates of pale sky or facade (amex, streamliner) still go cream at the top of the ramp.
+- The back-view glasses, wider than his head by cast design, still look slightly like goggles.
+- The video track runs 1 frame longer than the audio.
+- Rights are unverified, as before.
+- The decoded caches and chunks were deleted per the disk budget, so a re-run of `final.py` re-renders from scratch (about 18 min on 4 cores).
+
+### v4 cut list (supersedes the cut list above)
+| in | out | shot |
+|---|---|---|
+| 0.00 | 2.18 | calf build |
+| 2.18 | 4.35 | mosaic gold_pour |
+| 4.35 | 5.71 | cast widow |
+| 5.71 | 7.36 | plate coin_hand (gold) |
+| 7.36 | 8.99 | calf build |
+| 8.99 | 10.52 | plate timeclock (ash) |
+| 10.52 | 12.01 | plate silver_pour (gold) |
+| 12.01 | 13.40 | calf build |
+| 13.40 | 15.53 | plate gate (ash) |
+| 15.53 | 17.03 | mosaic coin_fall |
+| 17.03 | 18.81 | calf build |
+| 18.81 | 20.71 | plate foundry (gold) |
+| 20.71 | 22.50 | mosaic desks+coin_hand |
+| 22.50 | 24.30 | calf build |
+| 24.30 | 25.89 | cast frog |
+| 25.89 | 27.54 | plate saucepan (gold) |
+| 27.54 | 29.47 | calf build |
+| 29.47 | 31.30 | plate driver (ash) |
+| 31.30 | 33.00 | plate burner_knob (gold) |
+| 33.00 | 34.64 | calf build |
+| 34.64 | 36.25 | mosaic gold_pour+line |
+| 36.25 | 37.90 | calf build |
+| 37.90 | 39.27 | calf  |
+| 39.27 | 40.08 | plate bars (gold) |
+| 40.08 | 41.45 | calf  |
+| 41.45 | 42.79 | plate vault (gold) |
+| 42.79 | 43.89 | calf  |
+| 43.89 | 44.95 | plate bar_cart (gold) |
+| 44.95 | 45.95 | plate hundreds (gold) |
+| 45.95 | 47.16 | calf  |
+| 47.16 | 48.78 | plate silver_bin (gold) |
+| 48.78 | 49.88 | plate ingot_chest (gold) |
+| 49.88 | 50.97 | calf  |
+| 50.97 | 53.15 | cast oracle push |
+| 53.15 | 55.36 | cast oracle worm |
+| 55.36 | 56.98 | calf inside nyse walk |
+| 56.98 | 58.61 | plate amex (gold) |
+| 58.61 | 60.26 | calf smash floor->dq walk |
+| 60.26 | 61.35 | calf inside chorus walk |
+| 61.35 | 63.25 | plate batteries (gold) |
+| 63.25 | 64.62 | calf smash coke_bill->coke_sign walk |
+| 64.62 | 66.20 | plate line (ash) |
+| 66.20 | 67.62 | plate brokerage (ash) |
+| 67.62 | 69.38 | calf smash streamliner->freight walk |
+| 69.38 | 71.17 | calf inside digits walk |
+| 71.17 | 72.68 | plate chocolate (gold) |
+| 72.68 | 74.44 | plate desks (ash) |
+| 74.44 | 75.81 | calf smash burger->jewels walk |
+| 75.81 | 77.16 | calf inside jewels walk |
+| 77.16 | 79.00 | plate watches (gold) |
+| 79.00 | 80.43 | cast wall |
+| 80.43 | 82.08 | plate bank_walk (ash) |
+| 82.08 | 83.71 | cast desk |
+| 83.71 | 85.08 | plate clerks (ash) |
+| 85.08 | 86.98 | cast can |
+| 86.98 | 88.07 | plate banquet_hall (gold) |
+| 88.07 | 89.86 | cast burner |
+| 89.86 | 91.40 | cast frog |
+| 91.40 | 93.00 | plate desks (ash) |
+| 93.00 | 94.62 | plate banquet_table (gold) |
+| 94.62 | 95.71 | calf walk |
+| 95.71 | 97.36 | cast palm |
+| 97.36 | 98.99 | plate rotary (gold) |
+| 98.99 | 100.36 | plate gate (ash) |
+| 100.36 | 101.87 | cast oracle tilt |
+| 101.87 | 103.35 | calf walk |
+| 103.35 | 105.00 | calf houses walk |
+| 105.00 | 106.95 | plate flood_boat (ash) |
+| 106.95 | 108.72 | plate conveyor (gold) |
+| 108.72 | 110.76 | calf houses walk |
+| 110.76 | 111.99 | cast stroke |
+| 111.99 | 113.99 | plate counting (ash) |
+| 113.99 | 115.82 | calf houses walk |
+| 115.82 | 117.60 | mosaic shovel+rail_gang |
+| 117.60 | 119.44 | calf houses walk |
+| 119.44 | 121.09 | plate ingot_racks (gold) |
+| 121.09 | 123.02 | cast oracle worm |
+| 123.02 | 124.90 | plate machines (ash) |
+| 124.90 | 126.29 | calf houses walk |
+| 126.29 | 128.17 | cast frog |
+| 128.17 | 129.80 | plate safe (ash) |
+| 129.80 | 131.77 | calf houses walk |
+| 131.77 | 133.10 | calf herd walk |
+| 133.10 | 134.72 | plate yacht (gold) |
+| 134.72 | 136.09 | plate limo (gold) |
+| 136.09 | 137.62 | calf herd walk |
+| 137.62 | 139.09 | plate jet (gold) |
+| 139.09 | 140.50 | plate liner (gold) |
+| 140.50 | 142.90 | cast oracle under |
+| 142.90 | 144.85 | calf herd walk |
+| 144.85 | 145.91 | calf walk |
+| 145.91 | 146.91 | plate gold_coins (gold) |
+| 146.91 | 148.00 | cast burner |
+| 148.00 | 148.91 | mosaic coin_fall+gate |
+| 148.91 | 150.00 | plate boil_top (gold) |
+| 150.00 | 151.09 | calf herd walk |
+| 151.09 | 152.18 | plate hundreds (gold) |
+| 152.18 | 153.28 | plate clerks (ash) |
+| 153.28 | 154.37 | cast frog |
+| 154.37 | 155.46 | plate vault_walk (ash) |
+| 155.46 | 156.55 | plate outflow (gold) |
+| 156.55 | 157.64 | calf walk |
+| 157.64 | 158.50 | mosaic bars+clerks |
+| 158.50 | 159.82 | cast wall fold |
+| 159.82 | 161.19 | plate drain (ash) |
+| 161.19 | 162.28 | cast sink |
+| 162.28 | 163.63 | plate boil_top (gold) |
+| 163.63 | 164.72 | calf rear |
+| 164.72 | 166.07 | plate flood (ash) |
+| 166.07 | 167.44 | calf walk |
+| 167.44 | 168.53 | cast oracle tilt |
+| 168.53 | 169.90 | plate penstock (gold) |
+| 169.90 | 171.25 | calf herd walk |
+| 171.25 | 172.50 | mosaic coin_hand+timeclock |
+| 172.50 | 173.85 | cast frog |
+| 173.85 | 175.08 | plate pan_fire (gold) |
+| 175.08 | 176.17 | mosaic ingot_chest+rail_gang |
+| 176.17 | 177.26 | calf walk |
+| 177.26 | 178.63 | plate nyse (gold) |
+| 178.63 | 179.72 | cast can crushed |
+| 179.72 | 180.81 | plate gold_pour (gold) |
+| 180.81 | 182.16 | cast burner |
+| 182.16 | 183.28 | plate shovel (ash) |
+| 183.28 | 184.90 | calf herd walk |
+| 184.90 | 185.99 | calf walk |
+| 185.99 | 187.00 | cast palm +sink |
+| 187.00 | 188.45 | mosaic coin_fall+desks |
+| 188.45 | 189.80 | calf rear |
+| 189.80 | 191.45 | plate hatch (gold) |
+| 191.45 | 192.82 | cast oracle under |
+| 192.82 | 194.16 | mosaic boil_top+line |
+| 194.16 | 195.81 | calf walk |
+| 195.81 | 197.18 | calf walk |
+| 197.18 | 198.53 | cast desk |
+| 198.53 | 200.18 | mosaic silver_bin+boil |
+| 200.18 | 201.66 | calf rear |
+| 201.66 | 203.99 | calf cool |
+| 203.99 | 205.90 | calf cool |
+| 205.90 | 207.96 | calf cool |
+| 207.96 | 209.90 | calf cool |
+| 209.90 | 211.88 | cast back |
+| 211.88 | 214.20 | calf cool |
+| 214.20 | 216.25 | calf cool |
+| 216.25 | 218.43 | calf cool |
+| 218.43 | 219.27 | calf ignite |
+| 219.27 | 220.36 | plate bars (gold) |
+| 220.36 | 221.87 | plate line (ash) |
+| 221.87 | 222.96 | calf walk |
+| 222.96 | 224.16 | plate hundreds (gold) |
+| 224.16 | 225.26 | plate clerks (ash) |
+| 225.26 | 226.35 | cast oracle worm |
+| 226.35 | 227.44 | plate silver_pour (gold) |
+| 227.44 | 228.53 | calf herd walk |
+| 228.53 | 229.51 | plate timeclock (ash) |
+| 229.51 | 230.71 | mosaic conveyor+gate |
+| 230.71 | 231.81 | calf rear |
+| 231.81 | 232.90 | plate vault (gold) |
+| 232.90 | 234.00 | calf  |
+| 234.00 | 235.36 | calf fall |
+| 235.36 | 236.45 | plate drain (ash) |
+| 236.45 | 237.54 | calf fall |
+| 237.54 | 239.05 | cast sink |
+| 239.05 | 240.54 | calf fall |
+| 240.54 | 241.63 | plate outflow (gold) |
+| 241.63 | 242.72 | calf fall |
+| 242.72 | 244.09 | plate gate (ash) |
+| 244.09 | 245.18 | calf fall |
+| 245.18 | 246.60 | plate penstock (gold) |
+| 246.60 | 247.78 | cast chair |
+| 247.78 | 250.22 | calf fall |
+| 250.22 | 252.54 | calf fall |
+| 252.54 | 256.30 | calf fall |
