@@ -118,8 +118,17 @@ def short(i):
     return i[:8]
 
 
+_MEM = {}
+
+
 def clip_frames(shot_id):
     """Grey float32 frames [n,240,320] in 0..1 at the clip's native rate (29.97)."""
+    if shot_id not in _MEM:
+        _MEM[shot_id] = _clip_frames(shot_id)
+    return _MEM[shot_id]
+
+
+def _clip_frames(shot_id):
     p = os.path.join(CACHE, short(shot_id) + ".npy")
     if os.path.exists(p):
         return np.load(p)
