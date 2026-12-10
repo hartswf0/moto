@@ -590,7 +590,7 @@ class Ash:
                 start = T_H + s * 0.45 * (T_H1 - T_H); dur = (T_H1 - T_H) - s * 0.45 * (T_H1 - T_H)
                 e = np.clip((t - start) / dur, 0, 1); e = e * e * (3 - 2 * e)
                 X[order] = X0 + (TX - X0) * e; Y[order] = Y0 + (TY - Y0) * e - 0.08 * np.sin(np.pi * e)
-                tau[order] = np.maximum(tau[order] * math.exp(-dt / 1.6), 0.3 * e * self.W.glow(t))
+                tau[order] = np.maximum(tau[order] * math.exp(-dt / 1.6), (0.25 + 0.4 * ease((t - T_H1) / 3.0)) * e * self.W.glow(t))
             cnt = dict(t=round(t, 4), unplaced_or_on_print=int((st == 0).sum()), air=int((st == 1).sum()),
                        tray=int((st == 2).sum()), smoke_loss=int((st == 3).sum()), coil=int((st == 4).sum()))
             cnt['total'] = sum(v for kk, v in cnt.items() if kk != 't')
@@ -615,7 +615,8 @@ def render_C(W_, A, t, s, Wd, Hd):
     px = np.clip((X[m] * Wd).astype(int), 0, Wd - 1); py = np.clip((Y[m] * Hd).astype(int), 0, Hd - 1)
     ash = np.array([0.42, 0.40, 0.37])
     tt = tau[m][:, None]
-    col = A.col[m] * 0.55 + ash * 0.35
+    oncoil = (st[m] == 4)[:, None]
+    col = np.where(oncoil, A.col[m] * 0.8 + ash * 0.12, A.col[m] * 0.55 + ash * 0.35)
     col = col * (1 - tt) + np.array([1.0, 0.45, 0.1]) * tt + np.array([1.0, 0.9, 0.6]) * np.maximum(tt - 0.8, 0) * 3
     cv[py, px] = np.clip(col, 0, 1)
     if Wd >= 700:   # two-pixel particles at full size
@@ -686,6 +687,7 @@ def test(W_, ash, t0=52.0, dur=12.0):
     def cb(t, s):
         im = render_C(W_, ash, t, s, Wd, Hd); d = ImageDraw.Draw(im)
         d.text((12, Hd - 22), f'{t:6.2f}s  {lyric_at(t)}', font=F(MONO, 13), fill=(200, 190, 170))
+        d.text((Wd - 330, 12), 'C  ASH CONSERVED · ALL:067 x IOW:S265', font=F(MONO, 13), fill=(220, 170, 100))
         pr.stdin.write(im.tobytes())
     ash.run(Wd, Hd, times, cb)
     pr.stdin.close(); pr.wait()
