@@ -197,7 +197,7 @@ def rule(d, cy, half, col, gap=0, cx=W / 2):
 def card_album():
     img = ground(1)
     d = ImageDraw.Draw(img)
-    draw_tracked(d, (W / 2, 118), "TREBLO", ImageFont.truetype(FONT_ENGR, 26), GOLD, track=14)
+    draw_tracked(d, (W / 2, 118), "COOL RADIO", ImageFont.truetype(FONT_ENGR, 26), GOLD, track=14)
     rule(d, 168, 230, DIM)
     draw_tracked(d, (W / 2, 205), "THE", ImageFont.truetype(FONT_ENGR, 34), CREAM, track=18)
     img = engraved(img, 318, "ACCOUNTABILITY", 112, 6)
@@ -231,7 +231,7 @@ def card_end():
     d = ImageDraw.Draw(img)
     drain(d, W / 2, 292, 16, GOLD)
     rule(d, 292, 200, DIM, gap=26)
-    draw_tracked(d, (W / 2, 330), "songs by Treblo", ImageFont.truetype(FONT_ITAL, 34), CREAM, track=1)
+    draw_tracked(d, (W / 2, 330), "songs by Cool Radio", ImageFont.truetype(FONT_ITAL, 34), CREAM, track=1)
     sm = ImageFont.truetype(FONT_ROM, 22)
     lines = [
         "archival footage: Internet Archive / Moving Image Archive collections",
@@ -357,7 +357,7 @@ def build():
     run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", video,
          "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", audio,
          "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-         "-metadata", "title=The Accountability Sink", "-metadata", "artist=Treblo",
+         "-metadata", "title=The Accountability Sink", "-metadata", "artist=Cool Radio",
          "-movflags", "+faststart", FINAL])
     write_meta(films, total, total_frames)
     shutil.rmtree(TMP)

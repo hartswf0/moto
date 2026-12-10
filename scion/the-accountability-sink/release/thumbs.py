@@ -274,19 +274,14 @@ def T02():   # 3. Warren Buffett (1): the money-bag camel beside the needle; Bas
     return c
 
 
-def T08():   # 4. Camel Through the Needle: phosphor camel nosing into the gold needle's eye
-    f = frame('08', 222.0); face = frame('08', 10.0)
-    im = crop(f, 0.50, 0.40, 1.0, W, H, pad=True, bg=(0, 0, 0))
-    im = glow_lines(grade(im, 1.4, 1.5, 1.3, sharp=False), grow=7, boost=1.7)
-    ghost = crop(face, 0.20, 0.42, 1.0, W, H, pad=True, bg=(0, 0, 0))
-    ghost = ImageEnhance.Brightness(ImageOps.grayscale(ghost).convert('RGB')).enhance(0.28)
-    ghost = ImageChops.multiply(ghost, Image.new('RGB', (W, H), (90, 255, 140)))
-    im = ImageChops.lighter(im, ghost)
-    im = vignette(im, 0.35, 0.6, 0.55)
+def T08():   # 4. Camel Through the Needle: the whole vector camel (head, humps, legs) beside the needle's eye
+    f = frame('08', 6.5)
+    im = crop(f, 0.52, 0.52, 0.92, W, H, pad=True, bg=(0, 0, 0))
+    im = glow_lines(grade(im, 1.4, 1.5, 1.3, sharp=False), grow=9, boost=1.8)
+    im = vignette(im, 0.3, 0.5, 0.6)
     c = base(im)
-    text_block(c, ['EASIER FOR', 'A CAMEL?'], 40, 104, 100, (255, 214, 64), max_w=560)
+    text_block(c, ['EASIER FOR', 'A CAMEL?'], 40, 104, 100, (255, 214, 64), max_w=600)
     return c
-
 
 def T07():   # 5. The Charitable Trust: gilt portrait, lenses glowing
     f = frame('07', 32.0)
@@ -335,63 +330,117 @@ def T10():   # 9. The Unaccountability Machine (1): giant Oracle with the dollho
     im = grade(im, 1.15, 1.3, 1.05)
     im = vignette(im, 0.4, 0.62, 0.5)
     c = base(im)
-    bb = text_block(c, ['PUPPET', 'SHOW.'], 40, 150, 128, (255, 150, 205), max_w=470)
-    text_block(c, ['A SATIRE'], 46, bb[3] + 10, 44, (255, 255, 255), fontpath=FBOLD, tracking=6)
-    return c
-
-
-def T06():   # 10. The Buck Stops Nowhere: lens readout BUCK NOWHERE / WAGE 7.25
-    f = frame('06', 100.5)
-    im = crop(f, 0.50, 0.52, 1.12, W, H)
-    im = grade(im, 1.3, 1.3)
-    im = vignette(im, 0.35, 0.5, 0.5)
-    c = base(im)
-    st = Image.new('RGBA', (760 * S, 190 * S), (0, 0, 0, 0))
-    sd = ImageDraw.Draw(st)
-    fs = font(FBLACK, 112 * S)
-    red = (226, 30, 36, 255)
-    sd.rounded_rectangle([6 * S, 6 * S, 754 * S, 184 * S], radius=16 * S, outline=red, width=13 * S, fill=(246, 241, 232, 240))
-    sd.text((380 * S, 97 * S), 'PASS IT ON', font=fs, fill=red, anchor='mm')
-    st = st.rotate(6, expand=True, resample=Image.BICUBIC)
+    bb = text_block(c, ['PUPPET', 'SHOW.'], 40, 140, 128, (255, 150, 205), max_w=470)
+    # 'A SATIRE' as a solid white label at ~2x the old 44 px size so it survives 168x94
+    fs = font(FBLACK, 86 * S)
+    label = 'A SATIRE'
+    tw = fs.getlength(label)
+    x0, y0 = 40 * S, int(bb[3] * S) + 22 * S
+    d = ImageDraw.Draw(c)
     sh = Image.new('RGBA', c.size, (0, 0, 0, 0))
-    sh.alpha_composite(Image.new('RGBA', st.size, (0, 0, 0, 170)), (40 * S, 500 * S))
-    c.alpha_composite(st, (24 * S, 470 * S))
+    ImageDraw.Draw(sh).rectangle([x0 + 6 * S, y0 + 8 * S, x0 + tw + 46 * S, y0 + 112 * S], fill=(0, 0, 0, 170))
+    c.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6 * S)))
+    d.rectangle([x0, y0, x0 + tw + 40 * S, y0 + 104 * S], fill=(255, 255, 255))
+    d.text((x0 + 20 * S, y0 + 52 * S), label, font=fs, fill=(20, 10, 40), anchor='lm')
     return c
 
-
-def T11():   # 11. The Oracle's Empty Plate: real empty plate + fork | gold-lens Oracle
-    p = frame('11', 80.5); o = frame('11', 106.0)
-    c = Image.new('RGBA', (W, H), (0, 0, 0, 255))
-    r = crop(o, 0.50, 0.50, 1.05, W, H)
-    r = grade(r, 1.2, 1.35)
-    c.paste(r.convert('RGBA'), (int(W * 0.30), 0))
-    lw = int(W * 0.50)
-    l = crop(p, 0.40, 0.55, 1.0, lw, H)
-    l = grade(l, 1.3, 1.25, 1.0)
-    m = Image.new('L', (lw, H), 255)
-    ImageDraw.Draw(m).polygon([(lw - 40 * S, 0), (lw, 0), (lw, H), (lw - 150 * S, H)], fill=0)
-    c.paste(l.convert('RGBA'), (0, 0), m.filter(ImageFilter.GaussianBlur(2 * S)))
-    seam = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(seam).line([(lw - 40 * S, 0), (lw - 150 * S, H)], fill=(10, 5, 2, 255), width=12 * S)
-    c.alpha_composite(seam)
-    text_block(c, ['STEAK', 'OR STAKE?'], 36, 694, 128, (255, 255, 255), stroke=(90, 14, 6),
-               anchor_bottom=True, max_w=640)
-    return c
-
-
-def T12():   # 12. Warren Buffett: the empty revolving door, his shadow on the glass; flash
-    f = frame('12', 4.0)
-    im = crop(f, 0.46, 0.46, 1.15, W, H)
-    im = grade(im, 1.45, 0.0, 1.05)
-    fl = Image.new('L', (W, H), 0)
-    ImageDraw.Draw(fl).ellipse([W * 0.62, -H * 0.45, W * 1.3, H * 0.40], fill=255)
-    fl = fl.filter(ImageFilter.GaussianBlur(110 * S))
-    im = ImageChops.screen(im, Image.merge('RGB', (fl, fl, fl)))
-    im = vignette(im, 0.35, 0.45, 0.5)
+def T06():   # 10. The Buck Stops Nowhere: the Oracle's face, both lens rims, readout BUCK NOWHERE / WAGE 7.25
+    # Source: 99.8 s (face + smile + both rims in frame). The film's readout scrolls and is clipped by
+    # the lens edge, so the lens interiors are re-filled and the same readout words are re-set whole
+    # in the film's monospace (DejaVu Sans Mono Bold): BUCK / NOWHERE (left), WAGE / 7.25 (right).
+    p = os.path.join(SRC, '06_g0099.80.png')
+    if not os.path.exists(p):
+        mp4 = os.path.join(ROOT, FOLDERS['06'], 'final', 'out', 'final.mp4')
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', '99.8', '-i', mp4, '-frames:v', '1', p], check=True)
+    f = Image.open(p).convert('RGB').resize((2560, 1440), Image.LANCZOS)
+    mono = font('/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf', 10)
+    k = 2
+    lenses = [((446, 184, 742, 416), ['BUCK', 'NOWHERE']), ((758, 200, 1040, 446), ['WAGE', '7.25'])]
+    lay = Image.new('RGBA', f.size, (0, 0, 0, 0))
+    for (x0, y0, x1, y1), words in lenses:
+        box = [x0 * k, y0 * k, x1 * k, y1 * k]
+        m = Image.new('L', f.size, 0)
+        ImageDraw.Draw(m).rounded_rectangle(box, radius=56 * k, fill=255)
+        m = m.filter(ImageFilter.GaussianBlur(3 * k))
+        glass = Image.new('RGB', f.size, (16, 14, 15))
+        f = Image.composite(glass, f, m)
+        ImageDraw.Draw(f).rounded_rectangle(box, radius=56 * k, outline=(92, 30, 30), width=9 * k)
+        bw, bh = box[2] - box[0], box[3] - box[1]
+        sz = 200 if words[0] == 'BUCK' else 150   # right lens capped so the two lenses read as one readout
+        while True:
+            fm = mono.font_variant(size=sz)
+            if max(fm.getlength(w) for w in words) < bw * 0.86 and sz * 1.08 * len(words) < bh * 0.86:
+                break
+            sz -= 4
+        fm = mono.font_variant(size=sz)
+        t = Image.new('RGBA', f.size, (0, 0, 0, 0))
+        td = ImageDraw.Draw(t)
+        cy = (box[1] + box[3]) / 2 - (len(words) - 1) * sz * 0.55
+        for i, w in enumerate(words):
+            td.text(((box[0] + box[2]) / 2, cy + i * sz * 1.1), w, font=fm, fill=(240, 240, 236, 255), anchor='mm')
+        t.putalpha(ImageChops.multiply(t.getchannel('A'), m))
+        lay.alpha_composite(t)
+    f = Image.alpha_composite(f.convert('RGBA'), lay).convert('RGB')
+    im = crop(f, 0.585, 0.50, 1.12, W, H)
+    im = grade(im, 1.3, 1.3, 1.1)
+    im = vignette(im, 0.3, 0.55, 0.45)
     c = base(im)
-    text_block(c, ['BUSY', 'MAN?'], 1244, 96, 160, (255, 232, 0), align='right', max_w=470)
+    st = Image.new('RGBA', (700 * S, 170 * S), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(st)
+    fs = font(FBLACK, 104 * S)
+    red = (226, 30, 36, 255)
+    sd.rounded_rectangle([6 * S, 6 * S, 694 * S, 164 * S], radius=16 * S, outline=red, width=12 * S, fill=(246, 241, 232, 240))
+    sd.text((350 * S, 87 * S), 'PASS IT ON', font=fs, fill=red, anchor='mm')
+    st = st.rotate(6, expand=True, resample=Image.BICUBIC)
+    c.alpha_composite(st, (18 * S, 500 * S))
     return c
 
+def T11():   # 11. The Oracle's Empty Plate: the gold-lens Oracle holding up the real empty plate
+    # The plate (80.5 s) is cut out on its own rim ellipse, regraded to cold white china with a dark
+    # rim line and shadow, and set in front of the gold-lens Oracle (106 s): he holds the empty plate.
+    p = frame('11', 80.5); o = frame('11', 106.0)
+    r = crop(o, 0.33, 0.44, 1.02, W, H, pad=True, bg='edge', feather=60)
+    r = grade(r, 1.2, 1.35)
+    c = r.convert('RGBA')
+    # plate: crop around the plate oval, regrade (neutral china, strong contrast)
+    pw, ph = 1700, 860
+    pl = p.crop((40, 20, 1280, 660)).resize((pw, ph), Image.LANCZOS)
+    g = ImageOps.autocontrast(ImageOps.grayscale(pl), cutoff=1)
+    g = ImageEnhance.Contrast(g).enhance(1.35)
+    pl = Image.blend(ImageOps.colorize(g, (40, 30, 20), (255, 252, 244)), pl, 0.25)
+    pl = pl.filter(ImageFilter.UnsharpMask(radius=4, percent=120, threshold=2))
+    em = Image.new('L', (pw, ph), 0)
+    ImageDraw.Draw(em).ellipse([30, 10, pw - 20, ph - 70], fill=255)
+    em = em.filter(ImageFilter.GaussianBlur(3))
+    rim = Image.new('RGBA', (pw, ph), (0, 0, 0, 0))
+    ImageDraw.Draw(rim).ellipse([30, 10, pw - 20, ph - 70], outline=(30, 16, 8, 255), width=14)
+    plate = Image.new('RGBA', (pw, ph), (0, 0, 0, 0))
+    plate.paste(pl.convert('RGBA'), (0, 0), em)
+    plate.alpha_composite(rim)
+    plate = plate.rotate(-7, expand=True, resample=Image.BICUBIC)
+    sc = 0.80
+    plate = plate.resize((int(plate.width * sc), int(plate.height * sc)), Image.LANCZOS)
+    px, py = -70 * S, 372 * S
+    shadow = Image.new('RGBA', c.size, (0, 0, 0, 0))
+    a = plate.getchannel('A').point(lambda v: int(v * 0.75))
+    shadow.paste(Image.new('RGBA', plate.size, (0, 0, 0, 255)), (px + 26 * S, py + 30 * S), a)
+    c.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(18 * S)))
+    c.alpha_composite(plate, (px, py))
+    text_block(c, ['STEAK OR', 'STAKE?'], 36, 104, 118, (255, 255, 255), stroke=(90, 14, 6), max_w=560)
+    return c
+
+def T12():   # 12. Warren Buffett: the Oracle's giant glasses shadow over the workers; press flash
+    f = frame('12', 49.5)          # grabs 49.75 s; the shot runs ~49.4-50.1 s
+    im = crop(f, 0.45, 0.50, 1.0, W, H)
+    im = grade(im, 1.5, 0.0, 1.0)
+    fl = Image.new('L', (W, H), 0)
+    ImageDraw.Draw(fl).ellipse([-W * 0.25, -H * 0.55, W * 0.40, H * 0.35], fill=200)
+    fl = fl.filter(ImageFilter.GaussianBlur(120 * S))
+    im = ImageChops.screen(im, Image.merge('RGB', (fl, fl, fl)))
+    im = vignette(im, 0.35, 0.6, 0.5)
+    c = base(im)
+    text_block(c, ['BUSY', 'MAN?'], 40, 120, 170, (255, 232, 0), max_w=470)
+    return c
 
 def T13():   # 13. Eulogy: the cherry can on the empty red seat at dawn
     f = frame('13', 107.0)
@@ -457,7 +506,7 @@ def cover():
     fb = font(FBOLD, 110)
     d.rectangle([150, N - 330, 150 + 180, N - 150], fill=(60, 230, 255))
     d.text((150 + 90, N - 240), '13', font=font(FBLACK, 110), fill=(0, 0, 0), anchor='mm')
-    d.text((380, N - 240), 'TREBLO', font=fb, fill=(250, 246, 236), anchor='lm')
+    d.text((380, N - 240), 'COOL RADIO', font=fb, fill=(250, 246, 236), anchor='lm')
     out = os.path.join(OUT, 'cover.jpg')
     c.convert('RGB').save(out, quality=90, optimize=True, progressive=True)
     return out

@@ -10,14 +10,14 @@
 | Audio | AAC-LC 192 kb/s, 48 kHz stereo, encoded once for the whole timeline |
 | Frames | 52,900 (= round(T_total x 24)) |
 | Running time | 2204.167 s = 36:44.17 (formula 2204.147 s; the difference is under one frame) |
-| Container | MP4, `+faststart`, title "The Accountability Sink", artist "Treblo" |
+| Container | MP4, `+faststart`, title "The Accountability Sink", artist "Cool Radio" |
 
 ## Layout
 
-4.0 s album card ("TREBLO / THE ACCOUNTABILITY SINK / a film in 13 songs", 0.5 s fade from black),
+4.0 s album card ("COOL RADIO / THE ACCOUNTABILITY SINK / a film in 13 songs", 0.5 s fade from black),
 then the 13 films in playlist order. After each of films 1-12 there is a 2.0 s interstitial card:
 near-black ground, the next track's number and title, no fade (so the hard mid-word cuts at the
-ends of 01 and 02 still tear). After film 13 there is a 6.0 s end card: title, "songs by Treblo",
+ends of 01 and 02 still tear). After film 13 there is a 6.0 s end card: title, "songs by Cool Radio",
 and the credit and satire lines, with a 1 s fade to black. All cards are silent (digital silence,
 measured at -91 dB).
 

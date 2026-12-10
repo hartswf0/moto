@@ -20,25 +20,25 @@ import ledger_summary  # noqa: E402
 # ---- placeholders to fill at upload time -------------------------------------
 LONGCUT_URL = "[LINK: full album film]"
 PLAYLIST_URL = "[LINK: playlist]"
-ANIM_CREDIT = "the SCION film unit for Treblo (drawn cast built in code; archive re-cut on the beat)"
+ANIM_CREDIT = "the SCION film unit for Cool Radio (drawn cast built in code; archive re-cut on the beat)"
 ARCHIVE_HOST = "Moving Image Archive / Internet Archive collections"
 
 ALBUM = "THE ACCOUNTABILITY SINK"
-ARTIST = "Treblo"
+ARTIST = "Cool Radio"
 
 DISCLAIMER = ("Satire and commentary. Warren Buffett appears only as a drawn caricature, a "
               "silhouette or an archival stand-in seen from behind: no real footage, voice or "
               "likeness of him is used. Not affiliated with or endorsed by him, Berkshire "
               "Hathaway, or any brand shown.")
 
-BASE_TAGS = ["Warren Buffett", "Oracle of Omaha", "Treblo", "The Accountability Sink",
+BASE_TAGS = ["Warren Buffett", "Oracle of Omaha", "Cool Radio", "The Accountability Sink",
              "satire", "animated music video"]
 
 # ---- per-video copy (playlist order) -----------------------------------------
 V = [
  dict(folder="03-annual-report", title_song="The Oracle's Annual Report", dur="0:34",
   title='"You Made Money in Your Sleep" | The Oracle\'s Annual Report · Buffett',
-  alt=['The Oracle\'s Annual Report: Warren Buffett in 34 Seconds | Treblo',
+  alt=['The Oracle\'s Annual Report: Warren Buffett in 34 Seconds | Cool Radio',
        'Which One of You Deserves to Rest? | The Oracle\'s Annual Report'],
   logline='34 seconds, one question: you made money in your sleep, your workers made money losing sleep. Which of you deserves to rest in peace?',
   body=[
@@ -50,13 +50,11 @@ V = [
   pinned="Made money in your sleep, or made money losing sleep: which one are you? The full album film (13 songs, 36 min) is here: " + LONGCUT_URL,
   tags=["you made money in your sleep", "rest in peace", "workers vs billionaires", "night shift",
         "foundry archive footage", "billionaire satire", "short music video", "visual album",
-        "eat the rich song"],
-  thumb=dict(frames=[21.5, 17.5], text="WHO DESERVES REST?",
-             idea="The underlit Oracle from below, lenses opaque with numbers (21.5 s), filling the right two-thirds; the 03:14 time card (17.5 s) as a small inset at lower left. Night blue against sodium amber. Big text at upper left.")),
+        "eat the rich song"]),
 
  dict(folder="01-oracle-of-omaha", title_song="The Oracle of Omaha", dur="4:45",
   title='How a Barn Became Berkshire | The Oracle of Omaha (Buffett satire)',
-  alt=['The Oracle of Omaha: Luke 12, a Barn, and a $31,500 House | Treblo',
+  alt=['The Oracle of Omaha: Luke 12, a Barn, and a $31,500 House | Cool Radio',
        'Everybody Relax. This a Barn. | The Oracle of Omaha (Buffett satire)'],
   logline='Luke 12 meets the holding company: a barn becomes a granary, a granary becomes the economy, and the camera ends on one little house.',
   body=[
@@ -71,8 +69,8 @@ V = [
         "billionaire satire"]),
 
  dict(folder="02-warren-buffett-1", title_song="Warren Buffett (1)", dur="3:35",
-  title='Everybody Relax. This a Camel. | Warren Buffett (1) · Treblo',
-  alt=['$157 Billion and a Needle: Warren Buffett (1) | Treblo (satire)',
+  title='Everybody Relax. This a Camel. | Warren Buffett (1) · Cool Radio',
+  alt=['$157 Billion and a Needle: Warren Buffett (1) | Cool Radio (satire)',
        'The Rich Young Ruler Meets the Oracle of Omaha | Warren Buffett (1)'],
   logline='A paper-cut parade passes the same stage again and again. Every pass adds a debt, and the camel keeps growing as the needle widens.',
   body=[
@@ -88,7 +86,7 @@ V = [
 
  dict(folder="08-camel-through-the-needle", title_song="Camel Through the Needle", dur="3:49",
   title='Can a $157B Camel Fit Through a Needle? | Camel Through the Needle',
-  alt=['Camel Through the Needle: Warren Buffett vs. Matthew 19:24 | Treblo',
+  alt=['Camel Through the Needle: Warren Buffett vs. Matthew 19:24 | Cool Radio',
        'Warren Buffett, a Camel and a Spreadsheet | Camel Through the Needle'],
   logline='A green vector screen draws a needle, then a camel, then a spreadsheet that ticks $157,000,000,000 up by one. The camel never fits.',
   body=[
@@ -104,7 +102,7 @@ V = [
 
  dict(folder="07-charitable-trust", title_song="The Charitable Trust", dur="1:22",
   title='"You Cannot Make a King. You Can Only Ask." | The Charitable Trust',
-  alt=['The Charitable Trust: Billionaire Giving, Burned | Treblo',
+  alt=['The Charitable Trust: Billionaire Giving, Burned | Cool Radio',
        'Warren Buffett\'s Gilt Portrait Burns | The Charitable Trust (satire)'],
   logline='Eight times over a boom-bap loop: you cannot make a king, you can only ask. Every print on the hotplate burns to reveal the next.',
   body=[
@@ -151,7 +149,7 @@ V = [
 
  dict(folder="05-unaccountability-machine", title_song="The Unaccountability Machine", dur="1:11",
   title='Who Is Responsible for the Unaccountability Machine? | Buffett satire',
-  alt=['The Unaccountability Machine (Dan Davies\' "sink") | Treblo',
+  alt=['The Unaccountability Machine (Dan Davies\' "sink") | Cool Radio',
        'A Machine That Swallows Blame | The Unaccountability Machine · Buffett'],
   logline='Dan Davies calls it a sink, like a septic tank. Here it is: a wall-sized machine that takes in complaints and pays out coins.',
   body=[
@@ -166,14 +164,15 @@ V = [
         "short music video"]),
 
  dict(folder="10-unaccountability-machine-1", title_song="The Unaccountability Machine (1)", dur="4:38",
-  title='Responsibility Down, Profit Up | The Unaccountability Machine (1)',
-  alt=['A 6-Storey Dollhouse of Passed Blame | Unaccountability Machine (1)',
+  title='Blame Down, Profit Up | The Unaccountability Machine (1) (satire)',
+  alt=['Who Holds the Strings? | The Unaccountability Machine (1) · satire',
        'Buffett\'s Puppet Show | The Unaccountability Machine (1) · satire'],
   logline='A six-storey dollhouse where every floor passes the blame down and every coin rides up to Omaha. Ev-ev-everybody needs a puppet show.',
   body=[
    "\"Three hundred thousand moving parts, and nobody responsible?\" A pink cutaway dollhouse, six storeys of marionettes, swings open on three turntable scratches. A red buck gets handed down from the boardroom floor by floor to the basement sink, while coins ride a riser up to a gold cup on the roof.",
    "\"We delegate almost to the point of abdication\": his hand yanks the bar and every puppet points at the next. The house goes ice-blue room by room while only the chairman's thermostat glows gold, and the camera pulls back to show the Oracle as a giant holding the rig. The sink overflows and the flood climbs the floors.",
    "\"What should we write?\" GREAT INVESTOR, FINANCIAL INNOVATOR and LEGENDARY CAPITAL ALLOCATOR are gilded onto the gable and then scraped off. The façade becomes a headstone and three carved strikes read HERE LIES, with the name line left empty. Then, \"Ev-ev-everybody needs a puppet show\", and the house dances.",
+   "Warren Buffett is alive. This is satire, not a death notice.",
   ],
   hashtags=["#WarrenBuffett", "#Satire", "#Turntablism", "#Animation"],
   pinned="\"Responsibility travels downward, profit travels up.\" Name one company where that isn't true. Full album film: " + LONGCUT_URL,
@@ -183,7 +182,7 @@ V = [
 
  dict(folder="06-buck-stops-nowhere", title_song="The Buck Stops Nowhere", dur="2:28",
   title='Nobody Signed a Thing. | The Buck Stops Nowhere (Buffett satire)',
-  alt=['The Buck Stops Nowhere: Ask the Manager, Ask the Board | Treblo',
+  alt=['The Buck Stops Nowhere: Ask the Manager, Ask the Board | Cool Radio',
        'Who Approved It? Nobody. | The Buck Stops Nowhere · Oracle of Omaha'],
   logline='Bring the coffin in, set it by the pew. A red buck of light hops from desk to desk across a grey office and never stops.',
   body=[
@@ -213,9 +212,9 @@ V = [
         "gospel choir", "Kodachrome food footage", "steak stake", "billionaire breakfast"]),
 
  dict(folder="12-warren-buffett", title_song="Warren Buffett", dur="1:53",
-  title='"Mr. Buffett! Who\'s Responsible?" | Warren Buffett · Treblo (satire)',
-  alt=['Press Flashes at an Empty Revolving Door | Warren Buffett (Treblo)',
-       'Where Does the Money Go? | Warren Buffett, a Treblo satire'],
+  title='"Mr. Buffett! Who\'s Responsible?" | Warren Buffett · Cool Radio (satire)',
+  alt=['Press Flashes at an Empty Revolving Door | Warren Buffett (Cool Radio)',
+       'Where Does the Money Go? | Warren Buffett, a Cool Radio satire'],
   logline='The press pack shouts at a revolving door that nobody comes out of. The questions pile up into a wall: who\'s responsible?',
   body=[
    "A drawn revolving door turns in an empty lobby. Newsreel cameras and flash guns cut against it, and each pass of the glass carries something different: a Cherry Coke can, a burger bag, a frog in a pot, a newspaper, his shadow. Nobody ever walks out.",
@@ -230,8 +229,8 @@ V = [
 
  dict(folder="13-eulogy", title_song="Eulogy For Warren Buffett", dur="1:48",
   title='Eulogy For Warren Buffett (a satire) | Which of You Deserves Rest?',
-  alt=['Eulogy For Warren Buffett: You Made Money in Your Sleep (Treblo)',
-       'A Satirical Eulogy For Warren Buffett, Sung 12 Times | Treblo'],
+  alt=['Eulogy For Warren Buffett: You Made Money in Your Sleep (Cool Radio)',
+       'A Satirical Eulogy For Warren Buffett, Sung 12 Times | Cool Radio'],
   logline='The cold open, slowed to a lament. Sung twelve times over neo-soul piano: tell me which one of you deserves to rest in peace.',
   body=[
    "The album ends where it began, on the same words. \"You made money in your sleep. They called it a masterpiece. Your workers made money... losing sleep.\" Now it's neo-soul piano and drums, and the question is sung until it fades.",
@@ -245,36 +244,39 @@ V = [
         "workers", "satirical eulogy", "dawn", "album closer"]),
 ]
 
-# ---- thumbnails (source frames from the 1 fps strips; verify +-0.5 s) -------
+# ---- thumbnails: what release/thumbs.py actually builds ------------------------
+# frames = exact seconds of each film's final.mp4 that thumbs.py grabs (scan label + 0.25 s).
+# Regenerate with `python3 -I thumbs.py`; this block must describe the built files.
 THUMBS = {
- "03-annual-report": V[0]["thumb"],
- "01-oracle-of-omaha": dict(frames=[264.5, 152.5], text="JUST THE LITTLE HOUSE",
-   idea="Split: left, the full-colour little house (264.5 s); right, the engraved Oracle from below with gold reflecting in opaque lenses (152.5 s). Copper/gold frame. The text sits over the seam."),
- "02-warren-buffett-1": dict(frames=[33.5, 64.5], text="EVERYBODY RELAX.",
-   idea="The Bass card THIS A CAMEL. (33.5 s) at full frame in red and cream; on the right, the ECU of the green ticker lenses (64.5 s) torn in like paper. The bold white lyric type stays as it is."),
- "08-camel-through-the-needle": dict(frames=[7.5, 9.5], text="$157B CAMEL",
-   idea="Phosphor-green vector camel and the gold needle eye (7.5 s) on the left; the Oracle's green ticker lenses (9.5 s) huge on the right. Black ground, CRT bloom."),
- "07-charitable-trust": dict(frames=[31.5, 10.5], text="YOU CAN ONLY ASK.",
-   idea="The gilt portrait with glowing white lenses and the brass plaque (31.5 s), its edges burning; the burning card YOU CANNOT MAKE A KING (10.5 s) behind it. Fire on monochrome."),
- "04-oracles-moat": dict(frames=[113.0, 133.0], text="FINANCIAL SAINT",
-   idea="The stained-glass Oracle saint with halo and black glasses (113 s), at full frame. Jewel colour, very high click-through. A small inset of the ticker-lens bust (133 s) is optional."),
- "09-golden-calf": dict(frames=[200.5, 197.5], text="THE GOLDEN CALF",
-   idea="The glowing shard calf in profile on black (200.5 s), with a hint of his back-of-head silhouette (197.5 s) at the lower left. Gold, orange and black. Minimal text."),
- "05-unaccountability-machine": dict(frames=[58.0, 65.5], text="WHO IS RESPONSIBLE?",
-   idea="The underlit Oracle with the machine running in his lenses (58 s), cyan on black; the machine wall (65.5 s) faint behind him."),
- "10-unaccountability-machine-1": dict(frames=[240.5, 218.5], text="THE PUPPET SHOW",
-   idea="The giant Oracle holding the pink dollhouse rig, puppets on strings (240.5 s); pastel against purple night. Optional inset: the HERE LIES gable (218.5 s)."),
- "06-buck-stops-nowhere": dict(frames=[126.0, 96.9], text="NOBODY SIGNED",
-   idea="The lens ECU reading NOBODY SIGNED 0.00 (126 s) at full frame in grey and red. A red rubber-stamp text block: NOWHERE."),
- "11-empty-plate": dict(frames=[106.5, 132.5], text="EMPTY PLATE",
-   idea="The gold-lens Oracle ECU (106.5 s) on the right; the real empty plate with crumbs (132.5 s) on the left. Kodachrome warmth."),
- "12-warren-buffett": dict(frames=[109.5, 104.6], text="WHO'S RESPONSIBLE?",
-   idea="The white-lens Oracle ECU (109.5 s) in black and white, with the giant WHO'S slab (104.6 s) behind it. Flash-bulb white."),
- "13-eulogy": dict(frames=[106.5, 104.5], text="REST IN PEACE?",
-   idea="The cherry can on the empty red seat in low sun (106.5 s); the dawn field (104.5 s) through the window. The question mark keeps it rhetorical and not an obituary."),
- "longcut": dict(frames=["02@62.5", "04@113", "08@9.5", "10@240.5", "11@106.5", "05@58"],
+ "03-annual-report": dict(frames=[20.75], text="THEY LOST SLEEP.",
+   idea="The underlit Oracle from below, lenses blazing, pushed to the right on black; night-blue / sodium-amber split tone. Amber type stacked at upper left."),
+ "01-oracle-of-omaha": dict(frames=[264.25, 226.25], text="JUST THE LITTLE HOUSE.",
+   idea="Split frame on a gold diagonal seam: the little house (264.25 s) on the left, the engraved Oracle with blazing gold lenses (226.25 s) on the right. White type along the bottom left."),
+ "02-warren-buffett-1": dict(frames=[180.25], text="STILL DOESN'T FIT.",
+   idea="Saul Bass red paper: the money-bag camel beside the needle, full frame. Cream type across the top."),
+ "08-camel-through-the-needle": dict(frames=[6.75], text="EASIER FOR A CAMEL?",
+   idea="The whole phosphor-green vector camel (head, neck, both humps, legs) standing on the horizon line, with the gold needle and its eye on the right; black ground, lines thickened with CRT bloom so they hold at 168 px. Yellow type at upper left."),
+ "07-charitable-trust": dict(frames=[32.25], text="FACE IT.",
+   idea="The gilt-framed portrait with glowing white lenses, warm fire tint. Big white type at left."),
+ "04-oracles-moat": dict(frames=[132.25], text="NOT A SONG.",
+   idea="The stained-glass Oracle saint with halo and black lenses, jewel colour. Yellow type at left."),
+ "09-golden-calf": dict(frames=[200.25], text="KNEEL.",
+   idea="The molten shard calf in profile on black. White type at lower left."),
+ "05-unaccountability-machine": dict(frames=[58.25], text="WHERE DOES IT GO?",
+   idea="The underlit cyan Oracle with the machine running in his lenses. Cyan type stacked at left."),
+ "10-unaccountability-machine-1": dict(frames=[240.25], text="PUPPET SHOW. / A SATIRE",
+   idea="The giant Oracle holding the pink six-storey dollhouse rig on strings, purple night. Pink type at left; under it a solid white label reading A SATIRE at 86 px (about twice the old 44 px line) so it reads at 168x94."),
+ "06-buck-stops-nowhere": dict(frames=[99.8], text="PASS IT ON (lens readout: BUCK NOWHERE / WAGE 7.25)",
+   idea="The Oracle's pink face with smile and both lens rims in frame. The film's scrolling readout is clipped by the lens edges, so the lens interiors are refilled and the film's own readout words are re-set whole in its monospace: BUCK / NOWHERE (left lens), WAGE / 7.25 (right lens). No ghost glyphs, no truncation. A tilted red PASS IT ON rubber stamp at lower left."),
+ "11-empty-plate": dict(frames=[80.75, 106.25], text="STEAK OR STAKE?",
+   idea="The gold-lens Oracle (106.25 s) fills the frame; in front of him at lower left, the real empty plate with its fork (80.75 s) is cut out on an oval, regraded to cold white china with a dark rim and drop shadow, so it reads as 'he holds out the empty plate'. White type with oxblood stroke at upper left."),
+ "12-warren-buffett": dict(frames=[49.75], text="BUSY MAN?",
+   idea="The Oracle's giant glasses shadow on the wall with both lenses glowing white, tiny hard-hatted workers carrying boxes past it; high-contrast black and white with a press-flash bloom at upper left. Yellow type at left."),
+ "13-eulogy": dict(frames=[107.25], text="EMPTY SEAT.",
+   idea="The cherry can on the empty red seat in low dawn sun, light grain. White type at upper left. No 'rest in peace' on the thumbnail, so it cannot read as an obituary."),
+ "longcut": dict(frames=["02@156.25", "04@168.25", "08@10.25", "10@79.75", "11@56.25", "05@58.25"],
    text="13 SONGS. ONE BILLIONAIRE.",
-   idea="A 2x3 grid of the Oracle in six media (red paper, stained glass, green CRT, dollhouse, Kodachrome, cyan machine), each with opaque lenses. Title band: THE ACCOUNTABILITY SINK."),
+   idea="A 3x2 grid of the Oracle in six media (red paper, stained glass, green CRT, dollhouse, Kodachrome, cyan machine), each with opaque lenses, under a black title band in yellow. Series mark reads ALL."),
 }
 
 LONGCUT = dict(
@@ -283,7 +285,7 @@ LONGCUT = dict(
       'Who\'s Responsible? A 36-Min Animated Satire of Warren Buffett'],
  logline='13 songs, 13 films, one question: where does responsibility go? The full animated satire of the Oracle of Omaha, one continuous cut.',
  body=[
-  "THE ACCOUNTABILITY SINK is an album by Treblo about Warren Buffett and \"accountability sinks\", the systems that absorb blame so that nobody is ever responsible. Each song has its own film in its own medium: copper engraving, Saul Bass paper cutouts, stained glass, a green vector screen, a glass-shard idol, a six-storey dollhouse, burning prints, a Paula Scher type wall. The cast runs through all of them: the Oracle (a drawn caricature, never his face), a frog that never notices the water heating, the sink, the workers, and the brands of the empire.",
+  "THE ACCOUNTABILITY SINK is an album by Cool Radio about Warren Buffett and \"accountability sinks\", the systems that absorb blame so that nobody is ever responsible. Each song has its own film in its own medium: copper engraving, Saul Bass paper cutouts, stained glass, a green vector screen, a glass-shard idol, a six-storey dollhouse, burning prints, a Paula Scher type wall. The cast runs through all of them: the Oracle (a drawn caricature, never his face), a frog that never notices the water heating, the sink, the workers, and the brands of the empire.",
   "Here it is as one film, in a new running order. A 34-second accusation opens it. Then the origin myth, the parade of debts and the camel through the needle, side A closing on a moat that floods, the golden calf in the middle, and the machine twice over. The coffin, the empty plate and the press ambush follow, and it ends on a eulogy that sings the opening lines back.",
  ],
  hashtags=["#WarrenBuffett", "#TheAccountabilitySink", "#Satire", "#VisualAlbum", "#Animation"],
@@ -294,7 +296,7 @@ LONGCUT = dict(
 )
 
 PLAYLIST = dict(
- title="THE ACCOUNTABILITY SINK: a film in 13 songs (Warren Buffett satire) · Treblo",
+ title="THE ACCOUNTABILITY SINK: a film in 13 songs (Warren Buffett satire) · Cool Radio",
  description=(
   "Thirteen songs about Warren Buffett, the Oracle of Omaha, and the \"accountability sink\": "
   "the machine that absorbs blame so nobody is ever responsible. Every track has its own animated "
@@ -302,7 +304,7 @@ PLAYLIST = dict(
   "and money footage. Watch in this order. It opens with a 34-second accusation and closes with a "
   "eulogy that sings the same words back.\n\n"
   "Prefer one sitting? The full album as one continuous film, with chapters: " + LONGCUT_URL + "\n\n"
-  "Songs by Treblo. " + DISCLAIMER),
+  "Songs by Cool Radio. " + DISCLAIMER),
 )
 
 RATIONALE = [
@@ -324,13 +326,16 @@ RATIONALE = [
 SHORTS = [
  dict(rank=1, folder="03-annual-report", t_in=0.0, t_out=34.41, length=34.4,
       title="You made money in your sleep. #Shorts",
+      description="Track 1 of THE ACCOUNTABILITY SINK by Cool Radio, the whole song. Full album film: " + LONGCUT_URL + "\nSatire. Warren Buffett appears only as a drawn caricature; no real footage of him. Not affiliated with or endorsed by him.",
       why="The whole song is a complete Short with a self-contained hook and payoff (the REST IN PEACE stamp and a hard cut mid-tear). Crop 9:16 centred on the action: hands, the frog pot, the Oracle reveal at 19-23 s, which is centre-framed. Shorts allow up to 3 minutes, so the full 34 s fits."),
  dict(rank=2, folder="11-empty-plate", t_in=57.70, t_out=89.12, length=31.4,
       title="Steak or stake? He brought an empty plate. #Shorts",
+      description="From The Oracle's Empty Plate, track 11 of THE ACCOUNTABILITY SINK by Cool Radio. Full album film: " + LONGCUT_URL + "\nSatire. Warren Buffett appears only as a drawn caricature; no real footage of him. Not affiliated with or endorsed by him.",
       why="STEAK becomes STAKE, the hand-to-hand meal relay, workers' pixels flying onto a real empty plate (76.24-81.18), then SAME / SAME / SAME on the little house and \"That's what they want you to think\" (86.32-89.12). It's the most quotable lyric run and the type is legible in a vertical crop."),
  dict(rank=3, folder="10-unaccountability-machine-1", t_in=190.50, t_out=225.50, length=35.0,
-      title="What should we write on the headstone? #Shorts",
-      why="\"What should we write?\" GREAT INVESTOR / FINANCIAL INNOVATOR / LEGENDARY CAPITAL ALLOCATOR are gilded and then scraped off on \"No.\", the dark house, then three carved HERE LIES strikes (215.67 / 217.23 / 220.35) and the snap into \"Ev-ev-everybody needs a puppet show\" (223.88). The dollhouse façade is a tall subject that crops naturally to 9:16. Keep \"(satire)\" in the caption."),
+      title="What should we write on the headstone? (satire) #Shorts",
+      description="Warren Buffett is alive. This is satire, not a death notice. From The Unaccountability Machine (1), track 9 of THE ACCOUNTABILITY SINK by Cool Radio. Full album film: " + LONGCUT_URL + "\nSatire. Warren Buffett appears only as a drawn caricature; no real footage of him. Not affiliated with or endorsed by him.",
+      why="\"What should we write?\" GREAT INVESTOR / FINANCIAL INNOVATOR / LEGENDARY CAPITAL ALLOCATOR are gilded and then scraped off on \"No.\", the dark house, then three carved HERE LIES strikes (215.67 / 217.23 / 220.35) and the snap into \"Ev-ev-everybody needs a puppet show\" (223.88). The dollhouse façade is a tall subject that crops naturally to 9:16. \"(satire)\" is in the caption itself, and the Short's description opens with \"Warren Buffett is alive. This is satire, not a death notice.\""),
 ]
 SHORTS_ALT = [
  dict(folder="12-warren-buffett", t_in=89.0, t_out=112.875, length=23.9,
@@ -434,12 +439,12 @@ def main():
             thumbnail=f"release/thumbs/{v['folder']}.jpg",
             thumbnail_brief=THUMBS[v["folder"]],
             video=f"{v['folder']}/final/out/final.mp4"))
-    lc_tags = (["Warren Buffett", "Treblo", "The Accountability Sink", "satire"] + LONGCUT["tags"])[:15]
+    lc_tags = (["Warren Buffett", "Cool Radio", "The Accountability Sink", "satire"] + LONGCUT["tags"])[:15]
     errs += validate("longcut", LONGCUT["title"], LONGCUT["alt"], LONGCUT["logline"], lc_tags, LONGCUT["hashtags"])
     longcut = dict(title=LONGCUT["title"], alt_titles=LONGCUT["alt"], logline=LONGCUT["logline"],
                    description=longcut_description(chs), tags=lc_tags, hashtags=LONGCUT["hashtags"],
                    pinned_comment=LONGCUT["pinned"], thumbnail="release/thumbs/00-longcut.jpg",
-                   thumbnail_brief=THUMBS["longcut"], video="release/out/longcut.mp4",
+                   thumbnail_brief=THUMBS["longcut"], video="release/out/accountability-sink-album.mp4",
                    layout={"album_card_s": chapters.ALBUM_CARD, "interstitial_s": chapters.GAP,
                            "end_card_s": chapters.END_CARD},
                    total_s=round(total, 3), total=chapters.stamp(total),
@@ -455,7 +460,9 @@ def main():
                 lead_singles=[dict(folder=f, role=r, why=w) for f, r, w in LEADS],
                 shorts=SHORTS, shorts_alternates=SHORTS_ALT,
                 placeholders={"LONGCUT_URL": LONGCUT_URL, "PLAYLIST_URL": PLAYLIST_URL,
-                              "ANIM_CREDIT": ANIM_CREDIT})
+                              "ANIM_CREDIT": ANIM_CREDIT},
+                publishing_gates=[dict(gate=g, status=st, closes_when=w) for g, st, w in GATES],
+                rights_pass=_R)
     json.dump(data, open(os.path.join(HERE, "release.json"), "w"), indent=1, ensure_ascii=False)
     open(os.path.join(HERE, "RELEASE.md"), "w").write(markdown(data))
     print(f"ok: {len(videos)} videos + long cut, total {longcut['total']}")
@@ -493,21 +500,21 @@ def markdown(d):
     for l in d["lead_singles"]:
         o.append(f"- **{l['role']}: {l['folder']}.** {l['why']}")
     o += ["", "### Vertical Short cuts (9:16, from the finished films; times in seconds of each film's final.mp4)", "",
-          "| # | film | in → out | length | caption | why |", "|---|---|---|---|---|---|"]
+          "| # | film | in → out | length | caption | description | why |", "|---|---|---|---|---|---|---|"]
     for s in d["shorts"]:
-        o.append(f"| {s['rank']} | {s['folder']} | {fmt_t(s['t_in'])} → {fmt_t(s['t_out'])} ({s['t_in']:.2f}–{s['t_out']:.2f} s) | {s['length']} s | {s['title']} | {s['why']} |")
+        o.append(f"| {s['rank']} | {s['folder']} | {fmt_t(s['t_in'])} → {fmt_t(s['t_out'])} ({s['t_in']:.2f}–{s['t_out']:.2f} s) | {s['length']} s | {s['title']} | {s['description'].replace(chr(10), ' ')} | {s['why']} |")
     o += ["", "Alternates:"]
     for s in d["shorts_alternates"]:
         o.append(f"- {s['folder']} {fmt_t(s['t_in'])} → {fmt_t(s['t_out'])} ({s['length']} s): {s['note']}")
     o += ["", "Every Short caption should link the full film, and the Short's description should carry the one-line satire disclaimer.", "",
           "## Satire guard-rails applied", "",
           "- Titles quote only lyrics of record or ask questions. No title states a fact about Buffett's conduct, health or death. "
-          "The two death-themed videos (10, 13) carry 'satire' in their title or thumbnail text, and 13's description says plainly that he is alive.",
+          "The two death-themed videos (10, 13) carry 'satire' in their titles, 10 also on its thumbnail (A SATIRE label), and both descriptions say plainly: \"Warren Buffett is alive.\" The HERE LIES Short has (satire) in its caption and the same line in its description.",
           "- Real quotes are named as his published words, with their source (shareholder letters, 2010 Giving Pledge letter, NYT 2006). Nothing else is attributed to him.",
           "- Thumbnails use only frames of the drawn caricature, silhouettes, traces and archive. No photo of him, and no news chyrons or breaking-news styling.",
           "- Brands appear as archival ads and signage. Every description says that no brand endorses the video.",
           "- Rights: every source ledger marks rights as *unverified* (public-domain-leaning archive, clear per use). The descriptions credit sources "
-          "but do **not** claim public domain. The rights clearance pass is still a publishing gate.", ""]
+          "but do **not** claim public domain. The evidence pass is done (`RIGHTS.md`); human sign-off on the remaining sources is still a publishing gate (see Repair).", ""]
     # long cut
     L = d["longcut"]
     o += ["## The long cut", "", f"**Title:** {L['title']}", "", "**A/B alternates:**"] + [f"- {a}" for a in L["alt_titles"]] + [
@@ -530,7 +537,50 @@ def markdown(d):
               f"**Logline:** {v['logline']}", "", "**Description:**", "", "```", v["description"], "```", "",
               f"**Pinned comment:** {v['pinned_comment']}", "", f"**Tags (15):** {', '.join(v['tags'])}", "",
               f"**Thumbnail** (`{v['thumbnail']}`): frames {', '.join(str(x) + ' s' for x in tb['frames'])}; text \"{tb['text']}\". {tb['idea']}", ""]
+    o += REPAIR
     return "\n".join(o)
+
+
+def _rights():
+    try:
+        return json.load(open(os.path.join(HERE, "rights-pass.json")))["summary"]
+    except Exception:
+        return None
+
+
+_R = _rights()
+_RLINE = (f"{_R['by_status_sources'].get('CLEARED-ON-RECORD', 0)} of {_R['sources']} source films "
+          f"({_R['by_status_clips'].get('CLEARED-ON-RECORD', 0)} of {_R['clips']} ledger clip entries) are cleared on record: the archive page states public domain. "
+          f"{_R['by_status_sources'].get('NEEDS DECISION', 0)} sources ({_R['by_status_clips'].get('NEEDS DECISION', 0)} clips, in "
+          + ", ".join(f[:2] for f, c in _R["per_film"].items() if c.get("NEEDS DECISION")) +
+          ") need a human decision: sign off, replace or cut") if _R else "rights_pass.py has not been run"
+
+GATES = [
+ ("Long-cut and playlist links", "OPEN (upload-time)",
+  f"`{LONGCUT_URL}` and `{PLAYLIST_URL}` can only be filled once the long cut and playlist exist on YouTube. Upload the long cut and create the playlist first, set both constants at the top of `build_release.py`, re-run it, then upload the 13 videos and 3 Shorts with the regenerated copy. `grep -c '\\[LINK:' RELEASE.md` must return 0 before any single goes live."),
+ ("ANIM_CREDIT", "OPEN (director sign-off)",
+  f"The current credit line is \"{ANIM_CREDIT}\". The director has to confirm or replace it in `build_release.py`. It appears in all 13 descriptions and the long-cut description."),
+ ("Rights clearance", "EVIDENCE DONE, SIGN-OFF OPEN",
+  "`rights_pass.py` read every source page (the movingimagearchive.com rights block, cross-checked against the Internet Archive item licence) and wrote `RIGHTS.md` / `rights-pass.json`. " + _RLINE +
+  ". The 'Needs decision' table in `RIGHTS.md` is the remaining work. The per-film ledgers are left as written ('unverified'). Until sign-off, the descriptions and the end card keep crediting sources without claiming public domain."),
+]
+
+REPAIR = [
+ "## Repair", "",
+ "Fixes for the critic's must-fix list. Everything below is regenerated by the scripts, so re-running them gives the same pack.", "",
+ "- **Track 10 / position 9 (the 'event' video).** The title is now `Blame Down, Profit Up | The Unaccountability Machine (1) (satire)` (65 chars), and both A/B alternates carry 'satire' as well. The description gains the line \"Warren Buffett is alive. This is satire, not a death notice.\", matching 13. On the thumbnail, A SATIRE is now a solid white label set at 86 px (it was a 44 px line) and is legible at 168x94 (`thumbs-mobile.jpg`).",
+ "- **Short #3 (10, 190.50-225.50 s).** The caption is now `What should we write on the headstone? (satire) #Shorts`. Every Short now has its own `description`. #3's description opens with \"Warren Buffett is alive. This is satire, not a death notice.\"",
+ "- **11-empty-plate.jpg (lead single).** Rebuilt. The gold-lens Oracle (106.25 s) fills the frame. The real empty plate with its fork (80.75 s) is cut out on an oval, regraded to white china with a dark rim and a drop shadow, and set in front of him at lower left, so he holds out the empty plate. Plate rim and fork read at 168x94.",
+ "- **08-camel-through-the-needle.jpg.** Re-picked at 6.75 s. The whole vector camel (head, neck, both humps, legs) stands on the horizon beside the gold needle and its eye, with the lines thickened so they survive at 168 px.",
+ "- **06-buck-stops-nowhere.jpg.** Rebuilt from 99.8 s, where the face, smile and both lens rims are in frame. The film's readout scrolls and is clipped by the lens edge, so the lens interiors are refilled and the film's own words are re-set whole in its monospace: BUCK / NOWHERE and WAGE / 7.25. Nothing is truncated, there are no ghost glyphs, and the rims read as his glasses. PASS IT ON is unchanged.",
+ "- **12-warren-buffett.jpg.** Switched to 49.75 s: the Oracle's giant glasses shadow on the wall, both lenses glowing white, with hard-hatted workers walking past. High-contrast B/W with a flash bloom. It reads clearly at 168x94.",
+ "- **Thumbnail briefs.** `THUMBS` in `build_release.py` now describes the files `thumbs.py` actually builds: the exact source seconds (scan label + 0.25 s) and the text on each thumbnail, including the long-cut grid at 02@156.25 / 04@168.25 / 08@10.25 / 10@79.75 / 11@56.25 / 05@58.25. The old plan (WHO DESERVES REST?, REST IN PEACE?, EMPTY PLATE, $157B CAMEL, FINANCIAL SAINT, the 02@62.5 grid) is gone from `release.json` and this file.",
+ "- **Long-cut path.** `release.json` longcut.video is now `release/out/accountability-sink-album.mp4`, matching LONGCUT.md and the built file.",
+ "- **Long cut not rebuilt.** No join, sync or chapter error was reported. The chapter labels use song names, not video titles, so the title change does not touch them, and the chapters in `out/chapters.txt`, the CHAPTERS block and `release.json` are unchanged (regenerated and diffed).",
+ "- **thumbs-mobile.jpg** was regenerated and re-checked on white and dark at 168x94 and 320x180. All 14 thumbnails read, including the four that were rebuilt and the larger A SATIRE label.", "",
+ "### Publishing gates (still open: do not publish until each one is closed)", "",
+ "| gate | status | what closes it |", "|---|---|---|",
+] + [f"| {g} | {st} | {w} |" for g, st, w in GATES] + [""]
 
 
 if __name__ == "__main__":
