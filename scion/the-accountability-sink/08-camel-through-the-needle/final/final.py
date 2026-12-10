@@ -512,15 +512,15 @@ def cast_img(name, t, u, a, d):
     if name == 'frog':
         h = d['h0'] + (d['h1'] - d['h0']) * a
         # the smile flattens as the heat rises (no cute frog): pinpoint pupils, no blush
-        return _draw(C.frog(t, heat=h, pot=d.get('pot', 'glass'), smile=float(np.clip(1.25 - 1.9 * h, -.35, .6)), cheeks=.05), 'cutout', lerp_box(d.get('b0', C.FROG_BOX), d.get('b1', (200, 160, 800, 700)), a), t, _bg_dark())
+        return _draw(C.frog(t, heat=h, pot=d.get('pot', 'glass'), smile=float(np.clip(.85 - 2.2 * h, -.45, .3)), cheeks=.0), 'cutout', lerp_box(d.get('b0', C.FROG_BOX), d.get('b1', (200, 160, 800, 700)), a), t, _bg_dark())
     if name == 'stroke_lid':
         return _draw(C.oracle_stroke_lid(t, heat=.55, period=2.4), 'cutout', lerp_box(C.STROKE_BOX, (140, 140, 1140, 900), a), t, _bg_dark())
     if name == 'widow':
-        offer = ease(u / .7); drop = ease((u - .8) / 1.4)
+        offer = ease(u / .7); drop = .1 * ease((u - .8) / .4)  # the palm offers; the fall is in the close-up
         return _draw(C.widows_coins(t, offer=offer, drop=drop), 'cutout', lerp_box(C.COINS_BOX, (80, 300, 1040, 880), a), t, _bg_dark())
     if name == 'widow_close':   # re-framed on the hit: close on the palm as the two coins fall
-        drop = ease((u + d.get('du', 0.0) - .8) / 1.4)
-        return _draw(C.widows_coins(t, offer=1.0, drop=drop), 'cutout', lerp_box((300, 420, 820, 760), (380, 470, 760, 720), a), t, _bg_dark())
+        drop = .08 + .32 * ease((u - .35) / .8)              # the two coins tilt, then slip off the palm
+        return _draw(C.widows_coins(t, offer=1.0, drop=drop), 'cutout', lerp_box((330, 550, 800, 815), (380, 580, 760, 795), a), t, _bg_dark())
     if name == 'palm':
         k = ease(a * 1.25); cl = ease((a - .78) * 5)
         return _draw(C.coins_to_palm(t, k=k, n=9, close=cl), 'cutout', lerp_box(C.PALM_BOX, (200, 160, 1020, 760), a), t, _bg_dark())
@@ -670,7 +670,7 @@ class CRT:
                 k = int(t * FPS); rows = int(H * fr); ph = int((k * H * fr) % H)
                 mask = np.zeros((H, 1, 1), np.float32); mask[(np.arange(rows) + ph) % H] = 1
                 L = L * mask + (self.prev if self.prev is not None else 0) * .82 * (1 - mask)
-            base = L if self.prev is None else np.maximum(L, self.prev * .55)   # P31 persistence trails
+            base = L if self.prev is None else np.maximum(L, self.prev * (.55 if t < T_FINAL else .15))   # P31 persistence trails
             self.prev = base
             img = base[..., :1] * GREEN + base[..., 1:] * GOLD
             # the loudest bars of the song: the archive flashes INSIDE the camel (every motif, cut on measured onsets)
@@ -681,9 +681,12 @@ class CRT:
                 k_ = FLASH_POOL[j % len(FLASH_POOL)]
                 fr = f32(cover(src_frame(k_, t - o0, 1.0, 0.0, need=1.2), 1.15 + .25 * min(1, (t - o0) / .6)))
                 fl = phos(fr, ('gold', 'green', 'split')[j % 3], levels(fr[::4, ::4]))
-                m = cv2.dilate(((self.cam > 100) * 255).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (45, 45)))
-                m = cv2.GaussianBlur(f32(m), (0, 0), 7)[..., None]
-                img = img + fl * (.20 + .95 * m) * fade * (1 + .4 * kick(t))
+                st_ = cv2.dilate(((self.cam > 100) * 255).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25)))
+                pts = cv2.findNonZero(st_)
+                m = st_.copy()
+                if pts is not None: cv2.fillConvexPoly(m, cv2.convexHull(pts), 255)   # the camel's silhouette, filled
+                m = cv2.GaussianBlur(f32(m), (0, 0), 5)[..., None]
+                img = img + fl * (.22 + .8 * m) * fade * (1 + .4 * kick(t))
             if T_FINAL <= t < T_FINAL + .5:                  # the equality lands: one flash
                 img = img * (1 + 1.6 * math.exp(-(t - T_FINAL) / .12))
             # within the replay, re-frame on measured hits (no hold > 2.5 s): push to the eye, then back
@@ -724,44 +727,57 @@ RAW = [
  (2.44,  'vec', dict(f='needle', view=1)),
  (3.74,  'vec', dict(f='camel', view=0)),
  (4.96,  'vec', dict(f='camel', view=1)),
- (6.22,  'vec', dict(f='camel', view=2)),
- (7.78,  'eye', dict(src='8d9a9fc4', off=10.4, ea=46, cz=1.4, cp=(.1, .05), eb=.30, widen=0)),
+ (6.22,  'vec', dict(f='camel', view=2)),                 # the camel walks at the needle (no static hold)
+ (7.14,  *A_('23d38b11', G_, z=(1.2, 1.45))),            # real caravan through the tube
+ (7.78,  'eye', dict(src='8d9a9fc4', off=10.4, ea=46, cz=1.4, cp=(.1, .05), eb=.30, widen=0)),   # needle-eye composite 1 of 2
  (9.20,  'cast', dict(f='lenses')),
  (10.94, 'cast', dict(f='oracle_low', fl=1.1)),
- (12.12, *A_('db558592', Y_, z=(1.15, 1.45), off=6.0)),
- (13.28, *A_('72f206a1', Y_, z=(1.1, 1.5), rot=(-3, 3))),
- (14.97, *A_('8ffeee5d', S_, z=(1.1, 1.3))),
+ (12.12, *A_('1dccd3c3', S_, z=(1.05, 1.3), p=((.05, 0), (-.03, 0)))),   # the safe wheel spins ($157 billion)
+ (12.85, *A_('72f206a1', Y_, z=(1.2, 1.6), rot=(-4, 4))),
+ (13.60, *A_('f22b6dc8', Y_, z=(1.1, 1.35))),
+ (14.97, *A_('8ffeee5d', S_, z=(1.1, 1.35))),
+ (15.80, *A_('925ae363', Y_, z=(1.1, 1.3))),
  (16.57, *A_('72581186', Y_, z=(1.0, 1.15), off=3.0)),
  (17.90, *A_('d799093a', G_, z=(1.3, 1.6), off=3.5)),
  (19.52, *A_('2afc78a1', S_, z=(1.1, 1.3), p=((-.05, 0), (.05, 0)))),
  (21.21, *A_('933fd809', S_, z=(1.15, 1.3))),
+ (22.20, *A_('933fd809', S_, z=(1.5, 1.7), off=2.5)),     # punch-in on the chorus line
  (23.09, *A_('b3794af0', S_, z=(1.2, 1.3), off=20.0)),
  (23.71, 'vec', dict(f='text', lines=['A SMALL', 'BIBLICAL', 'COMPLICATION'], scale=2.4)),
- (25.60, 'eye', dict(src='8d9a9fc4', off=10.4, ea=60, cz=1.3, cp=(0, .05), speed=.6)),
- (27.46, 'eye', dict(src='7fc0a4be', ea=70, cz=1.8, cp=(0, -.05), speed=.6)),
+ (25.60, *A_('8d9a9fc4', Y_, z=(1.1, 1.3), off=11.0)),   # real camels, full frame (no composite)
+ (26.50, 'vec', dict(f='needle', view=2)),                # the eye narrows as the camel tries it
+ (27.46, *A_('7fc0a4be', Y_, z=(1.2, 1.5))),
+ (28.40, *A_('81b94314', S_, z=(1.1, 1.3))),
  (29.37, 'cast', dict(f='desk_paper')),
  (30.58, 'cast', dict(f='desk_coke')),
  # ---------------- ACT II  THE SOLVER ----------------
  (31.54, *A_('8287cff3', G_, z=(1.3, 1.5))),
  (32.46, *A_('221ee09a', G_, z=(1.1, 1.3))),
  (34.33, *A_('f036a407', G_, z=(1.1, 1.35), p=((0, .05), (0, -.05)))),
+ (35.60, *A_('165014b7', G_, z=(1.1, 1.35))),
  (36.83, *A_('e929bb69', G_, z=(1.3, 1.5))),
  (37.77, *A_('0519fdee', G_, z=(1.05, 1.25))),
- (39.62, *A_('88b6baf2', G_, z=(1.1, 1.3))),
+ (38.50, *A_('d1a53bd9', G_, z=(1.1, 1.3), p=((.04, 0), (-.04, 0)))),
+ (39.62, *A_('88b6baf2', G_, z=(1.1, 1.4))),
+ (40.60, *A_('5470d346', G_, z=(1.2, 1.4))),
  (42.00, *A_('c40401a6', Y_, z=(1.1, 1.3))),
  (43.75, *A_('f221f77a', Y_, z=(1.15, 1.45))),
  (45.40, 'vec', dict(f='text', lines=['EASIER FOR A CAMEL'], scale=2.0)),
- (46.82, 'eye', dict(src='662b7668', ea=40, cz=1.5, cp=(.05, 0), eb=.38, speed=.8, bg='23d38b11')),
- (48.90, 'eye', dict(src='23d38b11', ea=30, cz=2.0, cp=(0, .05), eb=.40, speed=.7, tilt=-2)),
+ (46.82, *A_('662b7668', Y_, z=(1.05, 1.25))),
+ (47.90, 'vec', dict(f='needle', view=2)),
+ (49.05, *A_('bedd3205', S_, z=(1.1, 1.3))),
  (49.96, *A_('8f1c5620', G_, z=(1.35, 1.6), p=((0, .1), (0, .14)))),
  (51.90, *A_('0fa14077', G_, z=(1.0, 1.2))),
+ (52.80, *A_('2293f718', G_, z=(1.1, 1.3))),
  (53.90, *A_('0dcb05f1', G_, z=(1.1, 1.3))),
  (55.60, *A_('f6433334', G_, z=(1.2, 1.4))),
  (57.46, 'cast', dict(f='lenses_ticker')),
  (59.64, *A_('9af58e95', G_, z=(1.1, 1.3))),
  (61.50, *A_('ac2008e0', G_, z=(1.2, 1.3), speed=1.6)),
  (62.79, *A_('5a8ed43b', G_, z=(1.2, 1.4))),
- (64.96, *A_('d2ed8576', G_, z=(1.05, 1.25))),
+ (63.80, *A_('f5f048cf', G_, z=(1.2, 1.45))),
+ (64.96, *A_('c2a64396', G_, z=(1.05, 1.25))),
+ (65.90, *A_('15241122', G_, z=(1.1, 1.3))),
  (66.90, *A_('c8187763', Y_, z=(1.1, 1.4), rot=(-6, 6))),
  (68.42, 'vec', dict(f='sheet')),
  (70.59, 'vec', dict(f='sheet', z=1.6, lyric=True)),
@@ -770,20 +786,26 @@ RAW = [
  # ---------------- ACT III  THE RULER ----------------
  (75.28, 'vec', dict(f='text', lines=['EVERYBODY RELAX', 'THIS SOME CAPITAL'], scale=2.0)),
  (76.54, 'dip', dict(l='b7c2d9ea', r='211e6206')),
- (77.86, 'vec', dict(f='ruler', view=0)),
+ (77.86, 'vec', dict(f='ruler', view=0, ns=True)),
  (80.29, 'vec', dict(f='ruler', view=1)),
- (82.31, *A_('98fd564a', Y_, z=(1.05, 1.25), off=3.0)),
+ (82.31, *A_('98fd564a', Y_, z=(1.05, 1.3), off=3.0)),
+ (83.30, *A_('3be7470b', Y_, z=(1.1, 1.3))),
  (84.33, 'dip', dict(l='c20c3729', r='a43e2358')),
+ (85.30, 'dip', dict(l='9259a269', r='ac88f584')),
  (86.22, 'dip', dict(l='6f4290de', r='2f6a257f')),
  (87.46, 'dip', dict(l='7a4f7c1d', r='16746242', loff=4.0)),
+ (88.40, 'dip', dict(l='be4773ce', r='c3be0375')),
  (89.37, *A_('7c8cecb3', G_, z=(1.1, 1.3))),
+ (90.40, *A_('ea60da45', G_, z=(1.1, 1.3))),
  (91.50, *A_('f2894ed0', G_, z=(1.1, 1.35))),
  (93.20, *A_('aab1cec3', G_, z=(1.2, 1.5))),
+ (94.00, *A_('3b9d2889', G_, z=(1.1, 1.3))),
  (94.96, *A_('96beebf8', S_, z=(1.15, 1.35))),
  (96.21, 'cast', dict(f='breakfast')),
  (98.57, *A_('b58f0372', S_, z=(1.05, 1.25))),
  (100.04, 'dip', dict(l='e9eae2e7', r='97e9dfbc')),
- (102.13, 'cast', dict(f='shadow_wall', g0=0, g1=.5, gl=2.2)),
+ (101.00, 'dip', dict(l='577575d3', r='0451f1e7')),
+ (102.13, 'cast', dict(f='shadow_wall', g0=0, g1=.5, gl=1.2, push=.18, py=-.04)),
  (103.60, *A_('da47f103', G_, z=(1.1, 1.3))),
  (104.95, *A_('72581186', Y_, z=(1.05, 1.2), off=5.0)),
  (106.21, *A_('7507294e', Y_, z=(1.05, 1.2))),
@@ -797,47 +819,62 @@ RAW = [
  (113.70, *A_('4fe175d4', S_, z=(1.1, 1.3))),
  # ---------------- ACT IV  THE POT (midpoint) ----------------
  (115.29, 'cast', dict(f='oracle_flare')),
- (117.46, 'cast', dict(f='shadow_wall', g0=.4, g1=1.0, gl=1.3)),
+ (117.46, 'cast', dict(f='shadow_wall', g0=.4, g1=1.0, gl=1.1, push=.22, py=-.05)),
  (119.83, 'wall', dict(n=2, srcs=['d2ed8576', '693dc5be', '88b6baf2', '0dcb05f1', 'f6433334', '5a8ed43b'], modes=[G_])),
+ (121.00, 'wall', dict(n=2, srcs=['c2a64396', 'd1a53bd9', '2293f718', 'f5f048cf', '97e9dfbc', '0fa14077'], modes=[G_])),
  (122.32, 'wall', dict(n=3, srcs=['f221f77a', '6f4290de', '72f206a1', 'b7c2d9ea', '43c87583', 'db558592', '4ac66a9f', '220f3bfb', '47af3fa7', 'c7589243', '39d6b8c4', 'cde15650'], modes=[Y_])),
- (123.60, 'wall', dict(n=3, srcs=['72581186', '7a4f7c1d', '325aa49a', '99084d6e', '8ffeee5d', 'e9b6df36', '684c2166', '799360eb', 'd0efafc1'], modes=[Y_, G_])),
+ (123.60, 'wall', dict(n=3, srcs=['72581186', '7a4f7c1d', '325aa49a', '99084d6e', '8ffeee5d', 'e9b6df36', '8b94b9e1', '799360eb', 'd0efafc1'], modes=[Y_, G_])),
  (124.96, *A_('36819db7', S_, z=(1.1, 1.35))),
  (126.21, *A_('0407058f', G_, z=(1.15, 1.35))),
  (127.33, 'cast', dict(f='burner')),
  (128.71, 'wall', dict(n=2, srcs=['36819db7', '704b05e2', '7d284657', '0407058f', '6e3fa731'], modes=[G_, S_])),
  (129.67, 'cast', dict(f='frog', h0=.30, h1=.48)),
- (131.00, *A_('3f52e211', G_, z=(1.2, 1.5))),
+ (130.76, *A_('3f52e211', G_, z=(1.2, 1.5))),
  (131.80, *A_('7d284657', G_, z=(1.2, 1.4))),
+ (132.70, *A_('ffa9938b', G_, z=(1.1, 1.3))),
  (133.57, 'cast', dict(f='stroke_lid')),
  (135.59, *A_('704b05e2', S_, z=(1.2, 1.45))),
+ (136.50, *A_('2b7dc36c', S_, z=(1.15, 1.35))),
  (137.32, *A_('32d6cbbc', S_, z=(1.1, 1.3))),
  (138.50, *A_('2afc78a1', S_, z=(1.2, 1.4), off=6.0)),
  (139.60, *A_('8fa2b113', S_, z=(1.1, 1.3))),
- (141.07, *A_('2343b254', Y_, z=(1.0, 1.15))),
+ (141.07, *A_('2343b254', Y_, z=(1.0, 1.2))),
+ (141.80, *A_('eb89b8cc', Y_, z=(1.15, 1.4))),            # his cuffed hands toy with the money
  (142.79, 'cast', dict(f='frog', h0=.62, h1=.78, b0=(200, 160, 800, 700), b1=(280, 200, 720, 560))),
+ (143.90, *A_('1454135c', S_, z=(1.2, 1.45))),            # the frog in a man's hand
  (144.82, 'cast', dict(f='widow')),
+ (146.00, 'cast', dict(f='widow_close', du=1.18)),
  (147.33, 'vec', dict(f='rosette', n=1)),
  (148.57, *A_('65cc3803', Y_, z=(1.2, 1.45))),
+ (149.30, *A_('715d2a98', Y_, z=(1.1, 1.3), off=.9)),
  (149.96, 'cast', dict(f='palm')),
- (151.30, *A_('000f3579', Y_, z=(1.2, 1.4))),
+ (151.30, *A_('7a6ff37f', Y_, z=(1.1, 1.3))),
  (152.32, 'wall', dict(n=4, srcs=['ed6c2a94', '8d13b8fc', '4ac66a9f', 'daafc48c', '623e9711', 'c20c3729', 'f22b6dc8', '6a6f1d6a', '78d2eed8', 'eafdeced', 'd480d9ba', 'e5836bb8'], modes=[Y_, Y_, G_])),
  (154.33, 'vec', dict(f='rosette', n=9, lyric='WATCH ME SOW')),
- (156.40, *A_('8d13b8fc', Y_, z=(1.15, 1.45))),
+ (156.40, *A_('5d3164d0', Y_, z=(1.1, 1.35))),
  (157.78, 'vec', dict(f='rosette', n=24)),
- (159.21, *A_('5b5fe38d', Y_, z=(1.2, 1.5))),
+ (159.21, *A_('a725e070', Y_, z=(1.1, 1.3), off=2.0)),
  # ---------------- ACT V  THE EYE ----------------
  (160.06, *A_('c511aae4', G_, z=(1.05, 1.2))),
+ (161.00, *A_('7eab61be', G_, z=(1.1, 1.3))),
  (162.13, 'vec', dict(f='grow')),
- (164.46, 'cast', dict(f='desk_window')),
- (166.60, *A_('db558592', Y_, z=(1.2, 1.4), off=14.0)),
+ (163.40, *A_('7daac9f1', G_, z=(1.1, 1.4))),
+ (164.46, 'cast', dict(f='tiny_far', gone=[.25, .55, .85, 1.15, 1.4, 1.65])),
+ (166.60, *A_('64da8189', S_, z=(1.0, 1.2))),
  (167.78, *A_('4c951b23', S_, z=(1.0, 1.2))),
+ (169.00, *A_('988e2d32', G_, z=(1.1, 1.3), rot=(0, 10))),
  (170.14, *A_('86990282', Y_, z=(1.1, 1.35), rot=(4, -4))),
  (171.20, *A_('ec168197', Y_, z=(1.1, 1.3))),
  (172.44, 'vec', dict(f='meter')),
- (174.94, 'wall', dict(n=3, srcs=['e9b6df36', '8ffeee5d', '925ae363', '32d6cbbc', '8a16625d', '684c2166', '2afc78a1', '8fa2b113', 'e9b6df36'], modes=[Y_, S_])),
- (176.60, *A_('48cf5a50', G_, z=(1.1, 1.3))),
- (177.78, *A_('7f6bb622', G_, z=(1.15, 1.4))),
- (179.94, *A_('c8187763', Y_, z=(1.1, 1.45), rot=(-8, 6), off=3.0)),
+ (173.35, *A_('e60ea75b', Y_, z=(1.1, 1.4), rot=(0, 8), off=.6)),
+ (174.10, *A_('33e35faa', Y_, z=(1.1, 1.3), off=3.1)),
+ (174.94, 'wall', dict(n=3, srcs=['e9b6df36', '8ffeee5d', '925ae363', '32d6cbbc', '8654fdf2', '8b94b9e1', '2afc78a1', '8fa2b113', 'e60ea75b'], modes=[Y_, S_])),
+ (176.30, *A_('84eeef5e', G_, z=(1.1, 1.3))),            # counting room
+ (177.10, *A_('7f6bb622', G_, z=(1.15, 1.4))),            # ONE insurance card, 0.8 s
+ (177.90, *A_('b291dfb5', G_, z=(1.1, 1.3))),            # counting: the teller's hands sweep cash
+ (179.06, *A_('e8288b13', G_, z=(1.1, 1.3))),
+ (179.94, *A_('b3f98e03', Y_, z=(1.1, 1.3), off=5.5)),            # mint press in furnace light (replaces the repeated ceiling)
+ (180.90, *A_('e2feb513', S_, z=(1.05, 1.25))),          # the chauffeured car on the estate drive (HD)
  (182.31, *A_('1f497bb4', G_, z=(1.05, 1.35))),
  (183.60, *A_('838a8429', G_, z=(1.05, 1.2))),
  (184.95, *A_('b60d2e57', S_, z=(1.1, 1.2))),        # Dairy Queen
@@ -847,21 +884,25 @@ RAW = [
  (187.45, *A_('edfe5b00', S_, z=(1.1, 1.2))),        # batteries (Duracell category)
  (188.42, *A_('f942c683', S_, z=(1.1, 1.2))),        # streamliner (BNSF category)
  (189.37, *A_('95189fec', S_, z=(1.1, 1.2))),        # mobile homes (Clayton category)
- (190.08, 'eye', dict(src='8d9a9fc4', off=11.0, ea=70, cz=2.0, cp=(.06, .03), speed=.65)),
- (191.53, 'eye', dict(src='662b7668', off=4.0, ea=110, cz=2.6, cp=(-.05, -.04), speed=.7, eb=.40)),
- (193.07, *A_('b1c278e3', G_, z=(1.1, 1.3))),
+ (190.08, 'eye', dict(src='8d9a9fc4', off=11.0, ea=80, cz=2.0, cp=(.06, .03), speed=.65, widen=-1.8)),   # composite 2 of 2: the eye NARROWS
+ (191.53, 'eye', dict(src='662b7668', off=4.0, ea=110, cz=2.6, cp=(-.05, -.04), speed=.7, eb=.40, widen=-2.2)),
+ (193.07, *A_('b1c278e3', G_, z=(1.1, 1.35))),
  (194.63, 'cast', dict(f='lenses_ticker')),
- (196.20, 'cast', dict(f='palm')),
+ (196.20, *A_('c33d39ad', S_, z=(1.15, 1.4))),            # a coin passes hand to hand
+ (197.20, *A_('812ea34b', S_, z=(1.2, 1.5))),            # ... and the frog sits in the open palm
  (198.55, *A_('47af3fa7', Y_, z=(1.1, 1.3))),
  (199.95, *A_('c7589243', Y_, z=(1.15, 1.35))),
  (201.20, *A_('4d9c1fbd', S_, z=(1.1, 1.3))),
+ (201.90, *A_('a71b33dd', S_, z=(1.1, 1.3))),
  (202.45, 'cast', dict(f='house_night')),
  (203.70, *A_('b7c2d9ea', Y_, z=(1.15, 1.35))),
  (204.81, 'cast', dict(f='frog', h0=.88, h1=1.0, b0=(200, 160, 800, 700), b1=(300, 220, 700, 520))),
- (206.40, *A_('6e3fa731', G_, z=(1.15, 1.4))),
+ (205.60, 'super', dict(a='b6ba55d2', b='6e3fa731', az=(1.1, 1.45), ap=(.06, -.06), k0=.1, k1=.65, md=G_)),   # the real frog's eye, boiling
+ (206.54, *A_('35524093', S_, z=(1.1, 1.3))),
  (207.78, 'cast', dict(f='sink')),
- (209.19, *A_('1f856017', G_, z=(1.0, 1.15))),
- (210.60, *A_('adfad259', G_, z=(1.1, 1.3))),
+ (209.19, *A_('1f856017', G_, z=(1.0, 1.2))),
+ (210.00, *A_('70ca4d78', S_, z=(1.1, 1.3))),
+ (210.76, *A_('adfad259', G_, z=(1.1, 1.3))),
  (211.90, *A_('aebd6237', G_, z=(1.2, 1.5), rot=(0, 25))),
  (213.25, 'wall', dict(n=4, srcs=['d2ed8576', '72f206a1', '7346d01a', '8d9a9fc4', '5a8ed43b', 'db558592', 'aebd6237', '1f05d828', 'ffa9938b', 'f221f77a', 'c2a64396', '3f52e211'], modes=[G_, Y_])),
  # ---------------- ACT VI  ONE PIXEL ----------------
@@ -968,7 +1009,7 @@ def used_sources():
     for s in SHOTS:
         d = s['d']
         for key in ('src', 'l', 'r', 'bg', 'a', 'b'):
-            if key in d: u.add(d[key])
+            if key in d and isinstance(d[key], str): u.add(d[key])
         for k in d.get('srcs', []): u.add(k)
     return u
 

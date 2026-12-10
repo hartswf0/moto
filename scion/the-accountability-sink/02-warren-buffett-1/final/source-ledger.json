@@ -1,6 +1,6 @@
 {
  "film": "02 Warren Buffett (1) - FINAL",
- "count": 80,
+ "count": 102,
  "note": "in/out of library clips are seconds in the archive film; 'clip_t' is seconds from the start of the usable window. Rights are unverified unless stated; producer clearance pass still required.",
  "sources": [
   {
@@ -16,7 +16,7 @@
     3.5
    ],
    "rights": "Prelinger PD dedication (see ../source-ledger.json, reel repair)",
-   "content_check": "reel content fix 2026-12-10: windows checked frame by frame; float riders, masks, sculpted figures excluded",
+   "content_check": "reel content fix 2026-12-10, re-checked in the final repair: every decoded frame of the window viewed on contact sheets (out/audit/rex-*.jpg) plus 2x crops of floats and street decorations; no blackface or minstrel imagery. rex_red / rex_crowd are cropped at decode to drop the hanging jester street-decorations whose faces cannot be read at 320x240.",
    "used": [
     {
      "film_t": [
@@ -42,21 +42,10 @@
     },
     {
      "film_t": [
-      161.328,
-      162.725
-     ],
-     "how": "shot (full)",
-     "clip_t": [
-      0.2,
-      1.6
-     ]
-    },
-    {
-     "film_t": [
       193.004,
       194.154
      ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
      "clip_t": [
       0.0,
       1.15
@@ -67,7 +56,7 @@
       195.62,
       196.87
      ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
      "clip_t": [
       0.0,
       1.25
@@ -78,7 +67,7 @@
       197.846,
       200.075
      ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
      "clip_t": [
       0.0,
       2.23
@@ -89,7 +78,7 @@
       204.022,
       204.777
      ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
      "clip_t": [
       0.0,
       0.75
@@ -98,67 +87,45 @@
     {
      "film_t": [
       209.212,
-      211.255
+      210.303
      ],
-     "how": "crowd band under the needle",
-     "clip_t": [
-      0.2,
-      2.24
-     ]
-    },
-    {
-     "film_t": [
-      209.212,
-      211.255
-     ],
-     "how": "parade fill inside the camel",
+     "how": "fill inside the cast camel threading the needle's eye",
      "clip_t": [
       0.0,
-      2.04
+      1.09
      ]
     },
     {
      "film_t": [
       211.255,
-      212.973
+      212.126
      ],
-     "how": "crowd band under the needle",
-     "clip_t": [
-      0.2,
-      1.92
-     ]
-    },
-    {
-     "film_t": [
-      211.255,
-      212.973
-     ],
-     "how": "parade fill inside the camel",
+     "how": "fill inside the cast camel threading the needle's eye",
      "clip_t": [
       0.0,
-      1.72
+      0.87
      ]
     },
     {
      "film_t": [
       212.973,
-      214.738
+      213.844
      ],
-     "how": "crowd band under the needle",
+     "how": "fill inside the cast camel threading the needle's eye",
      "clip_t": [
-      0.2,
-      1.96
+      0.0,
+      0.87
      ]
     },
     {
      "film_t": [
-      212.973,
+      213.844,
       214.738
      ],
-     "how": "parade fill inside the camel",
+     "how": "fill inside the cast camel threading the needle's eye",
      "clip_t": [
       0.0,
-      1.76
+      0.89
      ]
     }
    ]
@@ -176,7 +143,7 @@
     3.3
    ],
    "rights": "Prelinger PD dedication (see ../source-ledger.json, reel repair)",
-   "content_check": "reel content fix 2026-12-10: windows checked frame by frame; float riders, masks, sculpted figures excluded",
+   "content_check": "reel content fix 2026-12-10, re-checked in the final repair: every decoded frame of the window viewed on contact sheets (out/audit/rex-*.jpg) plus 2x crops of floats and street decorations; no blackface or minstrel imagery. rex_red / rex_crowd are cropped at decode to drop the hanging jester street-decorations whose faces cannot be read at 320x240.",
    "used": [
     {
      "film_t": [
@@ -187,105 +154,6 @@
      "clip_t": [
       0.2,
       2.2
-     ]
-    },
-    {
-     "film_t": [
-      126.05,
-      127.756
-     ],
-     "how": "shot (full)",
-     "clip_t": [
-      0.0,
-      1.71
-     ]
-    },
-    {
-     "film_t": [
-      175.984,
-      177.284
-     ],
-     "how": "brand-parade ground (duotone)",
-     "clip_t": [
-      0.3,
-      1.6
-     ]
-    },
-    {
-     "film_t": [
-      193.004,
-      194.154
-     ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
-     "clip_t": [
-      0.0,
-      1.15
-     ]
-    },
-    {
-     "film_t": [
-      195.62,
-      196.87
-     ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
-     "clip_t": [
-      0.0,
-      1.25
-     ]
-    },
-    {
-     "film_t": [
-      197.846,
-      200.075
-     ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
-     "clip_t": [
-      0.0,
-      2.23
-     ]
-    },
-    {
-     "film_t": [
-      204.022,
-      204.777
-     ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
-     "clip_t": [
-      0.0,
-      0.75
-     ]
-    },
-    {
-     "film_t": [
-      209.212,
-      211.255
-     ],
-     "how": "parade fill inside the camel",
-     "clip_t": [
-      0.0,
-      2.04
-     ]
-    },
-    {
-     "film_t": [
-      211.255,
-      212.973
-     ],
-     "how": "parade fill inside the camel",
-     "clip_t": [
-      0.0,
-      1.72
-     ]
-    },
-    {
-     "film_t": [
-      212.973,
-      214.738
-     ],
-     "how": "parade fill inside the camel",
-     "clip_t": [
-      0.0,
-      1.76
      ]
     }
    ]
@@ -303,7 +171,7 @@
     6.5
    ],
    "rights": "Prelinger PD dedication (see ../source-ledger.json, reel repair)",
-   "content_check": "reel content fix 2026-12-10: windows checked frame by frame; float riders, masks, sculpted figures excluded",
+   "content_check": "reel content fix 2026-12-10, re-checked in the final repair: every decoded frame of the window viewed on contact sheets (out/audit/rex-*.jpg) plus 2x crops of floats and street decorations; no blackface or minstrel imagery. rex_red / rex_crowd are cropped at decode to drop the hanging jester street-decorations whose faces cannot be read at 320x240.",
    "used": [
     {
      "film_t": [
@@ -330,12 +198,12 @@
     {
      "film_t": [
       172.44,
-      174.266
+      173.035
      ],
      "how": "brand-parade ground (duotone)",
      "clip_t": [
       0.3,
-      2.13
+      0.89
      ]
     },
     {
@@ -343,7 +211,7 @@
       193.004,
       194.154
      ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
      "clip_t": [
       0.0,
       1.15
@@ -354,7 +222,7 @@
       195.62,
       196.87
      ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
      "clip_t": [
       0.0,
       1.25
@@ -365,7 +233,7 @@
       197.846,
       200.075
      ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
      "clip_t": [
       0.0,
       2.23
@@ -376,7 +244,7 @@
       204.022,
       204.777
      ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
      "clip_t": [
       0.0,
       0.75
@@ -385,34 +253,45 @@
     {
      "film_t": [
       209.212,
-      211.255
+      210.303
      ],
-     "how": "parade fill inside the camel",
+     "how": "fill inside the cast camel threading the needle's eye",
      "clip_t": [
       0.0,
-      2.04
+      1.09
      ]
     },
     {
      "film_t": [
       211.255,
-      212.973
+      212.126
      ],
-     "how": "parade fill inside the camel",
+     "how": "fill inside the cast camel threading the needle's eye",
      "clip_t": [
       0.0,
-      1.72
+      0.87
      ]
     },
     {
      "film_t": [
       212.973,
-      214.738
+      213.844
      ],
-     "how": "parade fill inside the camel",
+     "how": "fill inside the cast camel threading the needle's eye",
      "clip_t": [
       0.0,
-      1.76
+      0.87
+     ]
+    },
+    {
+     "film_t": [
+      213.844,
+      214.738
+     ],
+     "how": "fill inside the cast camel threading the needle's eye",
+     "clip_t": [
+      0.0,
+      0.89
      ]
     }
    ]
@@ -430,7 +309,7 @@
     16.5
    ],
    "rights": "Prelinger PD dedication (see ../source-ledger.json, reel repair)",
-   "content_check": "reel content fix 2026-12-10: windows checked frame by frame; float riders, masks, sculpted figures excluded",
+   "content_check": "reel content fix 2026-12-10, re-checked in the final repair: every decoded frame of the window viewed on contact sheets (out/audit/rex-*.jpg) plus 2x crops of floats and street decorations; no blackface or minstrel imagery. rex_red / rex_crowd are cropped at decode to drop the hanging jester street-decorations whose faces cannot be read at 320x240.",
    "used": [
     {
      "film_t": [
@@ -445,24 +324,13 @@
     },
     {
      "film_t": [
-      127.756,
-      129.474
-     ],
-     "how": "shot (full)",
-     "clip_t": [
-      0.0,
-      1.72
-     ]
-    },
-    {
-     "film_t": [
-      177.284,
-      178.898
+      176.745,
+      177.822
      ],
      "how": "brand-parade ground (duotone)",
      "clip_t": [
       0.3,
-      1.91
+      1.38
      ]
     },
     {
@@ -470,7 +338,7 @@
       193.004,
       194.154
      ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
      "clip_t": [
       0.0,
       1.15
@@ -481,7 +349,7 @@
       195.62,
       196.87
      ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
      "clip_t": [
       0.0,
       1.25
@@ -492,7 +360,7 @@
       197.846,
       200.075
      ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
      "clip_t": [
       0.0,
       2.23
@@ -503,7 +371,7 @@
       204.022,
       204.777
      ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
      "clip_t": [
       0.0,
       0.75
@@ -512,34 +380,45 @@
     {
      "film_t": [
       209.212,
-      211.255
+      210.303
      ],
-     "how": "parade fill inside the camel",
+     "how": "fill inside the cast camel threading the needle's eye",
      "clip_t": [
       0.0,
-      2.04
+      1.09
      ]
     },
     {
      "film_t": [
       211.255,
-      212.973
+      212.126
      ],
-     "how": "parade fill inside the camel",
+     "how": "fill inside the cast camel threading the needle's eye",
      "clip_t": [
       0.0,
-      1.72
+      0.87
      ]
     },
     {
      "film_t": [
       212.973,
-      214.738
+      213.844
      ],
-     "how": "parade fill inside the camel",
+     "how": "fill inside the cast camel threading the needle's eye",
      "clip_t": [
       0.0,
-      1.76
+      0.87
+     ]
+    },
+    {
+     "film_t": [
+      213.844,
+      214.738
+     ],
+     "how": "fill inside the cast camel threading the needle's eye",
+     "clip_t": [
+      0.0,
+      0.89
      ]
     }
    ]
@@ -557,7 +436,7 @@
     2.3
    ],
    "rights": "Prelinger PD dedication (see ../source-ledger.json, reel repair)",
-   "content_check": "reel content fix 2026-12-10: windows checked frame by frame; float riders, masks, sculpted figures excluded",
+   "content_check": "reel content fix 2026-12-10, re-checked in the final repair: every decoded frame of the window viewed on contact sheets (out/audit/rex-*.jpg) plus 2x crops of floats and street decorations; no blackface or minstrel imagery. rex_red / rex_crowd are cropped at decode to drop the hanging jester street-decorations whose faces cannot be read at 320x240.",
    "used": [
     {
      "film_t": [
@@ -573,100 +452,12 @@
     {
      "film_t": [
       174.266,
-      175.984
+      175.566
      ],
      "how": "brand-parade ground (duotone)",
      "clip_t": [
       0.3,
-      2.02
-     ]
-    },
-    {
-     "film_t": [
-      191.901,
-      193.004
-     ],
-     "how": "shot (full)",
-     "clip_t": [
-      0.0,
-      1.1
-     ]
-    },
-    {
-     "film_t": [
-      193.004,
-      194.154
-     ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
-     "clip_t": [
-      0.0,
-      1.15
-     ]
-    },
-    {
-     "film_t": [
-      195.62,
-      196.87
-     ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
-     "clip_t": [
-      0.0,
-      1.25
-     ]
-    },
-    {
-     "film_t": [
-      197.846,
-      200.075
-     ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
-     "clip_t": [
-      0.0,
-      2.23
-     ]
-    },
-    {
-     "film_t": [
-      204.022,
-      204.777
-     ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
-     "clip_t": [
-      0.0,
-      0.75
-     ]
-    },
-    {
-     "film_t": [
-      209.212,
-      211.255
-     ],
-     "how": "parade fill inside the camel",
-     "clip_t": [
-      0.0,
-      2.04
-     ]
-    },
-    {
-     "film_t": [
-      211.255,
-      212.973
-     ],
-     "how": "parade fill inside the camel",
-     "clip_t": [
-      0.0,
-      1.72
-     ]
-    },
-    {
-     "film_t": [
-      212.973,
-      214.738
-     ],
-     "how": "parade fill inside the camel",
-     "clip_t": [
-      0.0,
-      1.76
+      1.6
      ]
     }
    ]
@@ -710,28 +501,6 @@
      "clip_t": [
       10.0,
       11.05
-     ]
-    },
-    {
-     "film_t": [
-      156.74,
-      157.97
-     ],
-     "how": "shot (full)",
-     "clip_t": [
-      18.0,
-      19.23
-     ]
-    },
-    {
-     "film_t": [
-      189.498,
-      190.656
-     ],
-     "how": "shot (wide)",
-     "clip_t": [
-      14.0,
-      15.16
      ]
     }
    ]
@@ -929,13 +698,13 @@
     },
     {
      "film_t": [
-      166.127,
-      166.924
+      113.94,
+      115.094
      ],
      "how": "shot (full)",
      "clip_t": [
-      6.0,
-      6.8
+      5.0,
+      6.15
      ]
     }
    ]
@@ -968,17 +737,6 @@
      "clip_t": [
       4.0,
       5.7
-     ]
-    },
-    {
-     "film_t": [
-      164.444,
-      166.127
-     ],
-     "how": "shot (rect)",
-     "clip_t": [
-      8.0,
-      9.68
      ]
     }
    ]
@@ -1039,7 +797,7 @@
     2.8
    ],
    "rights": "Prelinger PD dedication (see ../source-ledger.json, reel repair)",
-   "content_check": "reel content fix 2026-12-10: windows checked frame by frame; float riders, masks, sculpted figures excluded",
+   "content_check": "reel content fix 2026-12-10, re-checked in the final repair: every decoded frame of the window viewed on contact sheets (out/audit/rex-*.jpg) plus 2x crops of floats and street decorations; no blackface or minstrel imagery. rex_red / rex_crowd are cropped at decode to drop the hanging jester street-decorations whose faces cannot be read at 320x240.",
    "used": [
     {
      "film_t": [
@@ -1050,94 +808,6 @@
      "clip_t": [
       0.0,
       0.75
-     ]
-    },
-    {
-     "film_t": [
-      130.38,
-      131.692
-     ],
-     "how": "shot (full)",
-     "clip_t": [
-      0.3,
-      1.61
-     ]
-    },
-    {
-     "film_t": [
-      193.004,
-      194.154
-     ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
-     "clip_t": [
-      0.0,
-      1.15
-     ]
-    },
-    {
-     "film_t": [
-      195.62,
-      196.87
-     ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
-     "clip_t": [
-      0.0,
-      1.25
-     ]
-    },
-    {
-     "film_t": [
-      197.846,
-      200.075
-     ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
-     "clip_t": [
-      0.0,
-      2.23
-     ]
-    },
-    {
-     "film_t": [
-      204.022,
-      204.777
-     ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
-     "clip_t": [
-      0.0,
-      0.75
-     ]
-    },
-    {
-     "film_t": [
-      209.212,
-      211.255
-     ],
-     "how": "parade fill inside the camel",
-     "clip_t": [
-      0.0,
-      2.04
-     ]
-    },
-    {
-     "film_t": [
-      211.255,
-      212.973
-     ],
-     "how": "parade fill inside the camel",
-     "clip_t": [
-      0.0,
-      1.72
-     ]
-    },
-    {
-     "film_t": [
-      212.973,
-      214.738
-     ],
-     "how": "parade fill inside the camel",
-     "clip_t": [
-      0.0,
-      1.76
      ]
     }
    ]
@@ -1212,17 +882,6 @@
      "clip_t": [
       3.0,
       4.71
-     ]
-    },
-    {
-     "film_t": [
-      135.129,
-      137.067
-     ],
-     "how": "shot (full)",
-     "clip_t": [
-      8.0,
-      9.94
      ]
     }
    ]
@@ -1315,7 +974,7 @@
     27.4
    ],
    "rights": "Prelinger PD dedication (see ../source-ledger.json, reel repair)",
-   "content_check": "reel content fix 2026-12-10: windows checked frame by frame; float riders, masks, sculpted figures excluded",
+   "content_check": "reel content fix 2026-12-10, re-checked in the final repair: every decoded frame of the window viewed on contact sheets (out/audit/rex-*.jpg) plus 2x crops of floats and street decorations; no blackface or minstrel imagery. rex_red / rex_crowd are cropped at decode to drop the hanging jester street-decorations whose faces cannot be read at 320x240.",
    "used": [
     {
      "film_t": [
@@ -1337,17 +996,6 @@
      "clip_t": [
       14.5,
       16.71
-     ]
-    },
-    {
-     "film_t": [
-      56.854,
-      58.375
-     ],
-     "how": "shot (circle)",
-     "clip_t": [
-      25.5,
-      27.02
      ]
     },
     {
@@ -1392,50 +1040,6 @@
      "clip_t": [
       25.0,
       25.75
-     ]
-    },
-    {
-     "film_t": [
-      209.212,
-      211.255
-     ],
-     "how": "dusk sky sampled for the needle ground; camel shape matte",
-     "clip_t": [
-      12.0,
-      12.0
-     ]
-    },
-    {
-     "film_t": [
-      211.255,
-      212.973
-     ],
-     "how": "dusk sky sampled for the needle ground; camel shape matte",
-     "clip_t": [
-      12.0,
-      12.0
-     ]
-    },
-    {
-     "film_t": [
-      212.973,
-      214.738
-     ],
-     "how": "dusk sky sampled for the needle ground; camel shape matte",
-     "clip_t": [
-      12.0,
-      12.0
-     ]
-    },
-    {
-     "film_t": [
-      162.72,
-      193.0
-     ],
-     "how": "camel shape matte (frame at 25.0 s) for the ledger camel",
-     "clip_t": [
-      25.0,
-      25.0
      ]
     }
    ]
@@ -1524,12 +1128,12 @@
     {
      "film_t": [
       48.09,
-      49.47
+      48.994
      ],
      "how": "shot (wide)",
      "clip_t": [
       0.0,
-      1.38
+      0.9
      ]
     }
    ]
@@ -1555,13 +1159,13 @@
    "used": [
     {
      "film_t": [
-      49.47,
+      48.994,
       50.271
      ],
      "how": "shot (rect)",
      "clip_t": [
       1.0,
-      1.8
+      2.28
      ]
     }
    ]
@@ -1652,19 +1256,18 @@
    ]
   },
   {
-   "key": "e3d16032",
-   "id": "e3d16032-891c-57f9-8036-7d553e7fc7ea",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/07da0dde-272a-51d3-a8ac-3fdd56fc0ee9/v3-ffmpeg-openclip-1/clips/e3d16032-891c-57f9-8036-7d553e7fc7ea.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/basic-typing-part-i-methods-part-i-07da0dde",
-   "title": "Basic Typing, Part I: Methods (Part I)",
-   "year": 1944,
+   "key": "054c001e",
+   "id": "054c001e-92f2-5ddd-91fb-e52d11ad90eb",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/0530740a-7b12-5205-89cd-470544c2640d/v4-conditional-luna-1/clips/054c001e-92f2-5ddd-91fb-e52d11ad90eb.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/success-in-business-0530740a",
+   "title": "Success in Business",
+   "year": 1928,
    "resolution": "320x240",
-   "archive_in": 311.31,
-   "archive_out": 327.96,
+   "archive_in": 621.49,
+   "archive_out": 634.4,
    "tags": [
     "office",
-    "training",
-    "silhouette"
+    "workers"
    ],
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
@@ -1673,31 +1276,63 @@
     {
      "film_t": [
       52.024,
-      53.283
+      52.744
      ],
-     "how": "shot (circle)",
+     "how": "shot (full)",
      "clip_t": [
-      2.0,
-      3.26
+      1.0,
+      1.72
      ]
     }
    ]
   },
   {
-   "key": "c8e6dab7",
-   "id": "c8e6dab7-5dee-57a8-9b84-15c7ca8061b5",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/working-dollars/clips/0000291992-0000309810.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/working-dollars",
-   "title": "Working Dollars",
-   "year": 1957,
+   "key": "165014b7",
+   "id": "165014b7-6718-5733-a420-67e23b858494",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/telephone-and-telegraph/clips/0000080247-0000084551.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/telephone-and-telegraph",
+   "title": "Telephone and Telegraph",
+   "year": 1946,
    "resolution": "640x480",
-   "archive_in": 291.99,
-   "archive_out": 309.81,
+   "archive_in": 80.25,
+   "archive_out": 84.55,
    "tags": [
-    "freeenterprise",
-    "cartoon",
-    "exchange",
-    "glasses"
+    "ticker",
+    "exchange"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
+   "used": [
+    {
+     "film_t": [
+      52.744,
+      53.963
+     ],
+     "how": "shot (full)",
+     "clip_t": [
+      0.5,
+      1.72
+     ]
+    }
+   ]
+  },
+  {
+   "key": "88b6baf2",
+   "id": "88b6baf2-0958-5217-9a8c-a4f6baab646c",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/9f4d4eec-59a2-582b-b7e7-aca2c294fe80/v4-conditional-luna-1/clips/88b6baf2-0958-5217-9a8c-a4f6baab646c.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/from-trees-to-tribunes-part-iii-9f4d4eec",
+   "title": "From Trees to Tribunes (Part III)",
+   "year": 1931,
+   "resolution": "320x240",
+   "archive_in": 149.12,
+   "archive_out": 160.56,
+   "tags": [
+    "training",
+    "workers",
+    "office",
+    "line",
+    "typing"
    ],
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
@@ -1705,30 +1340,95 @@
    "used": [
     {
      "film_t": [
-      53.283,
-      53.963
+      53.963,
+      54.927
      ],
-     "how": "shot (rect)",
+     "how": "shot (full)",
      "clip_t": [
-      4.0,
-      4.68
+      2.0,
+      2.96
      ]
     }
    ]
   },
   {
-   "key": "4ac66a9f",
-   "id": "4ac66a9f-e598-505a-bc03-a268649b7102",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5b892d7d-b03e-58e2-93e7-9d66c71e2a58/v4-conditional-luna-1/clips/4ac66a9f-e598-505a-bc03-a268649b7102.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/inside-the-fed-5b892d7d",
-   "title": "Inside the Fed",
-   "year": 1994,
+   "key": "a27c3714",
+   "id": "a27c3714-6cfb-5e05-a5d0-f3ccb79cd318",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/183e9f58-b0ce-5b50-90d3-541724d19b28/v4-conditional-luna-1/clips/a27c3714-6cfb-5e05-a5d0-f3ccb79cd318.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/uruguay-183e9f58",
+   "title": "Uruguay",
+   "year": 1949,
    "resolution": "320x240",
-   "archive_in": 251.62,
-   "archive_out": 257.55,
+   "archive_in": 668.57,
+   "archive_out": 671.3,
    "tags": [
-    "currency",
-    "counting"
+    "exchange",
+    "ticker"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
+   "used": [
+    {
+     "film_t": [
+      54.927,
+      56.0
+     ],
+     "how": "shot (rect)",
+     "clip_t": [
+      0.3,
+      1.37
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3b9d2889",
+   "id": "3b9d2889-affc-5d87-96b9-1576ceebdf94",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/cad20f0f-109e-53e8-8207-1e5d084df9f6/v4-conditional-luna-1/clips/3b9d2889-affc-5d87-96b9-1576ceebdf94.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/two-pay-days-part-i-cad20f0f",
+   "title": "Two Pay Days (Part I)",
+   "year": 1927,
+   "resolution": "320x240",
+   "archive_in": 187.32,
+   "archive_out": 198.7,
+   "tags": [
+    "boardroom",
+    "counting",
+    "payday",
+    "miser"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
+   "used": [
+    {
+     "film_t": [
+      56.0,
+      56.854
+     ],
+     "how": "shot (full)",
+     "clip_t": [
+      2.0,
+      2.85
+     ]
+    }
+   ]
+  },
+  {
+   "key": "a725e070",
+   "id": "a725e070-1d62-5783-b26a-dc17a458436f",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/e8e589c3-0d4d-5642-a989-6882c5ff7459/v4-conditional-luna-1/clips/a725e070-1d62-5783-b26a-dc17a458436f.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/adelante-cubanos-part-i-e8e589c3",
+   "title": "Adelante Cubanos (Part I)",
+   "year": 1959,
+   "resolution": "320x240",
+   "archive_in": 451.25,
+   "archive_out": 464.6,
+   "tags": [
+    "gold",
+    "foundry",
+    "molten"
    ],
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "content_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
@@ -1736,74 +1436,126 @@
    "used": [
     {
      "film_t": [
-      53.963,
-      55.36
+      56.854,
+      57.4
      ],
-     "how": "shot (tall)",
+     "how": "shot (full)",
      "clip_t": [
-      0.5,
-      1.9
+      3.0,
+      3.55
      ]
     }
    ]
   },
   {
-   "key": "c8187763",
-   "id": "c8187763-91cd-5ef2-8d06-e20ddea6e887",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/e1214fe3-44a9-5a3c-874f-8a8fb0a9913a/v4-conditional-luna-1/clips/c8187763-91cd-5ef2-8d06-e20ddea6e887.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/years-of-grandeur-alexander-hamilton-u-s-custom-house-new-york-ny-e1214fe3",
-   "title": "Years of Grandeur: Alexander Hamilton U.S. Custom House, New York, NY",
-   "year": 2007,
-   "resolution": "320x240",
-   "archive_in": 427.93,
-   "archive_out": 436.93,
+   "key": "c33d39ad",
+   "id": "c33d39ad-836b-52cf-b434-5d5677d4217e",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/what-is-money/clips/0000189256-0000193427.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/what-is-money",
+   "title": "What Is Money?",
+   "year": 1947,
+   "resolution": "640x480",
+   "archive_in": 189.26,
+   "archive_out": 193.43,
    "tags": [
-    "gilded",
-    "mansion",
-    "ceiling"
+    "currency",
+    "counting",
+    "hands"
    ],
    "rights": "unverified - public-domain-leaning archive; clear per use",
-   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
+   "content_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
+   "used": [
+    {
+     "film_t": [
+      57.4,
+      58.375
+     ],
+     "how": "shot (full)",
+     "clip_t": [
+      0.5,
+      1.47
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1dccd3c3",
+   "id": "1dccd3c3-d89e-5245-93c5-9cc9926ee391",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/dordrecht/clips/0000133320-0000140280.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/dordrecht",
+   "title": "Dordrecht",
+   "year": 1926,
+   "resolution": "1440x1080",
+   "archive_in": 133.32,
+   "archive_out": 140.28,
+   "tags": [
+    "safe",
+    "vault"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
    "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
    "used": [
     {
      "film_t": [
       58.375,
-      59.826
+      58.801
      ],
      "how": "shot (full)",
      "clip_t": [
-      0.0,
-      1.45
-     ]
-    },
-    {
-     "film_t": [
-      157.97,
-      158.766
-     ],
-     "how": "shot (full)",
-     "clip_t": [
-      4.0,
-      4.8
+      1.0,
+      1.43
      ]
     }
    ]
   },
   {
-   "key": "86990282",
-   "id": "86990282-3a90-5d0c-824b-c549ac846c06",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/e1214fe3-44a9-5a3c-874f-8a8fb0a9913a/v4-conditional-luna-1/clips/86990282-3a90-5d0c-824b-c549ac846c06.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/years-of-grandeur-alexander-hamilton-u-s-custom-house-new-york-ny-e1214fe3",
-   "title": "Years of Grandeur: Alexander Hamilton U.S. Custom House, New York, NY",
-   "year": 2007,
+   "key": "97cda27d",
+   "id": "97cda27d-aa29-5077-9e79-2ec30f2d7135",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/47a33aad-358f-5cdb-867c-c8481e77a1be/v4-conditional-luna-1/clips/97cda27d-aa29-5077-9e79-2ec30f2d7135.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/henry-ford-s-mirror-of-america-part-ii-47a33aad",
+   "title": "Henry Ford's Mirror of America (Part II)",
+   "year": 1962,
    "resolution": "320x240",
-   "archive_in": 525.75,
-   "archive_out": 530.28,
+   "archive_in": 430.2,
+   "archive_out": 451.88,
    "tags": [
-    "gilded",
-    "mansion",
-    "ceiling"
+    "exchange",
+    "crash"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
+   "used": [
+    {
+     "film_t": [
+      58.801,
+      59.501
+     ],
+     "how": "shot (full)",
+     "clip_t": [
+      2.0,
+      2.7
+     ]
+    }
+   ]
+  },
+  {
+   "key": "47af3fa7",
+   "id": "47af3fa7-79df-5fc9-8f02-cea558a53a75",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/dab7e1d5-26b1-54a6-8148-677bd3cec015/v4-conditional-luna-1/clips/47af3fa7-79df-5fc9-8f02-cea558a53a75.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/alaska-s-silver-millions-part-ii-dab7e1d5",
+   "title": "Alaska's Silver Millions (Part II)",
+   "year": 1936,
+   "resolution": "320x240",
+   "archive_in": 740.6,
+   "archive_out": 745.56,
+   "tags": [
+    "gold",
+    "ingot",
+    "mint",
+    "bullion"
    ],
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
@@ -1811,24 +1563,163 @@
    "used": [
     {
      "film_t": [
-      59.826,
-      62.311
+      59.501,
+      60.438
      ],
-     "how": "shot (arch)",
+     "how": "shot (full)",
      "clip_t": [
       0.5,
-      2.98
+      1.44
      ]
     },
     {
      "film_t": [
-      168.043,
-      169.111
+      193.004,
+      194.154
+     ],
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
+     "clip_t": [
+      0.0,
+      1.15
+     ]
+    },
+    {
+     "film_t": [
+      195.62,
+      196.87
+     ],
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
+     "clip_t": [
+      0.0,
+      1.25
+     ]
+    },
+    {
+     "film_t": [
+      197.846,
+      200.075
+     ],
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
+     "clip_t": [
+      0.0,
+      2.23
+     ]
+    },
+    {
+     "film_t": [
+      204.022,
+      204.777
+     ],
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
+     "clip_t": [
+      0.0,
+      0.75
+     ]
+    },
+    {
+     "film_t": [
+      209.212,
+      210.303
+     ],
+     "how": "fill inside the cast camel threading the needle's eye",
+     "clip_t": [
+      0.0,
+      1.09
+     ]
+    },
+    {
+     "film_t": [
+      211.255,
+      212.126
+     ],
+     "how": "fill inside the cast camel threading the needle's eye",
+     "clip_t": [
+      0.0,
+      0.87
+     ]
+    },
+    {
+     "film_t": [
+      212.973,
+      213.844
+     ],
+     "how": "fill inside the cast camel threading the needle's eye",
+     "clip_t": [
+      0.0,
+      0.87
+     ]
+    },
+    {
+     "film_t": [
+      213.844,
+      214.738
+     ],
+     "how": "fill inside the cast camel threading the needle's eye",
+     "clip_t": [
+      0.0,
+      0.89
+     ]
+    }
+   ]
+  },
+  {
+   "key": "64da8189",
+   "id": "64da8189-0526-51cb-a051-e25ea6d42174",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/brandkastenfabriek-de-haas/clips/0000098440-0000136427.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/brandkastenfabriek-de-haas",
+   "title": "Brandkastenfabriek De Haas",
+   "year": 1926,
+   "resolution": "1920x1080",
+   "archive_in": 128.07,
+   "archive_out": 136.43,
+   "tags": [
+    "safe",
+    "vault"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
+   "used": [
+    {
+     "film_t": [
+      60.438,
+      61.374
      ],
      "how": "shot (full)",
      "clip_t": [
-      2.5,
-      3.57
+      1.5,
+      2.44
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4c951b23",
+   "id": "4c951b23-1621-57c9-b492-61f621cd11d3",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/reineveld-delft-holland-derde-deel/clips/0000015680-0000028560.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/reineveld-delft-holland-derde-deel",
+   "title": "Reineveld Delft Holland derde deel",
+   "year": 1930,
+   "resolution": "1438x1080",
+   "archive_in": 15.68,
+   "archive_out": 28.56,
+   "tags": [
+    "vault",
+    "silhouette"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
+   "used": [
+    {
+     "film_t": [
+      61.374,
+      62.311
+     ],
+     "how": "shot (full)",
+     "clip_t": [
+      2.0,
+      2.94
      ]
     }
    ]
@@ -1865,8 +1756,8 @@
     },
     {
      "film_t": [
-      175.984,
-      177.284
+      176.745,
+      177.822
      ],
      "how": "paper float in the brand parade",
      "clip_t": [
@@ -1998,8 +1889,8 @@
      ],
      "how": "shot (full)",
      "clip_t": [
-      0.3,
-      1.31
+      0.0,
+      1.01
      ]
     },
     {
@@ -2009,28 +1900,28 @@
      ],
      "how": "shot (tall)",
      "clip_t": [
-      1.0,
-      1.74
+      0.0,
+      0.74
      ]
     }
    ]
   },
   {
-   "key": "ac2008e0",
-   "id": "ac2008e0-4689-5382-b8fc-213345f26ba9",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/71ec0a67-b354-5ef1-8a9e-b5106335b34c/v5-windowed-clip-split-1/clips/ac2008e0-4689-5382-b8fc-213345f26ba9.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/foundation-foods-71ec0a67",
-   "title": "Foundation Foods",
-   "year": 1951,
-   "resolution": "320x240",
-   "archive_in": 322.0,
-   "archive_out": 336.0,
+   "key": "7a6ff37f",
+   "id": "7a6ff37f-4c18-57eb-bf86-ce9e2601c989",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/door-to-heaven-the/clips/0000286987-0000292559.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/door-to-heaven-the",
+   "title": "Door to Heaven, The",
+   "year": 1941,
+   "resolution": "640x480",
+   "archive_in": 286.99,
+   "archive_out": 292.56,
    "tags": [
-    "clock",
-    "timeclock"
+    "coins",
+    "jewel"
    ],
    "rights": "unverified - public-domain-leaning archive; clear per use",
-   "content_check": "1 fps over the WHOLE archive shot (t=0,1,2,... plus the last frame), i.e. including the first and last frame of the usable window; every frame viewed on library/dense/dense-<motif>-*.jpg on 2026-12-10. No racist caricature inside in/out.",
+   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
    "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
    "used": [
     {
@@ -2038,10 +1929,10 @@
       72.887,
       74.873
      ],
-     "how": "shot (circle)",
+     "how": "shot (full)",
      "clip_t": [
-      2.0,
-      3.99
+      0.5,
+      2.49
      ]
     }
    ]
@@ -2083,19 +1974,19 @@
    ]
   },
   {
-   "key": "43c87583",
-   "id": "43c87583-10fb-523e-b0df-8c110700d4f4",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/c6ede672-e09d-5af5-8b37-ed2056fb03cf/v4-conditional-luna-1/clips/43c87583-10fb-523e-b0df-8c110700d4f4.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/where-the-bankers-bank-c6ede672",
-   "title": "Where the Bankers Bank",
-   "year": 1989,
+   "key": "e8288b13",
+   "id": "e8288b13-9756-5568-b69b-b3652538cb16",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/71c83c4f-d171-5844-9724-c224d5dff6de/v4-conditional-luna-1/clips/e8288b13-9756-5568-b69b-b3652538cb16.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/banks-and-credits-71c83c4f",
+   "title": "Banks And Credits",
+   "year": 1948,
    "resolution": "320x240",
-   "archive_in": 462.66,
-   "archive_out": 470.24,
+   "archive_in": 466.07,
+   "archive_out": 477.38,
    "tags": [
+    "bank",
     "counting",
-    "currency",
-    "workers"
+    "currency"
    ],
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "content_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
@@ -2108,8 +1999,8 @@
      ],
      "how": "shot (full)",
      "clip_t": [
-      1.0,
-      2.11
+      3.0,
+      4.11
      ]
     }
    ]
@@ -2175,23 +2066,109 @@
       0.5,
       1.64
      ]
+    },
+    {
+     "film_t": [
+      193.004,
+      194.154
+     ],
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
+     "clip_t": [
+      0.0,
+      1.15
+     ]
+    },
+    {
+     "film_t": [
+      195.62,
+      196.87
+     ],
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
+     "clip_t": [
+      0.0,
+      1.25
+     ]
+    },
+    {
+     "film_t": [
+      197.846,
+      200.075
+     ],
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
+     "clip_t": [
+      0.0,
+      2.23
+     ]
+    },
+    {
+     "film_t": [
+      204.022,
+      204.777
+     ],
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
+     "clip_t": [
+      0.0,
+      0.75
+     ]
+    },
+    {
+     "film_t": [
+      209.212,
+      210.303
+     ],
+     "how": "fill inside the cast camel threading the needle's eye",
+     "clip_t": [
+      0.0,
+      1.09
+     ]
+    },
+    {
+     "film_t": [
+      211.255,
+      212.126
+     ],
+     "how": "fill inside the cast camel threading the needle's eye",
+     "clip_t": [
+      0.0,
+      0.87
+     ]
+    },
+    {
+     "film_t": [
+      212.973,
+      213.844
+     ],
+     "how": "fill inside the cast camel threading the needle's eye",
+     "clip_t": [
+      0.0,
+      0.87
+     ]
+    },
+    {
+     "film_t": [
+      213.844,
+      214.738
+     ],
+     "how": "fill inside the cast camel threading the needle's eye",
+     "clip_t": [
+      0.0,
+      0.89
+     ]
     }
    ]
   },
   {
-   "key": "ed6c2a94",
-   "id": "ed6c2a94-fc4d-5ed7-baff-a84a125649ff",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5c65e8a3-2840-5ca8-8026-76270d59a89f/v4-conditional-luna-1/clips/ed6c2a94-fc4d-5ed7-baff-a84a125649ff.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/money-connection-5c65e8a3",
-   "title": "Money Connection",
-   "year": 1997,
+   "key": "623e9711",
+   "id": "623e9711-0842-5931-b6a5-6c2491853906",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/f9fc6af6-d0f2-52be-a167-aa5fb0429486/v3-ffmpeg-openclip-1/clips/623e9711-0842-5931-b6a5-6c2491853906.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/golden-gate-city-f9fc6af6",
+   "title": "Golden Gate City",
+   "year": null,
    "resolution": "320x240",
-   "archive_in": 741.94,
-   "archive_out": 745.78,
+   "archive_in": 267.67,
+   "archive_out": 270.67,
    "tags": [
-    "coins",
-    "counting",
-    "pour"
+    "coins"
    ],
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "content_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
@@ -2207,25 +2184,113 @@
       0.5,
       1.34
      ]
+    },
+    {
+     "film_t": [
+      193.004,
+      194.154
+     ],
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
+     "clip_t": [
+      0.0,
+      1.15
+     ]
+    },
+    {
+     "film_t": [
+      195.62,
+      196.87
+     ],
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
+     "clip_t": [
+      0.0,
+      1.25
+     ]
+    },
+    {
+     "film_t": [
+      197.846,
+      200.075
+     ],
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
+     "clip_t": [
+      0.0,
+      2.23
+     ]
+    },
+    {
+     "film_t": [
+      204.022,
+      204.777
+     ],
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
+     "clip_t": [
+      0.0,
+      0.75
+     ]
+    },
+    {
+     "film_t": [
+      209.212,
+      210.303
+     ],
+     "how": "fill inside the cast camel threading the needle's eye",
+     "clip_t": [
+      0.0,
+      1.09
+     ]
+    },
+    {
+     "film_t": [
+      211.255,
+      212.126
+     ],
+     "how": "fill inside the cast camel threading the needle's eye",
+     "clip_t": [
+      0.0,
+      0.87
+     ]
+    },
+    {
+     "film_t": [
+      212.973,
+      213.844
+     ],
+     "how": "fill inside the cast camel threading the needle's eye",
+     "clip_t": [
+      0.0,
+      0.87
+     ]
+    },
+    {
+     "film_t": [
+      213.844,
+      214.738
+     ],
+     "how": "fill inside the cast camel threading the needle's eye",
+     "clip_t": [
+      0.0,
+      0.89
+     ]
     }
    ]
   },
   {
-   "key": "d480d9ba",
-   "id": "d480d9ba-6e5c-57cc-b95c-d54619157450",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/9cd581de-2abf-558c-b709-b959cc870914/v4-conditional-luna-1/clips/d480d9ba-6e5c-57cc-b95c-d54619157450.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/the-fed-today-9cd581de",
-   "title": "The Fed Today",
-   "year": 2001,
-   "resolution": "320x240",
-   "archive_in": 589.28,
-   "archive_out": 594.33,
+   "key": "50c3bced",
+   "id": "50c3bced-403b-5ec8-af0c-60a3f3c1f9b4",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/brandkastenfabriek-de-haas/clips/0000071600-0000095000.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/brandkastenfabriek-de-haas",
+   "title": "Brandkastenfabriek De Haas",
+   "year": 1926,
+   "resolution": "1920x1080",
+   "archive_in": 83.3,
+   "archive_out": 95.0,
    "tags": [
-    "vault",
-    "currency"
+    "safe",
+    "workers"
    ],
    "rights": "unverified - public-domain-leaning archive; clear per use",
-   "content_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
    "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
    "used": [
     {
@@ -2235,8 +2300,8 @@
      ],
      "how": "shot (full)",
      "clip_t": [
-      1.0,
-      1.92
+      2.0,
+      2.92
      ]
     }
    ]
@@ -2308,7 +2373,7 @@
       169.111,
       170.318
      ],
-     "how": "shot (circle)",
+     "how": "shot (full)",
      "clip_t": [
       2.0,
       3.21
@@ -2506,12 +2571,99 @@
     {
      "film_t": [
       110.991,
-      112.953
+      112.234
      ],
      "how": "shot (full)",
      "clip_t": [
       8.0,
-      9.96
+      9.24
+     ]
+    }
+   ]
+  },
+  {
+   "key": "d7f40e3b",
+   "id": "d7f40e3b-6fba-5796-be00-b13b02d4f6d2",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5c65e8a3-2840-5ca8-8026-76270d59a89f/v4-conditional-luna-1/clips/d7f40e3b-6fba-5796-be00-b13b02d4f6d2.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/money-connection-5c65e8a3",
+   "title": "Money Connection",
+   "year": 1997,
+   "resolution": "320x240",
+   "archive_in": 135.34,
+   "archive_out": 138.21,
+   "tags": [
+    "crash",
+    "workers",
+    "crowd"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
+   "used": [
+    {
+     "film_t": [
+      112.234,
+      112.953
+     ],
+     "how": "shot (full)",
+     "clip_t": [
+      0.3,
+      1.02
+     ]
+    },
+    {
+     "film_t": [
+      209.212,
+      210.303
+     ],
+     "how": "bank-run crowd band under the steel needle (red duotone)",
+     "clip_t": [
+      0.3,
+      1.39
+     ]
+    },
+    {
+     "film_t": [
+      211.255,
+      212.126
+     ],
+     "how": "bank-run crowd band under the steel needle (red duotone)",
+     "clip_t": [
+      0.3,
+      1.17
+     ]
+    },
+    {
+     "film_t": [
+      212.126,
+      212.973
+     ],
+     "how": "bank-run crowd band under the needle point (red duotone)",
+     "clip_t": [
+      0.3,
+      1.15
+     ]
+    },
+    {
+     "film_t": [
+      212.973,
+      213.844
+     ],
+     "how": "bank-run crowd band under the steel needle (red duotone)",
+     "clip_t": [
+      0.3,
+      1.17
+     ]
+    },
+    {
+     "film_t": [
+      213.844,
+      214.738
+     ],
+     "how": "bank-run crowd band under the steel needle (red duotone)",
+     "clip_t": [
+      0.3,
+      1.19
      ]
     }
    ]
@@ -2539,7 +2691,7 @@
       112.953,
       113.94
      ],
-     "how": "shot (wide)",
+     "how": "shot (full)",
      "clip_t": [
       1.0,
       1.99
@@ -2566,13 +2718,13 @@
    "used": [
     {
      "film_t": [
-      113.94,
-      115.606
+      115.094,
+      116.119
      ],
      "how": "shot (full)",
      "clip_t": [
       1.0,
-      2.67
+      2.03
      ]
     }
    ]
@@ -2597,13 +2749,13 @@
    "used": [
     {
      "film_t": [
-      115.606,
+      116.119,
       117.145
      ],
-     "how": "shot (wide)",
+     "how": "shot (full)",
      "clip_t": [
       2.0,
-      3.54
+      3.03
      ]
     }
    ]
@@ -2705,19 +2857,85 @@
    ]
   },
   {
-   "key": "rex_cart",
-   "id": "7bc6e30c",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/34c2030c-dd11-565c-9289-fa20400da98a/v4-conditional-luna-1/clips/7bc6e30c-459c-50b3-ad6f-1f714b08bfda.mp4",
-   "source_page": "https://archive.org/details/Paradeof1941",
-   "title": "[Amateur film: Parade of Krewe of Rex, New Orleans, February 25, 1941]",
-   "year": 1941,
+   "key": "c3be0375",
+   "id": "c3be0375-f29e-5378-9aec-dc268887b115",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5c65e8a3-2840-5ca8-8026-76270d59a89f/v4-conditional-luna-1/clips/c3be0375-f29e-5378-9aec-dc268887b115.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/money-connection-5c65e8a3",
+   "title": "Money Connection",
+   "year": 1997,
    "resolution": "320x240",
-   "window_in_clip": [
-    9.6,
-    12.0
+   "archive_in": 124.21,
+   "archive_out": 128.0,
+   "tags": [
+    "bank",
+    "crash",
+    "workers"
    ],
-   "rights": "Prelinger PD dedication (see ../source-ledger.json, reel repair)",
-   "content_check": "reel content fix 2026-12-10: windows checked frame by frame; float riders, masks, sculpted figures excluded",
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
+   "used": [
+    {
+     "film_t": [
+      126.05,
+      127.756
+     ],
+     "how": "shot (full)",
+     "clip_t": [
+      0.3,
+      2.01
+     ]
+    }
+   ]
+  },
+  {
+   "key": "d7f5da90",
+   "id": "d7f5da90-a27b-5f5c-8fe8-482934c97b32",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5c65e8a3-2840-5ca8-8026-76270d59a89f/v4-conditional-luna-1/clips/d7f5da90-a27b-5f5c-8fe8-482934c97b32.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/money-connection-5c65e8a3",
+   "title": "Money Connection",
+   "year": 1997,
+   "resolution": "320x240",
+   "archive_in": 138.21,
+   "archive_out": 140.34,
+   "tags": [
+    "exchange",
+    "crash"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
+   "used": [
+    {
+     "film_t": [
+      127.756,
+      129.474
+     ],
+     "how": "shot (full)",
+     "clip_t": [
+      0.2,
+      1.92
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4e8420ad",
+   "id": "4e8420ad-dbf3-527e-950a-97870183ee85",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/6cf7dc86-3978-5373-88b3-9266419b372b/v4-conditional-luna-1/clips/4e8420ad-dbf3-527e-950a-97870183ee85.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/world-through-stamps-the-stories-behind-postage-stamps-the-6cf7dc86",
+   "title": "World Through Stamps: The Stories Behind Postage Stamps, The",
+   "year": 1957,
+   "resolution": "320x240",
+   "archive_in": 234.13,
+   "archive_out": 237.44,
+   "tags": [
+    "exchange",
+    "facade"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
    "used": [
     {
      "film_t": [
@@ -2726,96 +2944,40 @@
      ],
      "how": "shot (circle)",
      "clip_t": [
-      0.0,
-      0.91
+      0.3,
+      1.21
      ]
-    },
+    }
+   ]
+  },
+  {
+   "key": "9259a269",
+   "id": "9259a269-831b-5f04-8f96-0187a93b4e9c",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5c65e8a3-2840-5ca8-8026-76270d59a89f/v4-conditional-luna-1/clips/9259a269-831b-5f04-8f96-0187a93b4e9c.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/money-connection-5c65e8a3",
+   "title": "Money Connection",
+   "year": 1997,
+   "resolution": "320x240",
+   "archive_in": 119.09,
+   "archive_out": 122.59,
+   "tags": [
+    "bank",
+    "gilded",
+    "facade"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
+   "used": [
     {
      "film_t": [
-      166.924,
-      168.043
+      130.38,
+      131.692
      ],
      "how": "shot (full)",
      "clip_t": [
-      0.0,
-      1.12
-     ]
-    },
-    {
-     "film_t": [
-      193.004,
-      194.154
-     ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
-     "clip_t": [
-      0.0,
-      1.15
-     ]
-    },
-    {
-     "film_t": [
-      195.62,
-      196.87
-     ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
-     "clip_t": [
-      0.0,
-      1.25
-     ]
-    },
-    {
-     "film_t": [
-      197.846,
-      200.075
-     ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
-     "clip_t": [
-      0.0,
-      2.23
-     ]
-    },
-    {
-     "film_t": [
-      204.022,
-      204.777
-     ],
-     "how": "parade fill inside the camels (ping-pong in the checked window)",
-     "clip_t": [
-      0.0,
-      0.75
-     ]
-    },
-    {
-     "film_t": [
-      209.212,
-      211.255
-     ],
-     "how": "parade fill inside the camel",
-     "clip_t": [
-      0.0,
-      2.04
-     ]
-    },
-    {
-     "film_t": [
-      211.255,
-      212.973
-     ],
-     "how": "parade fill inside the camel",
-     "clip_t": [
-      0.0,
-      1.72
-     ]
-    },
-    {
-     "film_t": [
-      212.973,
-      214.738
-     ],
-     "how": "parade fill inside the camel",
-     "clip_t": [
-      0.0,
-      1.76
+      0.5,
+      1.81
      ]
     }
    ]
@@ -2846,6 +3008,38 @@
      "clip_t": [
       0.5,
       1.48
+     ]
+    }
+   ]
+  },
+  {
+   "key": "32d6cbbc",
+   "id": "32d6cbbc-5014-5d09-b269-4d9118e043d3",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/8c3086db-fc20-582b-a790-963b1b704b60/v4-conditional-luna-1/clips/32d6cbbc-5014-5d09-b269-4d9118e043d3.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/his-royal-highness-rare-australian-trailer-8c3086db",
+   "title": "His Royal Highness - Rare Australian Trailer",
+   "year": 1932,
+   "resolution": "320x240",
+   "archive_in": 176.6,
+   "archive_out": 190.68,
+   "tags": [
+    "banquet",
+    "gilded",
+    "feast"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "clear: whole clip every 0.5 s, 2x zoom; white-tie banquet crowd, no blackface or minstrel figure",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
+   "used": [
+    {
+     "film_t": [
+      135.129,
+      137.067
+     ],
+     "how": "shot (full)",
+     "clip_t": [
+      3.0,
+      4.94
      ]
     }
    ]
@@ -2882,7 +3076,7 @@
     {
      "film_t": [
       174.266,
-      175.984
+      175.566
      ],
      "how": "paper float in the brand parade",
      "clip_t": [
@@ -2987,7 +3181,7 @@
     {
      "film_t": [
       174.266,
-      175.984
+      175.566
      ],
      "how": "paper float in the brand parade",
      "clip_t": [
@@ -3028,24 +3222,75 @@
     },
     {
      "film_t": [
-      175.984,
-      177.284
+      176.745,
+      177.822
      ],
      "how": "paper float in the brand parade",
      "clip_t": [
       2.0,
       4.2
      ]
-    },
+    }
+   ]
+  },
+  {
+   "key": "988e2d32",
+   "id": "988e2d32-0fa2-576b-a7ec-cbcab06cdfef",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/4d26a238-09a1-5733-94b6-8bd560a49cec/v5-windowed-clip-split-1/clips/988e2d32-0fa2-576b-a7ec-cbcab06cdfef.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/looking-ahead-through-plexiglas-a-4d26a238",
+   "title": "Looking Ahead Through Plexiglas A",
+   "year": null,
+   "resolution": "320x240",
+   "archive_in": 507.09,
+   "archive_out": 516.13,
+   "tags": [
+    "vault"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
+   "used": [
     {
      "film_t": [
-      177.284,
-      178.898
+      156.74,
+      157.97
      ],
-     "how": "paper float in the brand parade",
+     "how": "shot (full)",
      "clip_t": [
-      2.0,
-      4.2
+      1.0,
+      2.23
+     ]
+    }
+   ]
+  },
+  {
+   "key": "c8187763",
+   "id": "c8187763-91cd-5ef2-8d06-e20ddea6e887",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/e1214fe3-44a9-5a3c-874f-8a8fb0a9913a/v4-conditional-luna-1/clips/c8187763-91cd-5ef2-8d06-e20ddea6e887.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/years-of-grandeur-alexander-hamilton-u-s-custom-house-new-york-ny-e1214fe3",
+   "title": "Years of Grandeur: Alexander Hamilton U.S. Custom House, New York, NY",
+   "year": 2007,
+   "resolution": "320x240",
+   "archive_in": 427.93,
+   "archive_out": 436.93,
+   "tags": [
+    "gilded",
+    "mansion",
+    "ceiling"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
+   "used": [
+    {
+     "film_t": [
+      157.97,
+      158.766
+     ],
+     "how": "shot (full)",
+     "clip_t": [
+      4.0,
+      4.8
      ]
     }
    ]
@@ -3077,6 +3322,165 @@
      "clip_t": [
       3.0,
       3.84
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8fa2b113",
+   "id": "8fa2b113-b45f-54d1-963d-25b9f9f9a649",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/9eb528d5-f4a5-53fe-b9f0-a72959d839d1/v4-conditional-luna-1/clips/8fa2b113-b45f-54d1-963d-25b9f9f9a649.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/berlin-symphony-of-a-great-city-9eb528d5",
+   "title": "Berlin: Symphony of a Great City",
+   "year": null,
+   "resolution": "320x240",
+   "archive_in": 3093.35,
+   "archive_out": 3103.25,
+   "tags": [
+    "banquet",
+    "gilded",
+    "night"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
+   "used": [
+    {
+     "film_t": [
+      161.328,
+      162.725
+     ],
+     "how": "shot (full)",
+     "clip_t": [
+      1.0,
+      2.4
+     ]
+    }
+   ]
+  },
+  {
+   "key": "925ae363",
+   "id": "925ae363-027e-5371-840b-6145447638c7",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/1112adf6-2051-5aa8-9e3c-a7a2f3a965a3/v4-conditional-luna-1/clips/925ae363-027e-5371-840b-6145447638c7.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/fundo-in-chile-1112adf6",
+   "title": "Fundo in Chile",
+   "year": 1949,
+   "resolution": "320x240",
+   "archive_in": 161.26,
+   "archive_out": 166.77,
+   "tags": [
+    "gilded",
+    "banquet",
+    "dining"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
+   "used": [
+    {
+     "film_t": [
+      164.444,
+      166.127
+     ],
+     "how": "shot (rect)",
+     "clip_t": [
+      1.0,
+      2.68
+     ]
+    }
+   ]
+  },
+  {
+   "key": "e0e5ab5a",
+   "id": "e0e5ab5a-fb5e-5298-ad88-e1524f5cc724",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/dc04aee1-b0c8-5254-82b4-41f6955b2b8e/v4-conditional-luna-1/clips/e0e5ab5a-fb5e-5298-ad88-e1524f5cc724.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/life-insurance-occupations-dc04aee1",
+   "title": "Life Insurance Occupations",
+   "year": 1948,
+   "resolution": "320x240",
+   "archive_in": 229.4,
+   "archive_out": 241.88,
+   "tags": [
+    "insurance",
+    "office"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
+   "used": [
+    {
+     "film_t": [
+      166.127,
+      166.924
+     ],
+     "how": "shot (full)",
+     "clip_t": [
+      2.0,
+      2.8
+     ]
+    }
+   ]
+  },
+  {
+   "key": "33e35faa",
+   "id": "33e35faa-55d2-53e3-bbd8-2a78364ddf37",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/9eb528d5-f4a5-53fe-b9f0-a72959d839d1/v4-conditional-luna-1/clips/33e35faa-55d2-53e3-bbd8-2a78364ddf37.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/berlin-symphony-of-a-great-city-9eb528d5",
+   "title": "Berlin: Symphony of a Great City",
+   "year": null,
+   "resolution": "320x240",
+   "archive_in": 3665.7,
+   "archive_out": 3669.65,
+   "tags": [
+    "banquet",
+    "gilded",
+    "casino"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
+   "used": [
+    {
+     "film_t": [
+      166.924,
+      168.043
+     ],
+     "how": "shot (full)",
+     "clip_t": [
+      1.0,
+      2.12
+     ]
+    }
+   ]
+  },
+  {
+   "key": "86990282",
+   "id": "86990282-3a90-5d0c-824b-c549ac846c06",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/e1214fe3-44a9-5a3c-874f-8a8fb0a9913a/v4-conditional-luna-1/clips/86990282-3a90-5d0c-824b-c549ac846c06.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/years-of-grandeur-alexander-hamilton-u-s-custom-house-new-york-ny-e1214fe3",
+   "title": "Years of Grandeur: Alexander Hamilton U.S. Custom House, New York, NY",
+   "year": 2007,
+   "resolution": "320x240",
+   "archive_in": 525.75,
+   "archive_out": 530.28,
+   "tags": [
+    "gilded",
+    "mansion",
+    "ceiling"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
+   "used": [
+    {
+     "film_t": [
+      168.043,
+      169.111
+     ],
+     "how": "shot (full)",
+     "clip_t": [
+      2.5,
+      3.57
      ]
     }
    ]
@@ -3134,18 +3538,7 @@
     {
      "film_t": [
       172.44,
-      174.266
-     ],
-     "how": "paper float in the brand parade",
-     "clip_t": [
-      2.0,
-      4.2
-     ]
-    },
-    {
-     "film_t": [
-      177.284,
-      178.898
+      173.035
      ],
      "how": "paper float in the brand parade",
      "clip_t": [
@@ -3177,7 +3570,7 @@
     {
      "film_t": [
       172.44,
-      174.266
+      173.035
      ],
      "how": "paper float in the brand parade",
      "clip_t": [
@@ -3209,12 +3602,23 @@
     {
      "film_t": [
       172.44,
-      174.266
+      173.035
      ],
      "how": "paper float in the brand parade",
      "clip_t": [
       4.0,
       6.2
+     ]
+    },
+    {
+     "film_t": [
+      173.035,
+      174.266
+     ],
+     "how": "shot (full)",
+     "clip_t": [
+      2.0,
+      3.23
      ]
     }
    ]
@@ -3241,7 +3645,7 @@
     {
      "film_t": [
       172.44,
-      174.266
+      173.035
      ],
      "how": "paper float in the brand parade",
      "clip_t": [
@@ -3273,7 +3677,7 @@
     {
      "film_t": [
       174.266,
-      175.984
+      175.566
      ],
      "how": "paper float in the brand parade",
      "clip_t": [
@@ -3305,12 +3709,45 @@
     {
      "film_t": [
       174.266,
-      175.984
+      175.566
      ],
      "how": "paper float in the brand parade",
      "clip_t": [
       1.0,
       3.2
+     ]
+    }
+   ]
+  },
+  {
+   "key": "30f21f82",
+   "id": "30f21f82-a2c2-52a2-ac89-338909a887bc",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/b252b336-f305-521b-8d4a-4a75460009db/v3-ffmpeg-openclip-1/clips/30f21f82-a2c2-52a2-ac89-338909a887bc.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/this-is-my-railroad-part-ii-b252b336",
+   "title": "This Is My Railroad (Part II)",
+   "year": 1940,
+   "resolution": "320x240",
+   "archive_in": 0.0,
+   "archive_out": 3.5,
+   "tags": [
+    "railroad",
+    "brand-bnsf",
+    "freight",
+    "streamliner"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
+   "used": [
+    {
+     "film_t": [
+      175.566,
+      176.745
+     ],
+     "how": "shot (full)",
+     "clip_t": [
+      0.5,
+      1.68
      ]
     }
    ]
@@ -3335,8 +3772,8 @@
    "used": [
     {
      "film_t": [
-      175.984,
-      177.284
+      176.745,
+      177.822
      ],
      "how": "paper float in the brand parade",
      "clip_t": [
@@ -3367,8 +3804,8 @@
    "used": [
     {
      "film_t": [
-      175.984,
-      177.284
+      176.745,
+      177.822
      ],
      "how": "paper float in the brand parade",
      "clip_t": [
@@ -3379,19 +3816,19 @@
    ]
   },
   {
-   "key": "8fc42ff9",
-   "id": "8fc42ff9-39f7-56be-b459-789c0b67dabe",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/tornado/clips/0000733866-0000740607.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/tornado",
-   "title": "Tornado",
-   "year": null,
-   "resolution": "640x480",
-   "archive_in": 733.87,
-   "archive_out": 737.24,
+   "key": "10c52146",
+   "id": "10c52146-8588-5ac8-bd0f-61f24a1369b2",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/verkade-s-fabrieken-te-zaandam/clips/0000169760-0000178960.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/verkade-s-fabrieken-te-zaandam",
+   "title": "Verkade's fabrieken te Zaandam",
+   "year": 1930,
+   "resolution": "1440x1080",
+   "archive_in": 169.76,
+   "archive_out": 178.96,
    "tags": [
-    "cola",
-    "brand-cocacola",
-    "ad"
+    "candy",
+    "brand-sees",
+    "workers"
    ],
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
@@ -3399,44 +3836,13 @@
    "used": [
     {
      "film_t": [
-      177.284,
+      177.822,
       178.898
      ],
-     "how": "paper float in the brand parade",
+     "how": "shot (full)",
      "clip_t": [
-      0.5,
-      2.7
-     ]
-    }
-   ]
-  },
-  {
-   "key": "cde15650",
-   "id": "cde15650-be8f-5dd8-93f6-fee2001c9710",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/6474d159-7591-5f15-b3a3-0e8ad78114b6/v3-ffmpeg-openclip-1/clips/cde15650-be8f-5dd8-93f6-fee2001c9710.mp4",
-   "source_page": "https://www.movingimagearchive.com/sources/amateur-film-medicus-collection-new-york-world-s-fair-1939-40-reel-5-part-i-6474d159",
-   "title": "[Amateur film: Medicus collection: New York World's Fair, 1939-40] (Reel 5) (Part I)",
-   "year": 1939,
-   "resolution": "320x240",
-   "archive_in": 717.72,
-   "archive_out": 727.23,
-   "tags": [
-    "jewel",
-    "brand-borsheims"
-   ],
-   "rights": "unverified - public-domain-leaning archive; clear per use",
-   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
-   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
-   "used": [
-    {
-     "film_t": [
-      177.284,
-      178.898
-     ],
-     "how": "paper float in the brand parade",
-     "clip_t": [
-      3.0,
-      5.2
+      2.0,
+      3.08
      ]
     }
    ]
@@ -3484,7 +3890,7 @@
     14.0
    ],
    "rights": "Prelinger PD dedication (see ../source-ledger.json, reel repair)",
-   "content_check": "reel content fix 2026-12-10: windows checked frame by frame; float riders, masks, sculpted figures excluded",
+   "content_check": "reel content fix 2026-12-10, re-checked in the final repair: every decoded frame of the window viewed on contact sheets (out/audit/rex-*.jpg) plus 2x crops of floats and street decorations; no blackface or minstrel imagery. rex_red / rex_crowd are cropped at decode to drop the hanging jester street-decorations whose faces cannot be read at 320x240.",
    "used": [
     {
      "film_t": [
@@ -3538,6 +3944,94 @@
       0.5,
       2.4
      ]
+    },
+    {
+     "film_t": [
+      193.004,
+      194.154
+     ],
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
+     "clip_t": [
+      0.0,
+      1.15
+     ]
+    },
+    {
+     "film_t": [
+      195.62,
+      196.87
+     ],
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
+     "clip_t": [
+      0.0,
+      1.25
+     ]
+    },
+    {
+     "film_t": [
+      197.846,
+      200.075
+     ],
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
+     "clip_t": [
+      0.0,
+      2.23
+     ]
+    },
+    {
+     "film_t": [
+      204.022,
+      204.777
+     ],
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
+     "clip_t": [
+      0.0,
+      0.75
+     ]
+    },
+    {
+     "film_t": [
+      209.212,
+      210.303
+     ],
+     "how": "fill inside the cast camel threading the needle's eye",
+     "clip_t": [
+      0.0,
+      1.09
+     ]
+    },
+    {
+     "film_t": [
+      211.255,
+      212.126
+     ],
+     "how": "fill inside the cast camel threading the needle's eye",
+     "clip_t": [
+      0.0,
+      0.87
+     ]
+    },
+    {
+     "film_t": [
+      212.973,
+      213.844
+     ],
+     "how": "fill inside the cast camel threading the needle's eye",
+     "clip_t": [
+      0.0,
+      0.87
+     ]
+    },
+    {
+     "film_t": [
+      213.844,
+      214.738
+     ],
+     "how": "fill inside the cast camel threading the needle's eye",
+     "clip_t": [
+      0.0,
+      0.89
+     ]
     }
    ]
   },
@@ -3568,6 +4062,173 @@
      "clip_t": [
       1.0,
       2.13
+     ]
+    }
+   ]
+  },
+  {
+   "key": "fae13ae5",
+   "id": "fae13ae5-7755-56b4-bcb6-198fa96378ca",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/twentyfo1950-512kb/clips/0000615716-0000634935.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/twentyfo1950-512kb",
+   "title": "Twenty-Four Hours of Progress (Part I)",
+   "year": 1950,
+   "resolution": "320x240",
+   "archive_in": 621.48,
+   "archive_out": 629.17,
+   "tags": [
+    "vault"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "not swept frame-by-frame: low-risk category (post-1945 documentary, no cartoon/ad/feast); 3 frames viewed",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
+   "used": [
+    {
+     "film_t": [
+      189.498,
+      190.656
+     ],
+     "how": "shot (full)",
+     "clip_t": [
+      1.0,
+      2.16
+     ]
+    }
+   ]
+  },
+  {
+   "key": "98fd564a",
+   "id": "98fd564a-ed22-5d49-a12a-03149ced511b",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/seeing-london/clips/0000674774-0000694961.mp4",
+   "source_page": "https://www.movingimagearchive.com/sources/seeing-london",
+   "title": "Seeing London",
+   "year": null,
+   "resolution": "640x480",
+   "archive_in": 674.77,
+   "archive_out": 694.96,
+   "tags": [
+    "gilded",
+    "boardroom",
+    "tophat"
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "content_check": "clear: frames every 1 s across the in/out window viewed (2026-12-10 sweep, out/audit/car-risk-*.jpg)",
+   "film_check": "final strip + full frames viewed by the film-02 agent; no caricature found",
+   "used": [
+    {
+     "film_t": [
+      191.901,
+      193.004
+     ],
+     "how": "shot (full)",
+     "clip_t": [
+      2.0,
+      3.1
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rex_cart",
+   "id": "7bc6e30c",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/34c2030c-dd11-565c-9289-fa20400da98a/v4-conditional-luna-1/clips/7bc6e30c-459c-50b3-ad6f-1f714b08bfda.mp4",
+   "source_page": "https://archive.org/details/Paradeof1941",
+   "title": "[Amateur film: Parade of Krewe of Rex, New Orleans, February 25, 1941]",
+   "year": 1941,
+   "resolution": "320x240",
+   "window_in_clip": [
+    9.6,
+    12.0
+   ],
+   "rights": "Prelinger PD dedication (see ../source-ledger.json, reel repair)",
+   "content_check": "reel content fix 2026-12-10, re-checked in the final repair: every decoded frame of the window viewed on contact sheets (out/audit/rex-*.jpg) plus 2x crops of floats and street decorations; no blackface or minstrel imagery. rex_red / rex_crowd are cropped at decode to drop the hanging jester street-decorations whose faces cannot be read at 320x240.",
+   "used": [
+    {
+     "film_t": [
+      193.004,
+      194.154
+     ],
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
+     "clip_t": [
+      0.0,
+      1.15
+     ]
+    },
+    {
+     "film_t": [
+      195.62,
+      196.87
+     ],
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
+     "clip_t": [
+      0.0,
+      1.25
+     ]
+    },
+    {
+     "film_t": [
+      197.846,
+      200.075
+     ],
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
+     "clip_t": [
+      0.0,
+      2.23
+     ]
+    },
+    {
+     "film_t": [
+      204.022,
+      204.777
+     ],
+     "how": "fill inside the camels: parade alternating with money (ping-pong in the checked window)",
+     "clip_t": [
+      0.0,
+      0.75
+     ]
+    },
+    {
+     "film_t": [
+      209.212,
+      210.303
+     ],
+     "how": "fill inside the cast camel threading the needle's eye",
+     "clip_t": [
+      0.0,
+      1.09
+     ]
+    },
+    {
+     "film_t": [
+      211.255,
+      212.126
+     ],
+     "how": "fill inside the cast camel threading the needle's eye",
+     "clip_t": [
+      0.0,
+      0.87
+     ]
+    },
+    {
+     "film_t": [
+      212.973,
+      213.844
+     ],
+     "how": "fill inside the cast camel threading the needle's eye",
+     "clip_t": [
+      0.0,
+      0.87
+     ]
+    },
+    {
+     "film_t": [
+      213.844,
+      214.738
+     ],
+     "how": "fill inside the cast camel threading the needle's eye",
+     "clip_t": [
+      0.0,
+      0.89
      ]
     }
    ]

@@ -934,7 +934,7 @@ def r_needle2(sp, t, k):
     ey = 300 + 14 * lv; ew = 74 + 30 * lv; eh = 190 + 66 * lv            # the eye stretches on every onset
     s0, fx, fy = CAM[sp["cam"]]
     if sp["cam"] == "head":                                                 # follow the head out of the eye
-        fx = cx + 150 + 20 * lv; fy = ey - 40
+        fx = cx + 60 + 14 * lv; fy = ey + 10
     if sp["cam"] == "eye":
         fx = cx; fy = ey + 40
     s = s0 * (1 + 0.05 * u)                                               # creeping push inside every shot

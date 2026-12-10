@@ -274,13 +274,16 @@ class Instance:
     """one calf (or house) placed in the world, with its shard state."""
 
     def __init__(self, pos=(0, 0, 0), yaw=0.0, scale=1.0, pose=None, explode=0.0, explode_dir=None,
-                 present=None, heat=None, flash=None, sink=0.0):
+                 present=None, heat=None, flash=None, sink=0.0, offset=None, spin=None, hide=None):
         self.pos = np.array(pos, float); self.yaw = yaw; self.scale = scale
         self.pose = pose or {}; self.explode = explode
         self.present = present      # per-shard 0..1 (assembly: 0 = still flying, 1 = home)
         self.heat = heat            # per-shard heat 0..1.3 or scalar
         self.flash = flash          # per-shard flash or None
         self.explode_dir = explode_dir
+        self.offset = offset        # per-shard (NS,3) local translation (scripted trajectories)
+        self.spin = spin            # per-shard spin angle (NS,)
+        self.hide = hide            # per-shard bool: shard gone (fell down the drain)
 
 
 def render(M, insts, cam, W, H, env=None, light=None, f=1.35, bgcol=None, spec_gain=1.0, env_gain=1.0,
@@ -301,8 +304,11 @@ def render(M, insts, cam, W, H, env=None, light=None, f=1.35, bgcol=None, spec_g
         tri = M.tris; ts = M.tshard
         V = v[tri]                                                  # (T,3,3)
         exp_ = np.broadcast_to(np.asarray(I.explode, float), (M.NS,))
-        if exp_.max() > 0 or I.present is not None:
+        if exp_.max() > 0 or I.present is not None or I.offset is not None:
             off = np.zeros((M.NS, 3)); rot = np.zeros(M.NS)
+            if I.offset is not None:
+                off += I.offset
+                if I.spin is not None: rot += I.spin
             if exp_.max() > 0:
                 e = exp_[:, None]
                 ed = M.dirs if I.explode_dir is None else I.explode_dir
@@ -326,6 +332,9 @@ def render(M, insts, cam, W, H, env=None, light=None, f=1.35, bgcol=None, spec_g
             V = c[:, None] + loc + off[ts][:, None]
         Ry = _roty(I.yaw)
         V = (V * I.scale) @ Ry.T + I.pos
+        if I.hide is not None and np.any(I.hide):
+            kt = ~np.asarray(I.hide)[ts]
+            V = V[kt]; ts = ts[kt]
         allv.append(V); allsid.append(ts + shard_base)
         sh_info.append((I, shard_base))
         shard_base += M.NS
