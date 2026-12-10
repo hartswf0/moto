@@ -118,11 +118,11 @@ def lap(T):
     Tp = np.pad(T, 1, mode='edge')
     return Tp[:-2, 1:-1] + Tp[2:, 1:-1] + Tp[1:-1, :-2] + Tp[1:-1, 2:] - 4 * T
 
-def step(T, c, fuel, src, g=GEN):
+def step(T, c, fuel, src, g=GEN, cap=None):
     h = g['dt'] / g['ns']
     for _ in range(g['ns']):
         dc = g['k0'] * np.exp(-g['Ea'] / (T + 1e-3)) * (1 - c) * fuel * h
-        dc = np.minimum(dc, 1 - c)
+        dc = np.minimum(dc, (1 - c) if cap is None else np.maximum(cap - c, 0))
         T = T + h * (g['D'] * lap(T) + src - g['lam'] * T) + g['q'] * dc
         c = c + dc
     return T, c
@@ -167,7 +167,8 @@ def stack_sources(cs, present, Pt):
         if present[j]: trans = trans * (1 - SHIELD * (cs[j] < 0.97))
     return srcs
 
-def stack_run(state, t0, t1, P_of_t, fuels, record_times=()):
+COVER_CAP = 0.55   # a print covered by an intact print is oxygen-starved: it tones and chars but cannot burn through
+def stack_run(state, t0, t1, P_of_t, fuels, record_times=(), obs=None):
     Ts, cs = state; Ts = [x.copy() for x in Ts]; cs = [x.copy() for x in cs]
     rec = {}; n0 = int(round(t0 * FPS)); n1 = int(round(t1 * FPS))
     rt = {int(round(t * FPS)): t for t in record_times}
@@ -175,9 +176,15 @@ def stack_run(state, t0, t1, P_of_t, fuels, record_times=()):
         t = n / FPS
         present = [t >= PLACE[j] for j in range(7)]
         srcs = stack_sources(cs, present, P_of_t(t))
-        for j in range(7):
-            if present[j]: Ts[j], cs[j] = step(Ts[j], cs[j], fuels[j], srcs[j])
-        if (n + 1) in rt: rec[rt[n + 1]] = ([x.copy() for x in Ts], [x.copy() for x in cs])
+        covered = np.zeros((SH, SW), bool)
+        for j in reversed(range(7)):
+            if present[j]:
+                cap = np.where(covered, np.maximum(cs[j], COVER_CAP), 1.0)
+                Ts[j], cs[j] = step(Ts[j], cs[j], fuels[j], srcs[j], cap=cap)
+                covered = covered | (cs[j] < 0.97)
+        if obs is not None and n % 6 == 0:
+            for k_, v_ in harris_obs(cs, t).items(): obs[k_] = max(obs.get(k_, 0), v_)
+        if (n + 1) in rt: rec[rt[n + 1]] = ([x.copy() for x in Ts], [x.copy() for x in cs], dict(obs or {}))
     return (Ts, cs), rec
 
 def P_schedule(Ps):
@@ -345,10 +352,10 @@ def strip_pos(t):
 
 def render_A(W_, t, Wd, Hd):
     cv = plate(Wd, Hd)
-    gh = int(Hd * 0.56); gw = int(gh * 4 / 3); gx = (Wd - gw) // 2 - int(Wd * 0.08); gy = (Hd - gh) // 2
+    gh = int(Hd * 0.56); gw = int(gh * 4 / 3); gx = (Wd - gw) // 2 - int(Wd * 0.12); gy = (Hd - gh) // 2
     draw_coil(cv, (gx, gy, gw, gh), W_.glow(t))
     bg = cv.copy()
-    pitch = int(gh * 1.16); mL = int(gh * 0.10); mR = int(gh * 0.62)
+    pitch = int(gh * 1.16); mL = int(gh * 0.10); mR = int(gh * 0.80)
     sx0, sx1 = gx - mL, gx + gw + mR
     paper = np.array([0.86, 0.82, 0.70])
     p = strip_pos(t)
@@ -389,7 +396,7 @@ def render_A(W_, t, Wd, Hd):
         else: lines.append(('OUT ------  L= --', f))
         lines.append((f'P*={W_.Ps[j]:.2f}  (solved)', f))
         lines.append((f'NEXT {nxt}:', fb))
-        lines += [(l, f) for l in wrap(DESC[nxt], 24)]
+        lines += [(l, f) for l in wrap(DESC[nxt], 21)]
         if nxt == 'H': lines.append(('display_status: withheld', fb))
         for i, (l, ff) in enumerate(lines):
             yy = y0 + int(gh * 0.04) + i * int(fs * 1.25)
@@ -402,29 +409,35 @@ def render_A(W_, t, Wd, Hd):
 class Stack:
     def __init__(self, W_):
         self.W = W_
-        cache = json.load(open(W_.cache_path))
-        if W_.cache_key not in cache.get('stack', {}):
-            cache.setdefault('stack', {})[W_.cache_key] = solve_stack(W_.fuels); json.dump(cache, open(W_.cache_path, 'w'))
-        self.Ps = cache['stack'][W_.cache_key]
+        cache = json.load(open(W_.cache_path)); key = W_.cache_key + f'|shield{SHIELD}|cap{COVER_CAP}'
+        if key not in cache.get('stack', {}):
+            cache.setdefault('stack', {})[key] = solve_stack(W_.fuels); json.dump(cache, open(W_.cache_path, 'w'))
+        self.Ps = cache['stack'][key]
     def states(self, times):
         z = lambda: [np.zeros((SH, SW), np.float32) for _ in range(7)]
-        _, rec = stack_run((z(), z()), 0.0, max(times) + 0.05, P_schedule(self.Ps), self.W.fuels, record_times=times)
+        _, rec = stack_run((z(), z()), 0.0, max(times) + 0.05, P_schedule(self.Ps), self.W.fuels, record_times=times, obs={})
         return rec
 
-def harris(cs, t):
+def harris_obs(cs, t):
+    """directly observed relations at this instant: layer v seen through the burn-through holes of every layer j above it"""
     present = [j for j in range(7) if t >= PLACE[j]]
     obs = {}
     burnt = [cs[j] >= 0.97 for j in range(7)]
     vis = np.full((SH, SW), -1)
-    for j in present:                      # bottom to top: visible = topmost intact
-        vis = np.where(~burnt[j], j, vis)
-    for v in [-1] + present:
+    for j in present: vis = np.where(~burnt[j], j, vis)
+    for v in present:
         m = vis == v
-        if not m.any(): continue
         for j in present:
-            if j > v and v >= 0:
+            if j > v:
                 n = int((m & burnt[j]).sum())
-                if n: obs[(j, v)] = obs.get((j, v), 0) + n
+                if n >= 3: obs[(j, v)] = n
+    return obs
+
+def harris(cs, t, obs):
+    present = [j for j in range(7) if t >= PLACE[j]]
+    burnt = [cs[j] >= 0.97 for j in range(7)]
+    vis = np.full((SH, SW), -1)
+    for j in present: vis = np.where(~burnt[j], j, vis)
     # linear extensions of the OBSERVED order among present layers (placement log not used)
     n_ext = 0
     for perm in itertools.permutations(present):
@@ -444,7 +457,7 @@ def harris(cs, t):
     return dict(present=present, obs=obs, n_ext=n_ext, acyclic=seen == len(present), vis=vis)
 
 def render_B(W_, stack_state, t, Wd, Hd):
-    Ts, cs = stack_state
+    Ts, cs, obs_cum = stack_state
     cv = plate(Wd, Hd)
     sh = int(Hd * 0.62); sw = int(sh * 4 / 3); sx = int(Wd * 0.05); sy = (Hd - sh) // 2
     draw_coil(cv, (sx, sy, sw, sh), W_.glow(t))
@@ -457,11 +470,11 @@ def render_B(W_, stack_state, t, Wd, Hd):
         a2 = np.roll(np.roll(a, oy, 0), ox, 1); c2 = np.roll(np.roll(col, oy, 0), ox, 1)
         cv[sy:sy + sh, sx:sx + sw] = sub * (1 - a2[..., None]) + c2 * a2[..., None]
     gilt(cv, (sx, sy, sw, sh), max(4, int(sh * 0.06)))
-    H_ = harris(cs, t)
+    H_ = harris(cs, t, obs_cum)
     im = to_img(cv); d = ImageDraw.Draw(im)
     fs = max(8, int(Hd / 40)); f = F(MONO, fs); fb = F(FONTB, fs)
     px = sx + sw + int(sh * 0.12); pw = Wd - px - int(Wd * 0.02)
-    d.text((px, int(Hd * 0.05)), 'HARRIS MATRIX (measured from holes)', font=fb, fill=(220, 200, 160))
+    d.text((px, int(Hd * 0.05)), 'HARRIS MATRIX (recorded through holes)', font=fb, fill=(220, 200, 160))
     nodes = ['H'] + [SHOTS[j][0] for j in reversed(range(7))]
     ny0 = int(Hd * 0.12); nh = int((Hd * 0.70) / 8)
     bw = int(pw * 0.30); cxn = px + int(pw * 0.18)
@@ -577,7 +590,7 @@ class Ash:
                 start = T_H + s * 0.45 * (T_H1 - T_H); dur = (T_H1 - T_H) - s * 0.45 * (T_H1 - T_H)
                 e = np.clip((t - start) / dur, 0, 1); e = e * e * (3 - 2 * e)
                 X[order] = X0 + (TX - X0) * e; Y[order] = Y0 + (TY - Y0) * e - 0.08 * np.sin(np.pi * e)
-                tau[order] = np.maximum(tau[order] * math.exp(-dt / 1.6), 0.7 * e * self.W.glow(t))
+                tau[order] = np.maximum(tau[order] * math.exp(-dt / 1.6), 0.3 * e * self.W.glow(t))
             cnt = dict(t=round(t, 4), unplaced_or_on_print=int((st == 0).sum()), air=int((st == 1).sum()),
                        tray=int((st == 2).sum()), smoke_loss=int((st == 3).sum()), coil=int((st == 4).sum()))
             cnt['total'] = sum(v for kk, v in cnt.items() if kk != 't')
@@ -617,7 +630,9 @@ def render_C(W_, A, t, s, Wd, Hd):
     return im
 
 # ================================================================= sheet, test, measurements
-MOMENTS = [1.5, 30.48, 60.92]
+BT = BG['beat_times']
+def beat_near(t): return min(BT, key=lambda b: abs(b - t))
+MOMENTS = [beat_near(17.1), 35.72, beat_near(60.6)]   # beat 26 (print E mid-burn) · cue t1 'I fall in love...' · beat inside 'I'm finna face it'
 LOOKS = [
     ('A  GATE LEDGER', 'IOW:S126', 'edge lettering = the offset relation; strip = ledger (motif 03)'),
     ('B  STRATA', 'IOW:S184', 'burn-through holes -> observed relations -> Harris matrix'),
