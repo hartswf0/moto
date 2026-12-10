@@ -1,6 +1,6 @@
 {
  "film": "03 The Oracle's Annual Report (final)",
- "note": "All archival items are candidates; rights unchecked (FINAL-BRIEF: log everything, clear later). Drawn cast from ../../cast/cast.py is original code, not archival. Time-card type is drawn in code.",
+ "note": "All archival items are candidates; rights unchecked (FINAL-BRIEF: log everything, clear later). Drawn cast from ../../cast/cast.py is original code, not archival. Time-card type is drawn in code. Repair pass: rebuilt from out/edl.json by ledger.py (72f206a1, c7589243 and b7e10d6b added; 5b5fe38d, 91eea98b and the T2 press tenant dropped).",
  "audio": {
   "master": ".masters/03.ogg",
   "sha256": "2c0d65567118c25c16d63c758838978b1a7d8c47e2320bface54a909adb35a3a",
@@ -18,19 +18,6 @@
     159.99,
     187.59
    ],
-   "used_in_out": [
-    [
-     160.59,
-     161.97
-    ]
-   ],
-   "where_used": [
-    {
-     "t_in": 0.975,
-     "t_out": 2.357,
-     "shot": "M1 the vault door; a man in a suit walks in, back to us (Oracle stand-in)"
-    }
-   ],
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "sharper_source_pending": {
     "item": "Usingthe1947",
@@ -38,40 +25,47 @@
     "res": "640x480",
     "host": "archive.org",
     "note": "download host refused by proxy; movingimagearchive copy used"
-   }
-  },
-  {
-   "id": "5b5fe38d-fd13-5b24-8228-3526b3d98aee",
-   "title": "The Money Story",
-   "year": 2000,
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/82014bf3-d98a-51d7-ad00-88618760cd57/v4-conditional-luna-1/clips/5b5fe38d-fd13-5b24-8228-3526b3d98aee.mp4",
-   "page": "https://www.movingimagearchive.com/sources/the-money-story-82014bf3",
-   "resolution": "320x240",
-   "library_window": [
-    1205.97,
-    1210.18
+   },
+   "where_used": [
+    {
+     "t_in": 0.975,
+     "t_out": 2.357,
+     "shot": "M1 the vault door; a man in a suit walks in, back to us (Oracle stand-in)"
+    }
    ],
    "used_in_out": [
     [
-     1205.97,
-     1206.67
+     160.59,
+     161.97
     ]
+   ]
+  },
+  {
+   "id": "72f206a1-edd1-5dbb-9759-79359d06c706",
+   "title": "Belo Horizonte",
+   "year": 1949,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/144b2ce5-bf8e-5685-a46b-5d1dcf6accb7/v4-conditional-luna-1/clips/72f206a1-edd1-5dbb-9759-79359d06c706.mp4",
+   "page": "https://www.movingimagearchive.com/sources/belo-horizonte-144b2ce5",
+   "resolution": "320x240",
+   "library_window": [
+    241.61,
+    245.58
    ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
    "where_used": [
     {
      "t_in": 3.262,
      "t_out": 3.959,
-     "shot": "M2 a hand plunges into a heap of new coins"
+     "shot": "M2 stamped bullion bars, close (replaces the posterized coin plunge)"
     }
    ],
-   "rights": "unverified - public-domain-leaning archive; clear per use",
-   "sharper_source_pending": {
-    "item": "themoneystory_202308",
-    "file": "themoneystory.m4v",
-    "res": "654x486",
-    "host": "archive.org",
-    "note": "download host refused by proxy; movingimagearchive copy used"
-   }
+   "used_in_out": [
+    [
+     242.61,
+     243.31
+    ]
+   ]
   },
   {
    "id": "98bec736-20c7-5c6b-9d27-29ab8fc40861",
@@ -85,16 +79,7 @@
     353.375
    ],
    "what": "molten iron into the mould, sparks (crop 900,440,720x405 of 1920x1080)",
-   "used_in_out": [
-    [
-     349.72,
-     351.2
-    ],
-    [
-     351.72,
-     352.19
-    ]
-   ],
+   "rights": "unverified",
    "where_used": [
     {
      "t_in": 4.226,
@@ -107,7 +92,16 @@
      "shot": "W5 molten iron, close"
     }
    ],
-   "rights": "unverified"
+   "used_in_out": [
+    [
+     349.72,
+     351.21
+    ],
+    [
+     351.72,
+     352.2
+    ]
+   ]
   },
   {
    "id": "d2ed8576-825b-5268-b68f-df604d74fbad",
@@ -120,16 +114,14 @@
     539.27,
     546.08
    ],
-   "used_in_out": [
-    [
-     539.47,
-     540.41
-    ],
-    [
-     543.27,
-     544.23
-    ]
-   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": {
+    "item": "19454looktolockheedforleadershipvwr",
+    "file": "19454 Look To Lockheed For Leadership_vwr.mov",
+    "res": "960x540",
+    "host": "archive.org",
+    "note": "metadata title match (auto, confirm): '\"LOOK TO LOCKHEED FOR LEADERSHIP\"  1940s LOCKHEED AIRCRAFT CO. PROMOTIONAL FILM  P-38  VEGA 19454'; download host refused by proxy (try=000); movingimagearchive copy used"
+   },
    "where_used": [
     {
      "t_in": 5.712,
@@ -139,17 +131,19 @@
     {
      "t_in": 29.025,
      "t_out": 29.989,
-     "shot": "O6 his shadow falls over the gate at the shift change; two lens glints"
+     "shot": "O6 HIS shadow (wisps, glasses arms, lenses, can raised) thrown up the factory wall over the shift gate; two lens glints"
     }
    ],
-   "rights": "unverified - public-domain-leaning archive; clear per use",
-   "sharper_source_pending": {
-    "item": "19454looktolockheedforleadershipvwr",
-    "file": "19454 Look To Lockheed For Leadership_vwr.mov",
-    "res": "960x540",
-    "host": "archive.org",
-    "note": "metadata title match (auto, confirm): '\"LOOK TO LOCKHEED FOR LEADERSHIP\"  1940s LOCKHEED AIRCRAFT CO. PROMOTIONAL FILM  P-38  VEGA 19454'; download host refused by proxy (try=000); movingimagearchive copy used"
-   }
+   "used_in_out": [
+    [
+     539.47,
+     540.41
+    ],
+    [
+     543.27,
+     544.23
+    ]
+   ]
   },
   {
    "id": "92378b16-5aa1-57c3-8678-fed5d106aec5",
@@ -163,20 +157,7 @@
     1006.75
    ],
    "what": "spring coiling / gloved hand at the grinder",
-   "used_in_out": [
-    [
-     988.48,
-     989.45
-    ],
-    [
-     999.25,
-     999.9
-    ],
-    [
-     1003.48,
-     1004.48
-    ]
-   ],
+   "rights": "unverified",
    "where_used": [
     {
      "t_in": 6.653,
@@ -194,7 +175,20 @@
      "shot": "T4 the push: sparks inside you"
     }
    ],
-   "rights": "unverified"
+   "used_in_out": [
+    [
+     988.48,
+     989.44
+    ],
+    [
+     999.25,
+     999.9
+    ],
+    [
+     1003.48,
+     1004.47
+    ]
+   ]
   },
   {
    "id": "db4f1c89-4f01-5b13-aeca-bcdf139b8bf8",
@@ -208,20 +202,20 @@
     460.625
    ],
    "what": "bare forearms packing sand moulds",
+   "rights": "unverified",
+   "where_used": [
+    {
+     "t_in": 7.616,
+     "t_out": 9.044,
+     "shot": "T1 your hand, rented (mirrored, turned, pulled back): sand moulds inside your outline"
+    }
+   ],
    "used_in_out": [
     [
      438.21,
      439.64
     ]
-   ],
-   "where_used": [
-    {
-     "t_in": 7.616,
-     "t_out": 9.044,
-     "shot": "T1 your hand, rented: sand moulds inside your outline"
-    }
-   ],
-   "rights": "unverified"
+   ]
   },
   {
    "id": "704b05e2-14e3-52b2-86c6-6495d8d320b7",
@@ -234,19 +228,6 @@
     297.16,
     304.13
    ],
-   "used_in_out": [
-    [
-     298.16,
-     299.11
-    ]
-   ],
-   "where_used": [
-    {
-     "t_in": 9.044,
-     "t_out": 9.996,
-     "shot": "K1 a pot on the gas ring, nobody there (the frog's pot heats)"
-    }
-   ],
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "sharper_source_pending": {
     "item": "factvwi-Fitchburg_WI_Police_and_Fire_Commission_5-19-21",
@@ -254,43 +235,20 @@
     "res": "1280x720",
     "host": "archive.org",
     "note": "metadata title match (auto, confirm): 'Fitchburg, WI Police and Fire Commission 5-19-21'; download host refused by proxy (try=000); movingimagearchive copy used"
-   }
-  },
-  {
-   "id": "e45bdf96-35aa-5ce1-9673-28df7d6e5e53",
-   "title": "Master Hands",
-   "year": "n.d. (1936 per shortlist, unverified)",
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/59f4a585-187e-55f7-aded-8f1308c51606/... (clip file e45bdf96-35aa-5ce1-9673-28df7d6e5e53.mp4, as cached by the reel)",
-   "page": "https://www.movingimagearchive.com/sources/master-hands",
-   "resolution": "1920x1080",
-   "archive_shot": [
-    1106.5,
-    1118.42
-   ],
-   "what": "hands feeding a punch press",
-   "used_in_out": [
-    [
-     1112.5,
-     1113.45
-    ],
-    [
-     1115.1,
-     1115.56
-    ]
-   ],
+   },
    "where_used": [
     {
-     "t_in": 9.996,
-     "t_out": 10.948,
-     "shot": "T2 closer: punch-press hands inside your outline"
-    },
-    {
-     "t_in": 20.968,
-     "t_out": 21.432,
-     "shot": "W3 hands feeding the punch press"
+     "t_in": 9.044,
+     "t_out": 9.996,
+     "shot": "K1 a pot on the gas ring, nobody there (the frog's pot heats)"
     }
    ],
-   "rights": "unverified"
+   "used_in_out": [
+    [
+     298.16,
+     299.11
+    ]
+   ]
   },
   {
    "id": "eadc1a8a-6989-5d12-915d-920f2c1493a2",
@@ -304,6 +262,19 @@
     1053.33
    ],
    "what": "hand on a turret-lathe chuck (only clip time >= 30 s; faces in the first 26 s)",
+   "rights": "unverified",
+   "where_used": [
+    {
+     "t_in": 11.436,
+     "t_out": 11.584,
+     "shot": "T3 ECU on a fingertip, the outline frays"
+    },
+    {
+     "t_in": 11.584,
+     "t_out": 12.365,
+     "shot": "SLAM 1: lathe contact; the outline tears"
+    }
+   ],
    "used_in_out": [
     [
      1044.69,
@@ -313,53 +284,34 @@
      1044.84,
      1045.62
     ]
-   ],
-   "where_used": [
-    {
-     "t_in": 11.436,
-     "t_out": 11.584,
-     "shot": "T3 ECU, the outline frays"
-    },
-    {
-     "t_in": 11.584,
-     "t_out": 12.365,
-     "shot": "SLAM 1: lathe contact; the outline tears"
-    }
-   ],
-   "rights": "unverified"
+   ]
   },
   {
-   "id": "91eea98b-fe85-5806-96d4-eb07a812682e",
-   "title": "Golden Gate City",
-   "year": null,
-   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/f9fc6af6-d0f2-52be-a167-aa5fb0429486/v3-ffmpeg-openclip-1/clips/91eea98b-fe85-5806-96d4-eb07a812682e.mp4",
-   "page": "https://www.movingimagearchive.com/sources/golden-gate-city-f9fc6af6",
-   "resolution": "320x240",
+   "id": "b7e10d6b-8aa4-5251-a555-eb965cca24e7",
+   "title": "What Is Money?",
+   "year": 1947,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/what-is-money/clips/0000249950-0000281748.mp4",
+   "page": "https://www.movingimagearchive.com/sources/what-is-money",
+   "resolution": "640x480",
    "library_window": [
-    263.26,
-    267.67
+    267.55,
+    273.75
    ],
-   "used_in_out": [
-    [
-     264.06,
-     265.01
-    ]
-   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "caricature_checked": null,
    "where_used": [
     {
      "t_in": 12.365,
      "t_out": 13.317,
-     "shot": "M3 molten silver poured at the Mint (the same gesture, but it is money)"
+     "shot": "M3 two hands tear a gold nugget in half (640x480; replaces the macroblocked Mint pour)"
     }
    ],
-   "rights": "unverified - public-domain-leaning archive; clear per use",
-   "sharper_source_pending": {
-    "item": "0965_Golden_Gate_City_San_Francisco_01_41_34_18",
-    "file": "0965_Golden_Gate_City_San_Francisco_01_41_34_18.m4v",
-    "res": "640x480",
-    "host": "archive.org",
-    "note": "download host refused by proxy; movingimagearchive copy used"
-   }
+   "used_in_out": [
+    [
+     270.85,
+     271.8
+    ]
+   ]
   },
   {
    "id": "c2a64396-35f2-5689-b9e7-7e73ca25524f",
@@ -372,16 +324,14 @@
     731.97,
     738.44
    ],
-   "used_in_out": [
-    [
-     733.47,
-     734.27
-    ],
-    [
-     736.17,
-     736.63
-    ]
-   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": {
+    "item": "letter_from_an_airline_pilot_1",
+    "file": "letter_from_an_airline_pilot_1.mpeg",
+    "res": "640x480",
+    "host": "archive.org",
+    "note": "metadata title match (auto, confirm): 'Letter From an Airline Pilot  (Part I)'; download host refused by proxy (try=000); movingimagearchive copy used"
+   },
    "where_used": [
     {
      "t_in": 13.317,
@@ -394,14 +344,16 @@
      "shot": "W4 the shift, closer: faces in overalls"
     }
    ],
-   "rights": "unverified - public-domain-leaning archive; clear per use",
-   "sharper_source_pending": {
-    "item": "letter_from_an_airline_pilot_1",
-    "file": "letter_from_an_airline_pilot_1.mpeg",
-    "res": "640x480",
-    "host": "archive.org",
-    "note": "metadata title match (auto, confirm): 'Letter From an Airline Pilot  (Part I)'; download host refused by proxy (try=000); movingimagearchive copy used"
-   }
+   "used_in_out": [
+    [
+     733.47,
+     734.27
+    ],
+    [
+     736.17,
+     736.63
+    ]
+   ]
   },
   {
    "id": "6f4290de-896e-5789-b74b-e21ba53652c4",
@@ -414,19 +366,6 @@
     270.67,
     273.34
    ],
-   "used_in_out": [
-    [
-     270.97,
-     271.61
-    ]
-   ],
-   "where_used": [
-    {
-     "t_in": 14.118,
-     "t_out": 14.756,
-     "shot": "M4 a bin brimming with silver dollars"
-    }
-   ],
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "sharper_source_pending": {
     "item": "0965_Golden_Gate_City_San_Francisco_01_41_34_18",
@@ -434,7 +373,20 @@
     "res": "640x480",
     "host": "archive.org",
     "note": "download host refused by proxy; movingimagearchive copy used"
-   }
+   },
+   "where_used": [
+    {
+     "t_in": 14.118,
+     "t_out": 14.756,
+     "shot": "M4 a bin brimming with silver dollars"
+    }
+   ],
+   "used_in_out": [
+    [
+     270.97,
+     271.61
+    ]
+   ]
   },
   {
    "id": "1702537b-cb85-53f4-b4bc-213cb1207920",
@@ -448,38 +400,20 @@
     435.208
    ],
    "what": "a hand slapping sand into a mould",
-   "used_in_out": [
-    [
-     425.79,
-     426.45
-    ],
-    [
-     432.93,
-     433.27
-    ],
-    [
-     433.67,
-     435.05
-    ]
-   ],
+   "rights": "unverified",
    "where_used": [
     {
      "t_in": 14.756,
      "t_out": 15.418,
      "shot": "F3 a hand slaps sand into the mould"
-    },
-    {
-     "t_in": 32.705,
-     "t_out": 33.041,
-     "shot": "T6 ECU, the seams give"
-    },
-    {
-     "t_in": 33.041,
-     "t_out": 34.417,
-     "shot": "SLAM 4: sand slapped; the outline tears; hard cut"
     }
    ],
-   "rights": "unverified"
+   "used_in_out": [
+    [
+     425.79,
+     426.45
+    ]
+   ]
   },
   {
    "id": "e5836bb8-7520-512e-b073-7f7395b7b3bc",
@@ -492,6 +426,26 @@
     1384.83,
     1393.66
    ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": {
+    "item": "themoneystory_202308",
+    "file": "themoneystory.m4v",
+    "res": "654x486",
+    "host": "archive.org",
+    "note": "download host refused by proxy; movingimagearchive copy used"
+   },
+   "where_used": [
+    {
+     "t_in": 15.418,
+     "t_out": 16.184,
+     "shot": "M5 uncut sheets of $100 bills"
+    },
+    {
+     "t_in": 31.417,
+     "t_out": 31.904,
+     "shot": "M9 the $100 note, giant close-up"
+    }
+   ],
    "used_in_out": [
     [
      1385.33,
@@ -501,27 +455,7 @@
      1391.83,
      1392.32
     ]
-   ],
-   "where_used": [
-    {
-     "t_in": 15.418,
-     "t_out": 16.184,
-     "shot": "M5 uncut sheets of $100 bills"
-    },
-    {
-     "t_in": 31.904,
-     "t_out": 32.392,
-     "shot": "M9 the $100 note, giant close-up"
-    }
-   ],
-   "rights": "unverified - public-domain-leaning archive; clear per use",
-   "sharper_source_pending": {
-    "item": "themoneystory_202308",
-    "file": "themoneystory.m4v",
-    "res": "654x486",
-    "host": "archive.org",
-    "note": "download host refused by proxy; movingimagearchive copy used"
-   }
+   ]
   },
   {
    "id": "1dccd3c3-d89e-5245-93c5-9cc9926ee391",
@@ -534,12 +468,8 @@
     133.32,
     140.28
    ],
-   "used_in_out": [
-    [
-     134.32,
-     135.13
-    ]
-   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": null,
    "where_used": [
     {
      "t_in": 17.786,
@@ -547,8 +477,39 @@
      "shot": "M6 a hand spins the wheel of a steel safe door"
     }
    ],
-   "rights": "unverified - public-domain-leaning archive; clear per use",
-   "sharper_source_pending": null
+   "used_in_out": [
+    [
+     134.32,
+     135.13
+    ]
+   ]
+  },
+  {
+   "id": "e45bdf96-35aa-5ce1-9673-28df7d6e5e53",
+   "title": "Master Hands",
+   "year": "n.d. (1936 per shortlist, unverified)",
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/59f4a585-187e-55f7-aded-8f1308c51606/... (clip file e45bdf96-35aa-5ce1-9673-28df7d6e5e53.mp4, as cached by the reel)",
+   "page": "https://www.movingimagearchive.com/sources/master-hands",
+   "resolution": "1920x1080",
+   "archive_shot": [
+    1106.5,
+    1118.42
+   ],
+   "what": "hands feeding a punch press",
+   "rights": "unverified",
+   "where_used": [
+    {
+     "t_in": 20.968,
+     "t_out": 21.432,
+     "shot": "W3 hands feeding the punch press"
+    }
+   ],
+   "used_in_out": [
+    [
+     1115.1,
+     1115.56
+    ]
+   ]
   },
   {
    "id": "f036a407-5e00-5560-8dca-048d7c97a21f",
@@ -561,12 +522,8 @@
     903.96,
     918.96
    ],
-   "used_in_out": [
-    [
-     906.96,
-     907.45
-    ]
-   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": null,
    "where_used": [
     {
      "t_in": 21.432,
@@ -574,8 +531,12 @@
      "shot": "M7 the trading floor from above"
     }
    ],
-   "rights": "unverified - public-domain-leaning archive; clear per use",
-   "sharper_source_pending": null
+   "used_in_out": [
+    [
+     913.96,
+     914.45
+    ]
+   ]
   },
   {
    "id": "43c87583-10fb-523e-b0df-8c110700d4f4",
@@ -588,19 +549,6 @@
     462.66,
     470.24
    ],
-   "used_in_out": [
-    [
-     465.66,
-     466.0
-    ]
-   ],
-   "where_used": [
-    {
-     "t_in": 22.384,
-     "t_out": 22.721,
-     "shot": "M8 a counting room heaped with wrapped bricks of cash"
-    }
-   ],
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "sharper_source_pending": {
     "item": "gov.frb.stlouis.fr-36-f",
@@ -608,7 +556,20 @@
     "res": "640x480",
     "host": "archive.org",
     "note": "download host refused by proxy; movingimagearchive copy used"
-   }
+   },
+   "where_used": [
+    {
+     "t_in": 22.384,
+     "t_out": 22.86,
+     "shot": "M8 a counting room heaped with wrapped bricks of cash"
+    }
+   ],
+   "used_in_out": [
+    [
+     468.26,
+     468.74
+    ]
+   ]
   },
   {
    "id": "b60d2e57-d7cc-51f9-acb4-9017e5a750ed",
@@ -621,12 +582,8 @@
     179.66,
     191.11
    ],
-   "used_in_out": [
-    [
-     184.66,
-     185.12
-    ]
-   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": null,
    "where_used": [
     {
      "t_in": 23.835,
@@ -634,8 +591,12 @@
      "shot": "B1 a Dairy Queen cone floats in a starfield (drive-in ad)"
     }
    ],
-   "rights": "unverified - public-domain-leaning archive; clear per use",
-   "sharper_source_pending": null
+   "used_in_out": [
+    [
+     184.66,
+     185.12
+    ]
+   ]
   },
   {
    "id": "8fc42ff9-39f7-56be-b459-789c0b67dabe",
@@ -648,12 +609,8 @@
     733.87,
     737.24
    ],
-   "used_in_out": [
-    [
-     734.87,
-     735.35
-    ]
-   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "sharper_source_pending": null,
    "where_used": [
     {
      "t_in": 24.3,
@@ -661,8 +618,12 @@
      "shot": "B2 DRINK Coca-Cola sign"
     }
    ],
-   "rights": "unverified - public-domain-leaning archive; clear per use",
-   "sharper_source_pending": null
+   "used_in_out": [
+    [
+     734.87,
+     735.35
+    ]
+   ]
   },
   {
    "id": "35524093-a584-53c3-b759-6d8d4808359a",
@@ -675,19 +636,6 @@
     453.89,
     456.46
    ],
-   "used_in_out": [
-    [
-     454.89,
-     455.37
-    ]
-   ],
-   "where_used": [
-    {
-     "t_in": 24.776,
-     "t_out": 25.252,
-     "shot": "K3 the pan bursts into flame"
-    }
-   ],
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "sharper_source_pending": {
     "item": "SafetyHarmHidesAtHome.cc",
@@ -695,7 +643,20 @@
     "res": "640x480",
     "host": "archive.org",
     "note": "metadata title match (auto, confirm): 'Safety - Harm Hides At Home'; download host refused by proxy (try=000); movingimagearchive copy used"
-   }
+   },
+   "where_used": [
+    {
+     "t_in": 24.776,
+     "t_out": 25.252,
+     "shot": "K3 the pan bursts into flame"
+    }
+   ],
+   "used_in_out": [
+    [
+     454.89,
+     455.37
+    ]
+   ]
   },
   {
    "id": "7b113361-dcd7-5e8c-9782-c0668f1b2cb1",
@@ -708,19 +669,6 @@
     75.98,
     81.09
    ],
-   "used_in_out": [
-    [
-     76.98,
-     77.35
-    ]
-   ],
-   "where_used": [
-    {
-     "t_in": 27.005,
-     "t_out": 27.376,
-     "shot": "S1 hands under the tap; the basin drains"
-    }
-   ],
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "sharper_source_pending": {
     "item": "0200_Care_of_the_Skin_E00107_19_00_45_23",
@@ -728,7 +676,20 @@
     "res": "640x480",
     "host": "archive.org",
     "note": "metadata title match (auto, confirm): 'Care of the Skin'; download host refused by proxy (try=000); movingimagearchive copy used"
-   }
+   },
+   "where_used": [
+    {
+     "t_in": 27.005,
+     "t_out": 27.376,
+     "shot": "S1 hands under the tap; the basin drains"
+    }
+   ],
+   "used_in_out": [
+    [
+     76.98,
+     77.35
+    ]
+   ]
   },
   {
    "id": "aebd6237-6955-553d-ac18-75ddf5fc5712",
@@ -741,19 +702,6 @@
     597.5,
     604.24
    ],
-   "used_in_out": [
-    [
-     598.5,
-     599.12
-    ]
-   ],
-   "where_used": [
-    {
-     "t_in": 27.957,
-     "t_out": 28.572,
-     "shot": "S3 the funnel swirl"
-    }
-   ],
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "sharper_source_pending": {
     "item": "WeldingO1942",
@@ -761,7 +709,20 @@
     "res": "640x480",
     "host": "archive.org",
     "note": "metadata title match (auto, confirm): 'Welding Operator, The'; download host refused by proxy (try=000); movingimagearchive copy used"
-   }
+   },
+   "where_used": [
+    {
+     "t_in": 27.957,
+     "t_out": 28.572,
+     "shot": "S3 the funnel swirl"
+    }
+   ],
+   "used_in_out": [
+    [
+     598.5,
+     599.12
+    ]
+   ]
   },
   {
    "id": "f9d2bac5-f443-5630-a3ba-f3a234659d6f",
@@ -774,19 +735,6 @@
     1746.51,
     1756.51
    ],
-   "used_in_out": [
-    [
-     1750.51,
-     1750.96
-    ]
-   ],
-   "where_used": [
-    {
-     "t_in": 28.572,
-     "t_out": 29.025,
-     "shot": "S4 inside the penstock at Boulder Dam: a man small in the bore"
-    }
-   ],
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "sharper_source_pending": {
     "item": "ccoro_000136",
@@ -794,7 +742,20 @@
     "res": "720x540",
     "host": "archive.org",
     "note": "metadata title match (auto, confirm): 'G. Manley Cole #9 Trip to Death Valley and Boulder Dam'; download host refused by proxy (try=000); movingimagearchive copy used"
-   }
+   },
+   "where_used": [
+    {
+     "t_in": 28.572,
+     "t_out": 29.025,
+     "shot": "S4 inside the penstock at Boulder Dam: a man small in the bore"
+    }
+   ],
+   "used_in_out": [
+    [
+     1750.51,
+     1750.96
+    ]
+   ]
   },
   {
    "id": "713208f9-55d9-5920-b371-8b389ce3b195",
@@ -807,19 +768,6 @@
     64.5,
     72.58
    ],
-   "used_in_out": [
-    [
-     67.5,
-     67.98
-    ]
-   ],
-   "where_used": [
-    {
-     "t_in": 30.465,
-     "t_out": 30.941,
-     "shot": "S5 the flood: a town smashed by the water"
-    }
-   ],
    "rights": "unverified - public-domain-leaning archive; clear per use",
    "sharper_source_pending": {
     "item": "0623_1936_Pittsburgh_Flood_21_27_32_00",
@@ -827,7 +775,20 @@
     "res": "640x480",
     "host": "archive.org",
     "note": "metadata title match (auto, confirm): '1936 Pittsburgh Flood'; download host refused by proxy (try=000); movingimagearchive copy used"
-   }
+   },
+   "where_used": [
+    {
+     "t_in": 30.465,
+     "t_out": 30.941,
+     "shot": "S5 the flood: a town smashed by the water"
+    }
+   ],
+   "used_in_out": [
+    [
+     67.5,
+     67.98
+    ]
+   ]
   },
   {
    "id": "d74bbb01-9435-54e3-af6c-076e2ac2e115",
@@ -841,20 +802,47 @@
     832.5
    ],
    "what": "hands seating cylinder liners",
-   "used_in_out": [
-    [
-     825.69,
-     826.65
-    ]
-   ],
+   "rights": "unverified",
    "where_used": [
     {
      "t_in": 30.941,
-     "t_out": 31.904,
-     "shot": "T5 liners inside your outline: they work, you rest"
+     "t_out": 31.417,
+     "shot": "T5 liners inside your outline, the hand across the whole frame, turned"
     }
    ],
-   "rights": "unverified"
+   "used_in_out": [
+    [
+     825.69,
+     826.17
+    ]
+   ]
+  },
+  {
+   "id": "c7589243-44c3-58d7-9e27-f3ea4b2fa306",
+   "title": "Spanish Empire in the New World",
+   "year": 1992,
+   "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/3a0274ef-f7fd-53ad-b2ce-59715cfbb4e7/v5-windowed-clip-split-1/clips/c7589243-44c3-58d7-9e27-f3ea4b2fa306.mp4",
+   "page": "https://www.movingimagearchive.com/sources/spanish-empire-in-the-new-world-3a0274ef",
+   "resolution": "320x240",
+   "library_window": [
+    1079.39,
+    1081.83
+   ],
+   "rights": "unverified - public-domain-leaning archive; clear per use",
+   "caricature_checked": "clear: frames every 1 s across the in/out window viewed (2026-12-10 repair sweep, out/audit/car-new-*.jpg)",
+   "where_used": [
+    {
+     "t_in": 31.904,
+     "t_out": 32.392,
+     "shot": "M10 gold ingots heaped in an iron-bound chest"
+    }
+   ],
+   "used_in_out": [
+    [
+     1079.59,
+     1080.08
+    ]
+   ]
   },
   {
    "id": "0f4dd907-3ad7-5e5c-905c-174711b8c7f6",
@@ -888,17 +876,12 @@
     {
      "t_in": 7.616,
      "t_out": 9.044,
-     "shot": "T1 your hand, rented: sand moulds inside your outline"
-    },
-    {
-     "t_in": 9.996,
-     "t_out": 10.948,
-     "shot": "T2 closer: punch-press hands inside your outline"
+     "shot": "T1 your hand, rented (mirrored, turned, pulled back): sand moulds inside your outline"
     },
     {
      "t_in": 11.436,
      "t_out": 11.584,
-     "shot": "T3 ECU, the outline frays"
+     "shot": "T3 ECU on a fingertip, the outline frays"
     },
     {
      "t_in": 25.414,
@@ -907,16 +890,13 @@
     },
     {
      "t_in": 30.941,
-     "t_out": 31.904,
-     "shot": "T5 liners inside your outline: they work, you rest"
+     "t_out": 31.417,
+     "shot": "T5 liners inside your outline, the hand across the whole frame, turned"
     },
     {
-     "t_in": 32.705,
+     "t_in": 32.392,
      "t_out": 33.041,
-     "shot": "T6 ECU, the seams give"
-    },
-    {
-     "shot": "frozen for tears at SLAM 1 / SLAM 4"
+     "shot": "N3 you, still asleep: the gold spot on the hand again"
     }
    ],
    "rights": "unverified"

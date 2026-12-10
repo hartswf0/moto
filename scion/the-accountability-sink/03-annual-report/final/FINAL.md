@@ -128,3 +128,95 @@ Foundry hands and the tenant hand, in **night blue against sodium amber**. There
 | 32.392 | 777 | 0.31 | oracle | drawn | O7 the lenses flare white |
 | 32.705 | 785 | 0.34 | tenant | slap | T6 ECU, the seams give |
 | 33.041 | 793 | 1.38 | foot | slap | SLAM 4: sand slapped; the outline tears; hard cut |
+
+
+## Repair (after the critic's watch, WATCH.json)
+The critic's verdict is saved verbatim in substance as `WATCH.json`. The re-render is `out/final.mp4`: 34.412 s, 1280x720, 24 fps, H.264 crf 21, 44.9 MB, with the master muxed unaltered. The strip is `final-strip.jpg`. This supersedes the cut list above.
+
+**Must-fix items, answered**
+1. **REVEAL and O5 (19.88 and 25.25 s)** are rebuilt as `render_reveal` and staged as follows:
+   * The pose: the cast's oracle with a 3/4 yaw and a head roll, one brow raised 46 px, a lop-sided grin (`lop=1.0`, `menace=1.0`), and a low camera.
+   * The keystone is 0.2–0.22. The background is ceiling beams converging overhead with a hanging sodium lamp behind him, which rims his wisps.
+   * Second repair pass: the underlight is now anchored on the lenses. Everything above the lens tops falls to black, and the light climbs from the jaw. Only the ticker lenses (flaring white on onsets), the nose tip and the grin read.
+   * O5 uses the opposite tilt and lamp side.
+2. **The ending (30.94–34.41 s)** is rebuilt:
+   * the shots run T5 liners (0.96 s), the giant $100 note, the gold ingots in a chest, and the sleeper's hand with the gold spot;
+   * then SLAM 4 tears the sleeper's own outline open onto HIM, underlit with the lenses flaring white, and hard-cuts on the last sample;
+   * the sand mould is gone from the ending;
+   * the tear's lip is now a continuous, slightly blurred paper edge. The old thresholded-noise mask (the "speckled holes") is removed, so slam 1 and slam 4 both rip cleanly.
+3. **O6 his shadow (29.02 s)** is now a hard silhouette cast on the factory wall over the shift gate. It shows the 3/4 head with the glasses arm over the ear, the wisps, the suit shoulders and the raised can in his fist. Perspective keystones it so it is softer and wider up the wall, and a sodium pool from the low light lights the wall around it. The lenses are clear holes with two hard glints that flare on onsets.
+4. **The mushy money shots**:
+   * The coin plunge was replaced by stamped bullion bars (72f206a1).
+   * The M3 Mint pour (macroblocked at 4x) was replaced by two hands tearing a gold nugget in half (b7e10d6b, 640x480, *What Is Money?*).
+   * M7 is now an actual NYSE trading floor crowd.
+   * M8 counting room was lifted (target 0.36, contrast, sharpen) and reads as cash bricks.
+   * The `gilt` grade is a smooth ramp with no posterize. Macroblocked sources can be softened (`soft=`) instead of sharpened.
+5. **The blue/amber opposition** is restored. `grade_gilt` is now cold night blue throughout, with gold only in the specular highlights. So money (bars, nugget, silver dollars, $100 sheets, safe wheel, NYSE, counting room, Dairy Queen, Coca-Cola, $100 note, ingots) reads blue/gold and cuts hard against the workers' sodium amber. The strip now alternates blue and amber through acts II–IV.
+6. **The Tenant Hand template** is varied. T2 (press) is cut and its time went to the pot and burner. T3 is a fingertip ECU (z 2.3–2.5). T4 pushes in from wide to 2.4x. T5 is turned across the whole frame, and SLAM 4 tears the photographed hand itself rather than a tenant matte. That makes 4 tenant uses (was 6), each at a different scale and pose.
+7. **The burner hand (10.0–11.44 s)** uses the cast's `oracle_burner`: long bony fingers, a white cuff with a cufflink, and a dark jacket sleeve. The hand stays on the knob and turns it up in two notches on measured onsets (10.47 and 10.95 s), with a light tick on each click. The camera then tilts up to the pot as the gas leaps. Total hold is 1.44 s.
+8. **Small items**: the Dairy Queen ad has sharpen 1.0 and contrast 0.3, and the flood has sharpen 0.35 and contrast 0.15. I did a dense viewing pass of 19.2–27.2 s at 4 fps and 28.9–34.4 s at 6 fps.
+
+**Content flags**
+* Racist caricature: none. The dense passes looked at every shot in 19–34 s: the crowds, the NYSE floor, the counting room, the Dairy Queen starfield, the Coca-Cola sign, the flood and the shadow-on-crowd. The new nugget clip is hands only.
+* "forever" stays as a mirrored ticker fragment and is never the whole quote.
+* The shadow now reads as his specific silhouette (glasses, wisps, can), not a generic dark figure.
+
+**Dead spots removed**: the brown-sand ending, the plush-grandpa reveal, the ghost-blob shadow, the coin mush, the AMEX facade, the dark counting room, and the triple tenant run in 7.6–11.6 s.
+
+**Still weak**
+* Sources are still mostly 320x240 upscales, because archive.org is still blocked.
+* The final 1.37 s hold on the underlit Oracle is held by lens flares on onsets, not by new picture.
+* The face below the lenses is still the cast's smooth paper, so menace comes from light and lenses more than from the drawing.
+* Rights are unchecked.
+
+### Cut list (Repair render)
+| t in (s) | frame | dur | kind | source | shot |
+|---|---|---|---|---|---|
+| 0.000 | 0 | 0.97 | night | drawn | N1 you, at rest (the photographed hand) |
+| 0.975 | 23 | 1.38 | lib | db558592 | M1 the vault door; a man in a suit walks in, back to us (Oracle stand-in) |
+| 2.357 | 57 | 0.90 | night | drawn | N2 "masterpiece": the gold spot strikes the hand |
+| 3.262 | 78 | 0.70 | lib | 72f206a1 | M2 stamped bullion bars, close (replaces the posterized coin plunge) |
+| 3.959 | 95 | 0.27 | oracle | drawn | O1 the lenses, opaque, numbers; a glint (first sight of him) |
+| 4.226 | 101 | 1.49 | foot | cast | F1 the sodium lamp strikes: molten iron into the mould |
+| 5.712 | 137 | 0.94 | lib | d2ed8576 | W1 the night shift pours through the factory gate |
+| 6.653 | 160 | 0.96 | foot | spring | F2 a spring coils, red hot |
+| 7.616 | 183 | 1.43 | tenant | sand | T1 your hand, rented (mirrored, turned, pulled back): sand moulds inside your outline |
+| 9.044 | 217 | 0.95 | lib | 704b05e2 | K1 a pot on the gas ring, nobody there (the frog's pot heats) |
+| 9.996 | 240 | 1.44 | burner | drawn | H1 HIS hand (cuff, sleeve, long fingers) turns the burner up, notch by notch on the onsets; tilt up to the pot |
+| 11.436 | 274 | 0.15 | tenant | lathe | T3 ECU on a fingertip, the outline frays |
+| 11.584 | 278 | 0.78 | foot | lathe | SLAM 1: lathe contact; the outline tears |
+| 12.365 | 297 | 0.95 | lib | b7e10d6b | M3 two hands tear a gold nugget in half (640x480; replaces the macroblocked Mint pour) |
+| 13.317 | 320 | 0.80 | lib | c2a64396 | W2 the shift streams out of the hangar |
+| 14.118 | 339 | 0.64 | lib | 6f4290de | M4 a bin brimming with silver dollars |
+| 14.756 | 354 | 0.66 | foot | slap | F3 a hand slaps sand into the mould |
+| 15.418 | 370 | 0.77 | lib | e5836bb8 | M5 uncut sheets of $100 bills |
+| 16.184 | 388 | 0.49 | frog | drawn | K2 the frog in the pot: warm now, still smiling |
+| 16.672 | 400 | 1.11 | card | drawn | C1 the time card: OUT stamped on the onset |
+| 17.786 | 427 | 0.81 | lib | 1dccd3c3 | M6 a hand spins the wheel of a steel safe door |
+| 18.599 | 446 | 0.63 | desk | drawn | O2 from behind: he watches the sodium city from his window, can raised |
+| 19.230 | 462 | 0.65 | foot | spring | SLAM 2: sparks at the grinder |
+| 19.876 | 477 | 1.09 | reveal | drawn | O3 REVEAL: from below under a hanging lamp, 3/4, head tilted, one brow up, lop-sided grin; black above the brow, lenses opaque and flaring |
+| 20.968 | 503 | 0.46 | foot | press | W3 hands feeding the punch press |
+| 21.432 | 514 | 0.49 | lib | f036a407 | M7 the trading floor from above |
+| 21.920 | 526 | 0.46 | lib | c2a64396 | W4 the shift, closer: faces in overalls |
+| 22.384 | 537 | 0.48 | lib | 43c87583 | M8 a counting room heaped with wrapped bricks of cash |
+| 22.860 | 549 | 0.50 | oracle | drawn | O4 the glasses, ECU: flare on the onset |
+| 23.359 | 561 | 0.48 | foot | cast | W5 molten iron, close |
+| 23.835 | 572 | 0.46 | lib | b60d2e57 | B1 a Dairy Queen cone floats in a starfield (drive-in ad) |
+| 24.300 | 583 | 0.48 | lib | 8fc42ff9 | B2 DRINK Coca-Cola sign |
+| 24.776 | 595 | 0.48 | lib | 35524093 | K3 the pan bursts into flame |
+| 25.252 | 606 | 0.16 | reveal | drawn | O5 the grin, closer, the head tilted the other way, lit from below |
+| 25.414 | 610 | 0.99 | tenant | spring | T4 the push: sparks inside you |
+| 26.408 | 634 | 0.60 | card | drawn | SLAM 3: REST IN PEACE stamped |
+| 27.005 | 648 | 0.37 | lib | 7b113361 | S1 hands under the tap; the basin drains |
+| 27.376 | 657 | 0.58 | sink | drawn | S2 the sink from above: coins, a frog, a little house go down |
+| 27.957 | 671 | 0.61 | lib | aebd6237 | S3 the funnel swirl |
+| 28.572 | 686 | 0.45 | lib | f9d2bac5 | S4 inside the penstock at Boulder Dam: a man small in the bore |
+| 29.025 | 697 | 0.96 | shadow | d2ed8576 | O6 HIS shadow (wisps, glasses arms, lenses, can raised) thrown up the factory wall over the shift gate; two lens glints |
+| 29.989 | 720 | 0.48 | frog | drawn | K4 the frog, boiled red, still smiling |
+| 30.465 | 731 | 0.48 | lib | 713208f9 | S5 the flood: a town smashed by the water |
+| 30.941 | 743 | 0.48 | tenant | liners | T5 liners inside your outline, the hand across the whole frame, turned |
+| 31.417 | 754 | 0.49 | lib | e5836bb8 | M9 the $100 note, giant close-up |
+| 31.904 | 766 | 0.49 | lib | c7589243 | M10 gold ingots heaped in an iron-bound chest |
+| 32.392 | 777 | 0.65 | night | drawn | N3 you, still asleep: the gold spot on the hand again |
+| 33.041 | 793 | 1.38 | reveal | drawn | SLAM 4: the sleeper's outline tears open (clean paper rip) onto HIM: the underlit grin, the lenses flaring white; hard cut on the last sample |

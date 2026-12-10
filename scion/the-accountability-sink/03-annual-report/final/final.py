@@ -494,7 +494,10 @@ def tear(base_rgb, frozen_rgb, sdo, center, dt, power=1.0, span=0.6):
     fz = np.asarray(Image.fromarray((np.clip(frozen_rgb, 0, 1) * 255).astype(np.uint8)).transform((W, H), Image.AFFINE, A, resample=Image.BILINEAR), np.float32) / 255
     keep = np.clip(eff / 1.5, 0, 1)                                     # 1 = the night still there
     char = np.exp(-(np.clip(eff, 0, None) / 9.0) ** 1.5) * keep            # scorched paper side
-    lip = np.clip(1 - np.abs(eff - 2.5) / (2.5 + 3 * n['fib']), 0, 1) * (n['fib'] > 0.42)
+    # (Repair 2) a continuous torn-paper lip -- no thresholded noise, so no speckled 'holes'
+    effs = np.asarray(Image.fromarray(np.clip(eff + 128, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2)), np.float32) - 128
+    eff = np.where(np.abs(eff) < 40, effs, eff)
+    lip = np.clip(1 - np.abs(eff - 2.5) / 4.0, 0, 1) * (0.7 + 0.3 * n['fib'])
     burn = np.exp(-(np.clip(-eff, 0, None) / 14.0)) * (1 - keep)          # glowing just inside the rip
     out = base_rgb * (1 - keep[..., None]) + fz * (1 - 0.75 * char[..., None]) * keep[..., None]
     out = out + burn[..., None] * SODIUM * 1.3 * math.exp(-k / (1.5 * span))
@@ -613,7 +616,9 @@ def render_lib(s, t, extra=(0, 0)):
     rot = s.get('rot', 0.0) + 0.004 * math.sin(t * 0.9)
     A = affine(z, px, py, rot, LW, LH, hx + extra[0], hy + extra[1])
     im = Image.fromarray(arr[i]).transform((W, H), Image.AFFINE, A, resample=Image.BICUBIC)
-    if s.get('sharp', 0.6):   # Repair: soft 320x240 upscales get local contrast back (gentle: no macroblock ringing)
+    if s.get('soft'):        # Repair 2: macroblocked sources are softened, never sharpened
+        im = im.filter(ImageFilter.GaussianBlur(s['soft']))
+    elif s.get('sharp', 0.6):   # Repair: soft 320x240 upscales get local contrast back (gentle: no macroblock ringing)
         im = im.filter(ImageFilter.GaussianBlur(0.8)).filter(ImageFilter.UnsharpMask(radius=3.0, percent=int(110 * s.get('sharp', 0.6)), threshold=3))
     rgb = (np.asarray(im, np.float32) / 255) ** lib_gamma(s, arr)
     if s.get('con'):          # S-curve contrast around mid grey
@@ -790,13 +795,20 @@ def render_reveal(s, t):
     # brow / chin lines in screen px (after the cast's low-angle squeeze: y' = 430 + (y - 430) * k)
     brow = (430 + (300 - 430) * 0.6) * sc + oy
     chin = (430 + (760 - 430) * 1.2) * sc + oy
-    u = np.clip((yr - (brow - 95 * sc)) / max(1.0, chin - brow + 95 * sc), 0, 1)
-    L = 0.015 + 0.985 * (u * u * (3 - 2 * u)) ** 0.85
+    # (Repair 2) the light is anchored on the lenses themselves: everything above the lens tops is black,
+    # the light climbs from the jaw; only the lenses, the nose tip and the grin read
+    lm0 = lens_mask(parts, view, t)
+    rows = np.nonzero(lm0.max(1) > 0.5)[0]
+    if len(rows):
+        ltop, lbot = float(rows.min()), float(rows.max())
+        brow = ltop; chin = max(chin, lbot + 2.4 * (lbot - ltop))
+    u = np.clip((yr - brow) / max(1.0, chin - brow), 0, 1)
+    L = 0.004 + 0.996 * (u * u * (3 - 2 * u)) ** 1.25
     L = np.where(yr > chin, 1 - 0.45 * np.clip((yr - chin) / (H * 0.5), 0, 1), L)
     l = lum(rgb)
     # the cast's own paper colours, re-lit: sodium from below (L), a cold blue-black above; contrast kept
     Lg = L[..., None] ** 1.4
-    face = (rgb ** 1.15) * np.array([1.18, 0.86, 0.58], np.float32) * (0.10 + 1.05 * Lg) + DEEP * (1 - Lg) * 0.8
+    face = (rgb ** 1.15) * np.array([1.18, 0.86, 0.58], np.float32) * (0.02 + 1.15 * Lg) + DEEP * (1 - Lg) * 0.5
     # volume: the paper head turns away from the light at its edges (a thickness map from the cut-out)
     thick = np.asarray(Image.fromarray((cover * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(38 * sc)), np.float32) / 255
     face = face * (0.30 + 0.70 * np.clip(thick * 1.7 - 0.45, 0, 1) ** 0.8)[..., None]
@@ -953,7 +965,7 @@ EDL = [
     (on(11.436), 'tenant', dict(name='T3 ECU on a fingertip, the outline frays', key='lathe', c0=38.13 + (on(11.436) - 11.625), cam0=dict(z=2.3, cx=300, cy=300, rot=-0.25), cam1=dict(z=2.5, cx=300, cy=300, rot=-0.27), fz=(1.1, 1.1), crack=(0.5, 1.0), cont=True)),
     # ---------------------------------------------------------------- III. LOSING SLEEP (crosscut)
     (SL[0],      'foot',   dict(name='SLAM 1: lathe contact; the outline tears', key='lathe', c0=38.13 + (SL[0] - 11.625), z=(1.1, 1.2), p0=(0, 0), p1=(0.1, -0.1), slam=0, shatter=True, cont=True)),
-    (on(12.365), 'lib',    dict(name='M3 molten silver poured at the Mint (the same gesture, but it is money)', **L('91eea98b', 0.8, 'gilt', z=(1.04, 1.18), p0=(-0.2, -0.2), p1=(0.0, 0.0), gain=1.1))),
+    (on(12.365), 'lib',    dict(name='M3 two hands tear a gold nugget in half (640x480; replaces the macroblocked Mint pour)', **L('b7e10d6b', 3.3, 'gilt', z=(1.25, 1.4), p0=(0.0, -0.2), p1=(0.0, -0.15), gain=1.1, sharp=0.7, con=0.12))),
     (on(13.317), 'lib',    dict(name='W2 the shift streams out of the hangar', **L('c2a64396', 1.5, 'sodium', z=(1.05, 1.2), p0=(0, 0.2), p1=(0, 0.4)))),
     (on(14.118), 'lib',    dict(name='M4 a bin brimming with silver dollars', **L('6f4290de', 0.3, 'gilt', z=(1.1, 1.3), p0=(0, 0.2), p1=(0.2, 0.3), gain=1.1))),
     (on(14.756), 'foot',   dict(name='F3 a hand slaps sand into the mould', key='slap', c0=1.0, z=(1.2, 1.08), p0=(0.0, -0.3), p1=(0.0, 0.3))),
