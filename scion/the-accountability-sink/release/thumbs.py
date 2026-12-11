@@ -548,7 +548,7 @@ def main():
         p = os.path.join(OUT, f'{FOLDERS[nn]}.jpg')
         if not want or nn in want:
             c = fn()
-            brand(c, str(pos), acc)
+            brand(c, str(int(nn)), acc)  # album track number, matches "Track N" in titles
             finish(c, p)
             print('wrote', p, os.path.getsize(p))
         paths.append(p)

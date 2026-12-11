@@ -1,0 +1,965 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 · The Oracle&#x27;s Annual Report: FINAL · The Accountability Sink</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#141110);--ink:light-dark(#17130f,#efe8dc);--line:light-dark(#d9d0c2,#3a332d);--or:#d9631e}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif}
+header{background:#d9631e;color:#120f0d;padding:14px max(5vw,16px);font-weight:800}header a{color:inherit;margin-right:18px}
+main{max-width:980px;margin:0 auto;padding:28px max(4vw,16px) 80px}a{color:inherit;text-decoration-color:var(--or);text-underline-offset:3px}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.1}h1{font-size:clamp(28px,4vw,44px)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:light-dark(#fffaf2,#1d1916);border:1px solid var(--line);padding:14px;border-radius:8px;font-size:13px}
+code{overflow-wrap:anywhere;font-size:.9em}img{max-width:100%;height:auto}blockquote{border-left:4px solid var(--or);margin:0;padding-left:14px}</style></head><body><header><a href="../../site/index.html">The Accountability Sink: how it was made</a><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/03-annual-report/final/FINAL.md">source file</a></header>
+<main><h1 id="03-the-oracles-annual-report-final">03 · The Oracle's Annual Report: FINAL</h1>
+<ul>
+<li><strong>File:</strong> <code>out/final.mp4</code>. 1280x720, 24 fps, H.264 crf 21 (preset slow), AAC 192k, <strong>34.412 s</strong>, 46 MB, 826 frames. It covers the whole song, 0 to the master's last sample, and ends on a hard cut mid-tear, as the master does.</li>
+<li><strong>Audio:</strong> <code>.masters/03.ogg</code>, unaltered and muxed directly (sha256 2c0d6556…). Cross-correlation against the master gives a lag of 0 samples, and the AAC residual is 2 %.</li>
+<li><strong>Code:</strong> <code>final.py</code>, re-runnable with <code>python3 -I final.py</code> (about 2.3 min on 4 processes). The frames are piped straight to ffmpeg, so no raw chunks are written. <code>--frames a,b,c --probe-dir DIR</code> writes stills, and <code>--strip</code> writes the strip.</li>
+<li><strong>Strip:</strong> <code>final-strip.jpg</code>, 1 fps, 34 tiles, 0.36 MB.</li>
+<li><strong>Edit list:</strong> <code>out/edl.json</code>.</li>
+<li><strong>Sources:</strong> <code>source-ledger.json</code> (26 archival items).</li>
+<li><strong>Onsets:</strong> <code>out/onsets.json</code>. These are the reel's librosa measurement of the master (full mix and HPSS percussive), copied over. Every cut time is asserted by <code>on()</code> to lie within 15 ms of a measured onset or beat. The four slams sit on the measured percussive attacks (11.584, 19.230, 26.408, 33.041). An assertion in the code fails the build if any shot holds longer than 2.5 s; the longest is 1.49 s.</li>
+</ul>
+<h2 id="medium-and-palette-final-brief-table-film-03">Medium and palette (FINAL-BRIEF table, film 03)</h2>
+<p>Foundry hands and the tenant hand, in <strong>night blue against sodium amber</strong>. There is no sepia wash.</p>
+<ul>
+<li><strong>Night blue</strong> is the sleeper's side: "you", money, and the Oracle.</li>
+<li>Money shots get a <strong>night-gilt</strong> grade: moon-blue shadows with gold highlights. It is the gold spot of "masterpiece" turned into a grade.</li>
+<li><strong>Sodium amber</strong> is the workers' side: <em>Master Hands</em> and the shift gates.</li>
+<li>The drawn cast (<code>cast/cast.py</code>, imported, never copied) is cut paper relit for this film. Night blue falls from above and a hard sodium <strong>underlight</strong> comes from below.</li>
+<li>Grain is raised on 320x240 sources so their upscale stays hidden.</li>
+</ul>
+<h2 id="acts-a-turn-at-every-slam-the-second-half-cuts-faster-and-hits-harder">Acts (a turn at every slam; the second half cuts faster and hits harder)</h2>
+<table>
+<thead>
+<tr>
+<th>act</th>
+<th>time</th>
+<th>turn device</th>
+<th>what happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I. YOU MADE MONEY IN YOUR SLEEP</td>
+<td>0.000–4.226</td>
+<td><strong>medium:</strong> photographed night</td>
+<td>The sleeper's ringed hand in moonlight. A vault door swings as a suited man walks in, back to us (the first stand-in). The gold spot strikes the hand on "masterpiece". A hand plunges into gold coins. The first glimpse of him is two opaque lenses full of mirrored numbers, glinting.</td>
+</tr>
+<tr>
+<td>II. THE NIGHT SHIFT</td>
+<td>4.226–11.584</td>
+<td><strong>palette flip:</strong> the sodium lamp strikes on the section boundary</td>
+<td>Molten iron. The shift pours through the gate. A spring coils. The Tenant Hand: the workers' footage plays <em>inside</em> the sleeper's outline (T1, T2). The frog's pot sits on a gas ring with nobody there. <strong>His hand turns the burner up a notch</strong> on the onset and the flames leap. The outline frays.</td>
+</tr>
+<tr>
+<td>III. LOSING SLEEP</td>
+<td>11.584–19.230</td>
+<td><strong>the outline tears</strong> (SLAM 1); the edit becomes a crosscut</td>
+<td>Money is cut hard against work, alternating: Mint pour / shift exodus / silver dollars / slap / $100 sheets. Then the drawn frog, warm and still smiling. The time card clocks OUT on an onset. A safe wheel spins. He is seen from behind at his window, can raised, watching the sodium city.</td>
+</tr>
+<tr>
+<td>IV. WHICH ONE OF YOU</td>
+<td>19.230–26.408</td>
+<td><strong>reveal and scale:</strong> he is shown full</td>
+<td>Grinder sparks (SLAM 2), then the <strong>REVEAL</strong>: the Oracle huge, keystoned from below, underlit, the grin holding and the eyes gone behind numbers. The lenses flare on the onsets. A "which one of you" A/B speeds up: press / trading floor / workers' faces / counting room / lenses ECU / molten iron. The brands (Dairy Queen cone, DRINK Coca-Cola) cut to the pan bursting into flame, then the underlit grin, then sparks pushing inside you.</td>
+</tr>
+<tr>
+<td>V. REST IN PEACE</td>
+<td>26.408–34.412</td>
+<td><strong>scale ladder of water</strong> (sink, then funnel, penstock, flood)</td>
+<td>The card is stamped REST IN PEACE (SLAM 3). Hands at a basin. The drawn sink from above, where coins, a frog and a little house circle and go down. The funnel swirl. The Boulder Dam penstock. <strong>His shadow grows over the workers at the gate,</strong> with two lens glints the only highlights. The frog, boiled red and still smiling. The flood. Liners inside your outline. The $100 note in giant close-up. The lenses flare white. The seams give, the outline tears (SLAM 4), and the film hard-cuts mid-tear.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Intensity.</strong> There are 21 shots in the first 17.2 s and 28 in the second (in Acts IV–V most shots run 0.16–0.65 s). Every strong percussive onset after SLAM 2 also kicks the camera with a 4.5 % zoom punch.</p>
+<h2 id="motifs-and-cast-used">Motifs and cast used</h2>
+<ul>
+<li><strong>The Oracle's presence, never his face:</strong></li>
+<li>the drawn caricature, <code>oracle(expr='oracle', glare=1)</code>, which is opaque lenses with mirrored scrolling numbers that flare on onsets, a smile under hard underlight, and a keystoned low angle (O1, O3, O4, O5, O7);</li>
+<li>from behind at the window with the can (<code>oracle_desk</code>, O2);</li>
+<li>as a growing shadow over the workers (<code>oracle_back</code> silhouette, O6);</li>
+<li><strong>his hand turning the burner up</strong> (<code>oracle_hand_can</code> with the can removed, gripping a drawn stove knob, H1);</li>
+<li>the archival suited man walking into the vault, back to camera (M1).</li>
+<li><strong>The frog:</strong> the archival empty pot heating (K1), then the drawn frog at heat 0.35→0.5 (K2) and 0.85→1.0 (K4) that never stops smiling, and the archival pan bursting into flame (K3). There is also a tiny frog circling the drain (S2).</li>
+<li><strong>Sink and water:</strong> basin, drawn sink swirl, funnel, penstock, flood (S1–S5).</li>
+<li><strong>Workers:</strong> <em>Master Hands</em> (pour, spring, sand, press, lathe, slap, liners), the Lockheed gate crowd, and the hangar shift exodus. There is also the time card.</li>
+<li><strong>Corporate and commerce stock:</strong> <em>Using the Bank</em>, <em>Inside the Fed</em> era bank films, <em>Open and Operating</em> (the trading floor), <em>Where the Bankers Bank</em>, <em>The Money Story</em>.</li>
+<li><strong>Brands:</strong> a Dairy Queen drive-in intermission ad, a DRINK Coca-Cola sign, and the drawn cherry-cola hand (as cast).</li>
+<li><strong>Text:</strong> only the diegetic time card (03:14:00 / 03:14:11) and the REST IN PEACE rubber stamp, which is the lyric of record. The lenses show the cast's invented mirrored ticker; it is obvious invention, not a document.</li>
+</ul>
+<h2 id="money-shots-9">Money shots (9)</h2>
+<ol>
+<li><code>db558592</code> <em>Using the Bank</em> (1947): the vault door, with the man walking in from behind.</li>
+<li><code>5b5fe38d</code> <em>The Money Story</em>: a hand plunges into gold coins.</li>
+<li><code>91eea98b</code> <em>Golden Gate City</em>: molten silver at the San Francisco Mint.</li>
+<li><code>6f4290de</code> <em>Golden Gate City</em>: a bin of silver dollars.</li>
+<li><code>e5836bb8</code> <em>The Money Story</em>: uncut sheets of $100 bills, and (M9) the giant $100 close-up.</li>
+<li><code>1dccd3c3</code> <em>Dordrecht</em> (1926, HD): a hand spins a safe-door wheel.</li>
+<li><code>f036a407</code> <em>Open and Operating</em>: the trading floor (and the American Stock Exchange sign).</li>
+<li><code>43c87583</code> <em>Where the Bankers Bank</em>: a counting room heaped with cash bricks.</li>
+<li><code>b60d2e57</code> / <code>8fc42ff9</code>: the brand ads (Dairy Queen, Coca-Cola).</li>
+</ol>
+<h2 id="what-was-fixed-from-the-reel">What was fixed from the reel</h2>
+<ul>
+<li>The 5.4 s voice-free hold (27.6–33.0 s) broke the 2.5 s rule. It is now 11 shots: the water ladder, the shadow, the boiled frog and the final tenant fray.</li>
+<li>The reel had only two worlds. The album motifs now enter, each as a turn: money (I, III), the burner hand and frog (II), the Oracle reveal (IV), and the water and shadow (V).</li>
+<li>The muddy rod shot (6.2 s) is replaced by the spring coil. The opening fade is 0.30 s.</li>
+</ul>
+<h2 id="watched">Watched</h2>
+<ul>
+<li>I looked at the 1 fps strip (<code>final-strip.jpg</code>), mid-frames of all 49 shots, and full frames around each act turn (4.2, 11.6, 19.2–20.6, 26.4, 29.3, 33.0–34.4 s).</li>
+<li>Iterations:</li>
+<li>the gilt grade was lowered so the coins read as gold, not blue mud;</li>
+<li>the lens glare was reduced so the ticker reads, with the bloom only on flares;</li>
+<li>the Oracle was relit (top light 0.26, underlight 1.25) and the reveal reframed huge;</li>
+<li>the burner was rebuilt: a dark pot, the knob turning toward the red marks, flame tongues that leap, and the sleeve kept still;</li>
+<li>the conveyor, crowd and coin-cascade shots were swapped for sharper picks.</li>
+<li><strong>Racist caricature check:</strong> none in any frame used. <em>De Joodsche invalide</em> clips were deliberately avoided, per the library's caution.</li>
+</ul>
+<h2 id="still-weak-honest">Still weak (honest)</h2>
+<ul>
+<li>Most archival sources are 320x240 (the movingimagearchive copies), because archive.org was blocked. The 640x480 masters are listed under <code>sharper_source_pending</code> in the ledger.</li>
+<li>The drawn hand slides a little off the knob as it turns. At 0.49 s this barely reads.</li>
+<li>There is no independent real-time critic viewing yet, and rights are unchecked for every clip.</li>
+<li>The disk was full (about 100 MB free), so the heavy intermediates were not cached on disk. Decoding is in memory. The reel's plate and card caches are read, never written.</li>
+</ul>
+<h2 id="cut-list">Cut list</h2>
+<table>
+<thead>
+<tr>
+<th>t in (s)</th>
+<th>frame</th>
+<th>dur</th>
+<th>kind</th>
+<th>source</th>
+<th>shot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.000</td>
+<td>0</td>
+<td>0.97</td>
+<td>night</td>
+<td>drawn</td>
+<td>N1 you, at rest (the photographed hand)</td>
+</tr>
+<tr>
+<td>0.975</td>
+<td>23</td>
+<td>1.38</td>
+<td>lib</td>
+<td>db558592</td>
+<td>M1 the vault door; a man in a suit walks in, back to us (Oracle stand-in)</td>
+</tr>
+<tr>
+<td>2.357</td>
+<td>57</td>
+<td>0.90</td>
+<td>night</td>
+<td>drawn</td>
+<td>N2 "masterpiece": the gold spot strikes the hand</td>
+</tr>
+<tr>
+<td>3.262</td>
+<td>78</td>
+<td>0.70</td>
+<td>lib</td>
+<td>5b5fe38d</td>
+<td>M2 a hand plunges into a heap of new coins</td>
+</tr>
+<tr>
+<td>3.959</td>
+<td>95</td>
+<td>0.27</td>
+<td>oracle</td>
+<td>drawn</td>
+<td>O1 the lenses, opaque, numbers; a glint (first sight of him)</td>
+</tr>
+<tr>
+<td>4.226</td>
+<td>101</td>
+<td>1.49</td>
+<td>foot</td>
+<td>cast</td>
+<td>F1 the sodium lamp strikes: molten iron into the mould</td>
+</tr>
+<tr>
+<td>5.712</td>
+<td>137</td>
+<td>0.94</td>
+<td>lib</td>
+<td>d2ed8576</td>
+<td>W1 the night shift pours through the factory gate</td>
+</tr>
+<tr>
+<td>6.653</td>
+<td>160</td>
+<td>0.96</td>
+<td>foot</td>
+<td>spring</td>
+<td>F2 a spring coils, red hot</td>
+</tr>
+<tr>
+<td>7.616</td>
+<td>183</td>
+<td>1.43</td>
+<td>tenant</td>
+<td>sand</td>
+<td>T1 your hand, rented: sand moulds inside your outline</td>
+</tr>
+<tr>
+<td>9.044</td>
+<td>217</td>
+<td>0.95</td>
+<td>lib</td>
+<td>704b05e2</td>
+<td>K1 a pot on the gas ring, nobody there (the frog's pot heats)</td>
+</tr>
+<tr>
+<td>9.996</td>
+<td>240</td>
+<td>0.95</td>
+<td>tenant</td>
+<td>press</td>
+<td>T2 closer: punch-press hands inside your outline</td>
+</tr>
+<tr>
+<td>10.948</td>
+<td>263</td>
+<td>0.49</td>
+<td>burner</td>
+<td>drawn</td>
+<td>H1 his hand turns the burner up a notch (on the onset)</td>
+</tr>
+<tr>
+<td>11.436</td>
+<td>274</td>
+<td>0.15</td>
+<td>tenant</td>
+<td>lathe</td>
+<td>T3 ECU, the outline frays</td>
+</tr>
+<tr>
+<td>11.584</td>
+<td>278</td>
+<td>0.78</td>
+<td>foot</td>
+<td>lathe</td>
+<td>SLAM 1: lathe contact; the outline tears</td>
+</tr>
+<tr>
+<td>12.365</td>
+<td>297</td>
+<td>0.95</td>
+<td>lib</td>
+<td>91eea98b</td>
+<td>M3 molten silver poured at the Mint (the same gesture, but it is money)</td>
+</tr>
+<tr>
+<td>13.317</td>
+<td>320</td>
+<td>0.80</td>
+<td>lib</td>
+<td>c2a64396</td>
+<td>W2 the shift streams out of the hangar</td>
+</tr>
+<tr>
+<td>14.118</td>
+<td>339</td>
+<td>0.64</td>
+<td>lib</td>
+<td>6f4290de</td>
+<td>M4 a bin brimming with silver dollars</td>
+</tr>
+<tr>
+<td>14.756</td>
+<td>354</td>
+<td>0.66</td>
+<td>foot</td>
+<td>slap</td>
+<td>F3 a hand slaps sand into the mould</td>
+</tr>
+<tr>
+<td>15.418</td>
+<td>370</td>
+<td>0.77</td>
+<td>lib</td>
+<td>e5836bb8</td>
+<td>M5 uncut sheets of $100 bills</td>
+</tr>
+<tr>
+<td>16.184</td>
+<td>388</td>
+<td>0.49</td>
+<td>frog</td>
+<td>drawn</td>
+<td>K2 the frog in the pot: warm now, still smiling</td>
+</tr>
+<tr>
+<td>16.672</td>
+<td>400</td>
+<td>1.11</td>
+<td>card</td>
+<td>drawn</td>
+<td>C1 the time card: OUT stamped on the onset</td>
+</tr>
+<tr>
+<td>17.786</td>
+<td>427</td>
+<td>0.81</td>
+<td>lib</td>
+<td>1dccd3c3</td>
+<td>M6 a hand spins the wheel of a steel safe door</td>
+</tr>
+<tr>
+<td>18.599</td>
+<td>446</td>
+<td>0.63</td>
+<td>desk</td>
+<td>drawn</td>
+<td>O2 from behind: he watches the sodium city from his window, can raised</td>
+</tr>
+<tr>
+<td>19.230</td>
+<td>462</td>
+<td>0.65</td>
+<td>foot</td>
+<td>spring</td>
+<td>SLAM 2: sparks at the grinder</td>
+</tr>
+<tr>
+<td>19.876</td>
+<td>477</td>
+<td>1.09</td>
+<td>oracle</td>
+<td>drawn</td>
+<td>O3 REVEAL: the Oracle from below, underlit; the grin holds, the lenses are numbers</td>
+</tr>
+<tr>
+<td>20.968</td>
+<td>503</td>
+<td>0.46</td>
+<td>foot</td>
+<td>press</td>
+<td>W3 hands feeding the punch press</td>
+</tr>
+<tr>
+<td>21.432</td>
+<td>514</td>
+<td>0.49</td>
+<td>lib</td>
+<td>f036a407</td>
+<td>M7 the trading floor from above</td>
+</tr>
+<tr>
+<td>21.920</td>
+<td>526</td>
+<td>0.46</td>
+<td>lib</td>
+<td>c2a64396</td>
+<td>W4 the shift, closer: faces in overalls</td>
+</tr>
+<tr>
+<td>22.384</td>
+<td>537</td>
+<td>0.34</td>
+<td>lib</td>
+<td>43c87583</td>
+<td>M8 a counting room heaped with wrapped bricks of cash</td>
+</tr>
+<tr>
+<td>22.721</td>
+<td>545</td>
+<td>0.64</td>
+<td>oracle</td>
+<td>drawn</td>
+<td>O4 the glasses, ECU: flare on the onset</td>
+</tr>
+<tr>
+<td>23.359</td>
+<td>561</td>
+<td>0.48</td>
+<td>foot</td>
+<td>cast</td>
+<td>W5 molten iron, close</td>
+</tr>
+<tr>
+<td>23.835</td>
+<td>572</td>
+<td>0.46</td>
+<td>lib</td>
+<td>b60d2e57</td>
+<td>B1 a Dairy Queen cone floats in a starfield (drive-in ad)</td>
+</tr>
+<tr>
+<td>24.300</td>
+<td>583</td>
+<td>0.48</td>
+<td>lib</td>
+<td>8fc42ff9</td>
+<td>B2 DRINK Coca-Cola sign</td>
+</tr>
+<tr>
+<td>24.776</td>
+<td>595</td>
+<td>0.48</td>
+<td>lib</td>
+<td>35524093</td>
+<td>K3 the pan bursts into flame</td>
+</tr>
+<tr>
+<td>25.252</td>
+<td>606</td>
+<td>0.16</td>
+<td>oracle</td>
+<td>drawn</td>
+<td>O5 the grin, closer, lit from below</td>
+</tr>
+<tr>
+<td>25.414</td>
+<td>610</td>
+<td>0.99</td>
+<td>tenant</td>
+<td>spring</td>
+<td>T4 the push: sparks inside you</td>
+</tr>
+<tr>
+<td>26.408</td>
+<td>634</td>
+<td>0.60</td>
+<td>card</td>
+<td>drawn</td>
+<td>SLAM 3: REST IN PEACE stamped</td>
+</tr>
+<tr>
+<td>27.005</td>
+<td>648</td>
+<td>0.37</td>
+<td>lib</td>
+<td>7b113361</td>
+<td>S1 hands under the tap; the basin drains</td>
+</tr>
+<tr>
+<td>27.376</td>
+<td>657</td>
+<td>0.58</td>
+<td>sink</td>
+<td>drawn</td>
+<td>S2 the sink from above: coins, a frog, a little house go down</td>
+</tr>
+<tr>
+<td>27.957</td>
+<td>671</td>
+<td>0.61</td>
+<td>lib</td>
+<td>aebd6237</td>
+<td>S3 the funnel swirl</td>
+</tr>
+<tr>
+<td>28.572</td>
+<td>686</td>
+<td>0.45</td>
+<td>lib</td>
+<td>f9d2bac5</td>
+<td>S4 inside the penstock at Boulder Dam: a man small in the bore</td>
+</tr>
+<tr>
+<td>29.025</td>
+<td>697</td>
+<td>0.96</td>
+<td>shadow</td>
+<td>d2ed8576</td>
+<td>O6 his shadow falls over the gate at the shift change; two lens glints</td>
+</tr>
+<tr>
+<td>29.989</td>
+<td>720</td>
+<td>0.48</td>
+<td>frog</td>
+<td>drawn</td>
+<td>K4 the frog, boiled red, still smiling</td>
+</tr>
+<tr>
+<td>30.465</td>
+<td>731</td>
+<td>0.48</td>
+<td>lib</td>
+<td>713208f9</td>
+<td>S5 the flood: a town smashed by the water</td>
+</tr>
+<tr>
+<td>30.941</td>
+<td>743</td>
+<td>0.96</td>
+<td>tenant</td>
+<td>liners</td>
+<td>T5 liners inside your outline: they work, you rest</td>
+</tr>
+<tr>
+<td>31.904</td>
+<td>766</td>
+<td>0.49</td>
+<td>lib</td>
+<td>e5836bb8</td>
+<td>M9 the $100 note, giant close-up</td>
+</tr>
+<tr>
+<td>32.392</td>
+<td>777</td>
+<td>0.31</td>
+<td>oracle</td>
+<td>drawn</td>
+<td>O7 the lenses flare white</td>
+</tr>
+<tr>
+<td>32.705</td>
+<td>785</td>
+<td>0.34</td>
+<td>tenant</td>
+<td>slap</td>
+<td>T6 ECU, the seams give</td>
+</tr>
+<tr>
+<td>33.041</td>
+<td>793</td>
+<td>1.38</td>
+<td>foot</td>
+<td>slap</td>
+<td>SLAM 4: sand slapped; the outline tears; hard cut</td>
+</tr>
+</tbody>
+</table>
+<h2 id="repair-after-the-critics-watch-watchjson">Repair (after the critic's watch, WATCH.json)</h2>
+<p>The critic's verdict is saved verbatim in substance as <code>WATCH.json</code>. The re-render is <code>out/final.mp4</code>: 34.412 s, 1280x720, 24 fps, H.264 crf 21, 44.9 MB, with the master muxed unaltered. The strip is <code>final-strip.jpg</code>. This supersedes the cut list above.</p>
+<p><strong>Must-fix items, answered</strong>
+1. <strong>REVEAL and O5 (19.88 and 25.25 s)</strong> are rebuilt as <code>render_reveal</code> and staged as follows:
+   * The pose: the cast's oracle with a 3/4 yaw and a head roll, one brow raised 46 px, a lop-sided grin (<code>lop=1.0</code>, <code>menace=1.0</code>), and a low camera.
+   * The keystone is 0.2–0.22. The background is ceiling beams converging overhead with a hanging sodium lamp behind him, which rims his wisps.
+   * Second repair pass: the underlight is now anchored on the lenses. Everything above the lens tops falls to black, and the light climbs from the jaw. Only the ticker lenses (flaring white on onsets), the nose tip and the grin read.
+   * O5 uses the opposite tilt and lamp side.
+2. <strong>The ending (30.94–34.41 s)</strong> is rebuilt:
+   * the shots run T5 liners (0.96 s), the giant $100 note, the gold ingots in a chest, and the sleeper's hand with the gold spot;
+   * then SLAM 4 tears the sleeper's own outline open onto HIM, underlit with the lenses flaring white, and hard-cuts on the last sample;
+   * the sand mould is gone from the ending;
+   * the tear's lip is now a continuous, slightly blurred paper edge. The old thresholded-noise mask (the "speckled holes") is removed, so slam 1 and slam 4 both rip cleanly.
+3. <strong>O6 his shadow (29.02 s)</strong> is now a hard silhouette cast on the factory wall over the shift gate. It shows the 3/4 head with the glasses arm over the ear, the wisps, the suit shoulders and the raised can in his fist. Perspective keystones it so it is softer and wider up the wall, and a sodium pool from the low light lights the wall around it. The lenses are clear holes with two hard glints that flare on onsets.
+4. <strong>The mushy money shots</strong>:
+   * The coin plunge was replaced by stamped bullion bars (72f206a1).
+   * The M3 Mint pour (macroblocked at 4x) was replaced by two hands tearing a gold nugget in half (b7e10d6b, 640x480, <em>What Is Money?</em>).
+   * M7 is now an actual NYSE trading floor crowd.
+   * M8 counting room was lifted (target 0.36, contrast, sharpen) and reads as cash bricks.
+   * The <code>gilt</code> grade is a smooth ramp with no posterize. Macroblocked sources can be softened (<code>soft=</code>) instead of sharpened.
+5. <strong>The blue/amber opposition</strong> is restored. <code>grade_gilt</code> is now cold night blue throughout, with gold only in the specular highlights. So money (bars, nugget, silver dollars, $100 sheets, safe wheel, NYSE, counting room, Dairy Queen, Coca-Cola, $100 note, ingots) reads blue/gold and cuts hard against the workers' sodium amber. The strip now alternates blue and amber through acts II–IV.
+6. <strong>The Tenant Hand template</strong> is varied. T2 (press) is cut and its time went to the pot and burner. T3 is a fingertip ECU (z 2.3–2.5). T4 pushes in from wide to 2.4x. T5 is turned across the whole frame, and SLAM 4 tears the photographed hand itself rather than a tenant matte. That makes 4 tenant uses (was 6), each at a different scale and pose.
+7. <strong>The burner hand (10.0–11.44 s)</strong> uses the cast's <code>oracle_burner</code>: long bony fingers, a white cuff with a cufflink, and a dark jacket sleeve. The hand stays on the knob and turns it up in two notches on measured onsets (10.47 and 10.95 s), with a light tick on each click. The camera then tilts up to the pot as the gas leaps. Total hold is 1.44 s.
+8. <strong>Small items</strong>: the Dairy Queen ad has sharpen 1.0 and contrast 0.3, and the flood has sharpen 0.35 and contrast 0.15. I did a dense viewing pass of 19.2–27.2 s at 4 fps and 28.9–34.4 s at 6 fps.</p>
+<p><strong>Content flags</strong>
+* Racist caricature: none. The dense passes looked at every shot in 19–34 s: the crowds, the NYSE floor, the counting room, the Dairy Queen starfield, the Coca-Cola sign, the flood and the shadow-on-crowd. The new nugget clip is hands only.
+* "forever" stays as a mirrored ticker fragment and is never the whole quote.
+* The shadow now reads as his specific silhouette (glasses, wisps, can), not a generic dark figure.</p>
+<p><strong>Dead spots removed</strong>: the brown-sand ending, the plush-grandpa reveal, the ghost-blob shadow, the coin mush, the AMEX facade, the dark counting room, and the triple tenant run in 7.6–11.6 s.</p>
+<p><strong>Still weak</strong>
+* Sources are still mostly 320x240 upscales, because archive.org is still blocked.
+* The final 1.37 s hold on the underlit Oracle is held by lens flares on onsets, not by new picture.
+* The face below the lenses is still the cast's smooth paper, so menace comes from light and lenses more than from the drawing.
+* Rights are unchecked.</p>
+<h3 id="cut-list-repair-render">Cut list (Repair render)</h3>
+<table>
+<thead>
+<tr>
+<th>t in (s)</th>
+<th>frame</th>
+<th>dur</th>
+<th>kind</th>
+<th>source</th>
+<th>shot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.000</td>
+<td>0</td>
+<td>0.97</td>
+<td>night</td>
+<td>drawn</td>
+<td>N1 you, at rest (the photographed hand)</td>
+</tr>
+<tr>
+<td>0.975</td>
+<td>23</td>
+<td>1.38</td>
+<td>lib</td>
+<td>db558592</td>
+<td>M1 the vault door; a man in a suit walks in, back to us (Oracle stand-in)</td>
+</tr>
+<tr>
+<td>2.357</td>
+<td>57</td>
+<td>0.90</td>
+<td>night</td>
+<td>drawn</td>
+<td>N2 "masterpiece": the gold spot strikes the hand</td>
+</tr>
+<tr>
+<td>3.262</td>
+<td>78</td>
+<td>0.70</td>
+<td>lib</td>
+<td>72f206a1</td>
+<td>M2 stamped bullion bars, close (replaces the posterized coin plunge)</td>
+</tr>
+<tr>
+<td>3.959</td>
+<td>95</td>
+<td>0.27</td>
+<td>oracle</td>
+<td>drawn</td>
+<td>O1 the lenses, opaque, numbers; a glint (first sight of him)</td>
+</tr>
+<tr>
+<td>4.226</td>
+<td>101</td>
+<td>1.49</td>
+<td>foot</td>
+<td>cast</td>
+<td>F1 the sodium lamp strikes: molten iron into the mould</td>
+</tr>
+<tr>
+<td>5.712</td>
+<td>137</td>
+<td>0.94</td>
+<td>lib</td>
+<td>d2ed8576</td>
+<td>W1 the night shift pours through the factory gate</td>
+</tr>
+<tr>
+<td>6.653</td>
+<td>160</td>
+<td>0.96</td>
+<td>foot</td>
+<td>spring</td>
+<td>F2 a spring coils, red hot</td>
+</tr>
+<tr>
+<td>7.616</td>
+<td>183</td>
+<td>1.43</td>
+<td>tenant</td>
+<td>sand</td>
+<td>T1 your hand, rented (mirrored, turned, pulled back): sand moulds inside your outline</td>
+</tr>
+<tr>
+<td>9.044</td>
+<td>217</td>
+<td>0.95</td>
+<td>lib</td>
+<td>704b05e2</td>
+<td>K1 a pot on the gas ring, nobody there (the frog's pot heats)</td>
+</tr>
+<tr>
+<td>9.996</td>
+<td>240</td>
+<td>1.44</td>
+<td>burner</td>
+<td>drawn</td>
+<td>H1 HIS hand (cuff, sleeve, long fingers) turns the burner up, notch by notch on the onsets; tilt up to the pot</td>
+</tr>
+<tr>
+<td>11.436</td>
+<td>274</td>
+<td>0.15</td>
+<td>tenant</td>
+<td>lathe</td>
+<td>T3 ECU on a fingertip, the outline frays</td>
+</tr>
+<tr>
+<td>11.584</td>
+<td>278</td>
+<td>0.78</td>
+<td>foot</td>
+<td>lathe</td>
+<td>SLAM 1: lathe contact; the outline tears</td>
+</tr>
+<tr>
+<td>12.365</td>
+<td>297</td>
+<td>0.95</td>
+<td>lib</td>
+<td>b7e10d6b</td>
+<td>M3 two hands tear a gold nugget in half (640x480; replaces the macroblocked Mint pour)</td>
+</tr>
+<tr>
+<td>13.317</td>
+<td>320</td>
+<td>0.80</td>
+<td>lib</td>
+<td>c2a64396</td>
+<td>W2 the shift streams out of the hangar</td>
+</tr>
+<tr>
+<td>14.118</td>
+<td>339</td>
+<td>0.64</td>
+<td>lib</td>
+<td>6f4290de</td>
+<td>M4 a bin brimming with silver dollars</td>
+</tr>
+<tr>
+<td>14.756</td>
+<td>354</td>
+<td>0.66</td>
+<td>foot</td>
+<td>slap</td>
+<td>F3 a hand slaps sand into the mould</td>
+</tr>
+<tr>
+<td>15.418</td>
+<td>370</td>
+<td>0.77</td>
+<td>lib</td>
+<td>e5836bb8</td>
+<td>M5 uncut sheets of $100 bills</td>
+</tr>
+<tr>
+<td>16.184</td>
+<td>388</td>
+<td>0.49</td>
+<td>frog</td>
+<td>drawn</td>
+<td>K2 the frog in the pot: warm now, still smiling</td>
+</tr>
+<tr>
+<td>16.672</td>
+<td>400</td>
+<td>1.11</td>
+<td>card</td>
+<td>drawn</td>
+<td>C1 the time card: OUT stamped on the onset</td>
+</tr>
+<tr>
+<td>17.786</td>
+<td>427</td>
+<td>0.81</td>
+<td>lib</td>
+<td>1dccd3c3</td>
+<td>M6 a hand spins the wheel of a steel safe door</td>
+</tr>
+<tr>
+<td>18.599</td>
+<td>446</td>
+<td>0.63</td>
+<td>desk</td>
+<td>drawn</td>
+<td>O2 from behind: he watches the sodium city from his window, can raised</td>
+</tr>
+<tr>
+<td>19.230</td>
+<td>462</td>
+<td>0.65</td>
+<td>foot</td>
+<td>spring</td>
+<td>SLAM 2: sparks at the grinder</td>
+</tr>
+<tr>
+<td>19.876</td>
+<td>477</td>
+<td>1.09</td>
+<td>reveal</td>
+<td>drawn</td>
+<td>O3 REVEAL: from below under a hanging lamp, 3/4, head tilted, one brow up, lop-sided grin; black above the brow, lenses opaque and flaring</td>
+</tr>
+<tr>
+<td>20.968</td>
+<td>503</td>
+<td>0.46</td>
+<td>foot</td>
+<td>press</td>
+<td>W3 hands feeding the punch press</td>
+</tr>
+<tr>
+<td>21.432</td>
+<td>514</td>
+<td>0.49</td>
+<td>lib</td>
+<td>f036a407</td>
+<td>M7 the trading floor from above</td>
+</tr>
+<tr>
+<td>21.920</td>
+<td>526</td>
+<td>0.46</td>
+<td>lib</td>
+<td>c2a64396</td>
+<td>W4 the shift, closer: faces in overalls</td>
+</tr>
+<tr>
+<td>22.384</td>
+<td>537</td>
+<td>0.48</td>
+<td>lib</td>
+<td>43c87583</td>
+<td>M8 a counting room heaped with wrapped bricks of cash</td>
+</tr>
+<tr>
+<td>22.860</td>
+<td>549</td>
+<td>0.50</td>
+<td>oracle</td>
+<td>drawn</td>
+<td>O4 the glasses, ECU: flare on the onset</td>
+</tr>
+<tr>
+<td>23.359</td>
+<td>561</td>
+<td>0.48</td>
+<td>foot</td>
+<td>cast</td>
+<td>W5 molten iron, close</td>
+</tr>
+<tr>
+<td>23.835</td>
+<td>572</td>
+<td>0.46</td>
+<td>lib</td>
+<td>b60d2e57</td>
+<td>B1 a Dairy Queen cone floats in a starfield (drive-in ad)</td>
+</tr>
+<tr>
+<td>24.300</td>
+<td>583</td>
+<td>0.48</td>
+<td>lib</td>
+<td>8fc42ff9</td>
+<td>B2 DRINK Coca-Cola sign</td>
+</tr>
+<tr>
+<td>24.776</td>
+<td>595</td>
+<td>0.48</td>
+<td>lib</td>
+<td>35524093</td>
+<td>K3 the pan bursts into flame</td>
+</tr>
+<tr>
+<td>25.252</td>
+<td>606</td>
+<td>0.16</td>
+<td>reveal</td>
+<td>drawn</td>
+<td>O5 the grin, closer, the head tilted the other way, lit from below</td>
+</tr>
+<tr>
+<td>25.414</td>
+<td>610</td>
+<td>0.99</td>
+<td>tenant</td>
+<td>spring</td>
+<td>T4 the push: sparks inside you</td>
+</tr>
+<tr>
+<td>26.408</td>
+<td>634</td>
+<td>0.60</td>
+<td>card</td>
+<td>drawn</td>
+<td>SLAM 3: REST IN PEACE stamped</td>
+</tr>
+<tr>
+<td>27.005</td>
+<td>648</td>
+<td>0.37</td>
+<td>lib</td>
+<td>7b113361</td>
+<td>S1 hands under the tap; the basin drains</td>
+</tr>
+<tr>
+<td>27.376</td>
+<td>657</td>
+<td>0.58</td>
+<td>sink</td>
+<td>drawn</td>
+<td>S2 the sink from above: coins, a frog, a little house go down</td>
+</tr>
+<tr>
+<td>27.957</td>
+<td>671</td>
+<td>0.61</td>
+<td>lib</td>
+<td>aebd6237</td>
+<td>S3 the funnel swirl</td>
+</tr>
+<tr>
+<td>28.572</td>
+<td>686</td>
+<td>0.45</td>
+<td>lib</td>
+<td>f9d2bac5</td>
+<td>S4 inside the penstock at Boulder Dam: a man small in the bore</td>
+</tr>
+<tr>
+<td>29.025</td>
+<td>697</td>
+<td>0.96</td>
+<td>shadow</td>
+<td>d2ed8576</td>
+<td>O6 HIS shadow (wisps, glasses arms, lenses, can raised) thrown up the factory wall over the shift gate; two lens glints</td>
+</tr>
+<tr>
+<td>29.989</td>
+<td>720</td>
+<td>0.48</td>
+<td>frog</td>
+<td>drawn</td>
+<td>K4 the frog, boiled red, still smiling</td>
+</tr>
+<tr>
+<td>30.465</td>
+<td>731</td>
+<td>0.48</td>
+<td>lib</td>
+<td>713208f9</td>
+<td>S5 the flood: a town smashed by the water</td>
+</tr>
+<tr>
+<td>30.941</td>
+<td>743</td>
+<td>0.48</td>
+<td>tenant</td>
+<td>liners</td>
+<td>T5 liners inside your outline, the hand across the whole frame, turned</td>
+</tr>
+<tr>
+<td>31.417</td>
+<td>754</td>
+<td>0.49</td>
+<td>lib</td>
+<td>e5836bb8</td>
+<td>M9 the $100 note, giant close-up</td>
+</tr>
+<tr>
+<td>31.904</td>
+<td>766</td>
+<td>0.49</td>
+<td>lib</td>
+<td>c7589243</td>
+<td>M10 gold ingots heaped in an iron-bound chest</td>
+</tr>
+<tr>
+<td>32.392</td>
+<td>777</td>
+<td>0.65</td>
+<td>night</td>
+<td>drawn</td>
+<td>N3 you, still asleep: the gold spot on the hand again</td>
+</tr>
+<tr>
+<td>33.041</td>
+<td>793</td>
+<td>1.38</td>
+<td>reveal</td>
+<td>drawn</td>
+<td>SLAM 4: the sleeper's outline tears open (clean paper rip) onto HIM: the underlit grin, the lenses flaring white; hard cut on the last sample</td>
+</tr>
+</tbody>
+</table></main></body></html>

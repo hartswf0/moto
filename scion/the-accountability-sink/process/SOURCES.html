@@ -1,0 +1,3465 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOURCES: archival footage across the 13 final films · The Accountability Sink</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#141110);--ink:light-dark(#17130f,#efe8dc);--line:light-dark(#d9d0c2,#3a332d);--or:#d9631e}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif}
+header{background:#d9631e;color:#120f0d;padding:14px max(5vw,16px);font-weight:800}header a{color:inherit;margin-right:18px}
+main{max-width:980px;margin:0 auto;padding:28px max(4vw,16px) 80px}a{color:inherit;text-decoration-color:var(--or);text-underline-offset:3px}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.1}h1{font-size:clamp(28px,4vw,44px)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:light-dark(#fffaf2,#1d1916);border:1px solid var(--line);padding:14px;border-radius:8px;font-size:13px}
+code{overflow-wrap:anywhere;font-size:.9em}img{max-width:100%;height:auto}blockquote{border-left:4px solid var(--or);margin:0;padding-left:14px}</style></head><body><header><a href="../site/index.html">The Accountability Sink: how it was made</a><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/process/SOURCES.md">source file</a></header>
+<main><h1 id="sources-archival-footage-across-the-13-final-films">SOURCES: archival footage across the 13 final films</h1>
+<p>Aggregated from every <code>NN-slug/final/source-ledger.json</code> by a one-off script (the ledgers differ in shape from film to film; fields were normalised). Clip records were <strong>deduplicated by clip id</strong> (the 8-character UUID prefix, because some ledgers store only that). Collections and the archive-stated rights come from the release rights pass, <a href="../release/RIGHTS.html">release/RIGHTS.md</a> / <code>release/rights-pass.json</code>, matched by source page and then by title.</p>
+<p><strong>Rights, plainly.</strong> Every ledger marks every clip <em>unverified</em> (the FINAL-BRIEF told makers to log everything and clear later). The rights pass then read each source page: <strong>CLEARED-ON-RECORD</strong> means the archive page itself states public domain (or no known restrictions). That is evidence for a human sign-off, not a legal clearance. <strong>NEEDS DECISION</strong> means no readable rights statement was found: sign off, replace or cut before publishing.</p>
+<p><strong>Totals.</strong> 1068 ledger rows → <strong>377 distinct clips</strong> from <strong>239 distinct source films</strong> in <strong>16 collections</strong>. Source films by rights-pass status: CLEARED-ON-RECORD 226, NEEDS DECISION 12, NOT IN RIGHTS PASS 1.</p>
+<p>Clips per film: 01 135, 02 101, 03 27, 04 81, 05 42, 06 69, 07 52, 08 157, 09 59, 10 62, 11 85, 12 72, 13 122 (a clip used in several films counts once per film).</p>
+<p>Clip resolutions (as delivered by movingimagearchive.com): 320x240 276, 640x480 59, 1920x1080 16, 1440x1080 11, 1438x1080 5, 720x480 3, 360x240 2, 640x360 1, see reel/out/clips 1, 320x240 (upscaled 2x to a 640x480 plate, GrabCut matte; built by the reel, cache read-only) 1, 1280x720 (decoded 640x360) 1, 426x240 1. Most of the archive is 320x240, which is why the films lean on engraving, glass, paper, CRT and other treatments that hide upscaling.</p>
+<p><strong>Reconciling with the release copy.</strong> <a href="../release/RIGHTS.html">release/RIGHTS.md</a> counts <strong>1,071 ledger clip entries from 236 source films</strong>; those are the figures quoted in the release copy. This aggregation reads the same ledgers but drops the 3 <code>removed_in_repair</code> rows in 06 and groups source films by source page (falling back to title), which gives 1,068 rows and 239 source films. The difference is bookkeeping, not missing footage.</p>
+<p>The clip-level table, one row per clip id, is <a href="sources.csv">sources.csv</a> (columns: clip id, title, year, collection, films, resolution, clip URL, source page, ledger rights, rights-pass status, archive-stated rights, sharper archive.org master if known).</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#prelinger-archives-internet-archive">Prelinger Archives (Internet Archive)</a> (144 source films)</li>
+<li><a href="#us-government-films-internet-archive-collection">U.S. Government Films (Internet Archive collection)</a> (30 source films)</li>
+<li><a href="#netherlands-institute-for-sound--vision--open-images">Netherlands Institute for Sound &amp; Vision — Open Images</a> (13 source films)</li>
+<li><a href="#unattributed-no-readable-source-page">Unattributed (no readable source page)</a> (13 source films)</li>
+<li><a href="#ephemeral-films-internet-archive-collection">Ephemeral Films (Internet Archive collection)</a> (8 source films)</li>
+<li><a href="#feature-films-internet-archive-collection">Feature Films (Internet Archive collection)</a> (6 source films)</li>
+<li><a href="#stock-footage-internet-archive-collection">Stock Footage (Internet Archive collection)</a> (5 source films)</li>
+<li><a href="#home-movies-internet-archive-collection">Home Movies (Internet Archive collection)</a> (4 source films)</li>
+<li><a href="#belmont-community-moving-image-archive-internet-archive-collection">Belmont Community Moving Image Archive (Internet Archive collection)</a> (4 source films)</li>
+<li><a href="#library-of-congress--explicit-public-domain-national-film-registry-set">Library of Congress — explicit public-domain National Film Registry set</a> (4 source films)</li>
+<li><a href="#silent-films-internet-archive-collection">Silent Films (Internet Archive collection)</a> (2 source films)</li>
+<li><a href="#fedflix--publicresourceorg">FedFlix / Public.Resource.Org</a> (2 source films)</li>
+<li><a href="#prelinger-home-movies-internet-archive">Prelinger Home Movies (Internet Archive)</a> (1 source films)</li>
+<li><a href="#nara-arc-mirror--fedflix">NARA ARC mirror / FedFlix</a> (1 source films)</li>
+<li><a href="#library-of-congress">Library of Congress</a> (1 source films)</li>
+<li><a href="#nlm-history-of-medicine--internet-archive-mirror">NLM History of Medicine / Internet Archive mirror</a> (1 source films)</li>
+<li><a href="#sharper-archiveorg-masters-pending">Sharper archive.org masters pending</a></li>
+<li><a href="#removed-during-repair">Removed during repair</a></li>
+</ul>
+<h2 id="prelinger-archives-internet-archive">Prelinger Archives (Internet Archive)</h2>
+<table>
+<thead>
+<tr>
+<th>source film</th>
+<th>year</th>
+<th>films</th>
+<th>clips</th>
+<th>resolution</th>
+<th>rights pass</th>
+<th>archive says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/1936-pittsburgh-flood-part-ii-58c6ea95">1936 Pittsburgh Flood (Part II)</a></td>
+<td>1936</td>
+<td>03 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/chevrolet-sales-convention-musical-10f068f1">[Chevrolet Sales Convention Musical]</a></td>
+<td>1954</td>
+<td>02 08 09 10 11 13</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/first-private-atom-power-plant-opens">[First Private Atom Power Plant Opens]</a></td>
+<td>1957</td>
+<td>11</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/gilmore-bros-aviation-pioneers-aa0d0802">[Gilmore Bros., Aviation Pioneers]</a></td>
+<td>1931</td>
+<td>01</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/reno-flood-878d25a3">[Reno Flood]</a></td>
+<td>1927</td>
+<td>09 10 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/according-to-plan-the-story-of-modern-sidewalls-for-the-homes-of-america-f9aa01e9">According to Plan: The Story of Modern Sidewalls for the Homes of America</a></td>
+<td>1952</td>
+<td>01 10 11 12</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/adelante-cubanos-part-i-e8e589c3">Adelante Cubanos (Part I)</a></td>
+<td>1959</td>
+<td>02 07 08 09 12</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/agriculture-usa-ef42bdd9">Agriculture USA</a></td>
+<td>n.d.</td>
+<td>01 11</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/alaska-s-silver-millions-part-ii-dab7e1d5">Alaska's Silver Millions (Part II)</a></td>
+<td>1936</td>
+<td>02 08 09 10 11 12 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/alchemist-in-hollywood-the-part-i-145ca855">Alchemist In Hollywood, The (Part I)</a></td>
+<td>1940</td>
+<td>01 08 12 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/alchemist-in-hollywood-the-part-ii-ae688320">Alchemist In Hollywood, The (Part II)</a></td>
+<td>1940</td>
+<td>01 08 09 12 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/along-the-way-55c3ecf9">Along the Way</a></td>
+<td>1968</td>
+<td>08 13</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/american-engineer-part-iv-b2513146">American Engineer (Part IV)</a></td>
+<td>1956</td>
+<td>01</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/american-frontier-part-i-07eba543">American Frontier (Part I)</a></td>
+<td>1953</td>
+<td>01 04 07 08 10 11 12 13</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/american-harvest-part-i-5956f2fc">American Harvest (Part I)</a></td>
+<td>1955</td>
+<td>10 11 12</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/american-harvest-part-ii-22cefcd3">American Harvest (Part II)</a></td>
+<td>1955</td>
+<td>02 04 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/american-look-part-iii-dff43f89">American Look (Part III)</a></td>
+<td>1958</td>
+<td>02 08 09 10 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/at-this-moment-part-i-91679b40">At This Moment (Part I)</a></td>
+<td>1954</td>
+<td>04</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/auto-lite-on-parade-28ae0b8e">Auto-Lite on Parade</a></td>
+<td>1940</td>
+<td>01 02 04 05 06 07 08 09 10 11 12</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/automotive-service">Automotive Service</a></td>
+<td>1940</td>
+<td>12</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/banks-and-credits-71c83c4f">Banks And Credits</a></td>
+<td>1948</td>
+<td>01 02 05 08</td>
+<td>4</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/basic-typing-part-i-methods-part-i-07da0dde">Basic Typing, Part I: Methods (Part I)</a></td>
+<td>1944</td>
+<td>06 12 13</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/basic-typing-part-i-methods-part-ii-280dfac3">Basic Typing, Part I: Methods (Part II)</a></td>
+<td>1944</td>
+<td>01 04 06</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/behind-your-radio-dial-the-story-of-nbc-49ee8785">Behind Your Radio Dial: The Story of NBC</a></td>
+<td>1947</td>
+<td>06</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/belo-horizonte-144b2ce5">Belo Horizonte</a></td>
+<td>1949</td>
+<td>02 03 04 06 07 08 09 10 11 12 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/best-food-in-town-81918544">Best Food In Town</a></td>
+<td>n.d.</td>
+<td>11</td>
+<td>4</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/big-train-the-part-i-be49d482">Big Train, The (Part I)</a></td>
+<td>1950</td>
+<td>01</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/big-train-the-part-ii-b8c82d6e">Big Train, The (Part II)</a></td>
+<td>1950</td>
+<td>01 02 04 05 06 08 09 10</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/bigtrain1955">Big Trains Rolling</a></td>
+<td>1955</td>
+<td>01 04 06 13</td>
+<td>4</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/bookkeeping-and-accounting-f2f8da86">Bookkeeping and Accounting</a></td>
+<td>1945</td>
+<td>06</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/boulder-dam-770252fd">Boulder Dam</a></td>
+<td>n.d.</td>
+<td>01 03 04 05 09 10 12</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/boulder-dam-part-i-91b1ef44">Boulder Dam (Part I)</a></td>
+<td>1931</td>
+<td>01</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/california-is-climate-ab16dfd5">California Is Climate</a></td>
+<td>1958</td>
+<td>01</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/care-of-the-hair-and-nails">Care of the Hair and Nails</a></td>
+<td>1951</td>
+<td>06 13</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/care-of-the-skin">Care of the Skin</a></td>
+<td>1949</td>
+<td>03 07 10 12 13</td>
+<td>2</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/chicken-of-tomorrow-the-be126e6a">Chicken of Tomorrow, The</a></td>
+<td>1948</td>
+<td>11</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/city-water-supply-f655cbe6">City Water Supply</a></td>
+<td>1941</td>
+<td>01</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/communications-primer-a-91b82445">Communications Primer, A</a></td>
+<td>n.d.</td>
+<td>01 02 04 07 08 11 12 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/consumers-want-to-know-part-i-9f629665">Consumers Want to Know (Part I)</a></td>
+<td>1960</td>
+<td>06</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/copper-mining-and-smelting-c289eece">Copper Mining and Smelting</a></td>
+<td>n.d.</td>
+<td>08 13</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/dateline-long-island-pt-2-be321bc2">Dateline Long Island (Pt 2)</a></td>
+<td>n.d.</td>
+<td>11</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/dateline-long-island-pt-1-f054530e">Dateline: Long Island (Pt 1)</a></td>
+<td>n.d.</td>
+<td>01</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/despotism">Despotism</a></td>
+<td>1946</td>
+<td>06</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/don-t-talk-to-strangers">Don't Talk to Strangers</a></td>
+<td>n.d.</td>
+<td>04 11</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/door-to-heaven-the">Door to Heaven, The</a></td>
+<td>1941</td>
+<td>02 04 08 12</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/dynamic-american-city-the-part-ii-99406fc9">Dynamic American City, The (Part II)</a></td>
+<td>1956</td>
+<td>01 08</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/easy-does-it">Easy Does It</a></td>
+<td>1940</td>
+<td>08</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/electrician-the-d3276fba">Electrician, The</a></td>
+<td>1942</td>
+<td>05</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/fashion-s-favorite-part-ii-e215b888">Fashion's Favorite (Part II)</a></td>
+<td>n.d.</td>
+<td>01 02 04</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/film-mystery-a-dreft-screen-ad-56444055">Film Mystery, A (Dreft Screen Ad)</a></td>
+<td>1937</td>
+<td>01</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/fire-5890b601">Fire</a></td>
+<td>1946</td>
+<td>01 03 07 08 09 12</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/fire-and-police-service-525c31a5">Fire and Police Service</a></td>
+<td>1947</td>
+<td>01 02 04 06 08 09 10 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/flying-businessman-fb66b945">Flying Businessman</a></td>
+<td>1953</td>
+<td>01 02 08</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/for-health-and-happiness">For Health and Happiness</a></td>
+<td>1941</td>
+<td>11</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/foundation-foods-71ec0a67">Foundation Foods</a></td>
+<td>1951</td>
+<td>01 04 06 08 10 11</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/frigidaire-finale-1957-ed70195b">Frigidaire Finale 1957</a></td>
+<td>1957</td>
+<td>02 08 10 11</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/from-trees-to-tribunes-part-iii-9f4d4eec">From Trees to Tribunes (Part III)</a></td>
+<td>1931</td>
+<td>01 02 04 05 06 08 09 10 12 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/front-line-the-6bd8add6">Front Line, The</a></td>
+<td>1965</td>
+<td>01 02 04 08</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/fundo-in-chile-1112adf6">Fundo in Chile</a></td>
+<td>1949</td>
+<td>01 02 06 08 09 12 13</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/getting-acquainted-with-engineering-part-i-08195551">Getting Acquainted With Engineering (Part I)</a></td>
+<td>1950</td>
+<td>01</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/girls-beware">Girls Beware</a></td>
+<td>1961</td>
+<td>01 02 06 08 11 12</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/golden-gate-city-f9fc6af6">Golden Gate City</a></td>
+<td>n.d.</td>
+<td>01 02 03 04 05 06 07 08 09 10 11 12 13</td>
+<td>5</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/golden-harvest-fifty-years-of-calpak-progress-3f70c626">Golden Harvest...Fifty Years of Calpak Progress</a></td>
+<td>1950</td>
+<td>11</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/henry-ford-s-mirror-of-america-part-ii-47a33aad">Henry Ford's Mirror of America (Part II)</a></td>
+<td>1962</td>
+<td>02 04 12</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/how-our-country-grew-b8ae9e69">How Our Country Grew</a></td>
+<td>1950</td>
+<td>01</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/how-to-be-well-groomed">How to Be Well Groomed</a></td>
+<td>1949</td>
+<td>10</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/how-to-use-classroom-films-da401a1f">How to Use Classroom Films</a></td>
+<td>1963</td>
+<td>11</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/invitation-to-a-nation-b390480b">Invitation to a Nation</a></td>
+<td>1946</td>
+<td>02 08 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/iron-country-iron-ore-and-minnesota-s-future-cc0f7f03">Iron Country</a></td>
+<td>1952</td>
+<td>06</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/it-happens-every-noon-0e5b3f69">It Happens Every Noon</a></td>
+<td>1966</td>
+<td>11</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/it-takes-everybody-to-build-this-land-7d7a4c15">It Takes Everybody to Build This Land</a></td>
+<td>1951</td>
+<td>01 04</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/kentucky-pioneers-061890c6">Kentucky Pioneers</a></td>
+<td>1941</td>
+<td>01 08 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/learning-to-set-type-cd3e58ef">Learning to Set Type</a></td>
+<td>1959</td>
+<td>02</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/letter-from-an-airline-pilot-part-i-1f1664ea">Letter From an Airline Pilot (Part I)</a></td>
+<td>n.d.</td>
+<td>01 03 05 06 07 08 11 12 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/life-insurance-occupations-dc04aee1">Life Insurance Occupations</a></td>
+<td>1948</td>
+<td>01 02 04 06 08 10</td>
+<td>5</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/long-distance-09e45519">Long Distance</a></td>
+<td>1941</td>
+<td>01 05 06 08 13</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/look-to-lockheed-for-leadership-part-i-8ea27ccd">Look to Lockheed for Leadership (Part I)</a></td>
+<td>1940</td>
+<td>01 02 03 04 05 06 07 08 09 10 11 12 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/looking-ahead-through-plexiglas-a-4d26a238">Looking Ahead Through Plexiglas A</a></td>
+<td>n.d.</td>
+<td>01 02 08 12</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/mainline-u-s-a-ecc89cad">Mainline U.S.A.</a></td>
+<td>1957</td>
+<td>04</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/master-hands-part-iv-3b3cd82f">Master Hands (Part IV)</a></td>
+<td>1936</td>
+<td>01 06 08 09 11 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/men-steel-and-earthquakes-2e6103c5">Men, Steel and Earthquakes</a></td>
+<td>1960</td>
+<td>01</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/mental-hospital">Mental Hospital</a></td>
+<td>1953</td>
+<td>11</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/midwest-holiday-part-ii-820ce152">Midwest Holiday (Part II)</a></td>
+<td>1952</td>
+<td>01</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/miss-clark-introduces-panorama-1e697f83">Miss Clark Introduces Panorama</a></td>
+<td>1960</td>
+<td>01 04 08</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/more-power-to-you">More Power to You</a></td>
+<td>n.d.</td>
+<td>08</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/my-dad-s-company-b83fb22c">My Dad's Company</a></td>
+<td>1946</td>
+<td>06</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/operator-toll-dialing-teamwork-b821f148">Operator Toll Dialing: Teamwork</a></td>
+<td>1949</td>
+<td>05</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/overs-and-outs-4d324b63">Overs and Outs</a></td>
+<td>1964</td>
+<td>04 06</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/pennsylvania-fish-commission-fec81b4d">Pennsylvania Fish Commission</a></td>
+<td>1953</td>
+<td>08</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/place-to-live-a-7f791137">Place to Live, A</a></td>
+<td>1948</td>
+<td>01 08 10 12 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/preventing-the-spread-of-disease">Preventing the Spread of Disease</a></td>
+<td>1940</td>
+<td>11</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/printing">Printing</a></td>
+<td>1947</td>
+<td>11</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/reasons-why-the-part-i-621e7ffc">Reasons Why, The (Part I)</a></td>
+<td>1959</td>
+<td>02 04 08 11</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/rochester-a-city-of-quality-part-ii-8c3943ee">Rochester: A City of Quality (Part II)</a></td>
+<td>1963</td>
+<td>02 04 07 08 09 11</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/safety-harm-hides-at-home-dcd9fd10">Safety: Harm Hides at Home</a></td>
+<td>n.d.</td>
+<td>01 03 05 06 07 08 09 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/seeing-london">Seeing London</a></td>
+<td>n.d.</td>
+<td>02 04 08</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/shock-troops-of-disaster-the-story-of-the-new-england-hurricane-3442bf83">Shock Troops of Disaster: The Story of the New England Hurricane</a></td>
+<td>1938</td>
+<td>01 09 10 13</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/show-em-the-road-part-ii-802696c6">Show 'Em the Road (Part II)</a></td>
+<td>1954</td>
+<td>02</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/singing-wires-d80fe718">Singing Wires</a></td>
+<td>1951</td>
+<td>01</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/sixth-chair-the-994348c6">Sixth Chair, The</a></td>
+<td>1949</td>
+<td>02 04 06 08 10 12</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/something-new-from-something-old-1d1276c0">Something New From Something Old</a></td>
+<td>1958</td>
+<td>01 02 04 06 07 08 11 13</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/speeding-speech-8ce0c21f">Speeding Speech</a></td>
+<td>1950</td>
+<td>01 05 08 13</td>
+<td>3</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/spring-comes-to-a-pond-e46f38e8">Spring Comes to a Pond</a></td>
+<td>1952</td>
+<td>08 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/story-of-a-city-new-york-370791ea">Story of a City: New York</a></td>
+<td>1946</td>
+<td>01 04</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/story-of-television-c3331401">Story of Television</a></td>
+<td>n.d.</td>
+<td>01 02 04 06 07 08 09 10</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/story-of-television-the-190a13f2">Story of Television, The</a></td>
+<td>1956</td>
+<td>05 08 10</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/success-in-business-0530740a">Success in Business</a></td>
+<td>1928</td>
+<td>02 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/technicolor-for-industrial-films">Technicolor for Industrial Films</a></td>
+<td>1949</td>
+<td>11</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/telegram-for-america-190fa1d7">Telegram for America</a></td>
+<td>1956</td>
+<td>01</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/telephone-and-telegraph">Telephone and Telegraph</a></td>
+<td>1946</td>
+<td>01 02 04 05 06 07 08 10 11 12 13</td>
+<td>4</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/this-is-coffee">This is Coffee</a></td>
+<td>1961</td>
+<td>01 02 04 06 08 09 11 12 13</td>
+<td>3</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/this-is-my-railroad-part-i-71fe9022">This Is My Railroad (Part I)</a></td>
+<td>1940</td>
+<td>02 06 07 08 09 10 12 13</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/this-is-my-railroad-part-ii-b252b336">This Is My Railroad (Part II)</a></td>
+<td>1940</td>
+<td>01 02 04 05 06 08 09 10 12 13</td>
+<td>6</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/three-to-get-ready-a-progress-report-from-bart">Three to Get Ready: A Progress Report from BART</a></td>
+<td>1967</td>
+<td>08 13</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/TimeForCoffe">Time For Coffee</a></td>
+<td>n.d.</td>
+<td>02</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>http://creativecommons.org/licenses/publicdomain/</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/to-market-to-market-part-ii-dd7ae69d">To Market, To Market (Part II)</a></td>
+<td>1942</td>
+<td>02 07 08 09 10 11</td>
+<td>3</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/tornado">Tornado</a></td>
+<td>n.d.</td>
+<td>01 03 04 05 06 07 09 11 12 13</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/town-and-the-telephone-the-41340900">Town and the Telephone, The</a></td>
+<td>1950</td>
+<td>01 02 08 10</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/trees-to-tribunes-afe9444f">Trees to Tribunes</a></td>
+<td>1937</td>
+<td>02 04 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/triple-goodness-0f54310e">Triple Goodness</a></td>
+<td>1948</td>
+<td>11</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/twentyfo1950-512kb">Twenty-Four Hours of Progress (Part I)</a></td>
+<td>1950</td>
+<td>01 02</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/twenty-four-hours-of-progress-part-ii-8aae7e31">Twenty-Four Hours of Progress (Part II)</a></td>
+<td>1950</td>
+<td>04 07 08 13</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/two-pay-days-part-i-cad20f0f">Two Pay Days (Part I)</a></td>
+<td>1927</td>
+<td>01 02 04 05 06 07 08 09 10 11 12 13</td>
+<td>3</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/typesetting-linotype-part-ii-6825a0d1">Typesetting: Linotype (Part II)</a></td>
+<td>1960</td>
+<td>11</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/uncle-jim-s-dairy-farm-db556c4c">Uncle Jim's Dairy Farm</a></td>
+<td>1963</td>
+<td>01</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/uruguay-183e9f58">Uruguay</a></td>
+<td>1949</td>
+<td>02</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/using-the-bank-eebcca1d">Using the Bank</a></td>
+<td>1947</td>
+<td>01 02 03 04 05 06 07 08 09 10 11 12 13</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/valley-town-9978c98d">Valley Town</a></td>
+<td>1940</td>
+<td>13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/visit-to-wurlitzer-a-part-i-2b0363ee">Visit to Wurlitzer, A (Part I)</a></td>
+<td>1950</td>
+<td>11</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/we-drivers-1935-edition-67590a7e">We Drivers (1935 edition)</a></td>
+<td>1936</td>
+<td>01 05 06 07 09 10 11 12 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/we-use-power-b101b72c">We Use Power</a></td>
+<td>1956</td>
+<td>01</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/welding-operator-the-25ec4d83">Welding Operator, The</a></td>
+<td>1942</td>
+<td>01 03 05 06 08 09 10 12 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td>Welding Operator, The</td>
+<td>1942</td>
+<td>12</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/what-is-a-corporation-6c2494f2">What Is A Corporation?</a></td>
+<td>1949</td>
+<td>01 02 05 06 08 09 10 11 12 13</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/what-is-money">What Is Money?</a></td>
+<td>1947</td>
+<td>01 02 03 04 06 08 11</td>
+<td>6</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/what-makes-a-fine-watch-fine-add8e772">What Makes a Fine Watch Fine?</a></td>
+<td>1947</td>
+<td>02 08 09 13</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/what-s-it-to-you-part-ii-aa2b8710">What's It to You? (Part II)</a></td>
+<td>1955</td>
+<td>04 06 08 10</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/wheels-of-progress-56d0bfe7">Wheels of Progress</a></td>
+<td>1950</td>
+<td>07 08 11</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/when-you-grow-up">When You Grow Up</a></td>
+<td>1973</td>
+<td>11</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/where-the-sun-reigns-0b0df04b">Where the Sun Reigns</a></td>
+<td>1955</td>
+<td>08</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/wonderful_world_2">Wonderful World (Part II)</a></td>
+<td>n.d.</td>
+<td>02 08</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>http://creativecommons.org/licenses/publicdomain/</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/wonderful-world-part-iii-5ab48e4a">Wonderful World (Part III)</a></td>
+<td>n.d.</td>
+<td>11</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/working-dollars">Working Dollars</a></td>
+<td>1957</td>
+<td>01 13</td>
+<td>2</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/world-through-stamps-the-stories-behind-postage-stamps-the-6cf7dc86">World Through Stamps: The Stories Behind Postage Stamps, The</a></td>
+<td>1957</td>
+<td>02</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+</tbody>
+</table>
+<h2 id="us-government-films-internet-archive-collection">U.S. Government Films (Internet Archive collection)</h2>
+<table>
+<thead>
+<tr>
+<th>source film</th>
+<th>year</th>
+<th>films</th>
+<th>clips</th>
+<th>resolution</th>
+<th>rights pass</th>
+<th>archive says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/afghanistan-a5c61ca5">Afghanistan</a></td>
+<td>1973</td>
+<td>08</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/bosque-del-apache-national-wildlife-refuge-2c75717f">Bosque del Apache National Wildlife Refuge</a></td>
+<td>2005</td>
+<td>02 04 05 07 08 09 10 11 12 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/caribbean-islands-in-peril-41ab3f02">Caribbean Islands in Peril</a></td>
+<td>2005</td>
+<td>08 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/court-to-court-aug-2002-d1747427">Court to Court (Aug 2002)</a></td>
+<td>2002</td>
+<td>01 06</td>
+<td>2</td>
+<td>360x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/dusk-to-dawn-970b7d57">Dusk to Dawn</a></td>
+<td>1971</td>
+<td>08 09</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/fiscal-year-2011-research-and-development-budget-proposals-at-the-environmental--1c324d38">FISCAL YEAR 2011 RESEARCH AND DEVELOPMENT BUDGET PROPOSALS AT THE ENVIRONMENTAL PROTECTION AGENCY...</a></td>
+<td>2010</td>
+<td>07</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/inside-the-fed-5b892d7d">Inside the Fed</a></td>
+<td>1994</td>
+<td>01 02 04 05 07 08 09 10 11 12 13</td>
+<td>4</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/inside-outside-the-story-of-food-and-fitness-d8406b79">Inside/Outside: The Story of Food and Fitness</a></td>
+<td>1983</td>
+<td>11</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/luther-burbank-ca-1917-60d9d063">LUTHER BURBANK, ca. 1917</a></td>
+<td>n.d.</td>
+<td>01</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/mary-s-money-moment-3-0d8c7ccf">Mary's Money Moment #3</a></td>
+<td>n.d.</td>
+<td>08</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/money-connection-5c65e8a3">Money Connection</a></td>
+<td>1997</td>
+<td>01 02 04 05 08 12 13</td>
+<td>9</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/national-archives-building-a3a00fd5">National Archives Building</a></td>
+<td>1937</td>
+<td>08</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/national-wildlife-refuge-system-8405e0d1">National Wildlife Refuge System</a></td>
+<td>2005</td>
+<td>08</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/oil-across-arabia-eca4afbe">Oil Across Arabia</a></td>
+<td>1950</td>
+<td>02 08 11</td>
+<td>5</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/open-and-operating-d1430518">Open and Operating</a></td>
+<td>2007</td>
+<td>01 03 04 06 07 08 09 11 12</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/parks-as-classrooms-77f853c9">Parks as Classrooms</a></td>
+<td>1994</td>
+<td>01</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/pocosin-lakes-national-wildlife-refuge-51e93696">Pocosin Lakes National Wildlife Refuge</a></td>
+<td>2005</td>
+<td>08 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/schedadxw-pronounced-cha-da-duch-aa286545">Schedadxw: (pronounced cha-da-duch)</a></td>
+<td>1987</td>
+<td>01 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/small-steps-giant-strides-5ecaea55">Small Steps...Giant Strides</a></td>
+<td>1973</td>
+<td>01 04 13</td>
+<td>4</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/space-navigation-d73b0c4e">Space Navigation</a></td>
+<td>1967</td>
+<td>01 02 08 09 10 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/spanish-empire-in-the-new-world-3a0274ef">Spanish Empire in the New World</a></td>
+<td>1992</td>
+<td>01 02 03 05 06 07 08 09 11 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/st-john-virgin-islands-national-park-797827f5">St. John Virgin Islands National park</a></td>
+<td>1990</td>
+<td>08</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/subcommittee-on-contracting-and-technology-hearing-on-helping-small-business-inn-66715a64">SUBCOMMITTEE ON CONTRACTING AND TECHNOLOGY HEARING ON HELPING SMALL BUSINESS INNOVATORS</a></td>
+<td>2011</td>
+<td>06</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/the-eagle-has-landed-the-flight-of-apollo-11-23073bd4">The Eagle Has Landed: The Flight of Apollo 11</a></td>
+<td>1969</td>
+<td>06</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/the-fed-today-9cd581de">The Fed Today</a></td>
+<td>2001</td>
+<td>04 08 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/the-money-story-82014bf3">The Money Story</a></td>
+<td>2000</td>
+<td>01 03 04 05 06 07 08 09 10 11 12 13</td>
+<td>10</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/where-the-bankers-bank-c6ede672">Where the Bankers Bank</a></td>
+<td>1989</td>
+<td>01 03 04 05 06 07 08 09 10 11 12 13</td>
+<td>5</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/years-of-grandeur-alexander-hamilton-u-s-custom-house-new-york-ny-e1214fe3">Years of Grandeur: Alexander Hamilton U.S. Custom House, New York, NY</a></td>
+<td>2007</td>
+<td>01 02 08 11 12 13</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/years-of-grandeur-alexander-hamilton-u-s-custom-house-new-york-ny-4ba46210">Years of Grandeur: Alexander Hamilton U.S. Custom House, New York, NY</a></td>
+<td>2007</td>
+<td>02 08 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/yukon-flats-national-wildlife-refuge-f64143e2">Yukon Flats National Wildlife Refuge</a></td>
+<td>2005</td>
+<td>13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+</tbody>
+</table>
+<h2 id="netherlands-institute-for-sound-vision-open-images">Netherlands Institute for Sound &amp; Vision — Open Images</h2>
+<table>
+<thead>
+<tr>
+<th>source film</th>
+<th>year</th>
+<th>films</th>
+<th>clips</th>
+<th>resolution</th>
+<th>rights pass</th>
+<th>archive says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/brandkastenfabriek-de-haas">Brandkastenfabriek De Haas</a></td>
+<td>1926</td>
+<td>01 02 04 08 12 13</td>
+<td>2</td>
+<td>1920x1080</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/dordrecht">Dordrecht</a></td>
+<td>1926</td>
+<td>02 03 04 07 08 09 11 12 13</td>
+<td>1</td>
+<td>1440x1080</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/een-oud-brabantsche-heerlijkheid">Een oud-Brabantsche heerlijkheid</a></td>
+<td>1925</td>
+<td>07</td>
+<td>1</td>
+<td>1440x1080</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/herinnering-uit-het-leven-van-onzen-grootsten-toneelspeler">Herinnering uit het leven van onzen grootsten toneelspeler</a></td>
+<td>1919</td>
+<td>01 02 08 11 13</td>
+<td>1</td>
+<td>1440x1080</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/het-crematorium-westerveld">Het crematorium Westerveld</a></td>
+<td>1925</td>
+<td>01 04 06 07 08 12 13</td>
+<td>3</td>
+<td>1438x1080</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/kinderen-naar-buiten">Kinderen naar buiten</a></td>
+<td>1935</td>
+<td>07 08</td>
+<td>1</td>
+<td>1440x1080</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/onbekende-film-legerparade">Onbekende film legerparade</a></td>
+<td>1920</td>
+<td>01 02 04 06 07 08 10 11 12</td>
+<td>1</td>
+<td>1920x1080</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/onthulling-van-de-gijselaarsbank">Onthulling van de Gijselaarsbank</a></td>
+<td>1923</td>
+<td>04 07 08 12 13</td>
+<td>2</td>
+<td>1440x1080</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/reineveld-delft-holland-derde-deel">Reineveld Delft Holland derde deel</a></td>
+<td>1930</td>
+<td>02 04 05 06 07 08 09 11 12 13</td>
+<td>1</td>
+<td>1438x1080</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/stoomschip-rotterdam-in-dok">Stoomschip 'Rotterdam' in dok</a></td>
+<td>1921</td>
+<td>08 09 10</td>
+<td>1</td>
+<td>1920x1080</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/uitstapje-naar-de-kager-plassen">Uitstapje naar de Kager-plassen</a></td>
+<td>1922</td>
+<td>01 08</td>
+<td>1</td>
+<td>1440x1080</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/verkade-s-fabrieken-te-zaandam">Verkade's fabrieken te Zaandam</a></td>
+<td>1930</td>
+<td>01 02 04 06 07 08 10 11 12 13</td>
+<td>2</td>
+<td>1440x1080</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/zaandam">Zaandam</a></td>
+<td>1921</td>
+<td>13</td>
+<td>1</td>
+<td>1440x1080</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+</tbody>
+</table>
+<h2 id="unattributed-no-readable-source-page">Unattributed (no readable source page)</h2>
+<table>
+<thead>
+<tr>
+<th>source film</th>
+<th>year</th>
+<th>films</th>
+<th>clips</th>
+<th>resolution</th>
+<th>rights pass</th>
+<th>archive says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[Besler Corporation Promo Film: Steam-Driven Vehicles]</td>
+<td>1932</td>
+<td>12</td>
+<td>1</td>
+<td>320x240</td>
+<td>NEEDS DECISION</td>
+<td>–</td>
+</tr>
+<tr>
+<td>[Kay Stinson, Aviator]</td>
+<td>1917</td>
+<td>12</td>
+<td>1</td>
+<td>320x240</td>
+<td>NEEDS DECISION</td>
+<td>–</td>
+</tr>
+<tr>
+<td>California Picture Book</td>
+<td>1946</td>
+<td>12</td>
+<td>1</td>
+<td>320x240</td>
+<td>NEEDS DECISION</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Cities How They Grow</td>
+<td>1952</td>
+<td>01</td>
+<td>1</td>
+<td>320x240</td>
+<td>NEEDS DECISION</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Fastax-tion</td>
+<td>n.d.</td>
+<td>12</td>
+<td>1</td>
+<td>320x240</td>
+<td>NEEDS DECISION</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Het crematorium Westerveld (HAGHE-FILM)</td>
+<td>1925</td>
+<td>07</td>
+<td>1</td>
+<td>1438x1080</td>
+<td>NEEDS DECISION</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Lava Fountain 1</td>
+<td>1955</td>
+<td>07</td>
+<td>1</td>
+<td>320x240</td>
+<td>NEEDS DECISION</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Low-Lying Fog (Wide Screen)</td>
+<td>2007</td>
+<td>13</td>
+<td>1</td>
+<td>426x240</td>
+<td>NEEDS DECISION</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Moonwalk One, ca. 1970</td>
+<td>1970</td>
+<td>12</td>
+<td>1</td>
+<td>720x480</td>
+<td>NEEDS DECISION</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Photography</td>
+<td>1946</td>
+<td>12</td>
+<td>2</td>
+<td>320x240</td>
+<td>NEEDS DECISION</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Principles of Electricity</td>
+<td>1945</td>
+<td>01</td>
+<td>1</td>
+<td>320x240</td>
+<td>NOT IN RIGHTS PASS</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Watershed Wildfire</td>
+<td>1958</td>
+<td>07</td>
+<td>1</td>
+<td>320x240</td>
+<td>NEEDS DECISION</td>
+<td>–</td>
+</tr>
+<tr>
+<td>What Is Business?</td>
+<td>1948</td>
+<td>13</td>
+<td>1</td>
+<td>320x240</td>
+<td>NEEDS DECISION</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ephemeral-films-internet-archive-collection">Ephemeral Films (Internet Archive collection)</h2>
+<table>
+<thead>
+<tr>
+<th>source film</th>
+<th>year</th>
+<th>films</th>
+<th>clips</th>
+<th>resolution</th>
+<th>rights pass</th>
+<th>archive says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/destruction-fun-or-dumb-3277eb79">Destruction: Fun or Dumb?</a></td>
+<td>n.d.</td>
+<td>04</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/drive-in-intermission-2-0f97c265">Drive-in Intermission 2</a></td>
+<td>n.d.</td>
+<td>01 02 03 04 05 06 07 08 09 10 11 12 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/drive-in-intermission-6-35c5e244">Drive-in Intermission 6</a></td>
+<td>n.d.</td>
+<td>02 11</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/drive-in-intermission-9-b55b3a6a">Drive-in Intermission 9</a></td>
+<td>n.d.</td>
+<td>02 04 05 07 08 09 10 11 13</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/great-american-chocolate-factory-the-c2ba49aa">Great American Chocolate Factory, The</a></td>
+<td>n.d.</td>
+<td>02 04 09 10 11 13</td>
+<td>4</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/incredible-edible-egg-in-foodservice-9c579a7c">Incredible Edible Egg in Foodservice</a></td>
+<td>n.d.</td>
+<td>11</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/why-doesn-t-cathy-eat-breakfast-7ea09834">Why Doesn't Cathy Eat Breakfast?</a></td>
+<td>1972</td>
+<td>01 04 08</td>
+<td>2</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/wonder-of-water-5083e77c">Wonder of Water</a></td>
+<td>1958</td>
+<td>01</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+</tbody>
+</table>
+<h2 id="feature-films-internet-archive-collection">Feature Films (Internet Archive collection)</h2>
+<table>
+<thead>
+<tr>
+<th>source film</th>
+<th>year</th>
+<th>films</th>
+<th>clips</th>
+<th>resolution</th>
+<th>rights pass</th>
+<th>archive says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/back-room-boy-de820009">Back-Room Boy</a></td>
+<td>1942</td>
+<td>06 10 12</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/broadway-limited-954f92ec">Broadway Limited</a></td>
+<td>1941</td>
+<td>08</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/hi-diddle-diddle-df507914">Hi Diddle Diddle</a></td>
+<td>1943</td>
+<td>03</td>
+<td>1</td>
+<td>320x240 (upscaled 2x to a 640x480 plate, GrabCut matte; built by the reel, cache read-only)</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/his-royal-highness-rare-australian-trailer-8c3086db">His Royal Highness - Rare Australian Trailer</a></td>
+<td>1932</td>
+<td>02 04 08 09 11</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/scrooge-fd7018a5">Scrooge</a></td>
+<td>1935</td>
+<td>13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/something-to-sing-about-9d6b6728">Something to Sing About</a></td>
+<td>1937</td>
+<td>04</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stock-footage-internet-archive-collection">Stock Footage (Internet Archive collection)</h2>
+<table>
+<thead>
+<tr>
+<th>source film</th>
+<th>year</th>
+<th>films</th>
+<th>clips</th>
+<th>resolution</th>
+<th>rights pass</th>
+<th>archive says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/creek-1-wide-screen-d109b472">Creek 1 (Wide Screen)</a></td>
+<td>2007</td>
+<td>04</td>
+<td>1</td>
+<td>1280x720 (decoded 640x360)</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/horse-and-carriage-rich-lady-gets-out-4f82139a">Horse And Carriage - Rich Lady Gets Out</a></td>
+<td>1927</td>
+<td>08</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/old-barn-28794572">Old Barn</a></td>
+<td>2007</td>
+<td>01</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/old-barn-22f4656e">Old Barn</a></td>
+<td>2006</td>
+<td>01</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/steel-mill-c5fb6c30">Steel Mill</a></td>
+<td>1937</td>
+<td>13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+</tbody>
+</table>
+<h2 id="home-movies-internet-archive-collection">Home Movies (Internet Archive collection)</h2>
+<table>
+<thead>
+<tr>
+<th>source film</th>
+<th>year</th>
+<th>films</th>
+<th>clips</th>
+<th>resolution</th>
+<th>rights pass</th>
+<th>archive says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/amateur-film-medicus-collection-new-york-world-s-fair-1939-40-reel-3-part-i-3fcc1ebc">[Amateur film: Medicus collection: New York World's Fair, 1939-40] (Reel 3) (Part I)</a></td>
+<td>1939</td>
+<td>04 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/amateur-film-medicus-collection-new-york-world-s-fair-1939-40-reel-4-part-i-f5408078">[Amateur film: Medicus collection: New York World's Fair, 1939-40] (Reel 4) (Part I)</a></td>
+<td>1939</td>
+<td>01 02 05 10 13</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/amateur-film-medicus-collection-new-york-world-s-fair-1939-40-reel-5-part-i-6474d159">[Amateur film: Medicus collection: New York World's Fair, 1939-40] (Reel 5) (Part I)</a></td>
+<td>1939</td>
+<td>01 07 08 09 10 13</td>
+<td>3</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/amateur-film-little-journeys-to-niagara-cecab2b0">Amateur Film - Little Journeys to Niagara</a></td>
+<td>1931</td>
+<td>02 06 08 10 13</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+</tbody>
+</table>
+<h2 id="belmont-community-moving-image-archive-internet-archive-collection">Belmont Community Moving Image Archive (Internet Archive collection)</h2>
+<table>
+<thead>
+<tr>
+<th>source film</th>
+<th>year</th>
+<th>films</th>
+<th>clips</th>
+<th>resolution</th>
+<th>rights pass</th>
+<th>archive says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/an-evening-at-bellmont-belmont-s-150th-anniversary-party-05-09-07-f8cf8d98">An Evening at Bellmont: Belmont's 150th Anniversary Party 05/09/07</a></td>
+<td>2007</td>
+<td>01 02 04 08 11 12 13</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/belmont-festival-orchestra-winter-concert-fd14ae78">Belmont Festival Orchestra Winter Concert</a></td>
+<td>2016</td>
+<td>01</td>
+<td>1</td>
+<td>640x360</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/belmont-historical-society-presents-roger-hagopian-55d2e672">Belmont Historical Society Presents Roger Hagopian</a></td>
+<td>2019</td>
+<td>04 08 12 13</td>
+<td>3</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/belmont-woman-s-club-tour-2009-9e0d88f7">Belmont Woman's Club Tour 2009</a></td>
+<td>2009</td>
+<td>01 02 04 05 08 09 11 13</td>
+<td>2</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+</tbody>
+</table>
+<h2 id="library-of-congress-explicit-public-domain-national-film-registry-set">Library of Congress — explicit public-domain National Film Registry set</h2>
+<table>
+<thead>
+<tr>
+<th>source film</th>
+<th>year</th>
+<th>films</th>
+<th>clips</th>
+<th>resolution</th>
+<th>rights pass</th>
+<th>archive says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/all-my-babies">All My Babies</a></td>
+<td>1953</td>
+<td>01</td>
+<td>2</td>
+<td>1920x1080</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/master-hands">Master Hands</a></td>
+<td>n.d. (1936 per shortlist, unverified)</td>
+<td>01 03 04 06 08 09 10 13</td>
+<td>10</td>
+<td>1920x1080 see reel/out/clips</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td>Master Hands</td>
+<td>1936</td>
+<td>07</td>
+<td>1</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/modesta">Modesta</a></td>
+<td>n.d.</td>
+<td>01</td>
+<td>1</td>
+<td>1920x1080</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+</tbody>
+</table>
+<h2 id="silent-films-internet-archive-collection">Silent Films (Internet Archive collection)</h2>
+<table>
+<thead>
+<tr>
+<th>source film</th>
+<th>year</th>
+<th>films</th>
+<th>clips</th>
+<th>resolution</th>
+<th>rights pass</th>
+<th>archive says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/berlin-symphony-of-a-great-city-9eb528d5">Berlin: Symphony of a Great City</a></td>
+<td>n.d.</td>
+<td>02 06 08 11 12</td>
+<td>5</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td>Berlin: Symphony of a Great City</td>
+<td>1927</td>
+<td>10 12</td>
+<td>2</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fedflix-publicresourceorg">FedFlix / Public.Resource.Org</h2>
+<table>
+<thead>
+<tr>
+<th>source film</th>
+<th>year</th>
+<th>films</th>
+<th>clips</th>
+<th>resolution</th>
+<th>rights pass</th>
+<th>archive says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/alaskan-earthquake">ALASKAN EARTHQUAKE</a></td>
+<td>1966</td>
+<td>08 10</td>
+<td>1</td>
+<td>720x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/troubleshooting-electric-circuits">TROUBLESHOOTING ELECTRIC CIRCUITS</a></td>
+<td>1968</td>
+<td>13</td>
+<td>1</td>
+<td>720x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+</tbody>
+</table>
+<h2 id="prelinger-home-movies-internet-archive">Prelinger Home Movies (Internet Archive)</h2>
+<table>
+<thead>
+<tr>
+<th>source film</th>
+<th>year</th>
+<th>films</th>
+<th>clips</th>
+<th>resolution</th>
+<th>rights pass</th>
+<th>archive says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://archive.org/details/Paradeof1941">[Amateur film: Parade of Krewe of Rex, New Orleans, February 25, 1941]</a></td>
+<td>1941</td>
+<td>02</td>
+<td>6</td>
+<td>320x240</td>
+<td>CLEARED-ON-RECORD</td>
+<td>http://creativecommons.org/licenses/publicdomain/</td>
+</tr>
+</tbody>
+</table>
+<h2 id="nara-arc-mirror-fedflix">NARA ARC mirror / FedFlix</h2>
+<table>
+<thead>
+<tr>
+<th>source film</th>
+<th>year</th>
+<th>films</th>
+<th>clips</th>
+<th>resolution</th>
+<th>rights pass</th>
+<th>archive says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/the-photographer">THE PHOTOGRAPHER</a></td>
+<td>1948</td>
+<td>04 08 10 13</td>
+<td>2</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+</tbody>
+</table>
+<h2 id="library-of-congress">Library of Congress</h2>
+<table>
+<thead>
+<tr>
+<th>source film</th>
+<th>year</th>
+<th>films</th>
+<th>clips</th>
+<th>resolution</th>
+<th>rights pass</th>
+<th>archive says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/duck-and-cover">Duck and Cover</a></td>
+<td>1951</td>
+<td>06</td>
+<td>1</td>
+<td>1440x1080</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+</tbody>
+</table>
+<h2 id="nlm-history-of-medicine-internet-archive-mirror">NLM History of Medicine / Internet Archive mirror</h2>
+<table>
+<thead>
+<tr>
+<th>source film</th>
+<th>year</th>
+<th>films</th>
+<th>clips</th>
+<th>resolution</th>
+<th>rights pass</th>
+<th>archive says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.movingimagearchive.com/sources/the-national-library-of-medicine">The National Library of Medicine</a></td>
+<td>1963</td>
+<td>08</td>
+<td>1</td>
+<td>640x480</td>
+<td>CLEARED-ON-RECORD</td>
+<td>public_domain</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sharper-archiveorg-masters-pending">Sharper archive.org masters pending</h2>
+<p>The FINAL-BRIEF asked for the highest-resolution copy of every source. Most movingimagearchive.com clips are 320x240 cuts of films whose archive.org items hold 640x480 (or better) masters. Every attempt to fetch from archive.org download nodes (<code>dn*.archive.org</code>) was refused by the session's network proxy (HTTP 403, retried on 2026-12-10), so the makers logged the item and file as <code>sharper_source_pending</code> and used the lower-resolution copy. Items below are those logged on clips the finals actually use (from the film ledgers, plus the matching library records). The library logs more (345 records in <code>library/library.json</code>); title matches made automatically should be confirmed before fetching.</p>
+<p>110 archive.org items, covering 175 of the 377 clips.</p>
+<table>
+<thead>
+<tr>
+<th>archive.org item</th>
+<th>file</th>
+<th>master res</th>
+<th>source title</th>
+<th>films</th>
+<th>clips</th>
+<th>match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://archive.org/details/0081TreesToTribunes">0081TreesToTribunes</a></td>
+<td>0081_Trees_to_Tribunes.m4v</td>
+<td>640x480</td>
+<td>Trees to Tribunes</td>
+<td>02 04 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/0096_City_Water_Supply_E00146_08_48_23_00">0096_City_Water_Supply_E00146_08_48_23_00</a></td>
+<td>0096_City_Water_Supply_E00146_08_48_23_00.m4v</td>
+<td>640x480</td>
+<td>City Water Supply</td>
+<td>01</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/0103_Rochester_A_City_of_Quality_M05344_15_00_42_00">0103_Rochester_A_City_of_Quality_M05344_15_00_42_00</a></td>
+<td>0103_Rochester_A_City_of_Quality_M05344_15_00_42_00.m4v</td>
+<td>640x480</td>
+<td>Rochester: A City of Quality (Part II)</td>
+<td>02 04 07 08 09 11</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/0105_Overs_and_Outs_17_00_55_12">0105_Overs_and_Outs_17_00_55_12</a></td>
+<td>0105_Overs_and_Outs_17_00_55_12.m4v</td>
+<td>640x480</td>
+<td>Overs and Outs</td>
+<td>04 06</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/0186_According_to_Plan_The_Story_of_Modern_Sidewalls_for_the_Homes_o_05_39_47_10">0186_According_to_Plan_The_Story_of_Modern_Sidewalls_for_the_Homes_o_05_39_47_10</a></td>
+<td>0186_According_to_Plan_The_Story_of_Modern_Sidewalls_for_the_Homes_o_05_39_47_10.m4v</td>
+<td>640x480</td>
+<td>According to Plan: The Story of Modern Sidewalls for the Homes of America</td>
+<td>01 10 11 12</td>
+<td>2</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/0194_Two_Pay_Days_13_27_12_00">0194_Two_Pay_Days_13_27_12_00</a></td>
+<td>0194_Two_Pay_Days_13_27_12_00.m4v</td>
+<td>640x480</td>
+<td>Two Pay Days (Part I)</td>
+<td>01 02 04 05 06 07 08 09 10 11 12 13</td>
+<td>3</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/0195_Adelante_Cubanos_14_17_57_00">0195_Adelante_Cubanos_14_17_57_00</a></td>
+<td>0195_Adelante_Cubanos_14_17_57_00.m4v</td>
+<td>640x480</td>
+<td>Adelante Cubanos (Part I)</td>
+<td>02 07 08 09 12</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/0200_Care_of_the_Skin_E00107_19_00_45_23">0200_Care_of_the_Skin_E00107_19_00_45_23</a></td>
+<td>0200_Care_of_the_Skin_E00107_19_00_45_23.m4v</td>
+<td>640x480</td>
+<td>Care of the Skin</td>
+<td>03 07 10 12 13</td>
+<td>2</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/0222_This_Is_My_Railroad_17_00_40_00">0222_This_Is_My_Railroad_17_00_40_00</a></td>
+<td>0222_This_Is_My_Railroad_17_00_40_00.m4v</td>
+<td>640x480</td>
+<td>This Is My Railroad (Part I); This Is My Railroad (Part II)</td>
+<td>01 02 04 05 06 07 08 09 10 12 13</td>
+<td>8</td>
+<td>by hand</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/0230_To_Market_To_Market_01_39_56_00-0038">0230_To_Market_To_Market_01_39_56_00-0038</a></td>
+<td>0230_To_Market_To_Market_01_39_56_00-0038.m4v</td>
+<td>640x480</td>
+<td>To Market, To Market (Part II)</td>
+<td>02 07 08 09 10 11</td>
+<td>2</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/0252_Foundation_Foods_E00321_23_27_36_00">0252_Foundation_Foods_E00321_23_27_36_00</a></td>
+<td>0252_Foundation_Foods_E00321_23_27_36_00.m4v</td>
+<td>640x480</td>
+<td>Foundation Foods</td>
+<td>01 04 06 08 10</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/0318_World_Through_Stamps_The_Stories_Behind_Postage_Stamps_The_19_26_24_00">0318_World_Through_Stamps_The_Stories_Behind_Postage_Stamps_The_19_26_24_00</a></td>
+<td>0318_World_Through_Stamps_The_Stories_Behind_Postage_Stamps_The_19_26_24_00.m4v</td>
+<td>640x480</td>
+<td>World Through Stamps: The Stories Behind Postage Stamps, The</td>
+<td>02</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/0355_Miss_Clark_Introduces_Panorama_09_50_05_20">0355_Miss_Clark_Introduces_Panorama_09_50_05_20</a></td>
+<td>0355_Miss_Clark_Introduces_Panorama_09_50_05_20.m4v</td>
+<td>648x486</td>
+<td>Miss Clark Introduces Panorama</td>
+<td>01 04 08</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/0429_Alchemist_in_Hollywood_The_00_00_52_00">0429_Alchemist_in_Hollywood_The_00_00_52_00</a></td>
+<td>0429_Alchemist_in_Hollywood_The_00_00_52_00.m4v</td>
+<td>640x480</td>
+<td>Alchemist In Hollywood, The (Part II)</td>
+<td>01 08 09 12 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/0534_Story_of_a_City_New_York_The_E01377_23_36_33_18">0534_Story_of_a_City_New_York_The_E01377_23_36_33_18</a></td>
+<td>0534_Story_of_a_City_New_York_The_E01377_23_36_33_18.m4v</td>
+<td>640x480</td>
+<td>Story of a City: New York</td>
+<td>01 04</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/0548_American_Engineer">0548_American_Engineer</a></td>
+<td>0548_American_Engineer_13_01_05_03_3mb.mp4</td>
+<td>640x480</td>
+<td>American Engineer (Part IV)</td>
+<td>01</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/0555_Master_Hands_18_27_28_00">0555_Master_Hands_18_27_28_00</a></td>
+<td>0555_Master_Hands_18_27_28_00.m4v</td>
+<td>640x480</td>
+<td>Master Hands (Part IV)</td>
+<td>01 06 08 09 11 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/0611_Invitation_to_a_Nation_07_50_15_00">0611_Invitation_to_a_Nation_07_50_15_00</a></td>
+<td>0611_Invitation_to_a_Nation_07_50_15_00.m4v</td>
+<td>648x486</td>
+<td>Invitation to a Nation</td>
+<td>02 08 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/0623_1936_Pittsburgh_Flood_21_27_32_00">0623_1936_Pittsburgh_Flood_21_27_32_00</a></td>
+<td>0623_1936_Pittsburgh_Flood_21_27_32_00_3mb.mp4</td>
+<td>640x480</td>
+<td>1936 Pittsburgh Flood (Part II)</td>
+<td>03 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/0844_Flying_Businessman_10_01_00_18">0844_Flying_Businessman_10_01_00_18</a></td>
+<td>0844_Flying_Businessman_10_01_00_18.m4v</td>
+<td>640x480</td>
+<td>Flying Businessman</td>
+<td>01 02 08</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/0965_Golden_Gate_City_San_Francisco_01_41_34_18">0965_Golden_Gate_City_San_Francisco_01_41_34_18</a></td>
+<td>0965_Golden_Gate_City_San_Francisco_01_41_34_18.m4v</td>
+<td>640x480</td>
+<td>Golden Gate City</td>
+<td>01 02 03 04 05 06 07 08 09 10 11 12 13</td>
+<td>5</td>
+<td>by hand</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/19454looktolockheedforleadershipvwr">19454looktolockheedforleadershipvwr</a></td>
+<td>19454 Look To Lockheed For Leadership_vwr.mov</td>
+<td>960x540</td>
+<td>Look to Lockheed for Leadership (Part I)</td>
+<td>01 02 03 04 05 06 07 08 09 10 11 12 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/1956_We_Drivers_1935_edition_M00130_01_31_48_20">1956_We_Drivers_1935_edition_M00130_01_31_48_20</a></td>
+<td>1956_We_Drivers_1935_edition_M00130_01_31_48_20.m4v</td>
+<td>640x480</td>
+<td>We Drivers (1935 edition)</td>
+<td>01 05 06 07 09 10 11 12 13</td>
+<td>1</td>
+<td>by hand</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/200507_What_is_a_Corporation">200507_What_is_a_Corporation</a></td>
+<td>What_is_a_Corporation_master.intros.mov</td>
+<td>2048x1536</td>
+<td>What Is A Corporation?</td>
+<td>01 02 05 06 08 09 10 11 12 13</td>
+<td>2</td>
+<td>by hand</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/2f63727970746f2f636173740a2e2f">2f63727970746f2f636173740a2e2f</a></td>
+<td>title_t01.mp4</td>
+<td>640x480</td>
+<td>Wheels of Progress</td>
+<td>07 08 11</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/45684AlaskasSilverMillions">45684AlaskasSilverMillions</a></td>
+<td>45684+Alaskas+Silver+Millions.mov</td>
+<td>950x540</td>
+<td>Alaska's Silver Millions (Part II)</td>
+<td>02 08 09 10 11 12 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/AJacks_Automotive_Service_Ribbon_Cutting_10-13-12">AJacks_Automotive_Service_Ribbon_Cutting_10-13-12</a></td>
+<td>AJacks_Automotive_Service_Ribbon_Cutting_10-13-12.mp4</td>
+<td>640x480</td>
+<td>Automotive Service</td>
+<td>12</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/Alchemis1940">Alchemis1940</a></td>
+<td>Alchemis1940.mpeg</td>
+<td>640x480</td>
+<td>Alchemist In Hollywood, The (Part I)</td>
+<td>01 08 12 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/arredondo-10-20-23-what-does-progress-look-like-while-progressing-along-the-way">arredondo-10-20-23-what-does-progress-look-like-while-progressing-along-the-way</a></td>
+<td>10-20-23-What does progress look like while progressing along the Way？ (1_1, 10⧸2023).mp4</td>
+<td>854x480</td>
+<td>Along the Way</td>
+<td>13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/AutoLite1940">AutoLite1940</a></td>
+<td>AutoLite1940.mpeg</td>
+<td>640x480</td>
+<td>Auto-Lite on Parade</td>
+<td>01 02 04 05 06 07 08 09 10 11 12</td>
+<td>1</td>
+<td>by hand</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/back_room_boy_ipod">back_room_boy_ipod</a></td>
+<td>back_room_boy.mp4</td>
+<td>640x480</td>
+<td>Back-Room Boy</td>
+<td>06 10 12</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/basic_typing_1">basic_typing_1</a></td>
+<td>basic_typing_1.mpeg</td>
+<td>640x480</td>
+<td>Basic Typing, Part I: Methods (Part I)</td>
+<td>06</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/basic_typing_2">basic_typing_2</a></td>
+<td>basic_typing_2.mpeg</td>
+<td>640x480</td>
+<td>Basic Typing, Part I: Methods (Part I); Basic Typing, Part I: Methods (Part II)</td>
+<td>01 04 06 12 13</td>
+<td>2</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/BigTrain1950">BigTrain1950</a></td>
+<td>BigTrain1950.mpeg</td>
+<td>640x480</td>
+<td>Big Train, The (Part II)</td>
+<td>01 02 04 05 06 08 09 10</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/Careofth1951">Careofth1951</a></td>
+<td>Careofth1951.mpeg</td>
+<td>640x480</td>
+<td>Care of the Hair and Nails</td>
+<td>06 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/ccoro_000136">ccoro_000136</a></td>
+<td>ccoro_000136_access.HD.mov</td>
+<td>720x540</td>
+<td>Boulder Dam</td>
+<td>01 03 04 05 09 10 12</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/CEP191">CEP191</a></td>
+<td>CEP191.mpg</td>
+<td>640x480</td>
+<td>Horse And Carriage - Rich Lady Gets Out</td>
+<td>08</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/Chevrole1954">Chevrole1954</a></td>
+<td>Chevrole1954.mpeg</td>
+<td>640x480</td>
+<td>[Chevrolet Sales Convention Musical]</td>
+<td>02 08 09 10 11 13</td>
+<td>2</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/colvnv-The_Photographer_Who_Documented_and_Preserved_Black_Las_Vegas_History-KwV29y15fJ0">colvnv-The_Photographer_Who_Documented_and_Preserved_Black_Las_Vegas_History-KwV29y15fJ0</a></td>
+<td>The_Photographer_Who_Documented_and_Preserved_Black_Las_Vegas_History-KwV29y15fJ0.mp4</td>
+<td>270x480</td>
+<td>THE PHOTOGRAPHER</td>
+<td>04 08 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/communications_primer">communications_primer</a></td>
+<td>communications_primer.mpeg</td>
+<td>640x480</td>
+<td>Communications Primer, A</td>
+<td>01 02 04 07 08 11 12 13</td>
+<td>1</td>
+<td>by hand</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/copper_mining_and_smelting">copper_mining_and_smelting</a></td>
+<td>copper_mining_and_smelting.mpeg</td>
+<td>640x480</td>
+<td>Copper Mining and Smelting</td>
+<td>08 13</td>
+<td>2</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/CSPAN3_20140914_200000_1950_Documentary_Oil_Across_Arabia">CSPAN3_20140914_200000_1950_Documentary_Oil_Across_Arabia</a></td>
+<td>CSPAN3_20140914_200000_1950_Documentary_Oil_Across_Arabia.mpg</td>
+<td>640x480</td>
+<td>Oil Across Arabia</td>
+<td>08</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/CSPAN3_20161203_130000_American_Frontier">CSPAN3_20161203_130000_American_Frontier</a></td>
+<td>CSPAN3_20161203_130000_American_Frontier.mpg</td>
+<td>640x480</td>
+<td>American Frontier (Part I)</td>
+<td>01 04 07 08 10 11 12 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/CSPAN3_20260829_091900_Reel_America_This_is_Coffee_-_1961">CSPAN3_20260829_091900_Reel_America_This_is_Coffee_-_1961</a></td>
+<td>CSPAN3_20260829_091900_Reel_America_This_is_Coffee_-_1961.mpg</td>
+<td>640x480</td>
+<td>This is Coffee</td>
+<td>02 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/DatelineLong">DatelineLong</a></td>
+<td>DatelineLong.mpeg</td>
+<td>640x480</td>
+<td>Dateline: Long Island (Pt 1)</td>
+<td>01</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/factvwi-Fitchburg_WI_Police_and_Fire_Commission_5-19-21">factvwi-Fitchburg_WI_Police_and_Fire_Commission_5-19-21</a></td>
+<td>Fitchburg_WI_Police_and_Fire_Commission_5-19-21.HD.mov</td>
+<td>1280x720</td>
+<td>Fire</td>
+<td>01 03 07 08 09 12</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/fashion_favorites_2">fashion_favorites_2</a></td>
+<td>fashion_favorites_2.mpeg</td>
+<td>640x480</td>
+<td>Fashion's Favorite (Part II)</td>
+<td>01 02 04</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/FireandP1947">FireandP1947</a></td>
+<td>FireandP1947.mpeg</td>
+<td>640x480</td>
+<td>Fire and Police Service</td>
+<td>01 02 04 06 08 09 10 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/Frigidai1957">Frigidai1957</a></td>
+<td>Frigidai1957.mpeg</td>
+<td>640x480</td>
+<td>Frigidaire Finale 1957</td>
+<td>02 08 10 11</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/FromTree1931">FromTree1931</a></td>
+<td>FromTree1931.mpeg</td>
+<td>640x480</td>
+<td>From Trees to Tribunes (Part III)</td>
+<td>01 02 04 05 06 08 09 10 12 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/FundoinC1949">FundoinC1949</a></td>
+<td>FundoinC1949.mpeg</td>
+<td>640x480</td>
+<td>Fundo in Chile</td>
+<td>01 02 06 08 09 12 13</td>
+<td>2</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/funny_or_die_video_35512e1a57">funny_or_die_video_35512e1a57</a></td>
+<td>funny_or_die_video_35512e1a57.mp4</td>
+<td>320x240</td>
+<td>Why Doesn't Cathy Eat Breakfast?</td>
+<td>01 08</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/getting_acquainted_with_engineering_2">getting_acquainted_with_engineering_2</a></td>
+<td>getting_acquainted_with_engineering_2.mpeg</td>
+<td>640x480</td>
+<td>Getting Acquainted With Engineering (Part I)</td>
+<td>01</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/gov.archives.arc.1162395">gov.archives.arc.1162395</a></td>
+<td>gov.archives.arc.1162395.mpeg</td>
+<td>640x480</td>
+<td>Small Steps...Giant Strides</td>
+<td>01 04 13</td>
+<td>4</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/gov.archives.arc.13483">gov.archives.arc.13483</a></td>
+<td>gov.archives.arc.13483.mpeg</td>
+<td>640x480</td>
+<td>Schedadxw: (pronounced cha-da-duch)</td>
+<td>01 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/gov.frb.chicago.mary.03">gov.frb.chicago.mary.03</a></td>
+<td>gov.frb.chicago.mary.03.mpeg</td>
+<td>640x480</td>
+<td>Mary's Money Moment #3</td>
+<td>08</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/gov.frb.fr62.04">gov.frb.fr62.04</a></td>
+<td>gov.frb.fr62.04.mpeg</td>
+<td>640x480</td>
+<td>Inside the Fed</td>
+<td>01 02 04 05 07 08 09 10 11 12 13</td>
+<td>4</td>
+<td>by hand</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/gov.frb.stlouis.fr-36-f">gov.frb.stlouis.fr-36-f</a></td>
+<td>gov.frb.stlouis.fr-36-f.mpeg</td>
+<td>640x480</td>
+<td>Where the Bankers Bank</td>
+<td>01 03 04 05 06 07 08 09 10 11 12 13</td>
+<td>5</td>
+<td>by hand</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/gov.fws.aws.1.9">gov.fws.aws.1.9</a></td>
+<td>gov.fws.aws.1.9.mpeg</td>
+<td>640x480</td>
+<td>Pocosin Lakes National Wildlife Refuge</td>
+<td>08 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/gov.fws.aws.2.8">gov.fws.aws.2.8</a></td>
+<td>gov.fws.aws.2.8.mpeg</td>
+<td>640x480</td>
+<td>Bosque del Apache National Wildlife Refuge</td>
+<td>02 04 05 07 08 09 10 11 12 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/gov.gsa.historic.newyork.2">gov.gsa.historic.newyork.2</a></td>
+<td>gov.gsa.historic.newyork.2.mpeg</td>
+<td>640x480</td>
+<td>Years of Grandeur: Alexander Hamilton U.S. Custom House, New York, NY</td>
+<td>01 02 08 11 12 13</td>
+<td>3</td>
+<td>by hand</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/gov.ntis.ava18223vnb1">gov.ntis.ava18223vnb1</a></td>
+<td>gov.ntis.ava18223vnb1.mpeg</td>
+<td>640x480</td>
+<td>St. John Virgin Islands National park</td>
+<td>08</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/gov.ntis.ava19447vnb1">gov.ntis.ava19447vnb1</a></td>
+<td>ava19447vnb1.mpeg</td>
+<td>640x480</td>
+<td>Parks as Classrooms</td>
+<td>01</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/gov.ntis.ava19470vnb1">gov.ntis.ava19470vnb1</a></td>
+<td>ava19470vnb1.mpeg</td>
+<td>640x480</td>
+<td>Spanish Empire in the New World</td>
+<td>01 02 03 05 06 07 08 09 11 13</td>
+<td>1</td>
+<td>by hand</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/GreatAmericanChocolateFactory">GreatAmericanChocolateFactory</a></td>
+<td>GreatAmericanChocolateFactory.m4v</td>
+<td>640x480</td>
+<td>Great American Chocolate Factory, The</td>
+<td>02 04 09 10 11 13</td>
+<td>4</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/HisRoyalHighness-RareAustralianTrailer">HisRoyalHighness-RareAustralianTrailer</a></td>
+<td>HrhTrailer.mpg</td>
+<td>768x576</td>
+<td>His Royal Highness - Rare Australian Trailer</td>
+<td>02 04 08 09 11</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/house.hbs.dvds.q_a4369167c-80.a">house.hbs.dvds.q_a4369167c-80.a</a></td>
+<td>hrs10RES1324_060316.mpeg</td>
+<td>640x480</td>
+<td>National Wildlife Refuge System</td>
+<td>08</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/HowtoBeW1949">HowtoBeW1949</a></td>
+<td>HowtoBeW1949.mpeg</td>
+<td>640x480</td>
+<td>How to Be Well Groomed</td>
+<td>10</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/ItTakesE1951">ItTakesE1951</a></td>
+<td>17729.MPG</td>
+<td>640x480</td>
+<td>It Takes Everybody to Build This Land</td>
+<td>01 04</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/kentucky_pioneers">kentucky_pioneers</a></td>
+<td>kentucky_pioneers.mpeg</td>
+<td>640x480</td>
+<td>Kentucky Pioneers</td>
+<td>01 08 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/Learning1959">Learning1959</a></td>
+<td>Learning1959.mpeg</td>
+<td>640x480</td>
+<td>Learning to Set Type</td>
+<td>02</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/letter_from_an_airline_pilot_1">letter_from_an_airline_pilot_1</a></td>
+<td>letter_from_an_airline_pilot_1.mpeg</td>
+<td>640x480</td>
+<td>Letter From an Airline Pilot (Part I)</td>
+<td>01 03 05 06 07 08 11 12 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/LifeInsu1948">LifeInsu1948</a></td>
+<td>LifeInsu1948.mpeg</td>
+<td>640x480</td>
+<td>Life Insurance Occupations</td>
+<td>01 02 04 06 08 10</td>
+<td>5</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/LookingAhead">LookingAhead</a></td>
+<td>LookingAhead.mpeg</td>
+<td>640x480</td>
+<td>Looking Ahead Through Plexiglas A</td>
+<td>01 02 08 12</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/Mainline1957">Mainline1957</a></td>
+<td>Mainline1957.mpeg</td>
+<td>640x480</td>
+<td>Mainline U.S.A.</td>
+<td>04</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/Medicusc1939_11">Medicusc1939_11</a></td>
+<td>Medicusc1939_11.mpeg</td>
+<td>640x480</td>
+<td>[Amateur film: Medicus collection: New York World's Fair, 1939-40] (Reel 4) (Part I)</td>
+<td>01 02 05 10 13</td>
+<td>2</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/Medicusc1939_5">Medicusc1939_5</a></td>
+<td>Medicusc1939_5.mpeg</td>
+<td>640x480</td>
+<td>[Amateur film: Medicus collection: New York World's Fair, 1939-40] (Reel 5) (Part I)</td>
+<td>01 07 08 09 13</td>
+<td>2</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/Medicusc1939_8">Medicusc1939_8</a></td>
+<td>Medicusc1939_8.mpeg</td>
+<td>640x480</td>
+<td>[Amateur film: Medicus collection: New York World's Fair, 1939-40] (Reel 3) (Part I)</td>
+<td>04 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/Operator1949_4">Operator1949_4</a></td>
+<td>Operator1949_4.mpeg</td>
+<td>640x480</td>
+<td>Operator Toll Dialing: Teamwork</td>
+<td>05</td>
+<td>2</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/Pennsylv1953">Pennsylv1953</a></td>
+<td>Pennsylv1953.mpeg</td>
+<td>640x480</td>
+<td>Pennsylvania Fish Commission</td>
+<td>08</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/reasons_why_1">reasons_why_1</a></td>
+<td>reasons_why_1.mpeg</td>
+<td>640x480</td>
+<td>Reasons Why, The (Part I)</td>
+<td>02 04 08 11</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/RenoFloo1927">RenoFloo1927</a></td>
+<td>RenoFloo1927.mpeg</td>
+<td>640x480</td>
+<td>[Reno Flood]</td>
+<td>09 10 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/SafetyHarmHidesAtHome.cc">SafetyHarmHidesAtHome.cc</a></td>
+<td>SafetyHarmHidesAtHome.cc.m4v</td>
+<td>640x480</td>
+<td>Safety: Harm Hides at Home</td>
+<td>01 03 05 06 07 08 09 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/ShockTro1938">ShockTro1938</a></td>
+<td>ShockTro1938.mpeg</td>
+<td>640x480</td>
+<td>Shock Troops of Disaster: The Story of the New England Hurricane</td>
+<td>01 09 10 13</td>
+<td>2</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/ShowEmth1954_2">ShowEmth1954_2</a></td>
+<td>ShowEmth1954_2.mpeg</td>
+<td>640x480</td>
+<td>Show 'Em the Road (Part II)</td>
+<td>02</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/SixthCha1949">SixthCha1949</a></td>
+<td>SixthCha1949.mpeg</td>
+<td>640x480</td>
+<td>Sixth Chair, The</td>
+<td>02 04 06 08 10 12</td>
+<td>1</td>
+<td>by hand</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/snafuinfinitybelmont-womans-club-tour-2009">snafuinfinitybelmont-womans-club-tour-2009</a></td>
+<td>belmont-womans-club-tour-2009.mp4</td>
+<td>640x480</td>
+<td>Belmont Woman's Club Tour 2009</td>
+<td>13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/snafuinfinityBHSociety_HoodRubber_040519_2-CL10">snafuinfinityBHSociety_HoodRubber_040519_2-CL10</a></td>
+<td>BHSociety_HoodRubber_040519_2-CL10.mpg</td>
+<td>640x480</td>
+<td>Belmont Historical Society Presents Roger Hagopian</td>
+<td>04 08 12 13</td>
+<td>3</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/Somethin1958">Somethin1958</a></td>
+<td>Somethin1958.mpeg</td>
+<td>640x480</td>
+<td>Something New From Something Old</td>
+<td>01 02 04 06 07 08 11 13</td>
+<td>2</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/something-to-sing-about-1937-james-cagney-evelyn-daw-musical-comedy">something-to-sing-about-1937-james-cagney-evelyn-daw-musical-comedy</a></td>
+<td>Something to Sing About (1937) James Cagney, Evelyn Daw ｜ Musical Comedy ｜ Full Movie ｜ subtitles.mp4</td>
+<td>1280x720</td>
+<td>Something to Sing About</td>
+<td>04</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/Speeding1950">Speeding1950</a></td>
+<td>Speeding1950.mpeg</td>
+<td>640x480</td>
+<td>Speeding Speech</td>
+<td>01 05 08 13</td>
+<td>2</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/SpringCo1952">SpringCo1952</a></td>
+<td>SpringCo1952.mpeg</td>
+<td>640x480</td>
+<td>Spring Comes to a Pond</td>
+<td>08 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/story-of-television-1956">story-of-television-1956</a></td>
+<td>Story Of Television - 1956.ia.mp4</td>
+<td>500x280</td>
+<td>Story of Television</td>
+<td>01 02 04 06 07 08 09 10</td>
+<td>2</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/StoryofT1956">StoryofT1956</a></td>
+<td>StoryofT1956.mpeg</td>
+<td>640x480</td>
+<td>Story of Television, The</td>
+<td>05 08 10</td>
+<td>2</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/Telephon1946">Telephon1946</a></td>
+<td>Telephon1946.mpeg</td>
+<td>640x480</td>
+<td>Telephone and Telegraph</td>
+<td>01</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/themoneystory_202308">themoneystory_202308</a></td>
+<td>themoneystory.m4v</td>
+<td>654x486</td>
+<td>The Money Story</td>
+<td>01 03 04 05 06 07 08 09 10 11 12 13</td>
+<td>10</td>
+<td>by hand</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/tocvaz-Chino_Valley_Town_Council_-_Study_Session_-_February_22nd_2022">tocvaz-Chino_Valley_Town_Council_-<em>Study_Session</em>-_February_22nd_2022</a></td>
+<td>Chino_Valley_Town_Council_-<em>Study_Session</em>-_February_22nd_2022.HD.mov</td>
+<td>1920x1080</td>
+<td>Valley Town</td>
+<td>13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/Townandt1950">Townandt1950</a></td>
+<td>Townandt1950.mpeg</td>
+<td>640x480</td>
+<td>Town and the Telephone, The</td>
+<td>01 02 08 10</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/TwentyFo1950">TwentyFo1950</a></td>
+<td>TwentyFo1950.mpeg</td>
+<td>640x480</td>
+<td>Twenty-Four Hours of Progress (Part I); Twenty-Four Hours of Progress (Part II)</td>
+<td>01 02 04 07 08 13</td>
+<td>3</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/Usingthe1947">Usingthe1947</a></td>
+<td>Usingthe1947.mpeg</td>
+<td>640x480</td>
+<td>Using the Bank</td>
+<td>01 02 03 04 05 06 07 08 09 10 11 12 13</td>
+<td>2</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/WeldingO1942">WeldingO1942</a></td>
+<td>WeldingO1942.mpeg</td>
+<td>640x480</td>
+<td>Welding Operator, The</td>
+<td>01 03 05 06 08 09 10 12 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/WhatMake1947">WhatMake1947</a></td>
+<td>WhatMake1947.mpeg</td>
+<td>640x480</td>
+<td>What Makes a Fine Watch Fine?</td>
+<td>02 08 09 13</td>
+<td>2</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/WhatsItt1955">WhatsItt1955</a></td>
+<td>WhatsItt1955.mpeg</td>
+<td>640x480</td>
+<td>What's It to You? (Part II)</td>
+<td>04 06 08 10</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/Wherethe1955">Wherethe1955</a></td>
+<td>Wherethe1955.mpeg</td>
+<td>640x480</td>
+<td>Where the Sun Reigns</td>
+<td>08</td>
+<td>1</td>
+<td>by hand</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/WorkingD1957">WorkingD1957</a></td>
+<td>WorkingD1957.mpeg</td>
+<td>640x480</td>
+<td>Working Dollars</td>
+<td>01 13</td>
+<td>2</td>
+<td>by hand</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/youtube-6Y7ErmZpQZE">youtube-6Y7ErmZpQZE</a></td>
+<td>6Y7ErmZpQZE.mp4</td>
+<td>1280x720</td>
+<td>Long Distance</td>
+<td>01 05 06 08 13</td>
+<td>2</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/youtube-7wm1mSy8TSM">youtube-7wm1mSy8TSM</a></td>
+<td>7wm1mSy8TSM.mp4</td>
+<td>854x480</td>
+<td>What Is Money?</td>
+<td>03</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/youtube-iy63PEgmm8w">youtube-iy63PEgmm8w</a></td>
+<td>iy63PEgmm8w.mp4</td>
+<td>854x480</td>
+<td>Steel Mill</td>
+<td>13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/youtube-KWLMNn6RXb8">youtube-KWLMNn6RXb8</a></td>
+<td>KWLMNn6RXb8.mp4</td>
+<td>640x480</td>
+<td>Caribbean Islands in Peril</td>
+<td>08 13</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+<tr>
+<td><a href="https://archive.org/details/youtube-uhAnA0R23dk">youtube-uhAnA0R23dk</a></td>
+<td>uhAnA0R23dk.mp4</td>
+<td>854x480</td>
+<td>Afghanistan</td>
+<td>08</td>
+<td>1</td>
+<td>automatic</td>
+</tr>
+</tbody>
+</table>
+<h2 id="removed-during-repair">Removed during repair</h2>
+<p>Shots that were in a cut and were taken out for content reasons are documented in the films' notes, not all in the ledgers:</p>
+<ul>
+<li><strong>02 Warren Buffett (1):</strong> six 1941 Krewe of Rex parade windows (<code>260b7ebc</code>, <code>c64af8dd</code>, <code>a2b68f44</code>, <code>cffe70f3</code>, <code>d6f222be</code>, <code>1c9b670c</code>) were cut from the reel because floats and riders showed masked or dark-faced figures that could read as racist caricature. See <a href="../02-warren-buffett-1/reel/REEL.md">02-warren-buffett-1/reel/REEL.md</a>, "Content fix". The final film's remaining Rex windows were checked frame by frame (602 frames).</li>
+<li><strong>03 The Oracle's Annual Report:</strong> the <em>Mental Hospital</em> (1953) patient's hands (<code>4ffceaf3</code>) were replaced by a non-patient resting hand from <em>Hi Diddle Diddle</em> (<code>0f4dd907</code>). See <a href="../03-annual-report/reel/REEL.md">03-annual-report/reel/REEL.md</a>, "Revision 3".</li>
+<li><strong>Library-wide:</strong> whole sources dropped for content: <em>De Joodsche invalide</em> (1939), <em>Out West</em> (1918), the Wathen World's Fair "Jungleland" footage, and others listed in <a href="../library/LIBRARY.html">library/LIBRARY.md</a>.</li>
+<li><strong>06-buck-stops-nowhere</strong> ledger <code>removed_in_repair</code>: <code>8287cff3</code> Communications Primer, A</li>
+<li><strong>06-buck-stops-nowhere</strong> ledger <code>removed_in_repair</code>: <code>e9eae2e7</code> THE PHOTOGRAPHER</li>
+<li><strong>06-buck-stops-nowhere</strong> ledger <code>removed_in_repair</code>: <code>96beebf8</code> Drive-in Intermission 9</li>
+</ul></main></body></html>

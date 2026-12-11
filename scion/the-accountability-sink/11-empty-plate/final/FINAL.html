@@ -1,0 +1,1131 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11 · The Oracle&#x27;s Empty Plate · FINAL · The Accountability Sink</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#141110);--ink:light-dark(#17130f,#efe8dc);--line:light-dark(#d9d0c2,#3a332d);--or:#d9631e}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif}
+header{background:#d9631e;color:#120f0d;padding:14px max(5vw,16px);font-weight:800}header a{color:inherit;margin-right:18px}
+main{max-width:980px;margin:0 auto;padding:28px max(4vw,16px) 80px}a{color:inherit;text-decoration-color:var(--or);text-underline-offset:3px}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.1}h1{font-size:clamp(28px,4vw,44px)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:light-dark(#fffaf2,#1d1916);border:1px solid var(--line);padding:14px;border-radius:8px;font-size:13px}
+code{overflow-wrap:anywhere;font-size:.9em}img{max-width:100%;height:auto}blockquote{border-left:4px solid var(--or);margin:0;padding-left:14px}</style></head><body><header><a href="../../site/index.html">The Accountability Sink: how it was made</a><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/11-empty-plate/final/FINAL.md">source file</a></header>
+<main><h1 id="11-the-oracles-empty-plate-final">11 · The Oracle's Empty Plate · FINAL</h1>
+<p><code>out/final.mp4</code>: 1280×720, 24 fps, H.264 crf 22, 144.83 s, about 83 MB. It covers <strong>the whole song</strong> (0 → 144.846 s), with <code>.masters/11.ogg</code> muxed unaltered (AAC 192k).</p>
+<ul>
+<li><strong>Code:</strong> <code>final.py</code> (<code>render</code>, <code>render T0 T1</code>, <code>still T…</code>, <code>strip</code>, <code>ledger</code>, <code>cuts</code>) and <code>sources.py</code>, which resolves clips from <code>library/library.json</code>, this film's live searches (<code>out/search.json</code>) and the album's archive caches, all read-only. Each clip mp4 is downloaded once and only the frames a shot needs are decoded, so no frame arrays are cached.</li>
+<li><strong>Cast:</strong> <code>cast/cast.py</code> is imported, not copied.</li>
+<li><strong>Tools:</strong> <code>tools/</code> (<code>search.py</code>, <code>audit.py</code> 5-frame audit sheets, <code>pstrip.py</code>, <code>mont.py</code>).</li>
+<li><strong>Strips:</strong> <code>final-strip.jpg</code> (0–83 s) and <code>final-strip-2.jpg</code> (84–144 s), at 1 fps.</li>
+<li><strong>Render time:</strong> about 5 min on 4 cores.</li>
+</ul>
+<h2 id="medium-and-palette-brief-table-workers-pixels-become-the-meal-brandsads-kodachrome-food-colour">Medium and palette (brief table: "workers' pixels become the meal; brands/ads; Kodachrome food colour")</h2>
+<ul>
+<li><strong>Colour archive</strong> gets a Kodachrome food grade: a dense S-curve, saturation pushed (and held back on sources that are already saturated), warm reds, and a red-orange halation on highlights.</li>
+<li><strong>Black-and-white archive</strong> is printed as a <strong>two-ink 1950s food-ad duotone</strong>: black, one coloured ink chosen per shot (ketchup, mustard, mint, teal, cherry, tangerine, cobalt, plum) and cream stock. There is no generic sepia wash.</li>
+<li><strong>The pixel grid is the medium.</strong> Workers' footage is shown as block tiles with grout and a lit bevel. The grid grows from invisible (Act I) to 10–16 px (Act II).</li>
+<li><strong>The relay engine</strong> (<code>Relay</code>) turns every 8×8 block into a particle. It works in three modes:</li>
+<li><code>image</code>: blocks are re-sorted by brightness so that, once landed, they form a target picture in the workers' own colours;</li>
+<li><code>drain</code>: blocks swirl down a drain;</li>
+<li><code>away</code>: blocks leave the frame and the bare grid is left behind.</li>
+<li><strong>The cast</strong> is staged on dark Kodachrome colour fields with a brightness-only hard light from below. There is no hue shift, so the drawn face keeps its pale paper colour.</li>
+</ul>
+<h2 id="acts">Acts</h2>
+<table>
+<thead>
+<tr>
+<th>act</th>
+<th>time</th>
+<th>turn</th>
+<th>what</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I · GRACE</td>
+<td>0.00–36.88</td>
+<td>archive at full resolution; a funeral banquet</td>
+<td>The table laid in red, the <strong>empty carved chair at the head</strong>, the Rotary banquet. <strong>His silhouette from behind at the window with the newspaper</strong> ("to celebrate a man"). Who gets paid: the factory gate, the counting room, the time clock, the hangar exodus, the coin cascade. <strong>The hand turns the burner up</strong> under the glass pot (11.16). Lyric type: <strong>PROFIT</strong>, filled with gold, then NYSE, ticker and board room; the drawn frog warm and smiling; <strong>PROFIT → PROPHET</strong>, where "FIT" falls out, "PHET" drops in, and the letters are filled with his ticker lenses. Then the Oracle bust from below (lenses flare 22.51), and stand-ins from behind (the bowler on the pavement, the man at the wheel). "The workers made the product": the line, the chocolate, the bottling, and the pixel grid appears. <strong>First relay (29.52–31.74): the assembly line's pixels fly and re-sort into a $100 note, which comes alive</strong> ("the shareholders got the profit"). The stream of money: outflow pipe, cash conveyor, "his little bucket underneath the faucet" (water into a basin), bills shovelled, the drawn drain swirl.</td>
+</tr>
+<tr>
+<td>II · APPRECIATION</td>
+<td>36.88–57.73</td>
+<td><strong>medium and scale</strong>: the loud drop. Every worker is now visible pixels (10–16 px), cut rate up</td>
+<td>Graeber over the assembly line and the typing pool. <strong>His shadow huge on the factory wall over the walking workers; the lenses glint on 40.94.</strong> The time clock. <strong>The workers' pixels drain away</strong> ("the less you get paid for it", 42.49), and again after the classroom (47.34). Nurse, teacher, the bridge builders. "Warren changes his financial designation": the vault door, the $100 sheets, the piggy bank (salary). <strong>"Warren gets appreciation": a money barrage on the measured onsets (53.33–57.73)</strong>: stamped bars, the bullion cart, molten silver, silver dollars, the gold chest, the Oracle in gold lenses from below (flare 56.11), coins sliding into his palm, the counting machine.</td>
+</tr>
+<tr>
+<td>III · THE MEAL (midpoint)</td>
+<td>57.73–80.92</td>
+<td><strong>reveal</strong>: lyric type, then the relay of hands, then the empty plate</td>
+<td><strong>STEAK</strong> filled with the butcher's knife on the steak, then the skillet. <strong>STEAK → STAKE</strong>: the E leaps (0.8 s), the A and K slide, and the fill turns from meat to running paper; STAKE stays legible for more than 1 s. "Thinking the paper made the dinner": newsprint, the press. The relay: cattle, harvest, butcher, knife, chef, the dinner. <strong>Midpoint escalation (72.20): "Warren owned the hut", the Oracle looming from below, leaning in.</strong> Hands: salad, eggs, coffee, the line. A hand sets down an empty plate (76.24). <strong>The big relay (77.73–80.12): farmer, butcher and chef bands are eaten away, and their pixels fly onto a REAL archival empty plate (Foundation Foods, 1951) as a cut of meat. At 80.12 ("brought") the meal is snatched up and out, and the real plate, with its knife and fork, plays on.</strong> This fixes the reel's CG plate.</td>
+</tr>
+<tr>
+<td>IV · THE CAMPAIGN</td>
+<td>80.92–101.33</td>
+<td><strong>POV</strong>: everything becomes an advertisement; the fastest cutting in the film</td>
+<td><strong>SAME / SAME / SAME</strong> is stamped in pixel type on each "same", each time on a different subject: the little clapboard house, the drawn $31,500 house, the grey house, the tract; <strong>his long fingers round the cherry can</strong>; the Coca-Cola sign. Then Dairy Queen and the burger. <strong>"That's what they want you to think": the lenses go opaque with ticker and flare twice.</strong> The Coca-Cola and 1942 billboards dissolve into halftone. Breakfast like minimum wage: hands, eggs, <strong>his breakfast bag, the can and the paper under the lamp</strong>, BURGERS 23¢. <strong>"The cheapest advertising campaign": a cut every beat (0.4 s)</strong>, through Frigidaire, the Chevrolet chorus line, marching batteries (Duracell stand-in), Heinz, drive-in food, Technicolor food, the refreshments card and the banquet spread. <strong>Relay 3 (96.93): the workers' pixels become the Coca-Cola billboard.</strong> The class-warfare quote: the press, then the Oracle from below in <strong>white lenses</strong> flaring on 100.14; "my class": workers; "the rich class": the banquet.</td>
+</tr>
+<tr>
+<td>V · STANDING OVATION</td>
+<td>101.74–128.53</td>
+<td><strong>scale</strong>: the Oracle at his largest; the choir; the money taken apart</td>
+<td><strong>The shadow on the wall at full size, the lenses flaring twice ("making war").</strong> Silver ingots. <strong>WE'RE WINNING</strong> in gold type (the lyric of record). "Straight from the Oracle": <strong>the gold lenses fill the frame</strong> (flares 106.44 and 107.26). The gilded ceiling, the HD palace staircase, the rotunda. <strong>The standing ovation</strong>: four audiences. He sips at the window, watching, from behind. The choir (untimed lines; the picture follows the loud section 116–128): the frog roaring hot, the vault hatch as a halo ("genius"), the vault, <strong>his hand stroking the pot lid</strong> ("saint"), Franklin, the safe wheel, the man behind the newspaper ("every financial page"), the ticker. <strong>He turns the burner up again (123.33).</strong> "Take away the workers, the factories, the freight": <strong>the silver dollars, the assembly line and the steam freight are taken apart pixel by pixel, flying out and leaving the bare grid (124.13–128.53).</strong></td>
+</tr>
+<tr>
+<td>CODA · WHAT DOES THE ORACLE MANUFACTURE?</td>
+<td>128.53–144.85</td>
+<td>the quiet outro; the answer is nothing</td>
+<td>The empty rocking chair in silhouette. The drain swallows coins, the frog and the little house. The real empty plate. The Oracle: watching, then the lenses go opaque on 136.3 and the eyes are gone. <strong>The frog boiled red, still smiling.</strong> "Another annual report about why the annual report was great": the press, the rollers, the paper web. Then his silhouette at the window with the paper, fading to black on the last sound.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The second half is more intense than the first.</strong>
+* Act IV has the fastest cutting (0.4 s per cut on the beat in the campaign barrage).
+* Act V has the largest Oracle scale (the lenses fill the frame; the shadow fills the wall) and the destructive reverse relay.
+* Holds:
+  * The only shot longer than 2.5 s is the meal relay (77.73–80.92, 3.19 s). It is in continuous motion: particles in flight, then the snatch, then the archival plate playing.
+  * Every other cut is 2.46 s or shorter; the coda's 2.1–2.3 s shots sit on the quiet outro.
+* <strong>Cutting:</strong> every cut is snapped to a measured librosa onset (hop 256, strength ≥ 0.3) or a measured beat within 90 ms. Cue times are used where the cut is a lyric. Exposure accents fall on onsets of strength ≥ 0.95.</p>
+<h2 id="motifs-and-cast">Motifs and cast</h2>
+<ul>
+<li><strong>Frog in the heating pot:</strong></li>
+<li>archival: the hand turning the burner up (<code>36819db7</code>);</li>
+<li>drawn: <code>C.frog</code> at heat 0.12 (18.5 s), 0.55–0.72 roaring (115.3 s) and 0.95–1.0 boiled, still smiling (137.3 s);</li>
+<li>drawn: <code>C.oracle_stroke_lid</code> (118.5 s) and <code>C.oracle_burner</code> (123.3 s).</li>
+<li><strong>Sink and water:</strong></li>
+<li>archival: outflow pipe <code>7346d01a</code>, water into a basin <code>cb181078</code>;</li>
+<li>drawn: <code>C.sink</code> drain swirl (36.0 s, and 130.7 s swallowing coins, frog and house);</li>
+<li>the pixel <strong>drain</strong> relays (42.5 s, 47.3 s).</li>
+<li><strong>Workers:</strong> factory gate, time clock, hangar exodus, typing pool, assembly line, chocolate packers, food line, rail gang, nurse, teachers, bridge builders, farmer, cattle, butcher, chef, hands. The drawn workers walk under his shadow.</li>
+<li><strong>Business stock:</strong> NYSE, ticker, 1949 board room, counting room, Fed conveyor, counting machine, Rotary banquet, printing presses, the Frigidaire and Chevrolet sales-convention films.</li>
+<li><strong>Brands:</strong></li>
+<li>real on screen: Coca-Cola (sign and 1942 billboard), Dairy Queen (intermission ad), Heinz (billboard);</li>
+<li>category stand-ins: burgers and the BURGERS 23¢ sign (McDonald's), chocolates (See's), batteries (Duracell), steam freight (BNSF), the little house and tract houses (Clayton);</li>
+<li>drawn traces: cherry can, breakfast bag, newspaper.</li>
+<li><strong>The Oracle's presence (never his real face):</strong></li>
+<li>the drawn caricature, always from below, on a dark field, with a hard light from below and opaque lenses (ticker, gold, white), flaring on beats;</li>
+<li>scale: the lenses fill the frame at 19.6 (inside the type), 86.5, 105.7 and 136 s; the shadow is wall-sized at 39.7 and 101.7 s;</li>
+<li>hands: the burner, the pot lid, the coins into the palm, the fingers round the can;</li>
+<li>the desk silhouette from behind (paper, can), three times;</li>
+<li>archival stand-ins from behind: the bowler on the pavement <code>14aa57e5</code>, the driver <code>54555588</code>, the man walking into the vault <code>db558592</code>, the man behind the newspaper <code>95873538</code>;</li>
+<li>traces: the empty carved chair, the empty rocking chair.</li>
+<li><strong>Lyric-of-record typography only:</strong> PROFIT → PROPHET, STEAK → STAKE, SAME ×3, WE'RE WINNING. Diegetic text: archival signs and billboards, the cast's invented lens ticker.</li>
+</ul>
+<h2 id="money-shots-library-plus-better-ones-found">Money shots (library, plus better ones found)</h2>
+<ol>
+<li>vault door <code>db558592</code> (50.1, 117.7)</li>
+<li>$100 uncut sheets and the Franklin note <code>e5836bb8</code> (31.2 relay target, 51.7, 119.7)</li>
+<li>stamped bullion bars <code>72f206a1</code></li>
+<li>bullion cart <code>b7c2d9ea</code></li>
+<li>molten silver <code>91eea98b</code></li>
+<li>silver dollars <code>6f4290de</code> (54.5; taken apart at 124.1)</li>
+<li>gold ingot chest <code>c7589243</code></li>
+<li>coin cascade <code>8d13b8fc</code></li>
+<li>hand in gold coins <code>5b5fe38d</code> (type fills)</li>
+<li>counting room <code>43c87583</code></li>
+<li>Fed cash conveyor <code>f221f77a</code></li>
+<li>bills shovelled <code>c20c3729</code></li>
+<li>counting machine <code>4ac66a9f</code></li>
+<li>NYSE floor <code>f036a407</code></li>
+<li>ticker <code>8287cff3</code></li>
+<li>silver ingot racks <code>47af3fa7</code></li>
+<li>gilded ceiling <code>86990282</code></li>
+<li>HD palace staircase <code>72581186</code></li>
+<li>rotunda <code>799360eb</code></li>
+<li>HD vault hatch <code>4c951b23</code></li>
+<li>HD safe wheel <code>1dccd3c3</code></li>
+<li>mansion table <code>8ffeee5d</code></li>
+<li>Rotary banquet <code>2afc78a1</code></li>
+<li>banquet spread <code>cabde826</code> (new)</li>
+</ol>
+<h2 id="hard-line-check">Hard-line check</h2>
+<ul>
+<li>Every archival clip was viewed on 5-frame audit sheets across its window (<code>tools/audit.py</code>), then in 2–4 fps strips of the render.</li>
+<li>Library clips also carry the library's caricature sweep.</li>
+<li>No racist caricature appears.</li>
+<li>Avoided:</li>
+<li><em>De Joodsche invalide</em> (it appeared in a search; not used);</li>
+<li>the <code>745ec509</code> billboard with its overlay text;</li>
+<li>the costumed figures in <code>c7589243</code> after 26.3 s;</li>
+<li>the girl in <code>1ace8e88</code> after 1.5 s;</li>
+<li>the woman in <code>bb8901bc</code> after 15 s.</li>
+<li>The drawn face is lit by brightness only, so it is never darkened or recoloured. An early test with a hue-shifting underlight darkened the face, and it was rejected.</li>
+<li>No fabricated quotes or documents: the class-warfare line is heard only in the song and is not set on screen.</li>
+</ul>
+<h2 id="cut-list-song-time-duration-kind-source-id-or-cast">Cut list (song time, duration, kind, source id or cast)</h2>
+<table>
+<thead>
+<tr>
+<th>t (s)</th>
+<th>dur</th>
+<th>kind</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.000</td>
+<td>1.73s</td>
+<td>clip</td>
+<td>8ffeee5d</td>
+</tr>
+<tr>
+<td>1.730</td>
+<td>0.84s</td>
+<td>clip</td>
+<td>408b1444</td>
+</tr>
+<tr>
+<td>2.566</td>
+<td>0.91s</td>
+<td>clip</td>
+<td>2afc78a1</td>
+</tr>
+<tr>
+<td>3.480</td>
+<td>2.46s</td>
+<td>cast</td>
+<td>desk</td>
+</tr>
+<tr>
+<td>5.940</td>
+<td>0.94s</td>
+<td>clip</td>
+<td>d2ed8576</td>
+</tr>
+<tr>
+<td>6.885</td>
+<td>0.87s</td>
+<td>clip</td>
+<td>43c87583</td>
+</tr>
+<tr>
+<td>7.755</td>
+<td>0.93s</td>
+<td>clip</td>
+<td>5a8ed43b</td>
+</tr>
+<tr>
+<td>8.684</td>
+<td>2.14s</td>
+<td>clip</td>
+<td>c2a64396</td>
+</tr>
+<tr>
+<td>10.820</td>
+<td>0.34s</td>
+<td>clip</td>
+<td>8d13b8fc</td>
+</tr>
+<tr>
+<td>11.157</td>
+<td>1.94s</td>
+<td>clip</td>
+<td>36819db7</td>
+</tr>
+<tr>
+<td>13.100</td>
+<td>1.85s</td>
+<td>type</td>
+<td>PROFIT</td>
+</tr>
+<tr>
+<td>14.954</td>
+<td>1.15s</td>
+<td>clip</td>
+<td>f036a407</td>
+</tr>
+<tr>
+<td>16.103</td>
+<td>1.27s</td>
+<td>clip</td>
+<td>8287cff3</td>
+</tr>
+<tr>
+<td>17.369</td>
+<td>1.18s</td>
+<td>clip</td>
+<td>9af58e95</td>
+</tr>
+<tr>
+<td>18.553</td>
+<td>1.01s</td>
+<td>cast</td>
+<td>frog</td>
+</tr>
+<tr>
+<td>19.560</td>
+<td>2.20s</td>
+<td>type</td>
+<td>PROFIT</td>
+</tr>
+<tr>
+<td>21.757</td>
+<td>1.44s</td>
+<td>cast</td>
+<td>oracle</td>
+</tr>
+<tr>
+<td>23.200</td>
+<td>1.08s</td>
+<td>clip</td>
+<td>14aa57e5</td>
+</tr>
+<tr>
+<td>24.280</td>
+<td>0.96s</td>
+<td>clip</td>
+<td>54555588</td>
+</tr>
+<tr>
+<td>25.240</td>
+<td>2.09s</td>
+<td>clip</td>
+<td>1700deec</td>
+</tr>
+<tr>
+<td>27.330</td>
+<td>0.84s</td>
+<td>clip</td>
+<td>3e0c591a</td>
+</tr>
+<tr>
+<td>28.166</td>
+<td>0.57s</td>
+<td>clip</td>
+<td>10c52146</td>
+</tr>
+<tr>
+<td>28.735</td>
+<td>0.79s</td>
+<td>clip</td>
+<td>4523e39a</td>
+</tr>
+<tr>
+<td>29.524</td>
+<td>2.22s</td>
+<td>relay</td>
+<td>0dcb05f1</td>
+</tr>
+<tr>
+<td>31.742</td>
+<td>1.20s</td>
+<td>clip</td>
+<td>7346d01a</td>
+</tr>
+<tr>
+<td>32.938</td>
+<td>1.06s</td>
+<td>clip</td>
+<td>f221f77a</td>
+</tr>
+<tr>
+<td>34.000</td>
+<td>1.14s</td>
+<td>clip</td>
+<td>cb181078</td>
+</tr>
+<tr>
+<td>35.143</td>
+<td>0.85s</td>
+<td>clip</td>
+<td>c20c3729</td>
+</tr>
+<tr>
+<td>35.991</td>
+<td>0.89s</td>
+<td>cast</td>
+<td>sink</td>
+</tr>
+<tr>
+<td>36.885</td>
+<td>1.65s</td>
+<td>clip</td>
+<td>0dcb05f1</td>
+</tr>
+<tr>
+<td>38.534</td>
+<td>1.20s</td>
+<td>clip</td>
+<td>d1a53bd9</td>
+</tr>
+<tr>
+<td>39.729</td>
+<td>2.00s</td>
+<td>cast</td>
+<td>shadow</td>
+</tr>
+<tr>
+<td>41.726</td>
+<td>0.77s</td>
+<td>clip</td>
+<td>5a8ed43b</td>
+</tr>
+<tr>
+<td>42.493</td>
+<td>1.23s</td>
+<td>relay</td>
+<td>c2a64396</td>
+</tr>
+<tr>
+<td>43.723</td>
+<td>1.21s</td>
+<td>clip</td>
+<td>edb2bcbc</td>
+</tr>
+<tr>
+<td>44.931</td>
+<td>1.58s</td>
+<td>clip</td>
+<td>5ad0e0ad</td>
+</tr>
+<tr>
+<td>46.510</td>
+<td>0.84s</td>
+<td>clip</td>
+<td>8f42e3ed</td>
+</tr>
+<tr>
+<td>47.345</td>
+<td>0.79s</td>
+<td>relay</td>
+<td>8f42e3ed</td>
+</tr>
+<tr>
+<td>48.135</td>
+<td>1.20s</td>
+<td>clip</td>
+<td>56a9af80</td>
+</tr>
+<tr>
+<td>49.331</td>
+<td>0.80s</td>
+<td>clip</td>
+<td>0bf9bcec</td>
+</tr>
+<tr>
+<td>50.132</td>
+<td>1.60s</td>
+<td>clip</td>
+<td>db558592</td>
+</tr>
+<tr>
+<td>51.734</td>
+<td>0.80s</td>
+<td>clip</td>
+<td>e5836bb8</td>
+</tr>
+<tr>
+<td>52.535</td>
+<td>0.79s</td>
+<td>clip</td>
+<td>69209186</td>
+</tr>
+<tr>
+<td>53.325</td>
+<td>0.41s</td>
+<td>clip</td>
+<td>72f206a1</td>
+</tr>
+<tr>
+<td>53.731</td>
+<td>0.39s</td>
+<td>clip</td>
+<td>b7c2d9ea</td>
+</tr>
+<tr>
+<td>54.126</td>
+<td>0.41s</td>
+<td>clip</td>
+<td>91eea98b</td>
+</tr>
+<tr>
+<td>54.532</td>
+<td>0.79s</td>
+<td>clip</td>
+<td>6f4290de</td>
+</tr>
+<tr>
+<td>55.322</td>
+<td>0.41s</td>
+<td>clip</td>
+<td>c7589243</td>
+</tr>
+<tr>
+<td>55.728</td>
+<td>0.80s</td>
+<td>cast</td>
+<td>oracle</td>
+</tr>
+<tr>
+<td>56.529</td>
+<td>0.82s</td>
+<td>cast</td>
+<td>palm</td>
+</tr>
+<tr>
+<td>57.353</td>
+<td>0.37s</td>
+<td>clip</td>
+<td>4ac66a9f</td>
+</tr>
+<tr>
+<td>57.725</td>
+<td>0.80s</td>
+<td>clip</td>
+<td>f679a020</td>
+</tr>
+<tr>
+<td>58.526</td>
+<td>2.00s</td>
+<td>type</td>
+<td>STEAK</td>
+</tr>
+<tr>
+<td>60.523</td>
+<td>1.20s</td>
+<td>clip</td>
+<td>e9ae57f7</td>
+</tr>
+<tr>
+<td>61.719</td>
+<td>2.41s</td>
+<td>type</td>
+<td>STEAK</td>
+</tr>
+<tr>
+<td>64.134</td>
+<td>1.43s</td>
+<td>clip</td>
+<td>169b76b7</td>
+</tr>
+<tr>
+<td>65.562</td>
+<td>1.62s</td>
+<td>clip</td>
+<td>7912fddc</td>
+</tr>
+<tr>
+<td>67.187</td>
+<td>0.94s</td>
+<td>clip</td>
+<td>fbcce2c6</td>
+</tr>
+<tr>
+<td>68.127</td>
+<td>0.81s</td>
+<td>clip</td>
+<td>18cbd463</td>
+</tr>
+<tr>
+<td>68.940</td>
+<td>0.63s</td>
+<td>clip</td>
+<td>3cd1694d</td>
+</tr>
+<tr>
+<td>69.567</td>
+<td>0.41s</td>
+<td>clip</td>
+<td>cdf5aba3</td>
+</tr>
+<tr>
+<td>69.980</td>
+<td>1.36s</td>
+<td>clip</td>
+<td>3a4a1687</td>
+</tr>
+<tr>
+<td>71.343</td>
+<td>0.83s</td>
+<td>clip</td>
+<td>0d82cf5a</td>
+</tr>
+<tr>
+<td>72.168</td>
+<td>0.97s</td>
+<td>cast</td>
+<td>oracle</td>
+</tr>
+<tr>
+<td>73.140</td>
+<td>0.59s</td>
+<td>clip</td>
+<td>bb8901bc</td>
+</tr>
+<tr>
+<td>73.735</td>
+<td>0.82s</td>
+<td>clip</td>
+<td>5c79cd36</td>
+</tr>
+<tr>
+<td>74.559</td>
+<td>0.77s</td>
+<td>clip</td>
+<td>041452d6</td>
+</tr>
+<tr>
+<td>75.326</td>
+<td>0.84s</td>
+<td>clip</td>
+<td>1700deec</td>
+</tr>
+<tr>
+<td>76.161</td>
+<td>1.57s</td>
+<td>clip</td>
+<td>1ace8e88</td>
+</tr>
+<tr>
+<td>77.729</td>
+<td>3.19s</td>
+<td>relay</td>
+<td>fbcce2c6,3cd1694d,3a4a1687</td>
+</tr>
+<tr>
+<td>80.922</td>
+<td>0.60s</td>
+<td>clip</td>
+<td>2f6a257f</td>
+</tr>
+<tr>
+<td>81.525</td>
+<td>0.60s</td>
+<td>cast</td>
+<td>house</td>
+</tr>
+<tr>
+<td>82.129</td>
+<td>0.41s</td>
+<td>clip</td>
+<td>1f05d828</td>
+</tr>
+<tr>
+<td>82.535</td>
+<td>0.83s</td>
+<td>clip</td>
+<td>b28831bb</td>
+</tr>
+<tr>
+<td>83.360</td>
+<td>1.17s</td>
+<td>cast</td>
+<td>can</td>
+</tr>
+<tr>
+<td>84.532</td>
+<td>0.80s</td>
+<td>clip</td>
+<td>8fc42ff9</td>
+</tr>
+<tr>
+<td>85.333</td>
+<td>0.39s</td>
+<td>clip</td>
+<td>b60d2e57</td>
+</tr>
+<tr>
+<td>85.728</td>
+<td>0.80s</td>
+<td>clip</td>
+<td>96beebf8</td>
+</tr>
+<tr>
+<td>86.529</td>
+<td>1.20s</td>
+<td>cast</td>
+<td>oracle</td>
+</tr>
+<tr>
+<td>87.725</td>
+<td>1.21s</td>
+<td>clip</td>
+<td>dd6054fd</td>
+</tr>
+<tr>
+<td>88.932</td>
+<td>0.79s</td>
+<td>clip</td>
+<td>90f58860</td>
+</tr>
+<tr>
+<td>89.722</td>
+<td>0.81s</td>
+<td>clip</td>
+<td>c4d7380f</td>
+</tr>
+<tr>
+<td>90.535</td>
+<td>1.20s</td>
+<td>clip</td>
+<td>5c79cd36</td>
+</tr>
+<tr>
+<td>91.730</td>
+<td>0.80s</td>
+<td>cast</td>
+<td>props</td>
+</tr>
+<tr>
+<td>92.532</td>
+<td>0.39s</td>
+<td>clip</td>
+<td>b58f0372</td>
+</tr>
+<tr>
+<td>92.926</td>
+<td>0.44s</td>
+<td>clip</td>
+<td>b3794af0</td>
+</tr>
+<tr>
+<td>93.367</td>
+<td>0.39s</td>
+<td>clip</td>
+<td>933fd809</td>
+</tr>
+<tr>
+<td>93.762</td>
+<td>0.37s</td>
+<td>clip</td>
+<td>edfe5b00</td>
+</tr>
+<tr>
+<td>94.134</td>
+<td>0.41s</td>
+<td>clip</td>
+<td>53451974</td>
+</tr>
+<tr>
+<td>94.540</td>
+<td>0.38s</td>
+<td>clip</td>
+<td>fa83d4fa</td>
+</tr>
+<tr>
+<td>94.923</td>
+<td>0.41s</td>
+<td>clip</td>
+<td>d850addd</td>
+</tr>
+<tr>
+<td>95.330</td>
+<td>0.45s</td>
+<td>clip</td>
+<td>e19c52da</td>
+</tr>
+<tr>
+<td>95.782</td>
+<td>0.34s</td>
+<td>clip</td>
+<td>cabde826</td>
+</tr>
+<tr>
+<td>96.119</td>
+<td>0.81s</td>
+<td>clip</td>
+<td>933fd809</td>
+</tr>
+<tr>
+<td>96.932</td>
+<td>1.60s</td>
+<td>relay</td>
+<td>1700deec</td>
+</tr>
+<tr>
+<td>98.534</td>
+<td>0.82s</td>
+<td>clip</td>
+<td>4cfa0101</td>
+</tr>
+<tr>
+<td>99.358</td>
+<td>1.17s</td>
+<td>cast</td>
+<td>oracle</td>
+</tr>
+<tr>
+<td>100.531</td>
+<td>0.80s</td>
+<td>clip</td>
+<td>c2a64396</td>
+</tr>
+<tr>
+<td>101.332</td>
+<td>0.41s</td>
+<td>clip</td>
+<td>2afc78a1</td>
+</tr>
+<tr>
+<td>101.738</td>
+<td>2.21s</td>
+<td>cast</td>
+<td>shadow</td>
+</tr>
+<tr>
+<td>103.944</td>
+<td>0.66s</td>
+<td>clip</td>
+<td>47af3fa7</td>
+</tr>
+<tr>
+<td>104.606</td>
+<td>1.13s</td>
+<td>type</td>
+<td>WE'RE</td>
+</tr>
+<tr>
+<td>105.732</td>
+<td>1.79s</td>
+<td>cast</td>
+<td>oracle</td>
+</tr>
+<tr>
+<td>107.520</td>
+<td>0.93s</td>
+<td>clip</td>
+<td>86990282</td>
+</tr>
+<tr>
+<td>108.449</td>
+<td>1.29s</td>
+<td>clip</td>
+<td>72581186</td>
+</tr>
+<tr>
+<td>109.738</td>
+<td>1.62s</td>
+<td>clip</td>
+<td>799360eb</td>
+</tr>
+<tr>
+<td>111.363</td>
+<td>0.77s</td>
+<td>clip</td>
+<td>6c48e6a7</td>
+</tr>
+<tr>
+<td>112.129</td>
+<td>0.63s</td>
+<td>clip</td>
+<td>26b229b9</td>
+</tr>
+<tr>
+<td>112.756</td>
+<td>0.42s</td>
+<td>clip</td>
+<td>88592cd3</td>
+</tr>
+<tr>
+<td>113.180</td>
+<td>0.84s</td>
+<td>clip</td>
+<td>72a75739</td>
+</tr>
+<tr>
+<td>114.020</td>
+<td>1.30s</td>
+<td>cast</td>
+<td>desk</td>
+</tr>
+<tr>
+<td>115.322</td>
+<td>1.21s</td>
+<td>cast</td>
+<td>frog</td>
+</tr>
+<tr>
+<td>116.529</td>
+<td>1.21s</td>
+<td>clip</td>
+<td>4c951b23</td>
+</tr>
+<tr>
+<td>117.737</td>
+<td>0.79s</td>
+<td>clip</td>
+<td>db558592</td>
+</tr>
+<tr>
+<td>118.526</td>
+<td>1.21s</td>
+<td>cast</td>
+<td>lid</td>
+</tr>
+<tr>
+<td>119.734</td>
+<td>0.80s</td>
+<td>clip</td>
+<td>e5836bb8</td>
+</tr>
+<tr>
+<td>120.535</td>
+<td>1.20s</td>
+<td>clip</td>
+<td>1dccd3c3</td>
+</tr>
+<tr>
+<td>121.731</td>
+<td>0.80s</td>
+<td>clip</td>
+<td>95873538</td>
+</tr>
+<tr>
+<td>122.532</td>
+<td>0.80s</td>
+<td>clip</td>
+<td>8287cff3</td>
+</tr>
+<tr>
+<td>123.333</td>
+<td>0.80s</td>
+<td>cast</td>
+<td>burner</td>
+</tr>
+<tr>
+<td>124.134</td>
+<td>1.60s</td>
+<td>relay</td>
+<td>6f4290de</td>
+</tr>
+<tr>
+<td>125.736</td>
+<td>1.20s</td>
+<td>relay</td>
+<td>0dcb05f1</td>
+</tr>
+<tr>
+<td>126.932</td>
+<td>1.60s</td>
+<td>relay</td>
+<td>7eab61be</td>
+</tr>
+<tr>
+<td>128.530</td>
+<td>2.20s</td>
+<td>cast</td>
+<td>chair</td>
+</tr>
+<tr>
+<td>130.730</td>
+<td>2.27s</td>
+<td>cast</td>
+<td>sink</td>
+</tr>
+<tr>
+<td>133.000</td>
+<td>2.13s</td>
+<td>clip</td>
+<td>8cae8044</td>
+</tr>
+<tr>
+<td>135.130</td>
+<td>2.20s</td>
+<td>cast</td>
+<td>oracle</td>
+</tr>
+<tr>
+<td>137.330</td>
+<td>2.09s</td>
+<td>cast</td>
+<td>frog</td>
+</tr>
+<tr>
+<td>139.420</td>
+<td>1.20s</td>
+<td>clip</td>
+<td>7912fddc</td>
+</tr>
+<tr>
+<td>140.620</td>
+<td>1.10s</td>
+<td>clip</td>
+<td>4cfa0101</td>
+</tr>
+<tr>
+<td>141.720</td>
+<td>1.13s</td>
+<td>clip</td>
+<td>f679a020</td>
+</tr>
+<tr>
+<td>142.849</td>
+<td>2.00s</td>
+<td>cast</td>
+<td>desk</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sources">Sources</h2>
+<p><code>source-ledger.json</code> lists 86 clips. Each entry has id, url, source page, title, year, resolution, in/out inside the clip mp4 per use (plus the parent offset), the song times where it is used, and the library check. Rights are unverified and must be cleared per use. 1966, 1973 and later titles (It Happens Every Noon, When You Grow Up, the 1990s–2000s audiences) are the least likely to be public domain.</p>
+<h2 id="repair-after-the-critics-watch-verdict-saved-as-watchjson">Repair (after the critic's watch; verdict saved as <code>WATCH.json</code>)</h2>
+<p>All edits are in <code>final.py</code> (the pre-repair script is kept at <code>out/final.pre-repair.py</code>). I re-rendered the whole film, rebuilt the strips and re-watched each changed passage as full-size stills and the 1 fps strip.</p>
+<p><strong>Must-fix 1: the Oracle is sinister in every bust.</strong> The root cause was a bug: every bust passed <code>brow_up=1.0</code>, but cast.py measures the raised brow in units of about 20-40. The override erased the raised eyebrow and left the friendly level face. Every bust now uses <code>brow_up</code> 34-38, <code>low=1.0</code>, a 3/4 yaw with roll, a crop about 40% tighter so he looms, and a stronger hard underlight (<code>hl</code> 1.5-1.8, brightness only, so the skin keeps its paper colour).
+- 21.73 "sly": opaque ticker lenses, flare on 22.51.
+- 55.73 gold lenses, tighter.
+- <strong>72.20 midpoint ("Warren owned the hut"):</strong> "lean", ticker lenses, a fast push from a close crop into an extreme low close-up where the lenses fill the frame, white flares on 72.55 and 72.80. This is now the strongest bust.
+- 99.32 "flare": white lenses, flares on 99.35 and 100.14.
+- 135.35 coda: opens with the hooded eyes visible, then the lenses go opaque at 136.3 (the death of the eyes).</p>
+<p><strong>Must-fix 2: the Act II drop (36.88).</strong> It now opens on the wall shadow over the drawn workers, with the lenses flaring on 36.95 and 38.42. After that comes the assembly line at 38.53, its mosaic growing from 3 px (readable) to 14 px. Then the typing pool (4 to 14 px) at 39.73 and the time clock at 40.94. There is no illegible full-frame mosaic at the loudest moment.</p>
+<p><strong>Must-fix 3: the second wall shadow (101.74-103.92) is a reveal now, not a repeat.</strong> It uses the new <code>shadow_absorb()</code> (cast mode <code>shadow2</code>). The workers walk under a night-red wall, then stop at 102.32. Their pixels lift off in 8 px blocks, feet first, and are pulled up into the shadow's two lenses. The lenses start dark and glow whiter the more they swallow, until the wall is empty and the lenses blaze.</p>
+<p><strong>Must-fix 4: the Act III turn (57.73).</strong> The grey press rollers are cut. The act opens on the onset with a Kodachrome sizzling pan pushed in hard (e9ae57f7), then STEAK at 58.53, then the fork lifting meat at 60.13 (cut on the 60.13 onset), then STEAK-&gt;STAKE at 61.72. The STAKE fill now starts on the butcher's steak (b0050466) before it turns to paper. No shot is longer than 1.9 s.</p>
+<p><strong>Must-fix 5: Act V audiences (111.28-114.02).</strong> The 1995, 1997 and 2000 camcorder clips (6c48e6a7, 26b229b9, 72a75739) are gone. In their place:
+- The Rotary ballroom at full scale with a push-in (2afc78a1 @18.4).
+- The 1932 banquet hall on its feet, revellers cheering (32d6cbbc, teal duotone; I checked the full-size frame and it is clean).
+- The 1957 audience (kept).
+- The 1919 HD gentlemen raising their glasses (8654fdf2, cherry duotone).</p>
+<p>This also removes the worst rights exposure in the act.</p>
+<p><strong>Must-fix 6: the colour relays (29.52, 96.93).</strong> The target, the $100 note or the Coca-Cola billboard, is now ghosted from frame one. It sits at 65% under the blocks and blends in over them at 22% rising to 60%, so the outline reads within about 0.3 s and the flight reads as forming. The flights are shorter (fly 0.3-0.5 s; the relays land at 30.90 and 97.85 instead of 31.20 and 98.13), so the real picture comes alive sooner.</p>
+<p><strong>Must-fix 7: static holds.</strong>
+- Opening window (3.48): a slow push-in, then a cut on the 4.82 onset to a closer red-backlit silhouette lifting the cherry can.
+- Factory exodus: cut on the 9.72 onset to a tighter, mustard-inked part of the crowd.
+- Rocking chair: trimmed to 1.67 s. It now rocks hard (<code>rock=1.6</code>) and creaks down (<code>decay</code> 0.9/s) while the frame pushes in.</p>
+<p>The coda rhythm is no longer even: chair 1.7, sink 2.1, plate 1.6, then his breakfast left on the desk as the lamp dims (new, 133.90, 1.45 s), Oracle eyes-to-opaque 1.6, frog, presses, report, silhouette fade.</p>
+<p><strong>Must-fix 8: soft archive.</strong>
+- Ticker at 16.10: now the crisp flip-numerals section (s=0.0), not the mushy tape, through a 5-7 px grid.
+- Ticker at 122.53: the numerals at s=0.6, 6-8 px grid.
+- Fed conveyor and money shots at 32.94 and 35.14, vault hatch at 116.53, paper roll at 141.72: all get the visible pixel-grid treatment, so the softness reads as the film's medium.
+- Press rollers at 57.7: cut.</p>
+<p><strong>Content flags:</strong> I checked the new archival frames (32d6cbbc, 8654fdf2, 2afc78a1 ballroom, e9ae57f7, 0d82cf5a, b0050466) at full size and found no caricature. The Oracle's skin is unchanged because the underlight is brightness-only. The source ledger has been regenerated.</p>
+<p><strong>Still weak:</strong>
+- The meal relay is still 3.19 s. It is in continuous motion and is the thesis shot, so I kept it.
+- The drawn Oracle's bust geometry under strong yaw shows a slight offset between the ear and the jaw in cast.py. It is visible on close crops, and I cannot fix it here without editing cast/.
+- The choir lines are still placed by onset, not by word timing.
+- Most archive is still 320x240 under the grid.</p>
+<h3 id="cut-list-after-repair-song-time-duration-kind-source">Cut list after repair (song time, duration, kind, source)</h3>
+<pre><code>  0    0.000  1.73s clip   8ffeee5d
+  1    1.730  0.84s clip   408b1444
+  2    2.566  0.91s clip   2afc78a1
+  3    3.480  1.34s cast   desk
+  4    4.818  1.12s cast   desk
+  5    5.940  0.94s clip   d2ed8576
+  6    6.885  0.87s clip   43c87583
+  7    7.755  0.93s clip   5a8ed43b
+  8    8.684  1.03s clip   c2a64396
+  9    9.718  1.10s clip   c2a64396
+ 10   10.820  0.34s clip   8d13b8fc
+ 11   11.157  1.94s clip   36819db7
+ 12   13.100  1.85s type   PROFIT
+ 13   14.954  1.15s clip   f036a407
+ 14   16.103  1.27s clip   8287cff3
+ 15   17.369  1.18s clip   9af58e95
+ 16   18.553  1.01s cast   frog
+ 17   19.560  2.20s type   PROFIT
+ 18   21.757  1.44s cast   oracle
+ 19   23.200  1.08s clip   14aa57e5
+ 20   24.280  0.96s clip   54555588
+ 21   25.240  2.09s clip   1700deec
+ 22   27.330  0.84s clip   3e0c591a
+ 23   28.166  0.57s clip   10c52146
+ 24   28.735  0.79s clip   4523e39a
+ 25   29.524  2.22s relay  0dcb05f1
+ 26   31.742  1.20s clip   7346d01a
+ 27   32.938  1.06s clip   f221f77a
+ 28   34.000  1.14s clip   cb181078
+ 29   35.143  0.85s clip   c20c3729
+ 30   35.991  0.89s cast   sink
+ 31   36.885  1.65s cast   shadow
+ 32   38.534  1.20s clip   0dcb05f1
+ 33   39.729  1.21s clip   d1a53bd9
+ 34   40.937  1.56s clip   5a8ed43b
+ 35   42.493  1.23s relay  c2a64396
+ 36   43.723  1.21s clip   edb2bcbc
+ 37   44.931  1.58s clip   5ad0e0ad
+ 38   46.510  0.84s clip   8f42e3ed
+ 39   47.345  0.79s relay  8f42e3ed
+ 40   48.135  1.20s clip   56a9af80
+ 41   49.331  0.80s clip   0bf9bcec
+ 42   50.132  1.60s clip   db558592
+ 43   51.734  0.80s clip   e5836bb8
+ 44   52.535  0.79s clip   69209186
+ 45   53.325  0.41s clip   72f206a1
+ 46   53.731  0.39s clip   b7c2d9ea
+ 47   54.126  0.41s clip   91eea98b
+ 48   54.532  0.79s clip   6f4290de
+ 49   55.322  0.41s clip   c7589243
+ 50   55.728  0.80s cast   oracle
+ 51   56.529  0.82s cast   palm
+ 52   57.353  0.37s clip   4ac66a9f
+ 53   57.725  0.80s clip   e9ae57f7
+ 54   58.526  1.60s type   STEAK
+ 55   60.128  1.59s clip   0d82cf5a
+ 56   61.719  2.41s type   STEAK
+ 57   64.134  1.43s clip   169b76b7
+ 58   65.562  1.62s clip   7912fddc
+ 59   67.187  0.94s clip   fbcce2c6
+ 60   68.127  0.81s clip   18cbd463
+ 61   68.940  0.63s clip   3cd1694d
+ 62   69.567  0.41s clip   cdf5aba3
+ 63   69.980  1.36s clip   3a4a1687
+ 64   71.343  0.83s clip   0d82cf5a
+ 65   72.168  0.97s cast   oracle
+ 66   73.140  0.59s clip   bb8901bc
+ 67   73.735  0.82s clip   5c79cd36
+ 68   74.559  0.77s clip   041452d6
+ 69   75.326  0.84s clip   1700deec
+ 70   76.161  1.57s clip   1ace8e88
+ 71   77.729  3.19s relay  fbcce2c6,3cd1694d,3a4a1687
+ 72   80.922  0.60s clip   2f6a257f
+ 73   81.525  0.60s cast   house
+ 74   82.129  0.41s clip   1f05d828
+ 75   82.535  0.83s clip   b28831bb
+ 76   83.360  1.17s cast   can
+ 77   84.532  0.80s clip   8fc42ff9
+ 78   85.333  0.39s clip   b60d2e57
+ 79   85.728  0.80s clip   96beebf8
+ 80   86.529  1.20s cast   oracle
+ 81   87.725  1.21s clip   dd6054fd
+ 82   88.932  0.79s clip   90f58860
+ 83   89.722  0.81s clip   c4d7380f
+ 84   90.535  1.20s clip   5c79cd36
+ 85   91.730  0.80s cast   props
+ 86   92.532  0.39s clip   b58f0372
+ 87   92.926  0.44s clip   b3794af0
+ 88   93.367  0.39s clip   933fd809
+ 89   93.762  0.37s clip   edfe5b00
+ 90   94.134  0.41s clip   53451974
+ 91   94.540  0.38s clip   fa83d4fa
+ 92   94.923  0.41s clip   d850addd
+ 93   95.330  0.45s clip   e19c52da
+ 94   95.782  0.34s clip   cabde826
+ 95   96.119  0.81s clip   933fd809
+ 96   96.932  1.60s relay  1700deec
+ 97   98.534  0.82s clip   4cfa0101
+ 98   99.358  1.17s cast   oracle
+ 99  100.531  0.80s clip   c2a64396
+100  101.332  0.41s clip   2afc78a1
+101  101.738  2.21s cast   shadow2
+102  103.944  0.66s clip   47af3fa7
+103  104.606  1.13s type   WE'RE WINNING
+104  105.732  1.79s cast   oracle
+105  107.520  0.93s clip   86990282
+106  108.449  1.29s clip   72581186
+107  109.738  1.62s clip   799360eb
+108  111.363  0.77s clip   2afc78a1
+109  112.129  0.63s clip   32d6cbbc
+110  112.756  0.42s clip   88592cd3
+111  113.180  0.84s clip   8654fdf2
+112  114.020  1.30s cast   desk
+113  115.322  1.21s cast   frog
+114  116.529  1.21s clip   4c951b23
+115  117.737  0.79s clip   db558592
+116  118.526  1.21s cast   lid
+117  119.734  0.80s clip   e5836bb8
+118  120.535  1.20s clip   1dccd3c3
+119  121.731  0.80s clip   95873538
+120  122.532  0.80s clip   8287cff3
+121  123.333  0.80s cast   burner
+122  124.134  1.60s relay  6f4290de
+123  125.736  1.20s relay  0dcb05f1
+124  126.932  1.60s relay  7eab61be
+125  128.530  1.67s cast   chair
+126  130.200  2.10s cast   sink
+127  132.300  1.60s clip   8cae8044
+128  133.900  1.45s cast   props
+129  135.349  1.98s cast   oracle
+130  137.330  2.09s cast   frog
+131  139.420  1.20s clip   7912fddc
+132  140.620  1.10s clip   4cfa0101
+133  141.720  1.13s clip   f679a020
+134  142.849  2.00s cast   desk
+</code></pre></main></body></html>

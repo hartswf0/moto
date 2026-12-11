@@ -30,7 +30,8 @@ import ledger_summary  # noqa: E402
 # ---- placeholders to fill at upload time -------------------------------------
 LONGCUT_URL = "[LINK: full album film]"
 PLAYLIST_URL = "[LINK: playlist]"
-MAKING_OF_URL = "https://claude.ai/artifact/4oRs9cZesijRUmgSGbD1pj"
+PAGES = "https://hartswf0.github.io/moto/scion/the-accountability-sink/"
+MAKING_OF_URL = PAGES + "site/"
 LEDGER_URL = "[LINK: shot ledger]"
 ANIM_CREDIT = "the SCION film unit for Cool Radio"
 ARCHIVE_HOST = "Moving Image Archive / Internet Archive"
@@ -527,12 +528,14 @@ def track_no(folder):
 # Line 1-2 (above "...more"): what the video is, in plain words. Then links, then
 # chapters (long cut), then two short plain paragraphs, credits, satire note.
 # No lyric performance, no exegesis. Lyrics and process live behind links.
-GHB = "https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/"
-LYRICS_URL = GHB + "lyrics.md"
-SOURCES_URL = GHB + "process/SOURCES.md"
-CODE_URL = "https://github.com/hartswf0/moto/tree/ccr-0144d672-iu1vok/scion/the-accountability-sink"
+LYRICS_URL = PAGES + "lyrics.html"
+SOURCES_URL = PAGES + "process/SOURCES.html"
+PROMPTS_URL = PAGES + "process/SCIONS.html"
+CODE_URL = "https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink"
 ATLAS_URL = "https://github.com/hartswf0/bolas"
 LEDGER_URL = SOURCES_URL
+MADE_WITH = ("Made with AI: the songs were made with Treblo. The visuals were made by Claude (Anthropic) agents "
+             "writing Python code, directed through SCION prompts. No generative video.")
 
 SCREEN = {
     "03-annual-report": "Archival foundry and bank film with drawn animation. A drawn hand turns up the heat under a frog in a pot.",
@@ -571,7 +574,7 @@ def description(v, chapter_t):
         f"How we made it: {MAKING_OF_URL}",
         f"Archival shot list: {SOURCES_URL}", "",
         f"Pictures: {clips} shots from {sources} archival films from the Internet Archive and the Moving Image Archive. "
-        + NO_LIKENESS, ""] + CREDITS
+        + NO_LIKENESS, "", MADE_WITH, ""] + CREDITS
     if v["quotes"]:
         parts += ["Quoted or referenced: " + " ".join(v["quotes"])]
     parts += ["", NOTE, "", " ".join(v["hashtags"][:3])]
@@ -599,10 +602,11 @@ def longcut_description(chs):
         "a system that absorbs blame so that no person is responsible.",
         f"13 satirical songs by {ARTIST}, cut to {fmt_n(_R['clips'])} shots of archival business, banking and labor film.", "",
         f"All 13 videos (playlist): {PLAYLIST_URL}",
-        f"How we made it (process, prompts, critics): {MAKING_OF_URL}",
+        f"How we made it: {MAKING_OF_URL}",
         f"Lyrics: {LYRICS_URL}",
         f"Archival shot list: {SOURCES_URL}",
-        f"Code and SCION prompts: {CODE_URL}",
+        f"SCION prompts used: {PROMPTS_URL}",
+        f"Code: {CODE_URL}",
         f"SCION Atlas: {ATLAS_URL}", ""]
     parts += [f"{c['t']} {c['label'].split(' — ')[0]}" for c in chs] + [""]
     parts += [
@@ -613,7 +617,7 @@ def longcut_description(chs):
         "a system that routes blame away from the people who decide. In the songs, profit goes up to Omaha and blame goes down to the workers.", "",
         f"The pictures are {fmt_n(_R['clips'])} shots from {fmt_n(_R['sources'])} archival films, made from 1917 to 2019: "
         "industrial films, typing pools, foundry night shifts and bank training films. "
-        "The sources are the Internet Archive and the Moving Image Archive. " + NO_LIKENESS, ""]
+        "The sources are the Internet Archive and the Moving Image Archive. " + NO_LIKENESS, "", MADE_WITH, ""]
     parts += CREDITS + [
         "Quoted or referenced in the lyrics: Luke 12; Matthew 19; Mark 8; Mark 12; Dan Davies, The Unaccountability Machine (2024); "
         "David Graeber, Bullshit Jobs (2018); Warren Buffett's Berkshire Hathaway shareholder letters, his 2010 Giving Pledge letter, "
@@ -649,7 +653,7 @@ def validate(name, title, alts, logline, tags, hashtags, desc, open_lines):
     for ln in open_lines:
         if not in_lyrics(ln.replace('"', "")):
             errs.append(f"{name}: opening line not verbatim in lyrics.md: {ln}")
-    if "treblo" in (title + desc).lower():
+    if "treblo" in (title + desc.replace(MADE_WITH, "")).lower():
         errs.append(f"{name}: wrong artist name")
     return errs
 

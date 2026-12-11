@@ -3,7 +3,8 @@ import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "release"))
 import build_release as B  # noqa
-GH = "https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/"
+GH = "../"  # GitHub Pages, relative to site/
+TREE = "https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/"
 E = html.escape
 rel = json.load(open(os.path.join(ROOT, "release", "release.json")))
 LEAD = {
@@ -33,9 +34,10 @@ FIX = {"01": "the house-glyph field must read as little houses", "02": "the need
 
 def lin(i):
     f = i.replace(":", "_") + ".md"
+    fh = f[:-3] + ".html"
     p = os.path.join(ROOT, "process", "scion-prompts", f)
     name = open(p, encoding="utf-8").readline().split("·", 1)[1].strip() if os.path.exists(p) else i
-    return f'<a href="{GH}process/scion-prompts/{f}"><b>{E(i)}</b> {E(name)}</a>'
+    return f'<a href="{GH}process/scion-prompts/{fh}"><b>{E(i)}</b> {E(name)}</a>'
 
 V = {v["folder"]: v for v in B.V}
 cards = []
@@ -52,10 +54,10 @@ for r in rel["videos"]:
 <dl><dt>Lead lineage</dt><dd>{lin(lead)}</dd><dt>Support</dt><dd>{' · '.join(lin(s) for s in sup)}</dd>
 <dt>Critic lost interest at</dt><dd>{CRIT[n]}. First fix: {E(FIX[n])}</dd>
 <dt>Archive</dt><dd>{r['archive_clips']} shots from {r['archive_source_films']} films</dd></dl>
-<p class="lk"><a href="{GH}{f}/final/FINAL.md">Build notes</a> · <a href="{GH}{f}/final/WATCH.json">Critic verdict</a> · <a href="{GH}{f}/final/final.py">Code</a></p></div></article>''')
+<p class="lk"><a href="{GH}{f}/final/FINAL.html">Build notes</a> · <a href="{GH}{f}/final/WATCH.json">Critic verdict</a> · <a href="{TREE}{f}/final/final.py">Code</a></p></div></article>''')
 
 desc = rel["longcut"]["description"]
 tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
-out = tpl.replace("{{FILMS}}", "\n".join(cards)).replace("{{DESC}}", E(desc)).replace("{{GH}}", GH)
+out = tpl.replace("{{FILMS}}", "\n".join(cards)).replace("{{DESC}}", E(desc)).replace("{{GH}}", GH).replace("{{TREE}}", TREE)
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(out)
 print("ok", len(out))

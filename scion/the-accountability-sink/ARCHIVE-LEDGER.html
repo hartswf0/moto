@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Archive ledger: candidates, not clearances · The Accountability Sink</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#141110);--ink:light-dark(#17130f,#efe8dc);--line:light-dark(#d9d0c2,#3a332d);--or:#d9631e}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif}
+header{background:#d9631e;color:#120f0d;padding:14px max(5vw,16px);font-weight:800}header a{color:inherit;margin-right:18px}
+main{max-width:980px;margin:0 auto;padding:28px max(4vw,16px) 80px}a{color:inherit;text-decoration-color:var(--or);text-underline-offset:3px}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.1}h1{font-size:clamp(28px,4vw,44px)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:light-dark(#fffaf2,#1d1916);border:1px solid var(--line);padding:14px;border-radius:8px;font-size:13px}
+code{overflow-wrap:anywhere;font-size:.9em}img{max-width:100%;height:auto}blockquote{border-left:4px solid var(--or);margin:0;padding-left:14px}</style></head><body><header><a href="site/index.html">The Accountability Sink: how it was made</a><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/ARCHIVE-LEDGER.md">source file</a></header>
+<main><h1 id="archive-ledger-candidates-not-clearances">Archive ledger: candidates, not clearances</h1>
+<h2 id="primary-source-the-cineosis-lab-archive-movingimagearchivecom">Primary source: the Cineosis Lab archive (movingimagearchive.com)</h2>
+<p>Footage comes first from the archive <code>cineosis-lab</code> already uses: movingimagearchive.com's shot-level search (<code>cineosis-lab/search.py</code>), mostly public-domain educational, industrial, amateur and newsreel film. Every hit is a timecoded shot with a clip URL. Two searches feed the slate:</p>
+<ul>
+<li><strong>Offline:</strong> <code>src/archive_search.py</code> runs on the lab's own index (<code>lab/cache/corpus.json</code>, 15,149 shots) with its vectors (<code>lab/cache/emb.npy</code>). The vectors are CLIP <strong>ViT-B-32 laion2b_s34b_b79k</strong>, the model <code>lab/analyze.py</code> used, not the OpenAI weights that <code>slopfeeder/</code> uses. Querying with the wrong model gives scores of about 0.15 and junk results. No network needed.</li>
+<li><strong>Live:</strong> <code>src/archive_live.py</code> uses the same API <code>search.py</code> uses, across the whole archive, rate-limited and resumable.</li>
+<li><strong>Outputs:</strong> <code>archive/queries.json</code> (per film, written from BIBLE.md) → <code>archive/candidates.json</code> (offline) + <code>archive/live.json</code> → <code>archive/shortlist.json</code> and <code>archive/sheets/NN.jpg</code> (contact sheets: score, title, year, in-point, which search found it).</li>
+</ul>
+<p>The network hosts <code>www.movingimagearchive.com</code> and <code>pub-075ff01374c04555b51c9bc50f258b42.r2.dev</code> (the clip CDN) were added to the "common ground" environment on 2026-12-09.</p>
+<p>Strong early finds, all still to be viewed in motion and rights-checked:</p>
+<table>
+<thead>
+<tr>
+<th>film</th>
+<th>find</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>03</td>
+<td><em>Master Hands</em> (Chevrolet, 1936): factory hands at presses, night-shift floors. It tops both searches and is the planned replacement for the pilot's drawn right-panel hands</td>
+</tr>
+<tr>
+<td>01</td>
+<td><em>This Is My Railroad</em> (1940; a local clip in the lab) and <em>Mainline U.S.A.</em> (rail yards); <em>California Is Climate</em> (1958, aerial cities); <em>No Time for Ugliness</em> (modest houses)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>The whole hand relay is close to castable: <em>Uruguay</em> (1949, cattle) → <em>Best Food in Town</em> (butcher's hands, chef) → plate; the nurse from <em>Mental Hospital</em> (1953)</td>
+</tr>
+<tr>
+<td>05</td>
+<td><em>The Electrician</em> and <em>Long Distance</em> (1941): relays and switchboards</td>
+</tr>
+<tr>
+<td>06</td>
+<td><em>Consumers Want to Know</em> (clerks' desks); <em>Het crematorium Westerveld</em> (1925; coffin)</td>
+</tr>
+<tr>
+<td>13</td>
+<td><em>Bird on a Wire – Morning</em>; <em>Industry on Parade</em>; prairie dawns</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exclusions found by looking.</strong>
+* The "gospel choir" query returns 1990s high-school graduation home video (Belmont High School). It shows identifiable private people, possibly minors, so it is excluded from a satire.
+* <em>All My Babies</em> (1953, a midwife-training film made with a real Black midwife and her patients) is not to be used as ironic material.
+* Rule: amateur and home footage of private individuals is used, if at all, only where no one is identifiable or the use is plainly respectful, as in film 13.</p>
+<p>The lab's README states that rights remain with their holders. Each shot still needs its own check, recorded in the film's <code>source-ledger.json</code>.</p>
+<h2 id="secondary-sources-searched-before-the-lab-was-connected">Secondary sources (searched before the lab was connected)</h2>
+<p>Every item below was found through the archive.org and loc.gov search APIs on 2026-12-09.</p>
+<ul>
+<li><strong>Prelinger items.</strong> Listed only where archive.org's own metadata carries <code>licenseurl = creativecommons.org/licenses/publicdomain</code>.</li>
+<li><strong>LoC items.</strong> Farm Security Administration / Office of War Information photographs: US-government work. The LoC states there are no known restrictions on publication for this collection.</li>
+</ul>
+<p><strong>Status of every row: candidate.</strong> Before a frame of an item is used, record a rights check in that film's <code>source-ledger.json</code>: who verified it, how, and on what date. Metadata is a lead, not a clearance.</p>
+<p><strong>Not fetched.</strong> archive.org's download servers are not allowed in this environment. These items are fallbacks; the lab archive above is the primary source and is reachable.</p>
+<table>
+<thead>
+<tr>
+<th>film</th>
+<th>id</th>
+<th>title</th>
+<th>year</th>
+<th>source</th>
+<th>use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>LoC 2017762791</td>
+<td>Freight car and grain elevators. Omaha, Nebraska</td>
+<td>1938</td>
+<td>loc.gov/item/2017762791</td>
+<td>stratum plate, engraved</td>
+</tr>
+<tr>
+<td>01</td>
+<td>LoC 2017762716</td>
+<td>Grain elevators along railroad tracks. Omaha, Nebraska</td>
+<td>1938</td>
+<td>loc.gov/item/2017762716</td>
+<td>stratum plate</td>
+</tr>
+<tr>
+<td>01</td>
+<td>LoC 2017762787</td>
+<td>Grain elevators and houses. Omaha, Nebraska</td>
+<td>1938</td>
+<td>loc.gov/item/2017762787</td>
+<td>"just the little house" plate (an anonymous 1938 house, not the 1958 one)</td>
+</tr>
+<tr>
+<td>01, 11</td>
+<td>American1955</td>
+<td>American Harvest (Part I)</td>
+<td>1955</td>
+<td>archive.org/details/American1955</td>
+<td>grain motion</td>
+</tr>
+<tr>
+<td>01</td>
+<td>MidwestH1952</td>
+<td>Midwest Holiday (Part I)</td>
+<td>1952</td>
+<td>archive.org/details/MidwestH1952</td>
+<td>Midwest plates</td>
+</tr>
+<tr>
+<td>02</td>
+<td>WorkingD1957</td>
+<td>Working Dollars</td>
+<td>1957</td>
+<td>archive.org/details/WorkingD1957</td>
+<td>ticker streamers, cut to paper</td>
+</tr>
+<tr>
+<td>02</td>
+<td>big_board</td>
+<td>The Big Board</td>
+<td>n.d.</td>
+<td>archive.org/details/big_board</td>
+<td>exchange floor, cut to paper</td>
+</tr>
+<tr>
+<td>03</td>
+<td>LaborOfThyHa</td>
+<td>Labor of Thy Hands</td>
+<td>1950</td>
+<td>archive.org/details/LaborOfThyHa</td>
+<td>right-panel worker hands (replacing the drawn hands)</td>
+</tr>
+<tr>
+<td>03</td>
+<td>CurtissW1944</td>
+<td>Curtiss-Wright Shorts (7 Subjects)</td>
+<td>1944</td>
+<td>archive.org/details/CurtissW1944</td>
+<td>press/factory hands</td>
+</tr>
+<tr>
+<td>03</td>
+<td>LooktoLo1940_2</td>
+<td>Look to Lockheed for Leadership (Part II)</td>
+<td>1940</td>
+<td>archive.org/details/LooktoLo1940_2</td>
+<td>night-shift factory</td>
+</tr>
+<tr>
+<td>05</td>
+<td>communications_primer</td>
+<td>A Communications Primer</td>
+<td>1953</td>
+<td>archive.org/details/communications_primer</td>
+<td>relay inserts. <strong>Flag:</strong> an Eames Office film; confirm the PD status independently before use</td>
+</tr>
+<tr>
+<td>05</td>
+<td>Nationat1951</td>
+<td>The Nation at Your Fingertips</td>
+<td>1951</td>
+<td>archive.org/details/Nationat1951</td>
+<td>telephone switching relays</td>
+</tr>
+<tr>
+<td>06</td>
+<td>basic_typing_2</td>
+<td>Basic Typing, Part I: Methods (Part II)</td>
+<td>1944</td>
+<td>archive.org/details/basic_typing_2</td>
+<td>grey office back wall</td>
+</tr>
+<tr>
+<td>06</td>
+<td>Powersof1947</td>
+<td>Powers of Congress</td>
+<td>1947</td>
+<td>archive.org/details/Powersof1947</td>
+<td>stamps, filing</td>
+</tr>
+<tr>
+<td>07</td>
+<td>YourSoci1940</td>
+<td>Your Social Security</td>
+<td>1940</td>
+<td>archive.org/details/YourSoci1940</td>
+<td>burning "evidence" plates</td>
+</tr>
+<tr>
+<td>07</td>
+<td>HopeIsin1950</td>
+<td>Hope Is in Your Hand</td>
+<td>1960 (sic: the metadata says 1950/1960)</td>
+<td>archive.org/details/HopeIsin1950</td>
+<td>burning plates</td>
+</tr>
+<tr>
+<td>09</td>
+<td>Medicusc1939_6</td>
+<td>Medicus collection: New York World's Fair 1939–40 (Reel 6, Pt I)</td>
+<td>1939</td>
+<td>archive.org/details/Medicusc1939_6</td>
+<td>refracted in the shards</td>
+</tr>
+<tr>
+<td>10</td>
+<td>GreatRai1942</td>
+<td>A Great Railroad at Work (Part I)</td>
+<td>1942</td>
+<td>archive.org/details/GreatRai1942</td>
+<td>the railroad floor of the maquette</td>
+</tr>
+<tr>
+<td>10</td>
+<td>TwentyFo1950</td>
+<td>Twenty-Four Hours of Progress (Part I)</td>
+<td>1950</td>
+<td>archive.org/details/TwentyFo1950</td>
+<td>subsidiary rooms</td>
+</tr>
+<tr>
+<td>11</td>
+<td>AnotherCupOf</td>
+<td>Another Cup of Coffee</td>
+<td>1948</td>
+<td>archive.org/details/AnotherCupOf</td>
+<td>diner plate, breakfast</td>
+</tr>
+<tr>
+<td>12</td>
+<td>NewsMaga1957</td>
+<td>News Magazine of the Screen (1957)</td>
+<td>1957</td>
+<td>archive.org/details/NewsMaga1957</td>
+<td>flashbulb/press-pack strobe frames only; no subject identified as Buffett</td>
+</tr>
+<tr>
+<td>12</td>
+<td>news_parade_of_1945</td>
+<td>News Parade of 1945</td>
+<td>1945</td>
+<td>archive.org/details/news_parade_of_1945</td>
+<td>press strobe</td>
+</tr>
+<tr>
+<td>13</td>
+<td>sIvanBes1938_9</td>
+<td>Ivan Besse collection: Britton, South Dakota 1938–39 (Part IX)</td>
+<td>1938</td>
+<td>archive.org/details/sIvanBes1938_9</td>
+<td>natural-light prairie</td>
+</tr>
+<tr>
+<td>13</td>
+<td>HenryBro1942</td>
+<td>Henry Browne, Farmer</td>
+<td>1942</td>
+<td>archive.org/details/HenryBro1942</td>
+<td>dawn work routine (treat with the film's own dignity, not as ironic material)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="deliberately-absent">Deliberately absent</h2>
+<ul>
+<li><strong>Footage or photographs of Warren Buffett, Berkshire annual meetings, CNBC or other broadcast material, and press photos of the Farnam Street house.</strong> None of it is cleared. Using it is a fair-use commentary decision for the producer and counsel, not something a swarm may assume.</li>
+<li><strong>Any synthetic "archival" footage of a real person.</strong> See BIBLE rule 2.</li>
+</ul>
+<p>Raw search output: run <code>src/</code> queries again, or see the session notes. Queries used the archive.org <code>advancedsearch</code> API with <code>collection:prelinger AND licenseurl:*publicdomain*</code>.</p></main></body></html>

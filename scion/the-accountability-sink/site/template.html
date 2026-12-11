@@ -64,11 +64,12 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 <h1>Warren Buffett, 1930–2026.</h1>
 <p class="hook">You made money in your sleep.<br>They called it a masterpiece.<br>Your workers made money... losing sleep.<br>Tell me which one of you deserves to rest in peace.</p>
 <p class="lede"><b>THE ACCOUNTABILITY SINK</b> is a counter-eulogy in 13 songs by Cool Radio, written after he died. We made a music video for every song and cut them into one 36-minute film. This page is how: the agents, the prompts, the archive, and what went wrong.</p>
+<p class="lede"><b>Made with AI.</b> The songs were made with Treblo. The visuals were made by Claude (Anthropic) agents writing Python code, directed through SCION prompts and checked by an independent critic agent. No generative video.</p>
 <ul class="stats"><li><b>13</b><span>films</span></li><li><b>36:44</b><span>long cut</span></li><li><b>1,071</b><span>archive shots</span></li><li><b>236</b><span>source films</span></li><li><b>291</b><span>SCION lineages tried</span></li></ul>
 </div>
 <img src="img/hero-shadow.jpg" alt="The Oracle's shadow, glasses glinting, over a line of workers carrying boxes, with the words Who's responsible?" width="1280" height="720">
 </div></header>
-<nav><div class="scroll"><a href="#service">The films</a><a href="#machine">The machine</a><a href="#swarms">The swarms</a><a href="#cast">The cast</a><a href="#wrong">What went wrong</a><a href="#yours">Make your own</a><a href="#youtube">YouTube copy</a></div></nav>
+<nav><div class="scroll"><a href="#service">The films</a><a href="#machine">The machine</a><a href="#swarms">The swarms</a><a href="#cast">The cast</a><a href="#wrong">What went wrong</a><a href="#yours">Make your own</a><a href="#youtube">YouTube copy</a><a href="../lyrics.html">Lyrics</a></div></nav>
 
 <section class="band" id="service"><div class="in">
 <h2>Order of service</h2>
@@ -107,7 +108,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 <tr><td>05:28 → 13:10</td><td>13 full-length films: build, critic, repair (one container restart, resumed from cache)</td></tr>
 <tr><td>15:59 →</td><td>Titles, thumbnails, the long cut, descriptions; the artist name set to Cool Radio</td></tr>
 </table></div>
-<p class="mute">Full narrative: <a href="{{GH}}process/PROCESS.md">PROCESS.md</a> · the orchestration scripts: <a href="{{GH}}process/workflows/">process/workflows/</a></p>
+<p class="mute">Full narrative: <a href="{{GH}}process/PROCESS.html">full process notes</a> · the orchestration scripts: <a href="{{TREE}}process/workflows">orchestration scripts</a></p>
 </div></section>
 
 <section class="band" id="swarms"><div class="in">
@@ -124,7 +125,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 <figure><img src="img/library-vault.jpg" alt="Contact sheet of archive footage from the shared library" loading="lazy"><figcaption>The shared library: about 500 clips pulled from the Moving Image Archive and the Cineosis Lab CLIP index, sorted by motif (the sink, the workers, the money, the brands).</figcaption></figure>
 <figure><img src="img/shadow-test.jpg" alt="Test frame of the Oracle's shadow on a factory wall" loading="lazy"><figcaption>A cast test: the Oracle as a shadow on the factory wall, a stand-in for a face we never show.</figcaption></figure>
 </div>
-<p>Every lineage, by layer and by film: <a href="{{GH}}process/SCIONS.md">SCIONS.md</a> · the 61 prompts used, verbatim: <a href="{{GH}}process/scion-prompts/">process/scion-prompts/</a> · the Atlas itself: <a href="https://github.com/hartswf0/bolas/tree/main/paeleo">hartswf0/bolas</a> (PAE, MESA, ALL, OUL, VID) and <a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">hartswf0/in-other-worlds</a> (IOW)</p>
+<p>Every lineage, by layer and by film: <a href="{{GH}}process/SCIONS.html">lineage index</a> · the 61 prompts used, verbatim: <a href="{{TREE}}process/scion-prompts">prompt folder</a> · the Atlas itself: <a href="https://github.com/hartswf0/bolas/tree/main/paeleo">hartswf0/bolas</a> (PAE, MESA, ALL, OUL, VID) and <a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">hartswf0/in-other-worlds</a> (IOW)</p>
 </div></section>
 
 <section class="band dark" id="cast"><div class="in">
@@ -134,7 +135,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 <figure><img src="img/oracle-sheet.jpg" alt="Expression sheet of the drawn Oracle caricature" loading="lazy"><figcaption class="mute">The Oracle’s expression sheet, after the note “make him sinister”.</figcaption></figure>
 <figure><img src="img/frog-sheet.jpg" alt="Sheet of the drawn frog in the pot" loading="lazy"><figcaption class="mute">The frog, who thinks the water’s fine.</figcaption></figure>
 </div>
-<p class="mute">Cast code: <a href="{{GH}}cast/cast.py">cast/cast.py</a> · notes: <a href="{{GH}}cast/CAST.md">CAST.md</a></p>
+<p class="mute">Cast code: <a href="{{TREE}}cast/cast.py">cast code</a> · notes: <a href="{{GH}}cast/CAST.html">cast notes</a></p>
 </div></section>
 
 <section class="band" id="wrong"><div class="in">
@@ -145,7 +146,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 <div class="sheet"><h3>The plumbing</h3><p>archive.org downloads were blocked for the whole project, the disk filled once and the container restarted three times. Autosave commits and resumable renders absorbed it.</p></div>
 <div class="sheet"><h3>320×240</h3><p>Most of the archive is tiny. The films hide it with stylised media (glass, engraving, phosphor, paper) rather than solving it.</p></div>
 </div>
-<p>Content problems were caught by agents looking at frames, not by metadata: 1941 parade floats with masked figures came out of film 02, and other shots were pulled on sight. Rights are logged per clip; 224 of 236 source films are cleared on record and 12 are awaiting a decision: <a href="{{GH}}release/RIGHTS.md">RIGHTS.md</a>.</p>
+<p>Content problems were caught by agents looking at frames, not by metadata: 1941 parade floats with masked figures came out of film 02, and other shots were pulled on sight. Rights are logged per clip; 224 of 236 source films are cleared on record and 12 are awaiting a decision: <a href="{{GH}}release/RIGHTS.html">rights log</a>.</p>
 </div></section>
 
 <section class="band dark" id="yours"><div class="in">
@@ -158,7 +159,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 <li>Build a shared footage library and an importable cast, then run the films in parallel lanes: maker, critic, repair.</li>
 <li>Check every frame for content, every clip for rights, and every quoted line against the lyrics.</li>
 </ol>
-<p>Step by step, with commands: <a href="{{GH}}process/REPLICATE.md">REPLICATE.md</a> · every shot and its source: <a href="{{GH}}process/sources.csv">sources.csv</a> · the whole project: <a href="https://github.com/hartswf0/moto/tree/ccr-0144d672-iu1vok/scion/the-accountability-sink">hartswf0/moto</a></p>
+<p>Step by step, with commands: <a href="{{GH}}process/REPLICATE.html">replication guide</a> · every shot and its source: <a href="{{GH}}process/SOURCES.html">shot list</a> · the whole project: <a href="{{TREE}}">hartswf0/moto</a></p>
 </div></section>
 
 <section class="band" id="youtube"><div class="in">
@@ -168,7 +169,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 </div></section>
 
 <footer class="band"><div class="in">
-<p>Satire and commentary. Warren Buffett died on December 1, 2026, at 96. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used, and no words are put in his mouth beyond his published quotes. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown. Songs by Cool Radio, unaltered.</p>
+<p>Satire and commentary. Warren Buffett died on December 1, 2026, at 96. He appears only as a drawn caricature or a stand-in seen from behind; no footage, photograph or recording of him is used, and no words are put in his mouth beyond his published quotes. Not affiliated with or endorsed by Berkshire Hathaway, his family, or any brand shown. Songs by Cool Radio, made with Treblo, unaltered. Visuals made by Claude (Anthropic) agents writing code. Lyrics: <a href="../lyrics.html">lyrics</a>.</p>
 </div></footer>
 <script>{const b=document.getElementById('cp'),m=document.getElementById('cpm');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('desc').textContent);m.textContent='Copied.'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('desc'));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='Selected. Press Ctrl+C or Cmd+C.'}})}</script>
 </body></html>

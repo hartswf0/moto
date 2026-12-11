@@ -1,0 +1,554 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE ACCOUNTABILITY SINK: how it was made · The Accountability Sink</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#141110);--ink:light-dark(#17130f,#efe8dc);--line:light-dark(#d9d0c2,#3a332d);--or:#d9631e}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif}
+header{background:#d9631e;color:#120f0d;padding:14px max(5vw,16px);font-weight:800}header a{color:inherit;margin-right:18px}
+main{max-width:980px;margin:0 auto;padding:28px max(4vw,16px) 80px}a{color:inherit;text-decoration-color:var(--or);text-underline-offset:3px}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.1}h1{font-size:clamp(28px,4vw,44px)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:light-dark(#fffaf2,#1d1916);border:1px solid var(--line);padding:14px;border-radius:8px;font-size:13px}
+code{overflow-wrap:anywhere;font-size:.9em}img{max-width:100%;height:auto}blockquote{border-left:4px solid var(--or);margin:0;padding-left:14px}</style></head><body><header><a href="../site/index.html">The Accountability Sink: how it was made</a><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/process/PROCESS.md">source file</a></header>
+<main><h1 id="the-accountability-sink-how-it-was-made">THE ACCOUNTABILITY SINK: how it was made</h1>
+<blockquote>
+<p>You made money in your sleep.
+They called it a masterpiece.
+Your workers made money losing sleep.
+Tell me which one of you deserves to rest in peace.</p>
+<p><em>(tracks 03 and 13, <a href="../lyrics.html">lyrics.md</a>)</em></p>
+</blockquote>
+<p>Dearly beloved. This is the paperwork behind the funeral: how thirteen songs by Cool Radio became thirteen music videos and one 36-minute album film. It is pieced together from the repository, its git history, the agents' own notes and the critics' verdicts. Where something failed, it says so. Nobody signed a thing, so here is the ledger anyway.</p>
+<blockquote>
+<p><strong>Context note (2026-12-10).</strong> Warren Buffett died on December 1, 2026, at 96 (Berkshire Hathaway announcement, reported by AP, CNN and Axios; recorded in <a href="../release/VOICE.md">release/VOICE.md</a>). The slate's rules (<a href="../BIBLE.html">BIBLE.md</a>) treat him as "a living public figure as far as this slate assumes", and the early release copy said so too. The film build in this repository is dated 2026-12-09/10 and ran on that working assumption until the context change was recorded on 2026-12-10. The album is now released as a <strong>satirical counter-eulogy</strong>, and every "he is alive / the funeral is the bit" line in the copy is withdrawn.</p>
+<p>The guard-rails kept throughout:
+* he appears only as a drawn caricature or an archival stand-in seen from behind;
+* no footage, photograph or recording of him is used;
+* no words are put in his mouth beyond his published quotes, with sources;
+* nothing mocks his family, their grief, the burial or his body;
+* nothing is styled as news or as an official obituary.</p>
+</blockquote>
+<p>Companion documents in this folder:</p>
+<table>
+<thead>
+<tr>
+<th>doc</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="PROCESS.html">PROCESS.md</a></td>
+<td>this narrative, stage by stage</td>
+</tr>
+<tr>
+<td><a href="SCIONS.html">SCIONS.md</a></td>
+<td>every SCION Atlas lineage used or tested, with links to its source; verbatim prompts in <a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/process/scion-prompts">scion-prompts/</a></td>
+</tr>
+<tr>
+<td><a href="SOURCES.html">SOURCES.md</a> + <a href="sources.csv">sources.csv</a></td>
+<td>every archival source in the 13 final films, grouped by collection, with rights-pass status</td>
+</tr>
+<tr>
+<td><a href="REPLICATE.html">REPLICATE.md</a></td>
+<td>how to build a similar system: requirements, layout, commands, orchestration, lessons</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/process/workflows">workflows/</a></td>
+<td>the seven orchestration scripts, which hold every agent prompt used</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Where things live.</strong> Project root: <a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink"><code>moto/scion/the-accountability-sink</code></a> on branch <code>ccr-0144d672-iu1vok</code> of <a href="https://github.com/hartswf0/moto">hartswf0/moto</a>. All rendered video (<code>*.mp4</code>) and every <code>out/</code> folder are gitignored, so the films themselves are <strong>not</strong> in the repository. What is committed is the code that renders them, the notes, contact strips, ledgers and critics' verdicts. The masters (<code>.masters/NN.ogg</code>) are also not committed; their sha256 hashes are in <a href="../src/beatgrids.json"><code>src/beatgrids.json</code></a>.</p>
+<hr />
+<h2 id="0-the-goal">0. The goal</h2>
+<p>Thirteen satirical songs: Luke 12 and Matthew 19 read over Warren Buffett's balance sheet, and then the machine. "He calls it a sink, 'cause it's like a septic tank." Dan Davies' accountability sink is a system that absorbs blame, so that "Responsibility travels downward, profit travels up." The album's frame is a funeral: eulogy, sermon, roast. The brief was one finished music video per song, plus a release pack, made almost entirely by AI agents writing code: no generative video, no synthetic likeness. Every frame is either drawn by deterministic Python (PIL / numpy / OpenCV) or cut from public-domain-leaning archive film, and every cut is timed from measurements of the unaltered master.</p>
+<p>The creative engine is <strong>SCION</strong>: a library ("Atlas") of 443 <em>lineages</em>. Each is a prompt that names a method or a maker (Max Ernst's collage grammar, Ashby's homeostat, Perec's <em>Life A User's Manual</em>, Bresson's hands...) and turns it into a thesis, native primitives, a hard proof scene, invariants and an acceptance bar. A lineage is a constraint generator, not a style filter. The Atlas lives in two sibling repositories:</p>
+<ul>
+<li><a href="https://github.com/hartswf0/bolas">hartswf0/bolas</a> <code>paeleo/</code>: the PAE, MESA, ALL, OUL and VID namespaces;</li>
+<li><a href="https://github.com/hartswf0/in-other-worlds">hartswf0/in-other-worlds</a> <code>library/scion.html</code>: the IOW namespace.</li>
+</ul>
+<h3 id="the-scion-doctrine-as-applied-here">The SCION doctrine (as applied here)</h3>
+<p>From <a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/README.md"><code>bolas/paeleo/scion/README.md</code></a> (the 15-point doctrine), reduced to the five rules this project actually enforced (see <a href="../BIBLE.html">BIBLE.md</a>):</p>
+<ol>
+<li><strong>A thesis and a "bland if".</strong> Every film states what it argues and the condition under which it has failed (e.g. 01 is bland "if the zoom is a smooth Ken Burns push").</li>
+<li><strong>Hard proof first.</strong> Build the hardest scene (the defining passage) before anything else. Track 03 was the pilot for the whole pipeline.</li>
+<li><strong>Measured invariants.</strong> Claims are measured from the master or the render (beat times, onsets, a palindrome in a state log, a width ratio), never asserted.</li>
+<li><strong>An independent critic</strong> who never sees the maker's notes and judges only the delivered files.</li>
+<li><strong>Honest evidence labels.</strong> Every claim is marked <em>measured</em>, <em>structural</em>, <em>perceptual</em> or <em>unknown</em>, and every archival frame is a <em>candidate</em> until its rights are checked.</li>
+</ol>
+<p>To these, the production added <strong>root-cause repair</strong>: a repair agent receives the critic's verdict verbatim and must fix the cause (re-stage the scene, re-pick the source), not patch the symptom.</p>
+<h3 id="the-maker-critic-repair-pattern">The maker → critic → repair pattern</h3>
+<p>Every stage after the first was run as the same three-step pipeline, one item (film, library half, release task) per lane:</p>
+<pre><code>maker (builds, watches its own output, returns a structured report)
+   → independent critic (gets only the report + the files; extracts frames itself; returns a JSON verdict)
+      → repair (gets report + verdict; fixes at the root; re-renders; writes a Repair section; saves WATCH.json)
+</code></pre>
+<p>The scripts in <a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/process/workflows">workflows/</a> define it with <code>pipeline(items, make, critique, repair)</code>. The structured schemas matter: the critic must answer <code>watchable: bool</code>, <code>lost_interest_at_s: number|null</code>, <code>dead_spots</code>, <code>content_flags</code> and <code>must_fix</code> (ordered, concrete). The number "where would you reach for the remote?" turned out to be the single most useful signal in the project.</p>
+<hr />
+<h2 id="timeline-at-a-glance-utc-from-git">Timeline at a glance (UTC, from git)</h2>
+<table>
+<thead>
+<tr>
+<th>when</th>
+<th>stage</th>
+<th>commit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12-03</td>
+<td>project folder created in MOTO</td>
+<td>"Add In Other Worlds and The Accountability Sink across MOTO"</td>
+</tr>
+<tr>
+<td>12-09 23:44</td>
+<td>1. measured cues, BIBLE, archive ledger, pilot 03</td>
+<td>"SCION slate for THE ACCOUNTABILITY SINK..."</td>
+</tr>
+<tr>
+<td>12-09 23:57</td>
+<td>archive search (offline CLIP + live), contact sheets</td>
+<td>"...search the Cineosis Lab archive for footage"</td>
+</tr>
+<tr>
+<td>12-10 00:23</td>
+<td>2. lineage prompts gathered verbatim</td>
+<td>"gather the 40 SCION prompts verbatim..."</td>
+</tr>
+<tr>
+<td>00:56 → 01:53</td>
+<td>3-5. layers 1, 2 and 3 run concurrently; stopped</td>
+<td>"Swarms/sweep: outputs at stop (layers 1-3 partial...)"</td>
+</tr>
+<tr>
+<td>01:31 / 01:32</td>
+<td>6. director: "none of these are that good for watching" → image-first and watchable amendments</td>
+<td>"image-first amendment", "watchable-reel amendment"</td>
+</tr>
+<tr>
+<td>01:59 → 03:49</td>
+<td>7. 13 watchable reels, critics, repairs</td>
+<td>"Reels: repairs for 05 and 07; all 13 reels critiqued"</td>
+</tr>
+<tr>
+<td>03:54</td>
+<td>8. director's decisions: FINAL-BRIEF</td>
+<td>"FINAL-BRIEF — director's decisions..."</td>
+</tr>
+<tr>
+<td>04:00</td>
+<td>02 reel: 1941 float shots removed</td>
+<td>"remove 1941 float shots with masked/dark-faced figures"</td>
+</tr>
+<tr>
+<td>04:47 → 05:21</td>
+<td>9. shared library + drawn cast; Oracle made sinister; disk budget</td>
+<td>"Oracle made sinister", "brief: disk budget"</td>
+</tr>
+<tr>
+<td>05:28 → 13:10</td>
+<td>10. 13 full-length finals: build, critic, repair (container restart before 09:14)</td>
+<td>"all 13 final films built, critiqued and repaired"</td>
+</tr>
+<tr>
+<td>15:59 → 16:22</td>
+<td>11. release pack: titles, thumbnails, long cut; artist name set to Cool Radio</td>
+<td>"release pack updates", "six long-cut thumbnail variants"</td>
+</tr>
+</tbody>
+</table>
+<p>About 16.5 hours of wall-clock from slate to release pack, on one 4-core CPU container with no GPU, shared by all agents.</p>
+<hr />
+<h2 id="1-words-and-time-lyrics-transcription-beat-grids-cues">1. Words and time: lyrics, transcription, beat grids, cues</h2>
+<p><strong>What it produced.</strong> <a href="../lyrics.html"><code>lyrics.md</code></a> (the words of record), <a href="../src/beatgrids.json"><code>src/beatgrids.json</code></a> (tempo, beats, sections, vocal proxy, ending for each master), <a href="../src/asr.json"><code>src/asr.json</code></a> (word-timed ASR) and <a href="../cues.json"><code>cues.json</code></a> (every lyric line timed in seconds).</p>
+<p><strong>How.</strong></p>
+<ul>
+<li>The <strong>words of record</strong> are the producer's transcription of the masters. The ASR is used only for <em>timing</em>, never as text.</li>
+<li><a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/src/analyze.py"><code>src/analyze.py</code></a> (librosa) measures each master: beat tracking, a straight-grid fit with its residual, sections, ending level. It also records the sha256 of each master.</li>
+<li><a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/src/transcribe.py"><code>src/transcribe.py</code></a> runs <strong>faster-whisper <code>small.en</code></strong> (int8, CPU, 4 threads) with word timestamps.</li>
+<li><a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/src/align.py"><code>src/align.py</code></a> aligns <code>lyrics.md</code> to the ASR words with a monotone dynamic program and fuzzy token matching. A line counts as timed when at least 40% of its tokens match. Otherwise it is marked <code>timed: false</code> and left for a human, never guessed.</li>
+</ul>
+<p><strong>Key numbers.</strong> 13 masters. <strong>294 of 347</strong> lyric lines timed. The p95 grid residual reaches 432 ms (04, the radio play) and 375 ms (01), so films lock to measured <code>beat_times</code>, not a straight grid. Three songs end mid-phrase; levels in the last 250 ms show which are true hard cuts (01, 02, 03) and which trail off (04).</p>
+<p><strong>Worked.</strong> "Nothing is hand-timed" held for the whole project. Every later agent read <code>cues.json</code> and <code>beatgrids.json</code>, and most also measured onsets themselves with librosa to cut on.</p>
+<p><strong>Failed / limits.</strong> ASR missed several sung or crowd passages (the "moment of silence" in 06, the gospel choir in 11, "Here lies Warren Buffett" x3 in 10). Those stayed <code>timed: false</code>. In 10 the look-sheet agent re-ran faster-whisper on a window (206-232 s) to measure the passage, and in 11 the agent moved the defining passage to a timed line instead of guessing. The tempo octave was never verified for 07, 11 and 13.</p>
+<h2 id="2-the-bible-and-lineage-assignment">2. The bible and lineage assignment</h2>
+<p><strong>What it produced.</strong> <a href="../BIBLE.html"><code>BIBLE.md</code></a>, the slate: for each film a <strong>Lead</strong> lineage, two <strong>Support</strong> lineages, a <strong>regime</strong> (an ecological relation such as Parasitism, Mutualism or Stigmergy, to be made literal in the mechanics), a cinematic <strong>apparatus</strong>, a thesis, a defining passage with measured times, a "bland if", a proof scene and an archival plan. Machine-readable twin: <a href="../swarms/films.json"><code>swarms/films.json</code></a>. The 39 assigned prompts were copied verbatim into <a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/swarms"><code>swarms/</code></a> by <a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/src/gather_swarms.py"><code>src/gather_swarms.py</code></a>. (The commit message says "40"; films.json yields 39 distinct ids.)</p>
+<p>The full Lead/Support table, and what each lineage contributed, is in <a href="SCIONS.html">SCIONS.md</a>.</p>
+<p><strong>Album-wide rules</strong> written here and enforced to the end:</p>
+<ul>
+<li>the masters are unaltered, and every film cuts to black on the master's last sample;</li>
+<li><strong>no fabricated likeness of a real person</strong> (no synthetic Buffett face, body, voice, "news" or document);</li>
+<li>real public statements appear on screen only with a source line;</li>
+<li>archive footage is a <em>candidate</em> until rights are checked ("unknown is not permission");</li>
+<li>text on screen is diegetic or absent.</li>
+</ul>
+<p><strong>Archive search, same night.</strong> <a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/src/archive_search.py"><code>src/archive_search.py</code></a> queries the Cineosis Lab offline index (<a href="https://github.com/hartswf0/cineosis-lab">cineosis-lab</a> <code>lab/cache/corpus.json</code> + <code>emb.npy</code>: 15,149 shots, CLIP <strong>ViT-B-32 laion2b_s34b_b79k</strong>). <a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/src/archive_live.py"><code>src/archive_live.py</code></a> hits the live movingimagearchive.com API (<code>POST /api/search</code>, rate-limited at ≥ 2.5 s). 39 queries gave 468 live hits, and <a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/src/archive_sheets.py"><code>src/archive_sheets.py</code></a> turned them into shortlists and contact sheets for 11 films. The ledger of candidates is <a href="../ARCHIVE-LEDGER.html">ARCHIVE-LEDGER.md</a>.</p>
+<ul>
+<li><strong>Lesson recorded at once:</strong> querying the index with the <em>OpenAI</em> CLIP weights instead of the laion2b weights it was built with gives scores of about 0.15 and junk results.</li>
+<li><strong>Exclusions found by looking:</strong> a "gospel choir" query returned identifiable high-school graduation home video, which was excluded. <em>All My Babies</em> (1953) was ruled out as ironic material.</li>
+</ul>
+<p><strong>The pilot.</strong> <a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/03-annual-report"><code>03-annual-report/</code></a> was built first as the hard proof of the whole pipeline: a 34 s code-drawn split diptych with measured invariants and tests (<a href="../03-annual-report/METHOD.md">METHOD.md</a>, <a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/03-annual-report/tests/test_film.py"><code>tests/test_film.py</code></a>).</p>
+<h2 id="3-layer-1-scion-swarms-and-look-test-sheets">3. Layer 1: SCION swarms and look test sheets</h2>
+<p><strong>Brief:</strong> <a href="../SWARM-BRIEF.html">SWARM-BRIEF.md</a>. <strong>Script:</strong> <a href="workflows/accountability-sink-scion-swarms-wf_f65a22d9-989.js">workflows/accountability-sink-scion-swarms-wf_f65a22d9-989.js</a>.</p>
+<p>Each film's swarm read its three prompts in full, then delivered <code>looks/test-sheet.jpg</code>: at least 3 looks, different in <em>mechanism</em> and not just in grade, each at the same 3 measured moments. It also delivered a ≤ 12 s <code>looks/motion-test.mp4</code> with the master excerpt, a <code>looks/LOOKS.md</code> (swarm reading, looks, pick, one measured invariant, source ledger) and deterministic code in <code>src/</code>. Renders were capped at ≤ 960x540 and ≤ 2 processes because four cores were shared.</p>
+<p><strong>Produced.</strong> Look sheets for <strong>9 films</strong> (01, 02, 03, 04, 05, 10, 11, 12, 13), e.g. <a href="../01-oracle-of-omaha/looks/LOOKS.md">01 LOOKS.md</a> (hinged copperplates, a section in time, a "dollar field") and <a href="../05-unaccountability-machine/looks/LOOKS.md">05 LOOKS.md</a> (a real Ashby homeostat simulation as an "ultrastable editor"). 06 got as far as <code>src/look_a.py</code> and <code>look_b.py</code> but no sheet. 07, 08 and 09 had no layer-1 sheet: they went straight to layer 2.</p>
+<p><strong>Worked.</strong> The lineages forced real mechanisms. 05's homeostat is a working simulation (needles are not keyframed); 13 measured its refrain; 01 locked every event to an ASR word onset.</p>
+<p><strong>Failed.</strong></p>
+<ul>
+<li><strong>No independent critic verdict was ever written for a look sheet.</strong> The script has Critic and Repair phases, but every LOOKS.md ends with some form of "self-review only, acceptance pending". The run was stopped before the critics reached most films. (01's sheet did get a repair pass.)</li>
+<li>Many cells were <strong>diagrams</strong>: panels, graphs and labelled UI that explain a mechanism beside the picture instead of performing it on the picture.</li>
+</ul>
+<h2 id="4-layer-2-mutation-sheets">4. Layer 2: mutation sheets</h2>
+<p><strong>Script:</strong> <a href="workflows/accountability-sink-mutation-swarms-wf_b7dba64e-e6a.js">workflows/accountability-sink-mutation-swarms-wf_b7dba64e-e6a.js</a> (Mutate → Judge → Escalate).</p>
+<p>For the films without a finished sheet, a mutation swarm browsed the whole 443-lineage <a href="../swarms/atlas-catalog.json"><code>swarms/atlas-catalog.json</code></a> and grafted 2-3 lineages not assigned to the film, at least one from a distant family. It then rendered 3 hybrid looks (lead x graft) as <code>mutations/mutation-sheet.jpg</code> plus <code>mutation-test.mp4</code> and <code>MUTATIONS.md</code>.</p>
+<p><strong>Produced.</strong> Mutation sheets for <strong>05, 06, 07, 08, 09</strong> (<a href="../05-unaccountability-machine/mutations/MUTATIONS.md">05</a>, <a href="../06-buck-stops-nowhere/mutations/MUTATIONS.md">06</a>, <a href="../07-charitable-trust/mutations/MUTATIONS.md">07</a>, <a href="../08-camel-through-the-needle/mutations/MUTATIONS.md">08</a>, <a href="../09-golden-calf/mutations/MUTATIONS.md">09</a>). 04's mutation layer has code (<code>mutations/src/drip.py</code>, <code>homeostat.py</code>) but no sheet or notes. Grafts included IOW:S026 Drip Music, S047 Jacquard, S048 Korsakov's comparator, S081 Marey, S083 Glass Harmonica, S108 Magnet TV, S013, S126, S205, S265 and OUL:le-chant-du-styrene. Agents also refused grafts other films had already taken, to keep the album from converging (06 and 08 say so explicitly).</p>
+<p><strong>Worked.</strong> Several grafts survived all the way to the finals: 05's drip homeostat (the sink as a machine), 06's "Colloquy of Mirrors", 07's burnt prints as conserved particles, and 09's Marey plate and styrene-style process tour.</p>
+<p><strong>Failed.</strong> Same as layer 1: the swarms' own tribunals and the independent Judge step did not run (or did not write files). Every MUTATIONS.md is self-reviewed and "inconclusive".</p>
+<h2 id="5-layer-3-the-atlas-sweep-of-the-remaining-398-lineages">5. Layer 3: the Atlas sweep of the remaining 398 lineages</h2>
+<p><strong>Brief:</strong> <a href="../sweep/SWEEP-BRIEF.md">sweep/SWEEP-BRIEF.md</a>. <strong>Script:</strong> <a href="workflows/atlas-sweep-wf_3182fb7d-884.js">workflows/atlas-sweep-wf_3182fb7d-884.js</a>. <strong>Code:</strong> <a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/sweep/harness.py"><code>sweep/harness.py</code></a>, <a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/sweep/scion_text.py"><code>sweep/scion_text.py</code></a>, <a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/sweep/pools.json"><code>sweep/pools.json</code></a>.</p>
+<p>Layers 1-2 had used 44 of the 443 lineages. Layer 3 dealt the other <strong>398</strong> round-robin across families into 13 pools of 30-31, so each film got lineages it would never have chosen. Two agents per film each took half a pool and wrote one <code>cell_&lt;ID&gt;(c)</code> function per lineage: a 480x270 frame at the film's defining moment, using only measured inputs from the harness (<code>ctx(film,t)</code>: lyric, beat phase, section, RMS/onset; <code>plate()</code>: archival frames; <code>search()</code>). Each lineage got an honest strength score from 0 to 3, and "a refusal with a reason is data". Stages E (ensembles: DRIVE, HOST/PARASITE, MATTE, RELAY, CONTRADICTION, SUCCESSION, CHORUS) and V (critic) were to follow.</p>
+<p><strong>Produced.</strong> Singles for <strong>8 films</strong> (03, 04, 05, 06, 10, 11, 12, 13): <strong>244 cells</strong> rendered (<code>sweep/NN/cells_a.py</code>, <code>cells_b.py</code>, <code>singles-*.jpg</code>), 199 of them with JSON rows. 05b and 06 have cells but no JSON. <strong>No ensembles and no VERDICT.json were produced</strong>, and films 01, 02, 07, 08 and 09 were never swept. Overall, 291 of the 443 lineages were touched in some layer and 152 never were (see <a href="SCIONS.html">SCIONS.md</a>).</p>
+<p><strong>Worked.</strong> The universal resolver <a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/sweep/scion_text.py"><code>scion_text.py</code></a> can print the verbatim text of any of the 443 ids from its home repo. Strength-3 singles fed the reels: IOW:S015 Musicolour (05), ALL:060 (04), ALL:089 (10), IOW:S097 (11), IOW:S028 Legible City (12), ALL:057 (13).</p>
+<p><strong>Failed: diagrams instead of images.</strong> After the first sheets (films 10-11) the conductor wrote the <strong>image-first amendment</strong>: most cells were "diagrams, code listings and UI panels. These are films." The new rules: the mechanism must act <em>on the picture</em>, text/UI may cover at most ~15% of a cell, and the critic gets a <code>diagram</code> verdict.</p>
+<h2 id="6-the-directors-verdict-none-of-these-are-that-good-for-watching">6. The director's verdict: "none of these are that good for watching"</h2>
+<p>Partway through the sweep, the user (acting as director) looked at the sheets and motion tests and said <strong>"none of these are that good for watching."</strong> It was the turning point of the project. The conductor wrote <strong>amendment 2, "WATCHABLE OR IT DOESN'T COUNT"</strong>, into the sweep brief: the primary deliverable became a 30-45 s, 1280x720 reel with real footage playing as footage, something moving every frame, no holds over 2 s, no UI, cuts on measured onsets, and a mandatory self-watch through a 1 fps contact strip. The critic had to give a <code>watchable</code> verdict and the second where it lost interest <em>before anything else</em>. Then the swarm layers were stopped (commit 01:53, "outputs at stop") and a dedicated reel stage replaced them.</p>
+<p><strong>The lesson, plainly.</strong> Three layers of conceptual rigour produced contact sheets that were clever and not watchable. The process should have started with a watchable reel.</p>
+<h2 id="7-watchable-reels-30-60-s-with-maker-critic-and-repair">7. Watchable reels (30-60 s), with maker, critic and repair</h2>
+<p><strong>Script:</strong> <a href="workflows/film-reels-wf_be5035ab-433.js">workflows/film-reels-wf_be5035ab-433.js</a>. <strong>Helpers:</strong> <code>harness.clip()</code> (moving archival footage), <code>harness.write_reel()</code> (muxes the unaltered master excerpt).</p>
+<p>Each maker read its film's looks, mutations and strength-3 sweep singles, picked the 2-3 ideas with the strongest <em>picture</em> (not the cleverest diagram), and fused them into one 40-60 s reel of one continuous passage. It had to watch its own reel at 2 fps and iterate at least twice. An independent critic then watched it, and one repair pass followed. Each folder has <code>reel/reel.py</code>, <code>reel/REEL.md</code>, <code>reel/reel-strip.jpg</code> and <code>reel/WATCH.json</code>. 03's reference reel went through three revisions under the conductor rather than through the critic pipeline.</p>
+<p><strong>Critics' "lost interest at" (reels; the verdict before repair):</strong></p>
+<table>
+<thead>
+<tr>
+<th>film</th>
+<th>reel length</th>
+<th>lost interest at</th>
+<th>critic's reason (abridged from WATCH.json)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../01-oracle-of-omaha/reel/WATCH.json">01</a></td>
+<td>50.0 s</td>
+<td><strong>23 s</strong></td>
+<td>near-static barn hold; the hinge mechanic does not read</td>
+</tr>
+<tr>
+<td><a href="../02-warren-buffett-1/reel/WATCH.json">02</a></td>
+<td>56.8 s</td>
+<td><strong>22 s</strong></td>
+<td>middle sags from 17-40 s; the accumulation does not escalate</td>
+</tr>
+<tr>
+<td>03</td>
+<td>34.4 s</td>
+<td>–</td>
+<td>reference reel; no independent critic (REEL.md says so)</td>
+</tr>
+<tr>
+<td><a href="../04-oracles-moat/reel/WATCH.json">04</a></td>
+<td>48.3 s</td>
+<td><strong>26 s</strong></td>
+<td>rich leaded glass, but a repetitive middle</td>
+</tr>
+<tr>
+<td><a href="../05-unaccountability-machine/reel/WATCH.json">05</a></td>
+<td>57.1 s</td>
+<td><strong>50 s</strong></td>
+<td>boxed near-black cabinet-slit tail; repeated keyset shots</td>
+</tr>
+<tr>
+<td><a href="../06-buck-stops-nowhere/reel/WATCH.json">06</a></td>
+<td>55.1 s</td>
+<td><strong>37 s</strong></td>
+<td>reversed outro turns dark and muddy (luma 45-55)</td>
+</tr>
+<tr>
+<td><a href="../07-charitable-trust/reel/WATCH.json">07</a></td>
+<td>58.4 s</td>
+<td><strong>42 s</strong></td>
+<td>last ~21 s is one soft, upscaled coil</td>
+</tr>
+<tr>
+<td><a href="../08-camel-through-the-needle/reel/WATCH.json">08</a></td>
+<td>49.4 s</td>
+<td><strong>44.5 s</strong></td>
+<td>literal opening; last ~5 s of dot and black</td>
+</tr>
+<tr>
+<td><a href="../09-golden-calf/reel/WATCH.json">09</a></td>
+<td>59.3 s</td>
+<td><strong>13 s</strong></td>
+<td>16 s dark, static quiet section</td>
+</tr>
+<tr>
+<td><a href="../10-unaccountability-machine-1/reel/WATCH.json">10</a></td>
+<td>57.5 s</td>
+<td><strong>24.5 s</strong></td>
+<td>two dead stretches before the puppets-vs-machines half</td>
+</tr>
+<tr>
+<td><a href="../11-empty-plate/reel/WATCH.json">11</a></td>
+<td>44.3 s</td>
+<td><strong>28 s</strong></td>
+<td>strong hook and centrepiece, sag between</td>
+</tr>
+<tr>
+<td><a href="../12-warren-buffett/reel/WATCH.json">12</a></td>
+<td>58.8 s</td>
+<td><strong>27 s</strong></td>
+<td>five near-identical dark passes of the empty door</td>
+</tr>
+<tr>
+<td><a href="../13-eulogy/reel/WATCH.json">13</a></td>
+<td>52.5 s</td>
+<td><strong>26 s</strong></td>
+<td>tank and rafters (20-31 s); blob mattes "look like mould"</td>
+</tr>
+</tbody>
+</table>
+<p>All 12 critiqued reels were judged <em>watchable</em>, but the median critic <strong>lost interest at about 26 s</strong>. The FINAL-BRIEF turned that number into its first rule: no second-half sag, and a turn every 30-45 s.</p>
+<p><strong>Content repairs at this stage (candid).</strong></p>
+<ul>
+<li><strong>02, the 1941 float shots.</strong> The reel cut real 1941 Kodachrome Krewe of Rex parade floats. One float showed <strong>dark masked faces on a gilded cage</strong>, and other windows held dark-faced masked riders and sculpted faces. 1940s New Orleans carnival floats often used racist caricature. The figures could not be verified at 320x240, so six source windows were cut, including the camel fills and the needle background (<a href="../02-warren-buffett-1/reel/REEL.md">REEL.md, "Content fix"</a>). The final film's remaining Rex windows were checked frame by frame: 602 frames with 2x crops.</li>
+<li><strong>03, the patient's hands.</strong> Revision 2 used an elderly <em>patient's</em> hands from <em>Mental Hospital</em> (1953) as the sleeper plate. That breaks the rule against using patients and people in vulnerable settings for satire, so Revision 3 replaced it with a non-patient resting hand from <em>Hi Diddle Diddle</em> (1943), found by a CLIP search over 24 queries (<a href="../03-annual-report/reel/REEL.md">REEL.md, "Revision 3"</a>).</li>
+<li>02 and 06 also had rights and private-individual fixes in their repair passes.</li>
+</ul>
+<h2 id="8-the-directors-decisions">8. The director's decisions</h2>
+<p><strong>Doc:</strong> <a href="../FINAL-BRIEF.html">FINAL-BRIEF.md</a> (supersedes the earlier briefs). The reels proved the ideas. The director then asked for full-length films that "go for the jugular" and play as one album film:</p>
+<ul>
+<li><strong>Money shots, lots of them:</strong> vaults, gold, mints, counting rooms, trading floors, mansions, yachts, private rail cars, banquets, boardrooms, cut hard against workers, sinks and little houses.</li>
+<li><strong>Recurring motifs</strong> across the album, each rendered in the film's own medium:</li>
+<li><strong>the Frog</strong> slowly boiling;</li>
+<li><strong>the sink and water</strong>;</li>
+<li><strong>workers</strong>;</li>
+<li><strong>stock footage of business</strong> (training films, ads, newsreels);</li>
+<li><strong>the Berkshire brands</strong>, or their category stand-ins.</li>
+<li><strong>Buffett's presence, not his face:</strong></li>
+<li>a clearly drawn caricature;</li>
+<li>an archival stand-in seen from behind or in silhouette;</li>
+<li>traces (the Cherry Coke can, the McDonald's bag, the glasses, the newspaper, the warm empty chair).</li>
+<li>Never photoreal, and no fabricated quotes or documents.</li>
+<li><strong>The sinister Oracle</strong> (a binding note added at 04:48): the first cast pass was "too cuddly, a friendly grandpa avatar". Keep the charm as the <em>mask</em>:</li>
+<li>a smile that never reaches the eyes;</li>
+<li>opaque lenses full of ticker and gold glint;</li>
+<li>shot from below, or as a vast shadow;</li>
+<li>a hand turning the burner up under the frog's pot. "That calm is the horror."</li>
+<li><strong>Hard line:</strong> no racist caricature anywhere. Cut it on sight.</li>
+<li><strong>Relaxed:</strong> people may now appear, and rights became a later clearance pass: log every source in <code>source-ledger.json</code>, but do not let unknown rights stop the edit.</li>
+<li><strong>Watchability rules from the critics:</strong></li>
+<li>acts, with a turn every 30-45 s;</li>
+<li>no holds over 2.5 s;</li>
+<li>no repeated preset;</li>
+<li>cuts on measured onsets;</li>
+<li>sharp sources;</li>
+<li>each film keeps its own medium and palette (at most 4 of 13 may be predominantly sepia).</li>
+</ul>
+<h2 id="9-the-shared-library-and-the-drawn-cast">9. The shared library and the drawn cast</h2>
+<p><strong>Script:</strong> <a href="workflows/accountability-sink-library-and-cast-wf_8402b7d6-8da.js">workflows/accountability-sink-library-and-cast-wf_8402b7d6-8da.js</a> (three lanes: library-wealth, library-motifs, cast; each built, critiqued and repaired).</p>
+<p><strong>Library:</strong> <a href="../library/LIBRARY.html">library/LIBRARY.md</a> + <a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/library/library.json"><code>library/library.json</code></a>.</p>
+<ul>
+<li><strong>Size.</strong> It held <strong>495 tagged clips</strong> when the final-film makers were briefed. <code>library.json</code> now holds 505 records (333 wealth/business + 185 motif, with the overlap merged), each with a contact frame in <code>library/frames/</code>.</li>
+<li><strong>Method.</strong>
+  1. Offline CLIP search plus the live API over 60+ motif queries gave ~2,700 candidates.
+  2. Thumbnail review grids cut those down to picks.
+  3. Each pick was downloaded and viewed at the 15%, 50% and 85% points.
+  4. In/out points were narrowed to the usable window.</li>
+<li><strong>Ranking and tags.</strong> Top 25 money shots ranked; Oracle stand-ins tagged and re-audited so that only figures seen from behind or in silhouette remain; face-showing executives flagged <code>face-never-as-oracle</code>.</li>
+<li><strong>Critic → repair.</strong> Re-viewed all 34 oracle clips (21 lost the tag), fixed false tags, and swept 143 risky clips at 1 fps (1,387 frames). Whole sources were dropped for content: <em>De Joodsche invalide</em> (1939), <em>Out West</em> (1918), and the Wathen World's Fair "Jungleland" frames (colonial human-zoo imagery).</li>
+</ul>
+<p><strong>Cast:</strong> <a href="../cast/CAST.html">cast/CAST.md</a> + <a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/cast/cast.py"><code>cast/cast.py</code></a>.</p>
+<ul>
+<li><strong>Characters.</strong> The Oracle, the Frog, the Camel, the Little House, the Widow's two coins, the Empty Chair and the Sink. Each is a pure function of time and pose, drawn in code.</li>
+<li><strong>Rendering.</strong> One renderer draws them in four media (<code>cutout</code>, <code>line</code>, <code>silhouette</code>, <code>glass</code>) at 4x supersampling.</li>
+<li><strong>Assets.</strong> Turnaround, expression and hand sheets, plus animation tests (<code>test-*.jpg</code>).</li>
+<li><strong>Repair.</strong> The critic pass, together with the sinister note, made the Oracle menacing: opaque glinting lenses, underlight, a long hand on the Coke can and the burner.</li>
+</ul>
+<p><strong>Failures here.</strong></p>
+<ul>
+<li><strong>320x240 sources:</strong> 399 of the 505 library records are 320x240.</li>
+<li><strong>archive.org blocked by the proxy.</strong> The obvious fix for low resolution was to fetch the 640x480 Prelinger masters from archive.org. The session's network proxy refused the archive.org download nodes (<code>dn*.archive.org</code>, HTTP 403), and a retry on 2026-12-10 failed the same way. The library therefore logs a <code>sharper_source_pending</code> item and file for 345 records and uses the movingimagearchive copy (see <a href="SOURCES.html">SOURCES.md</a>). Only the archive.org <em>metadata</em> API was reachable.</li>
+<li><strong>The disk filled up</strong> while library, cast and the first final builds ran at once. Agents had been caching decoded float frame arrays and full-length frame dumps. A binding <strong>DISK BUDGET</strong> went into the brief at 05:21: ≤ ~1.5 GB of cache per film, cache at render size in uint8, delete frame dumps once used, and leave only <code>final.mp4</code> and small json in <code>final/out/</code>.</li>
+</ul>
+<h2 id="10-thirteen-full-length-finals-build-independent-critic-repair">10. Thirteen full-length finals: build, independent critic, repair</h2>
+<p><strong>Script:</strong> <a href="workflows/accountability-sink-final-films-wf_020ee911-e68.js">workflows/accountability-sink-final-films-wf_020ee911-e68.js</a>. Films were queued shortest first (03, 05, 07, 13, 12, 11, 06, 04, 02, 08, 09, 10, 01), so early results arrived quickly.</p>
+<ul>
+<li><strong>Maker.</strong> Covers the whole song at 1280x720, 24 fps, H.264, master muxed unaltered, under ~120 MB. Uses the library and imports <code>cast.py</code> (never copies it). Watches its own 1 fps strips and full frames at every act turn. Writes <code>final/final.py</code>, <code>final/FINAL.md</code> (acts, motifs, money shots, cut list) and <code>final/source-ledger.json</code>.</li>
+<li><strong>Critic.</strong> An "independent, demanding viewer-critic". Extracts frames at 2 fps itself and checks:</li>
+<li>where would you reach for the remote?</li>
+<li>is the second half more intense than the first?</li>
+<li>are the money shots real?</li>
+<li>is the Oracle sinister?</li>
+<li>any repeated presets, holds over 2.5 s, upscaled mush, or caricature in any frame (fills included)?</li>
+<li><strong>Repair.</strong> Fixes every <code>must_fix</code> at the root, re-renders, re-watches, appends a Repair section to FINAL.md and saves the verdict as <code>final/WATCH.json</code>.</li>
+<li><strong>Rebuilds.</strong> 05 was rebuilt as a visible running cybernetic sink-machine and 10 as a six-storey cutaway dollhouse.</li>
+</ul>
+<p><strong>Critics' verdicts on the finals (before repair):</strong></p>
+<table>
+<thead>
+<tr>
+<th>film</th>
+<th>length</th>
+<th>final.mp4</th>
+<th>lost interest at</th>
+<th>must-fix items</th>
+<th>first must-fix (abridged)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../01-oracle-of-omaha/final/FINAL.html">01</a></td>
+<td>4:45</td>
+<td>110 MB</td>
+<td><strong>271 s</strong> (of 285)</td>
+<td>11</td>
+<td>rebuild the ending: the house-glyph field must read as little houses</td>
+</tr>
+<tr>
+<td><a href="../02-warren-buffett-1/final/FINAL.html">02</a></td>
+<td>3:35</td>
+<td>113 MB</td>
+<td><strong>48 s</strong></td>
+<td>11</td>
+<td>re-stage the ending so the needle is a real needle and escalates</td>
+</tr>
+<tr>
+<td><a href="../03-annual-report/final/FINAL.html">03</a></td>
+<td>0:34</td>
+<td>45 MB</td>
+<td><strong>31 s</strong> (of 34)</td>
+<td>8</td>
+<td>re-stage the reveal so the Oracle is actually sinister (real low angle)</td>
+</tr>
+<tr>
+<td><a href="../04-oracles-moat/final/FINAL.html">04</a></td>
+<td>3:26</td>
+<td>110 MB</td>
+<td>never</td>
+<td>11</td>
+<td>make the moat flood actually happen on "defensible economic moat"</td>
+</tr>
+<tr>
+<td><a href="../05-unaccountability-machine/final/FINAL.html">05</a></td>
+<td>1:11</td>
+<td>61 MB</td>
+<td>never</td>
+<td>9</td>
+<td>Oracle sinister, not cuddly: from below, hard cyan underlight</td>
+</tr>
+<tr>
+<td><a href="../06-buck-stops-nowhere/final/FINAL.html">06</a></td>
+<td>2:28</td>
+<td>106 MB</td>
+<td>never</td>
+<td>10</td>
+<td>mirrored ticker text in the lenses reads backwards</td>
+</tr>
+<tr>
+<td><a href="../07-charitable-trust/final/FINAL.html">07</a></td>
+<td>1:22</td>
+<td>63 MB</td>
+<td><strong>14 s</strong></td>
+<td>10</td>
+<td>Act I preset fatigue: break the "tilted print + blob burn" loop</td>
+</tr>
+<tr>
+<td><a href="../08-camel-through-the-needle/final/FINAL.html">08</a></td>
+<td>3:49</td>
+<td>90 MB</td>
+<td><strong>177 s</strong></td>
+<td>11</td>
+<td>Act VI deflates at the song's loudest moment</td>
+</tr>
+<tr>
+<td><a href="../09-golden-calf/final/FINAL.html">09</a></td>
+<td>4:16</td>
+<td>105 MB</td>
+<td><strong>66 s</strong></td>
+<td>9</td>
+<td>all 7 Oracle shots use the same front-on, eye-level, grinning preset</td>
+</tr>
+<tr>
+<td><a href="../10-unaccountability-machine-1/final/FINAL.html">10</a></td>
+<td>4:38</td>
+<td>107 MB</td>
+<td><strong>120 s</strong></td>
+<td>11</td>
+<td>money shots play too small to be money shots</td>
+</tr>
+<tr>
+<td><a href="../11-empty-plate/final/FINAL.html">11</a></td>
+<td>2:25</td>
+<td>87 MB</td>
+<td>never</td>
+<td>8</td>
+<td>Oracle busts are frontal, eye-level, friendly</td>
+</tr>
+<tr>
+<td><a href="../12-warren-buffett/final/FINAL.html">12</a></td>
+<td>1:53</td>
+<td>114 MB</td>
+<td><strong>36 s</strong></td>
+<td>9</td>
+<td>the defining passage must land: the largest slabs on the wall</td>
+</tr>
+<tr>
+<td><a href="../13-eulogy/final/FINAL.html">13</a></td>
+<td>1:48</td>
+<td>66 MB</td>
+<td><strong>29.5 s</strong></td>
+<td>8</td>
+<td>Act I sag at 29.5-36.6 s: split the shadow holds</td>
+</tr>
+</tbody>
+</table>
+<p>"never" means the critic did not lose interest (<code>lost_interest_at_s: null</code>). Every WATCH.json is the verdict on the render <em>before</em> repair. The repairs are documented in each FINAL.md's "Repair" section, but <strong>no second critic watched the repaired films</strong>, so the post-repair watchability is the makers' claim, not a measured verdict. All 13 critics judged their film watchable. Compared with the reels' median of ~26 s, the critics stayed with 4 of 13 finals all the way through and with 3 more for at least 2 minutes (01, 08, 10).</p>
+<p><strong>Recurring critic findings across films:</strong></p>
+<ul>
+<li><strong>The Oracle was not sinister enough.</strong> He was too often a frontal, eye-level, friendly preset (03, 05, 09, 11). The fixes were low angles, opaque lenses, underlight and scale.</li>
+<li><strong>Preset fatigue.</strong> The same move repeated without revealing more (07, 09).</li>
+<li><strong>Endings that deflate</strong> (01, 02, 08).</li>
+<li><strong>Money shots too small or too soft</strong> (10).</li>
+<li><strong>Text artefacts:</strong> the mirrored lens text in 06.</li>
+</ul>
+<p><strong>Failures here.</strong></p>
+<ul>
+<li><strong>Container restarts.</strong> The container restarted at least once mid-build. The commit "save state after container restart" (09:14) and the autosave commits exist because uncommitted renders and caches were at risk, and the long-cut build in stage 11 was also interrupted by a machine restart (see <a href="../release/LONGCUT.html">LONGCUT.md</a>). The scripts were made re-runnable and chunk-cached for this reason (e.g. 02's <code>out/chunks</code> keyed by shot spec).</li>
+<li><strong>Low-resolution sources everywhere.</strong> Of 377 distinct clips across the finals, 276 are 320x240. The per-film media in the FINAL-BRIEF table (copper engraving, paper cutouts, leaded glass, green vector CRT, dollhouse) are partly a strategy to make 320x240 look intended.</li>
+<li><strong>Rights.</strong> Every ledger row is marked unverified. See stage 11.</li>
+</ul>
+<p>Sources for all 13 finals: <a href="SOURCES.html">SOURCES.md</a>.</p>
+<h2 id="11-release-pack-titles-thumbnails-long-cut">11. Release pack: titles, thumbnails, long cut</h2>
+<p><strong>Script:</strong> <a href="workflows/accountability-sink-release-pack-wf_f2f6039b-fa7.js">workflows/accountability-sink-release-pack-wf_f2f6039b-fa7.js</a> (two makers in parallel, then one critic, then one repair). <strong>Docs:</strong> <a href="../release/RELEASE.html">release/RELEASE.md</a>, <a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/release/release.json"><code>release/release.json</code></a>, <a href="../release/LONGCUT.html">release/LONGCUT.md</a>, <a href="../release/RIGHTS.html">release/RIGHTS.md</a>.</p>
+<ul>
+<li><strong>Order and copy.</strong> A playlist order with a rationale: an arc from cold open → myth → parade → needle → charity → moat → idol → machine → bigger machine → coffin → empty plate → ambush → eulogy, with the wordless calf as the hinge between side A and side B. Each video gets a YouTube title plus 2 A/B alternates, a logline, a description with credits and a satire disclaimer, a pinned comment, 15 tags, and 3 vertical Short cuts with exact timecodes. Built by <a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/release/build_release.py"><code>build_release.py</code></a> and <a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/release/ledger_summary.py"><code>ledger_summary.py</code></a>.</li>
+<li><strong>Thumbnails.</strong> 14 thumbnails at 1280x720 plus a 3000x3000 cover, chosen by a 2 fps scan of every film (<a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/release/thumbs.py"><code>thumbs.py</code></a>). They were tested at 168x94 and 320x180 on white and dark backgrounds (<a href="../release/thumbs-mobile.jpg">thumbs-mobile.jpg</a>), and six long-cut variants were made (<a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/release/thumbs_longcut.py"><code>thumbs_longcut.py</code></a>).</li>
+<li><strong>The long cut.</strong> One continuous album film, <strong>36:44</strong> and 820.7 MB at 1280x720: a 4 s album card, the 13 films in playlist order with 2 s silent interstitials, and a 6 s end card. Each film's audio is its own master, placed frame- and sample-exactly (<a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/release/longcut.py"><code>longcut.py</code></a>). YouTube chapters come from ffprobe durations (<a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/release/chapters.py"><code>chapters.py</code></a>).</li>
+<li><strong>Rights pass.</strong> <a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/release/rights_pass.py"><code>rights_pass.py</code></a> read every source page: <strong>224 of 236 source films are cleared on record</strong> (the archive page states public domain), and <strong>12 need a decision</strong>. This is evidence for a human sign-off, not a legal opinion.</li>
+<li><strong>Critic → repair.</strong> "(satire)" was added to titles that could read as a death notice. Four thumbnails were rebuilt. The repair also added the line "Warren Buffett is alive. This is satire, not a death notice." That line was <strong>withdrawn</strong> on 2026-12-10, after the context change above. <a href="../release/VOICE.md">release/VOICE.md</a> now governs all copy: lyrics are quoted verbatim from <code>lyrics.md</code>, the voice is the album's funeral/sermon/roast register, and the closing line is a dated counter-eulogy note.</li>
+<li><strong>Artist name.</strong> Set to Cool Radio across the pack.</li>
+</ul>
+<p><strong>Still open (publishing gates in RELEASE.md):</strong></p>
+<ul>
+<li>the playlist and long-cut links can only be filled in at upload time;</li>
+<li>the animation credit line needs director sign-off;</li>
+<li>rights sign-off for the 12 undecided sources.</li>
+</ul>
+<hr />
+<h2 id="what-worked-and-what-didnt-overall">What worked and what didn't, overall</h2>
+<p><strong>Worked</strong></p>
+<ul>
+<li><strong>Measured time.</strong> One source of truth for words (<code>lyrics.md</code>) and one for time (<code>beatgrids.json</code>, <code>cues.json</code>, onsets measured per film). Nothing was hand-timed.</li>
+<li><strong>The critic's single number.</strong> "Lost interest at N s" was concrete, comparable between films and directly actionable.</li>
+<li><strong>Shared assets before films.</strong> One library and one importable cast let 13 parallel makers share a visual language without copying code.</li>
+<li><strong>Hard lines enforced by looking.</strong> The content problems that were found (the 1941 floats, the patient footage, the Jungleland frames, <em>De Joodsche invalide</em>) were found by agents viewing frames, not by metadata.</li>
+<li><strong>Honest labels.</strong> The files say "self-review only", "pending" and "unverified" where that is the truth, which made this record possible.</li>
+</ul>
+<p><strong>Didn't</strong></p>
+<ul>
+<li><strong>Concept before watchability.</strong> Three SCION layers produced explanatory sheets and diagrams. The director's "not watchable" came after about 2 hours of work that mostly did not reach the screen, except for a handful of grafts.</li>
+<li><strong>Critics that were specified but never ran.</strong> Layers 1-3 have no independent verdicts on file, and the finals got one critic pass with no re-check after repair.</li>
+<li><strong>Infrastructure.</strong> archive.org downloads were blocked for the whole project, the disk filled, and the container restarted. Each was absorbed with workarounds: <code>sharper_source_pending</code>, the disk budget, autosave commits and re-runnable chunked renders.</li>
+<li><strong>Resolution.</strong> Most of the archive is 320x240. The films hide it with stylised media rather than solving it.</li>
+</ul>
+<p>How to do it better is in <a href="REPLICATE.html#lessons-learned-what-to-do-differently">REPLICATE.md</a>.</p></main></body></html>

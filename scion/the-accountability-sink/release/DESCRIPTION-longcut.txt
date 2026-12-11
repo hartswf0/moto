@@ -2,10 +2,11 @@ A 36-minute animated visual album about Warren Buffett (1930–2026) and the "ac
 13 satirical songs by Cool Radio, cut to 1,071 shots of archival business, banking and labor film.
 
 All 13 videos (playlist): [LINK: playlist]
-How we made it (process, prompts, critics): https://claude.ai/artifact/4oRs9cZesijRUmgSGbD1pj
-Lyrics: https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/lyrics.md
-Archival shot list: https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/process/SOURCES.md
-Code and SCION prompts: https://github.com/hartswf0/moto/tree/ccr-0144d672-iu1vok/scion/the-accountability-sink
+How we made it: https://hartswf0.github.io/moto/scion/the-accountability-sink/site/
+Lyrics: https://hartswf0.github.io/moto/scion/the-accountability-sink/lyrics.html
+Archival shot list: https://hartswf0.github.io/moto/scion/the-accountability-sink/process/SOURCES.html
+SCION prompts used: https://hartswf0.github.io/moto/scion/the-accountability-sink/process/SCIONS.html
+Code: https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink
 SCION Atlas: https://github.com/hartswf0/bolas
 
 00:00 The Oracle's Annual Report
@@ -28,6 +29,8 @@ Warren Buffett died on December 1, 2026, at 96. Cool Radio wrote these songs aft
 This album looks at the machine under that story. The economist Dan Davies calls it an accountability sink: a system that routes blame away from the people who decide. In the songs, profit goes up to Omaha and blame goes down to the workers.
 
 The pictures are 1,071 shots from 236 archival films, made from 1917 to 2019: industrial films, typing pools, foundry night shifts and bank training films. The sources are the Internet Archive and the Moving Image Archive. No real footage, photo or voice recording of Warren Buffett appears. He appears only as a drawn caricature or as a stand-in seen from behind. The lyrics quote only his published words.
+
+Made with AI: the songs were made with Treblo. The visuals were made by Claude (Anthropic) agents writing Python code, directed through SCION prompts. No generative video.
 
 CREDITS
 Music and direction: Cool Radio

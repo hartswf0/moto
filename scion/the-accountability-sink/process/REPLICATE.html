@@ -1,0 +1,356 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REPLICATE: how to build a similar system · The Accountability Sink</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#141110);--ink:light-dark(#17130f,#efe8dc);--line:light-dark(#d9d0c2,#3a332d);--or:#d9631e}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif}
+header{background:#d9631e;color:#120f0d;padding:14px max(5vw,16px);font-weight:800}header a{color:inherit;margin-right:18px}
+main{max-width:980px;margin:0 auto;padding:28px max(4vw,16px) 80px}a{color:inherit;text-decoration-color:var(--or);text-underline-offset:3px}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.1}h1{font-size:clamp(28px,4vw,44px)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:light-dark(#fffaf2,#1d1916);border:1px solid var(--line);padding:14px;border-radius:8px;font-size:13px}
+code{overflow-wrap:anywhere;font-size:.9em}img{max-width:100%;height:auto}blockquote{border-left:4px solid var(--or);margin:0;padding-left:14px}</style></head><body><header><a href="../site/index.html">The Accountability Sink: how it was made</a><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/process/REPLICATE.md">source file</a></header>
+<main><h1 id="replicate-how-to-build-a-similar-system">REPLICATE: how to build a similar system</h1>
+<p>This is a practical guide to building a music-video pipeline in which AI agents write deterministic code, cut on measured audio and use public-domain archive film, and to reproducing this project. The story of what happened is in <a href="PROCESS.html">PROCESS.md</a>.</p>
+<p>All paths are relative to the project root, <code>moto/scion/the-accountability-sink/</code> (<a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink">GitHub, branch <code>ccr-0144d672-iu1vok</code></a>), unless they start with a repo name.</p>
+<hr />
+<h2 id="1-requirements">1. Requirements</h2>
+<p><strong>Machine.</strong> The project ran on one Linux container with 4 CPU cores and no GPU, with about 250 GB of disk shared with other work. It filled up once, so budget for it (see §7). Everything is CPU-only.</p>
+<table>
+<thead>
+<tr>
+<th>need</th>
+<th>version used</th>
+<th>used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td>3.13</td>
+<td>everything</td>
+</tr>
+<tr>
+<td>numpy</td>
+<td>2.x</td>
+<td>frames as <code>HxWx3 uint8</code> arrays</td>
+</tr>
+<tr>
+<td>Pillow (PIL)</td>
+<td>13</td>
+<td>drawing, type, contact sheets</td>
+</tr>
+<tr>
+<td>opencv-python (<code>cv2</code>)</td>
+<td>5.x</td>
+<td>sub-pixel fills, mattes (GrabCut), warps</td>
+</tr>
+<tr>
+<td>scipy</td>
+<td>1.x</td>
+<td>filters, simulation (homeostat ODEs)</td>
+</tr>
+<tr>
+<td>librosa (+ soundfile)</td>
+<td>1.x</td>
+<td>beat grids, sections, onsets, RMS</td>
+</tr>
+<tr>
+<td>faster-whisper</td>
+<td>1.2</td>
+<td>word-timed ASR (<code>small.en</code>, int8, CPU), for <strong>timing only</strong></td>
+</tr>
+<tr>
+<td>open_clip + torch (CPU)</td>
+<td>open_clip 4.x</td>
+<td>text→shot search over the offline index (ViT-B-32, <code>laion2b_s34b_b79k</code>)</td>
+</tr>
+<tr>
+<td>ffmpeg / ffprobe</td>
+<td>6.1</td>
+<td>decode clips; encode H.264 + AAC; mux the master; strips (<code>fps=1,tile=</code>)</td>
+</tr>
+<tr>
+<td>fonts</td>
+<td>DejaVu (<code>/usr/share/fonts</code>)</td>
+<td>lyric and diegetic type</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">pip install numpy pillow opencv-python scipy librosa soundfile faster-whisper open_clip_torch torch
+apt-get install -y ffmpeg fonts-dejavu
+</code></pre>
+<p><strong>Data.</strong></p>
+<ul>
+<li><strong>Masters:</strong> <code>.masters/01.ogg … 13.ogg</code>, gitignored. Their sha256 hashes are in <code>src/beatgrids.json</code>.</li>
+<li><strong>SCION Atlas:</strong></li>
+<li><a href="https://github.com/hartswf0/bolas">hartswf0/bolas</a> (default branch <code>main</code>), cloned to <code>/home/user/bolas</code>;</li>
+<li><a href="https://github.com/hartswf0/in-other-worlds">hartswf0/in-other-worlds</a> (<code>main</code>), cloned to <code>/home/user/in-other-worlds</code>.</li>
+<li><strong>Archive index:</strong> <a href="https://github.com/hartswf0/cineosis-lab">hartswf0/cineosis-lab</a> (<code>main</code>), cloned to <code>/home/user/cineosis-lab</code>, for <code>lab/cache/corpus.json</code> (15,149 shots) and <code>lab/cache/emb.npy</code>.</li>
+<li>Query it with the <strong>same</strong> CLIP weights that built it. With OpenAI weights, scores come out around 0.15 and the results are junk.</li>
+<li><strong>Network:</strong></li>
+<li><code>www.movingimagearchive.com</code> (<code>POST /api/search</code> with <code>{"query": "..."}</code> returns <code>clips[]</code> with <code>videoUrl</code>, <code>thumbnailUrl</code>, title, year and in/out; wait ≥ 2.5 s between calls);</li>
+<li>the clip CDN <code>pub-075ff01374c04555b51c9bc50f258b42.r2.dev</code>;</li>
+<li>if you can, the archive.org download nodes (<code>*.archive.org</code>) for higher-resolution masters. They were blocked here (see §7).</li>
+</ul>
+<p><strong>Agents.</strong> A workflow runner that can launch LLM agents with tool access (shell, file read/write, image viewing), take a JSON output schema, and compose them with <code>pipeline()</code> / <code>parallel()</code>. The seven scripts in <a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/process/workflows">workflows/</a> are written for Claude Code's workflow runner: a JS module with <code>export const meta</code>, plus <code>agent(prompt, {label, phase, schema})</code>, <code>pipeline(items, ...stages)</code>, <code>parallel([...])</code>, <code>phase()</code> and <code>args</code>. The prompts are plain text, so the pattern ports to any agent framework.</p>
+<h2 id="2-directory-layout">2. Directory layout</h2>
+<pre><code>the-accountability-sink/
+  lyrics.md                words of record (human transcription)
+  cues.json                every lyric line timed (or timed:false) &lt;- src/align.py
+  BIBLE.md                 the slate: per film Lead/Support lineages, regime, apparatus, thesis, proof scene, &quot;bland if&quot;
+  SWARM-BRIEF.md           layer-1 contract (look test sheets)        } briefs = templates
+  FINAL-BRIEF.md           director's decisions for the finals       }
+  ARCHIVE-LEDGER.md        archive candidates (not clearances)
+  .masters/NN.ogg          unaltered masters (gitignored)
+  src/                     analyze.py, transcribe.py, align.py, archive_search.py, archive_live.py,
+                           archive_sheets.py, gather_swarms.py; beatgrids.json, asr.json
+  archive/                 queries.json, candidates.json, live.json, shortlist.json, sheets/NN.jpg
+  swarms/                  &lt;NS&gt;_&lt;key&gt;.md verbatim prompts, atlas-catalog.json (443), films.json
+  sweep/                   harness.py, scion_text.py, pools.json, SWEEP-BRIEF.md, NN/cells_a|b.py, singles-*.json|jpg
+  library/                 LIBRARY.md, library.json (+ wealth.json, motifs.json), frames/, sheet-*.jpg, wealth_*.py tools
+  cast/                    cast.py (importable), build.py, CAST.md, sheet-*.jpg, test-*.jpg
+  NN-slug/                 one per film
+    src/  looks/           layer 1 (LOOKS.md, test-sheet.jpg)
+    mutations/             layer 2 (MUTATIONS.md, mutation-sheet.jpg)
+    reel/                  reel.py, REEL.md, reel-strip.jpg, WATCH.json      (out/reel.mp4 gitignored)
+    final/                 final.py, FINAL.md, WATCH.json, source-ledger.json, final-strip*.jpg (out/final.mp4 gitignored)
+  release/                 RELEASE.md, release.json, LONGCUT.md, RIGHTS.md, rights-pass.json, thumbs/,
+                           build_release.py, chapters.py, longcut.py, thumbs.py, thumbs_longcut.py,
+                           ledger_summary.py, rights_pass.py
+  process/                 this documentation + workflows/ (the agent scripts)
+  .gitignore               .masters/  out/  *.mp4  __pycache__/
+</code></pre>
+<p>The convention that makes this work: <strong>heavy media only ever lives under an <code>out/</code> folder</strong>, and every <code>out/</code> is gitignored. Code, notes, strips, ledgers and verdicts are committed, and each film can be rebuilt from its own script.</p>
+<h2 id="3-running-each-stage">3. Running each stage</h2>
+<p>Run everything from the project root unless noted. Use <code>python3 -I</code> (isolated mode) for any script that reads downloaded data.</p>
+<h3 id="31-measure-the-songs">3.1 Measure the songs</h3>
+<pre><code class="language-bash">python3 -I src/analyze.py .masters src/beatgrids.json           # librosa: beats, grid residual, sections, ending, sha256
+python3 -I src/transcribe.py .masters src/asr.json              # faster-whisper small.en, word timestamps
+python3 -I src/align.py lyrics.md src/asr.json src/beatgrids.json cues.json   # lines with &lt;40% token match -&gt; timed:false
+</code></pre>
+<h3 id="32-find-archive-candidates">3.2 Find archive candidates</h3>
+<pre><code class="language-bash">python3 -I src/archive_search.py /home/user/cineosis-lab archive/queries.json archive/candidates.json   # offline CLIP
+python3 -I src/archive_live.py archive/queries.json archive/candidates.json archive/live.json           # live API, rate-limited
+python3 -I src/archive_sheets.py /home/user/cineosis-lab                                                # shortlist + contact sheets
+</code></pre>
+<h3 id="33-read-any-lineage-verbatim">3.3 Read any lineage verbatim</h3>
+<pre><code class="language-bash">python3 sweep/scion_text.py PAE:003 IOW:S111 OUL:un-homme-qui-dort   # prints each prompt (CLI truncates at 6,000 chars)
+python3 sweep/scion_text.py --list allways                           # list ids whose family/id matches
+python3 -c &quot;import sys; sys.path.insert(0,'sweep'); import scion_text as s; print(s.text('ALL:086'))&quot;   # untruncated
+python3 -I src/gather_swarms.py /home/user/bolas /home/user/in-other-worlds   # copy a slate's prompts into swarms/
+</code></pre>
+<p>How the resolver finds each namespace:</p>
+<table>
+<thead>
+<tr>
+<th>namespace</th>
+<th>home file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PAE</td>
+<td><code>bolas/paeleo/scion/swarms.json</code></td>
+</tr>
+<tr>
+<td>MESA</td>
+<td><code>bolas/paeleo/mesa-chip/swarms.json</code></td>
+</tr>
+<tr>
+<td>ALL</td>
+<td><code>bolas/paeleo/allways/scion/prompts/scion-NNN-*.md</code></td>
+</tr>
+<tr>
+<td>OUL</td>
+<td><code>bolas/paeleo/scion/oulipo/prompts/&lt;slug&gt;.md</code></td>
+</tr>
+<tr>
+<td>VID</td>
+<td><code>bolas/paeleo/scion/videotext/SCION_&lt;KEY&gt;.md</code></td>
+</tr>
+<tr>
+<td>IOW</td>
+<td>the JSON object with that <code>site_id</code> in <code>in-other-worlds/library/scion.html</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-harness-helpers-layers-3-onward">3.4 Harness helpers (layers 3 onward)</h3>
+<p><a href="https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/sweep/harness.py"><code>sweep/harness.py</code></a>:</p>
+<table>
+<thead>
+<tr>
+<th>function</th>
+<th>returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ctx(film, t)</code></td>
+<td>measured context at t: lyric of record, beat phase, section, RMS, onset</td>
+</tr>
+<tr>
+<td><code>moments(film)</code></td>
+<td>three measured moments (strongest onset early, loudest middle, quietest-after-loud late)</td>
+</tr>
+<tr>
+<td><code>search(query, n=8)</code></td>
+<td>live movingimagearchive.com search (cached)</td>
+</tr>
+<tr>
+<td><code>plate(film, i, at, query=)</code></td>
+<td>one archival still (candidate, rights unchecked), cached in <code>out/plates/</code></td>
+</tr>
+<tr>
+<td><code>clip(film, i, query=, fps, w, h, max_s)</code></td>
+<td><strong>moving</strong> archival frames as a list of <code>HxWx3 uint8</code>; use this for anything meant to be watched</td>
+</tr>
+<tr>
+<td><code>grid(cells, path, title)</code> / <code>sheet(rows, path, title)</code></td>
+<td>contact sheets</td>
+</tr>
+<tr>
+<td><code>write_reel(frames_iter, path, film, t0, dur, fps=24, w=1280, h=720)</code></td>
+<td>pipes frames to ffmpeg and muxes the <strong>unaltered</strong> master excerpt <code>[t0, t0+dur]</code></td>
+</tr>
+</tbody>
+</table>
+<p>A sweep cell is just <code>def cell_&lt;ID&gt;(c): return frame</code> in <code>sweep/NN/cells_a.py</code>. The minimal reel loop is:</p>
+<pre><code class="language-python">import sys; sys.path.insert(0, 'sweep'); import harness as H
+frames = (render(t0 + i / 24) for i in range(int(dur * 24)))   # your deterministic frame function
+H.write_reel(frames, 'NN-slug/reel/out/reel.mp4', 'NN', t0, dur)
+</code></pre>
+<h3 id="35-shared-library-and-cast">3.5 Shared library and cast</h3>
+<pre><code class="language-bash">cd cast &amp;&amp; python3 build.py sheets &amp;&amp; python3 build.py tests      # turnaround/expression sheets, animation tests
+python3 -I library/wealth_build.py   # rebuild wealth.json + sheets; needs library/out/work/ (picks, verdicts), which is not committed
+</code></pre>
+<p>Use the cast in any film:</p>
+<pre><code class="language-python">import sys; sys.path.insert(0, 'cast'); import cast as C
+cv = C.Canvas(1280, 720, bg=C.bg_paper(1280, 720, 'cutout'))
+C.render(cv, C.frog(t, heat=0.6), 'cutout', C.fit(C.FROG_BOX, 1280, 720), t=t)
+C.finish(cv, 'cutout'); frame = cv.array()
+</code></pre>
+<h3 id="36-render-a-final-film">3.6 Render a final film</h3>
+<p>Each <code>NN-slug/final/final.py</code> is self-contained, deterministic and re-runnable. It caches under <code>final/out/</code>, and most of them cache chunks keyed by shot spec so an interrupted render resumes. The usage line is at the top of each file. Examples:</p>
+<pre><code class="language-bash">cd 03-annual-report/final &amp;&amp; python3 -I final.py            # -&gt; out/final.mp4 ; --frames 0,279 probes ; --strip
+cd 02-warren-buffett-1/final &amp;&amp; python3 -I final.py         # ; final.py stills 31 62 107 ; final.py strip
+cd 07-charitable-trust/final &amp;&amp; python3 -I final.py fetch &amp;&amp; python3 -I final.py render 4 &amp;&amp; python3 -I final.py strip
+cd 11-empty-plate/final &amp;&amp; python3 final.py render          # ; render T0 T1 for a preview piece ; still T ; strip
+cd 13-eulogy/final &amp;&amp; python3 final.py                      # onsets -&gt; edl -&gt; segments -&gt; out/final.mp4 + strips
+cd 10-unaccountability-machine-1/final &amp;&amp; python3 measure.py &amp;&amp; python3 clips.py &amp;&amp; python3 final.py --workers 4
+</code></pre>
+<p>Self-watch: <code>ffmpeg -i out/final.mp4 -vf fps=1,scale=320:-1,tile=10x12 final-strip.jpg</code>, then <em>look at it</em>, then look at full frames at each act turn.</p>
+<h3 id="37-release-pack">3.7 Release pack</h3>
+<pre><code class="language-bash">cd release
+python3 -I build_release.py      # RELEASE.md + release.json (titles, loglines, descriptions, tags, shorts)
+python3 chapters.py              # long-cut chapters from ffprobe durations: T_k = 4.0 + sum_{j&lt;k}(D_j + 2.0)
+python3 thumbs.py                # 14 thumbnails + cover + thumbs-mobile.jpg ; thumbs.py 11 05 for a subset
+python3 thumbs_longcut.py        # six long-cut thumbnail variants + compare sheet
+python3 longcut.py               # out/accountability-sink-album.mp4 + out/chapters.txt ; --cards ; --verify ; --layout
+python3 -I ledger_summary.py     # archival credits from every source-ledger.json
+python3 -I rights_pass.py        # rights-pass.json + RIGHTS.md from each source's archive page
+</code></pre>
+<h2 id="4-how-the-workflow-scripts-orchestrate-agents">4. How the workflow scripts orchestrate agents</h2>
+<p>The scripts are in <a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/process/workflows">workflows/</a>. They are copied verbatim from the session, except that the artist name is updated to Cool Radio. Each one is the complete set of prompts for its stage.</p>
+<table>
+<thead>
+<tr>
+<th>order</th>
+<th>script</th>
+<th>shape</th>
+<th>per item</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="workflows/accountability-sink-scion-swarms-wf_f65a22d9-989.js">accountability-sink-scion-swarms</a></td>
+<td>pipeline: Swarm → Critic → Repair</td>
+<td>film (<code>args.films</code>)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="workflows/accountability-sink-mutation-swarms-wf_b7dba64e-e6a.js">accountability-sink-mutation-swarms</a></td>
+<td>pipeline: Mutate → Judge → Escalate</td>
+<td>film (<code>args.films</code>, <code>args.order</code>)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="workflows/atlas-sweep-wf_3182fb7d-884.js">atlas-sweep</a></td>
+<td>pipeline: parallel(singles a, b) → Ensembles → Critic</td>
+<td>film</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="workflows/film-reels-wf_be5035ab-433.js">film-reels</a></td>
+<td>pipeline: Reel → Watch → Repair</td>
+<td>film</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="workflows/accountability-sink-library-and-cast-wf_8402b7d6-8da.js">accountability-sink-library-and-cast</a></td>
+<td>pipeline: Build → Critique → Repair (repair only if <code>must_fix</code> is non-empty)</td>
+<td>library-wealth, library-motifs, cast</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="workflows/accountability-sink-final-films-wf_020ee911-e68.js">accountability-sink-final-films</a></td>
+<td>pipeline: Build → Critique → Repair</td>
+<td>film, shortest first</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="workflows/accountability-sink-release-pack-wf_f2f6039b-fa7.js">accountability-sink-release-pack</a></td>
+<td>parallel(copy → thumbnails, long cut) → Critique → Repair</td>
+<td>the pack</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The pattern.</strong> <code>pipeline(items, make, critique, repair)</code> streams each item through the stages on its own. Film 03's critic can start while film 01 is still being built. The conductor ran the lanes <strong>two at a time</strong>, because four CPU cores were shared and every maker also renders. Each stage:</p>
+<ul>
+<li><strong>Maker prompt.</strong></li>
+<li><code>COMMON</code>: where to work (one folder only), what to read first (the binding brief, the bible, cues, the earlier stage's verdict), the shared helpers and network notes.</li>
+<li><code>SPEC</code>: hard numeric requirements, the self-watch instruction and the files to write.</li>
+<li>Returns a JSON schema, including <code>self_doubts</code> and <code>problems</code>, so the maker has to say what is weak.</li>
+<li><strong>Critic prompt.</strong></li>
+<li>Says "INDEPENDENT", and gives the critic only the maker's report and the files. In layer 1 the critic may read the maker's notes only <em>after</em> forming a visual verdict.</li>
+<li>The critic extracts frames itself (<code>ffmpeg … fps=2</code>) into a scratch folder and tiles them.</li>
+<li>Its schema forces <code>watchable</code>, <code>lost_interest_at_s</code>, <code>dead_spots</code>, <code>content_flags</code> and an ordered <code>must_fix</code>.</li>
+<li><strong>Repair prompt.</strong></li>
+<li>The maker's COMMON + SPEC again, plus <code>JSON.stringify(report)</code> and <code>JSON.stringify(critic)</code>.</li>
+<li>"Fix every must_fix and content flag at the root, kill every dead spot, re-render, re-watch the passages you changed, append a Repair section, save the critic's verdict as WATCH.json."</li>
+</ul>
+<p><strong>The briefs as templates.</strong></p>
+<ul>
+<li><a href="../SWARM-BRIEF.html">SWARM-BRIEF.md</a>: a deliverable contract (what files, which sizes, which labels).</li>
+<li><a href="../sweep/SWEEP-BRIEF.md">sweep/SWEEP-BRIEF.md</a>: a combinatorial sweep with named ensemble operators and two dated amendments.</li>
+<li><a href="../FINAL-BRIEF.html">FINAL-BRIEF.md</a>: the director's decisions, binding rules, a per-film medium/palette table and the disk budget.</li>
+</ul>
+<p>Write your own briefs as files the agents must read first, not as prompt text. You can then amend them mid-run (as happened twice here) and every later agent picks up the change.</p>
+<h2 id="5-the-rules-that-kept-the-work-honest">5. The rules that kept the work honest</h2>
+<ul>
+<li><strong>Words and time.</strong> The song is never altered, every cut is measured, and lines that cannot be timed are marked untimed rather than guessed.</li>
+<li><strong>Likeness.</strong> No synthesised likeness of a real person: presence through caricature, a figure seen from behind, or traces. No fake news, quotes or documents.</li>
+<li><strong>Hard content line.</strong> No racist caricature; check every archival frame, including fills and mattes. No patients or identifiable private people used for satire.</li>
+<li><strong>Evidence labels.</strong> Every claim is <em>measured</em>, <em>structural</em>, <em>perceptual</em> or <em>unknown</em>. Every archive clip is logged in a <code>source-ledger.json</code> with id, URL, page, in/out, resolution and rights status.</li>
+<li><strong>Watchability bar (from the critics).</strong> A turn every 30-45 s; an escalating midpoint; no holds over 2.5 s; no repeated preset; full frame, with no UI or labels.</li>
+</ul>
+<h2 id="6-reproducing-this-projects-films">6. Reproducing this project's films</h2>
+<ol>
+<li>Clone <code>moto</code> (branch <code>ccr-0144d672-iu1vok</code>), <code>bolas</code>, <code>in-other-worlds</code> and <code>cineosis-lab</code> side by side under <code>/home/user/</code>. Several scripts use these absolute paths: change <code>ROOT</code>, <code>P</code> and <code>I</code> at the top of <code>sweep/scion_text.py</code>, <code>sweep/harness.py</code> and the workflow scripts if your paths differ.</li>
+<li>Put the 13 masters in <code>.masters/</code> as <code>01.ogg … 13.ogg</code> and check them against the hashes in <code>src/beatgrids.json</code>.</li>
+<li>Allow the archive hosts (§1). The final scripts re-download their clips into <code>final/out/</code> from the CDN URLs in each <code>source-ledger.json</code>.</li>
+<li>Run each <code>NN-slug/final/final.py</code> (§3.6). Then run <code>release/longcut.py</code> and <code>release/thumbs.py</code>.</li>
+</ol>
+<h2 id="7-lessons-learned-what-to-do-differently">7. Lessons learned: what to do differently</h2>
+<ol>
+<li><strong>Start with watchable reels.</strong> Make the first deliverable a 30-60 s reel cut to the music, with footage playing as footage, a 1 fps self-watch strip and a critic's "lost interest at" number. Here, three layers of concept sheets came first and the director's verdict was "none of these are that good for watching." Concept work should serve the reel, not replace it.</li>
+<li><strong>Bake the critic's checklist into the maker's prompt from day one.</strong> Every reel critic lost interest at around 22-28 s for the same reasons: holds, repeated presets, a middle that sags, dark muddy passages, a cuddly Oracle. Those rules reached the makers only in the FINAL-BRIEF. Put "turn every 30-45 s, no hold over 2.5 s, second half more intense, no diagram, cut on measured onsets" in the first maker prompt.</li>
+<li><strong>Actually run the independent critics, and re-critique after repair.</strong> Layers 1-3 specified critics but left none on file, and the finals got one critic pass with no second watch of the repaired render. Budget a second critic for anything you will publish.</li>
+<li><strong>Enforce disk budgets from the start.</strong> The disk filled once. Cache at render size as uint8, never as float or full-length raw frame arrays. Delete frame dumps and critic frames after use. Give each film a cap (~1.5 GB here) and have the orchestrator check <code>du</code> between stages.</li>
+<li><strong>Autosave and commit in a loop.</strong> The container restarted mid-run, and the long-cut build was interrupted by a restart. Commit code, notes and verdicts (not media) every few minutes, and make every render chunked, cached by spec and resumable.</li>
+<li><strong>Unblock archive.org (or your best source) before starting.</strong> The proxy refused archive.org download nodes for the whole project, so 276 of the 377 distinct clips in the finals are 320x240 when 640x480 masters exist for many of them (<code>sharper_source_pending</code> in <a href="SOURCES.html">SOURCES.md</a>). Test every source host on day one and get the allowlist fixed before any creative work.</li>
+<li><strong>Build shared assets first.</strong> A tagged, eyeballed library (money shots, motifs, stand-ins with <code>face-never-as-oracle</code> flags) and an importable cast let 13 makers work in parallel and still look like one album.</li>
+<li><strong>Make content checks a frame sweep, not a metadata check.</strong> Every content problem found here (the 1941 parade floats, the patient's hands, "Jungleland", <em>De Joodsche invalide</em>) was found by looking at frames at 1 fps over the whole window, fills included. Automate the sweep and make an agent look at it.</li>
+<li><strong>Do the rights pass early.</strong> A rights pass that reads each source page and records what the archive states is cheap. Run it when the library is built, not at release, so NEEDS DECISION sources never reach a cut.</li>
+<li><strong>Keep the concurrency honest.</strong> Two concurrent lanes on four shared cores was about the limit. Cap each maker's render processes (<code>--workers</code>, <code>OMP_NUM_THREADS=1</code>) in the prompt.</li>
+</ol></main></body></html>

@@ -1,0 +1,1272 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>08 · Camel Through the Needle: FINAL · The Accountability Sink</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#141110);--ink:light-dark(#17130f,#efe8dc);--line:light-dark(#d9d0c2,#3a332d);--or:#d9631e}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif}
+header{background:#d9631e;color:#120f0d;padding:14px max(5vw,16px);font-weight:800}header a{color:inherit;margin-right:18px}
+main{max-width:980px;margin:0 auto;padding:28px max(4vw,16px) 80px}a{color:inherit;text-decoration-color:var(--or);text-underline-offset:3px}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.1}h1{font-size:clamp(28px,4vw,44px)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:light-dark(#fffaf2,#1d1916);border:1px solid var(--line);padding:14px;border-radius:8px;font-size:13px}
+code{overflow-wrap:anywhere;font-size:.9em}img{max-width:100%;height:auto}blockquote{border-left:4px solid var(--or);margin:0;padding-left:14px}</style></head><body><header><a href="../../site/index.html">The Accountability Sink: how it was made</a><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/08-camel-through-the-needle/final/FINAL.md">source file</a></header>
+<main><h1 id="08-camel-through-the-needle-final">08 · Camel Through the Needle: FINAL</h1>
+<p><code>out/final.mp4</code>: 1280x720, 24 fps, H.264 crf 23, 228.92 s (the whole song, 0 to the last sample), about 81 MB. The <strong>unaltered</strong> master <code>.masters/08.ogg</code> is muxed as AAC 192k. Code: <code>final.py</code> (<code>python3 final.py fetch | preview t.. | render | strip | ledger | cuts</code>). It is re-runnable. Downloaded clips are cached in <code>out/src/</code> (deleted after the render, re-fetched on demand). Render time is about 7–9 min on 4 cores. Watch strips: <code>final-strip.jpg</code> (0–114 s) and <code>final-strip-2.jpg</code> (115–229 s), 1 fps. Sources: <code>source-ledger.json</code> (116 clips).</p>
+<h2 id="medium-and-palette-final-brief-table-row-08">Medium and palette (FINAL-BRIEF table, row 08)</h2>
+<p><strong>Needle's eye + green vector CRT; phosphor green + desert gold.</strong> Everything passes through one simulated tube: archive, drawn cast and vector strokes alike.
+* Luminance maps to P31 green.
+* Warm, sunlit or gilded areas map to desert gold (modes <code>green</code> / <code>gold</code> / <code>split</code>).
+* The tube adds scanlines, two-scale bloom, a rolling refresh band, grain, barrel glass and an exposure kick on measured onsets.</p>
+<p>The CRT texture is the library's sanctioned way to show 320x240 archive full frame. There is no sepia. Wealth is mostly gold and labour mostly green, so the palette itself carries the argument.</p>
+<h2 id="acts-a-turn-every-3045-s-cuts-snapped-to-librosa-onsets-from-the-master">Acts (a turn every 30–45 s; cuts snapped to librosa onsets from the master)</h2>
+<table>
+<thead>
+<tr>
+<th>act</th>
+<th>time</th>
+<th>turn / device</th>
+<th>what happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I SIGNAL</td>
+<td>0.00–31.54</td>
+<td>medium: the tube warms up</td>
+<td>A dot becomes a line, then a raster. The beam draws the needle, then the Sketchpad camel (mutations.py constraint graph) walks up to it. Real camels show through the eye. "This is a song about Warren Buffett": the Oracle's ticker lenses fill the frame, then he looms from below with gold lenses. "$157 billion" is the first money shots (vault door, bullion, banquet, palace stair). "insurance estimator" is an hourglass. "corporate celebration" is a Rotary banquet, a Chevrolet sales chorus and Frigidaire dancers. "A SMALL BIBLICAL COMPLICATION" is drawn as vector type. Two needle-eye shots, then the Oracle from behind at his window, with newspaper and Cherry Coke.</td>
+</tr>
+<tr>
+<td>II THE SOLVER</td>
+<td>31.54–75.28</td>
+<td>scale: full-frame operational archive</td>
+<td>Ticker, climbing digits, the NYSE floor, an adding machine, clerk halls ("we ran the numbers…"). An armoured truck and a cash conveyor ("leveraged buyout"). "EASIER FOR A CAMEL", then two eye shots with the eye narrowing. "manufacturers of needles": sewing-machine needle, HD factory floor, assembly line. "final valuation": ticker-lens Oracle. "96 years": quotation board, racing clock, time-clock punch, shift crowd. "artistic contribution": gilded rotunda. "Excel": a vector spreadsheet whose cell ticks 157,000,000,000 → +1 ("A SLIGHTLY LARGER NUMBER"). His hand closes on the Cherry Coke can; his head turns at the window.</td>
+</tr>
+<tr>
+<td>III THE RULER</td>
+<td>75.28–115.29</td>
+<td>POV: gold/green diptychs, wealth against workers</td>
+<td>"THIS SOME CAPITAL". A vector ruler measures the camel, then the eye. "Rich young ruler" is top-hatted City gents. "Sell what you have" is four diptychs: cash vs bank-run queue, silver dollars vs little house, island castle vs shack, Oracle-in-car silhouette vs railroad gang. "second-quarter review" is a board meeting and a stock certificate. "breakfast cost $3" is a burger ad, the drawn McDonald's-style bag plus Cherry Coke, and a BURGERS 23¢ sign. "cosplaying blue-collars" is <strong>his shadow huge on the factory wall over walking workers</strong>. "palace, yacht, mansion, parking spot" is a 0.6–1 s gold barrage: HD palace stair, liner, yacht deck, mansion, carriage at the steps, car park, limousine, HD liner hull. "absolutely nothing" is empty chairs.</td>
+</tr>
+<tr>
+<td>IV THE POT (midpoint)</td>
+<td>115.29–160.06</td>
+<td>reveal and escalation on the album's strongest onset (115.29, strength 1.0)</td>
+<td>The Oracle from below, lenses flaring white, then gold. The shadow wall looms in and glints. Monitor walls 2x2 (workers), then 3x3 (gold: vaults, bullion, jewels, mansions). The real hand turns the burner up, then <strong>his drawn hand turns the burner up notch by notch</strong> under the smiling frog. A wall of heating pots, the frog in the glass pot, a real frog, a simmer. <strong>His hand strokes the frog's lid</strong> ("charitable arrangement"). Banquets ("deserves acknowledgment"); top-hat dignitaries from behind. The frog at heat 0.78. <strong>"the widow gave two coins"</strong>: the drawn widow's palm tips and two coins fall, then a Whitney rosette with two coins riding the trace, then a real coin. Coins slide into his palm and the fingers fold. A 4x4 coin wall. "WATCH ME SOW" scatters the rosettes like seed (9, then 24). A hand plunges into gold.</td>
+</tr>
+<tr>
+<td>V THE EYE</td>
+<td>160.06–214.81</td>
+<td>scale up: growth, then the fastest cutting of the film</td>
+<td>Endless freight train (BNSF stand-in). "What was it growing for?": the vector camel grows generation by generation. "nobody was supposed to know": the silhouette at the window, the vault door, the HD vault hatch. "Renaissance prince": coffered ceiling, sculpture hall. "parking meter": a vector meter running down to zero. "appetite of an empire": a 3x3 banquet wall. "insurance estimator": actuarial card, FDIC plaque. "ceiling": painted rotunda. "libraries": National Archives stacks and a reading room. <strong>"annual meeting about his subsidiaries": a brand barrage at ~0.6 s per brand</strong> (Dairy Queen ad, chocolates, Coca-Cola, Heinz, Auto-Lite batteries, streamliner, mobile homes). "Still doesn't fit": the eye twice, the camel pushed in harder each time. "successor": the empty pushed-back chair. "investor/possessor": ticker lenses, coins folding into his palm. "$100 billion": silver racks, gold chest. "ordinary little dresser": alarm clock, the little house at night. "money without spending": a bullion cart, then the frog at full boil, a boiling surface, and the drawn sink draining the coins and the frog. "inevitable ending": crematorium seats (HD), stopped clock, funnel drain, and a 4x4 wall of every motif.</td>
+</tr>
+<tr>
+<td>VI ONE PIXEL</td>
+<td>214.81–228.90</td>
+<td>medium: pure vector</td>
+<td>"96 years increasing the size of the camel": the 353-generation coevolution trace replays in 5.5 s. The camel is capped at 0.6 H so it stays a camel (the reel critic's fix). There is a push to the eye on 216.53 and a pull back on 218.56. During the tape slow (220.31) the refresh follows the master's RMS. At 221.46 the eye = camel + 1 px; at 222.64 the beam goes off, collapsing to a line and then a dot at the eye. The dot stays alive (pulses on 224.94 / 225.28, with a faint eye afterimage), slips through the eye, and cuts to black at 228.60 over the silent tail (reel critic's fix for "video over" dead air).</td>
+</tr>
+</tbody>
+</table>
+<p>Mean shot length is 1.56 s for 0–114 s and 1.49 s for 115–215 s. The second half also carries the walls, the brand barrage, the burner and frog arc and the drain. Holds over 2.5 s: the ruler (2.52 s, a moving vector animation), the widow's coins (2.51 s, the defining passage) and the Act VI CRT replay. The CRT replay is re-framed on onsets until the beam goes off, then is a near-silent tail at −50 dB.</p>
+<h2 id="motifs-and-cast-used">Motifs and cast used</h2>
+<ul>
+<li><strong>The Oracle (presence, never his face).</strong> Drawn caricature from <code>cast/cast.py</code> (imported, not copied). Opaque ticker/gold/white lenses, low angle, hard underlight (the tube further darkens the brow), a flare on the hit. Back-view desk silhouette with newspaper and Cherry Coke. His long fingers around the can. The burner hand. Stroking the pot lid. Coins into his palm. The huge shadow on the workers' wall. Archival from-behind stand-ins: <code>db558592</code> suited man into the vault, <code>e9eae2e7</code> silhouette in a car, <code>2343b254</code> top hats from behind. Traces: the Cherry Coke can, the burger bag, the newspaper, the empty chair.</li>
+<li><strong>Frog</strong>: cast frog at heat .30→.48, .62→.78 and .88→1.0. Real frog <code>3f52e211</code>. Heat ladder <code>36819db7</code> (hand on burner), <code>0407058f</code>, <code>7d284657</code>, <code>704b05e2</code>, <code>6e3fa731</code>.</li>
+<li><strong>Sink/water</strong>: cast <code>sink</code> draining (coins, frog), funnel drain <code>aebd6237</code>, outflow pipe <code>7346d01a</code> (wall).</li>
+<li><strong>Workers</strong>: clerk halls, typing/adding, assembly lines, the time clock, shift crowds, the railroad gang, cast walking workers under his shadow.</li>
+<li><strong>Corporate/training/ad stock</strong>: Communications Primer ticker, What Is A Corporation?, Using the Bank, Chevrolet sales convention, Frigidaire Finale, Life-insurance and FDIC cards, Sixth Chair board meeting.</li>
+<li><strong>Berkshire brands</strong> (real or category stand-ins): Dairy Queen (real DQ intermission ad <code>b60d2e57</code>), See's (chocolate packing <code>683d17db</code>), Coca-Cola (billboard <code>dd6054fd</code>), Heinz (billboard <code>53451974</code>), Duracell (Auto-Lite batteries <code>edfe5b00</code>), BNSF (streamliner <code>f942c683</code>, freight <code>c511aae4</code>), Clayton (trailer park <code>95189fec</code>), Borsheims (watches and jewels in the money wall), McDonald's (burger ad <code>96beebf8</code>, BURGERS sign <code>b58f0372</code>, drawn bag), NetJets is not used.</li>
+<li><strong>Camel / needle / coins / little house / empty chair</strong>: Sketchpad vector camel and needle, needle's-eye composites (<code>8d9a9fc4</code>, <code>7fc0a4be</code>, <code>662b7668</code>, <code>23d38b11</code>), cast widow's coins, cast little house, chairs <code>408b1444</code> <code>4fe175d4</code> <code>b1c278e3</code>.</li>
+</ul>
+<h2 id="money-shots-library-top-list-and-others-20">Money shots (library top list and others; 20+)</h2>
+<p><code>db558592</code> colossal vault door (#1) · <code>72f206a1</code> stamped bullion bars (#4) · <code>b7c2d9ea</code> bullion hand-cart (#3) · <code>c7589243</code> gold ingots in a chest (#5) · <code>5b5fe38d</code> hand plunges into gold coins (#6) · <code>6f4290de</code> bin of silver dollars (#8) · <code>8d13b8fc</code> coin cascade (#9) · <code>f221f77a</code> cash bricks conveyor into the Fed vault (#10) · <code>43c87583</code> counting-room cash (#11) · <code>8287cff3</code> ticker tape (#12) · <code>f036a407</code> NYSE floor (#13) · <code>9af58e95</code> brokerage board room (#14) · <code>72581186</code> HD palace staircase (#15) · <code>799360eb</code> rotunda · <code>86990282</code> and <code>c8187763</code> gilded ceilings · <code>8ffeee5d</code> mansion dining table · <code>7a4f7c1d</code> island castle · <code>47af3fa7</code> racks of silver ingots · <code>c20c3729</code> $100 bills shovelled · <code>c40401a6</code> armoured truck · <code>99084d6e</code> limousine · <code>7507294e</code> / <code>919c8ebd</code> liners · <code>e6f21a58</code> yacht deck · <code>4c951b23</code> HD vault hatch.</p>
+<h2 id="cut-list-shot-start-duration-kind-content-archive-ids-are-libraryledger-ids-regenerated-after-the-repair">Cut list (shot start, duration, kind, content; archive ids are library/ledger ids; regenerated after the repair)</h2>
+<table>
+<thead>
+<tr>
+<th>t (s)</th>
+<th>dur</th>
+<th>kind</th>
+<th>content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.00</td>
+<td>1.23</td>
+<td>vec</td>
+<td>vector: boot</td>
+</tr>
+<tr>
+<td>1.23</td>
+<td>1.21</td>
+<td>vec</td>
+<td>vector: needle</td>
+</tr>
+<tr>
+<td>2.44</td>
+<td>1.62</td>
+<td>vec</td>
+<td>vector: needle</td>
+</tr>
+<tr>
+<td>4.06</td>
+<td>0.89</td>
+<td>vec</td>
+<td>vector: camel</td>
+</tr>
+<tr>
+<td>4.96</td>
+<td>1.27</td>
+<td>vec</td>
+<td>vector: camel</td>
+</tr>
+<tr>
+<td>6.22</td>
+<td>0.92</td>
+<td>vec</td>
+<td>vector: camel</td>
+</tr>
+<tr>
+<td>7.14</td>
+<td>0.64</td>
+<td>arc</td>
+<td><code>23d38b11</code> Afghanistan (1973) [green]</td>
+</tr>
+<tr>
+<td>7.78</td>
+<td>1.42</td>
+<td>eye</td>
+<td>needle's-eye composite: <code>8d9a9fc4</code> Wonderful World (Part II) (n.d.)</td>
+</tr>
+<tr>
+<td>9.20</td>
+<td>2.00</td>
+<td>cast</td>
+<td>cast: lenses</td>
+</tr>
+<tr>
+<td>11.19</td>
+<td>0.93</td>
+<td>cast</td>
+<td>cast: oracle_low</td>
+</tr>
+<tr>
+<td>12.12</td>
+<td>0.68</td>
+<td>arc</td>
+<td><code>1dccd3c3</code> Dordrecht (1926) [split]</td>
+</tr>
+<tr>
+<td>12.81</td>
+<td>0.48</td>
+<td>arc</td>
+<td><code>72f206a1</code> Belo Horizonte (1949) [gold]</td>
+</tr>
+<tr>
+<td>13.28</td>
+<td>1.68</td>
+<td>arc</td>
+<td><code>f22b6dc8</code> Where the Bankers Bank (1989) [gold]</td>
+</tr>
+<tr>
+<td>14.96</td>
+<td>0.82</td>
+<td>arc</td>
+<td><code>8ffeee5d</code> Belmont Woman's Club Tour 2009 (2009) [split]</td>
+</tr>
+<tr>
+<td>15.79</td>
+<td>0.78</td>
+<td>arc</td>
+<td><code>925ae363</code> Fundo in Chile (1949) [gold]</td>
+</tr>
+<tr>
+<td>16.57</td>
+<td>1.23</td>
+<td>arc</td>
+<td><code>72581186</code> Onbekende film legerparade (1920) [gold]</td>
+</tr>
+<tr>
+<td>17.80</td>
+<td>1.72</td>
+<td>arc</td>
+<td><code>d799093a</code> Life Insurance Occupations (1948) [green]</td>
+</tr>
+<tr>
+<td>19.52</td>
+<td>1.70</td>
+<td>arc</td>
+<td><code>2afc78a1</code> Rochester: A City of Quality (Part II) (1963) [split]</td>
+</tr>
+<tr>
+<td>21.21</td>
+<td>0.96</td>
+<td>arc</td>
+<td><code>933fd809</code> [Chevrolet Sales Convention Musical] (1954) [split]</td>
+</tr>
+<tr>
+<td>22.18</td>
+<td>0.92</td>
+<td>arc</td>
+<td><code>933fd809</code> [Chevrolet Sales Convention Musical] (1954) [split]</td>
+</tr>
+<tr>
+<td>23.09</td>
+<td>0.62</td>
+<td>arc</td>
+<td><code>b3794af0</code> Frigidaire Finale 1957 (1957) [split]</td>
+</tr>
+<tr>
+<td>23.71</td>
+<td>1.87</td>
+<td>vec</td>
+<td>vector: text "A SMALL BIBLICAL COMPLICATION"</td>
+</tr>
+<tr>
+<td>25.58</td>
+<td>0.96</td>
+<td>arc</td>
+<td><code>8d9a9fc4</code> Wonderful World (Part II) (n.d.) [gold]</td>
+</tr>
+<tr>
+<td>26.54</td>
+<td>0.92</td>
+<td>vec</td>
+<td>vector: needle</td>
+</tr>
+<tr>
+<td>27.46</td>
+<td>1.11</td>
+<td>arc</td>
+<td><code>7fc0a4be</code> Oil Across Arabia (1950) [gold]</td>
+</tr>
+<tr>
+<td>28.57</td>
+<td>0.79</td>
+<td>arc</td>
+<td><code>81b94314</code> Oil Across Arabia (1950) [split]</td>
+</tr>
+<tr>
+<td>29.36</td>
+<td>1.22</td>
+<td>cast</td>
+<td>cast: desk_paper</td>
+</tr>
+<tr>
+<td>30.58</td>
+<td>0.96</td>
+<td>cast</td>
+<td>cast: desk_coke</td>
+</tr>
+<tr>
+<td>31.54</td>
+<td>0.92</td>
+<td>arc</td>
+<td><code>8287cff3</code> Communications Primer, A (n.d.) [green]</td>
+</tr>
+<tr>
+<td>32.46</td>
+<td>1.87</td>
+<td>arc</td>
+<td><code>221ee09a</code> Space Navigation (1967) [green]</td>
+</tr>
+<tr>
+<td>34.33</td>
+<td>1.26</td>
+<td>arc</td>
+<td><code>f036a407</code> Open and Operating (2007) [green]</td>
+</tr>
+<tr>
+<td>35.60</td>
+<td>1.23</td>
+<td>arc</td>
+<td><code>165014b7</code> Telephone and Telegraph (1946) [green]</td>
+</tr>
+<tr>
+<td>36.83</td>
+<td>0.63</td>
+<td>arc</td>
+<td><code>e929bb69</code> Front Line, The (1965) [green]</td>
+</tr>
+<tr>
+<td>37.45</td>
+<td>1.13</td>
+<td>arc</td>
+<td><code>0519fdee</code> Belmont Historical Society Presents Roger Hagopian (2019) [green]</td>
+</tr>
+<tr>
+<td>38.58</td>
+<td>0.96</td>
+<td>arc</td>
+<td><code>d1a53bd9</code> Telephone and Telegraph (1946) [green]</td>
+</tr>
+<tr>
+<td>39.54</td>
+<td>1.03</td>
+<td>arc</td>
+<td><code>88b6baf2</code> From Trees to Tribunes (Part III) (1931) [green]</td>
+</tr>
+<tr>
+<td>40.58</td>
+<td>1.43</td>
+<td>arc</td>
+<td><code>5470d346</code> Telephone and Telegraph (1946) [green]</td>
+</tr>
+<tr>
+<td>42.01</td>
+<td>1.74</td>
+<td>arc</td>
+<td><code>c40401a6</code> Money Connection (1997) [gold]</td>
+</tr>
+<tr>
+<td>43.75</td>
+<td>1.56</td>
+<td>arc</td>
+<td><code>f221f77a</code> Inside the Fed (1994) [gold]</td>
+</tr>
+<tr>
+<td>45.30</td>
+<td>1.52</td>
+<td>vec</td>
+<td>vector: text "EASIER FOR A CAMEL"</td>
+</tr>
+<tr>
+<td>46.82</td>
+<td>0.98</td>
+<td>arc</td>
+<td><code>662b7668</code> Oil Across Arabia (1950) [gold]</td>
+</tr>
+<tr>
+<td>47.80</td>
+<td>1.25</td>
+<td>vec</td>
+<td>vector: needle</td>
+</tr>
+<tr>
+<td>49.05</td>
+<td>0.91</td>
+<td>arc</td>
+<td><code>bedd3205</code> Oil Across Arabia (1950) [split]</td>
+</tr>
+<tr>
+<td>49.96</td>
+<td>1.87</td>
+<td>arc</td>
+<td><code>8f1c5620</code> Easy Does It (1940) [green]</td>
+</tr>
+<tr>
+<td>51.83</td>
+<td>0.96</td>
+<td>arc</td>
+<td><code>0fa14077</code> Master Hands (n.d.) [green]</td>
+</tr>
+<tr>
+<td>52.79</td>
+<td>1.11</td>
+<td>arc</td>
+<td><code>2293f718</code> Story of Television, The (1956) [green]</td>
+</tr>
+<tr>
+<td>53.91</td>
+<td>1.67</td>
+<td>arc</td>
+<td><code>0dcb05f1</code> Master Hands (Part IV) (1936) [green]</td>
+</tr>
+<tr>
+<td>55.58</td>
+<td>1.88</td>
+<td>arc</td>
+<td><code>f6433334</code> Story of Television (n.d.) [green]</td>
+</tr>
+<tr>
+<td>57.46</td>
+<td>2.18</td>
+<td>cast</td>
+<td>cast: lenses_ticker</td>
+</tr>
+<tr>
+<td>59.64</td>
+<td>1.86</td>
+<td>arc</td>
+<td><code>9af58e95</code> What Is A Corporation? (1949) [green]</td>
+</tr>
+<tr>
+<td>61.50</td>
+<td>1.29</td>
+<td>arc</td>
+<td><code>ac2008e0</code> Foundation Foods (1951) [green]</td>
+</tr>
+<tr>
+<td>62.79</td>
+<td>0.93</td>
+<td>arc</td>
+<td><code>5a8ed43b</code> Two Pay Days (Part I) (1927) [green]</td>
+</tr>
+<tr>
+<td>63.72</td>
+<td>1.24</td>
+<td>arc</td>
+<td><code>f5f048cf</code> Long Distance (1941) [green]</td>
+</tr>
+<tr>
+<td>64.96</td>
+<td>1.13</td>
+<td>arc</td>
+<td><code>c2a64396</code> Letter From an Airline Pilot (Part I) (n.d.) [green]</td>
+</tr>
+<tr>
+<td>66.08</td>
+<td>0.75</td>
+<td>arc</td>
+<td><code>15241122</code> Belmont Historical Society Presents Roger Hagopian (2019) [green]</td>
+</tr>
+<tr>
+<td>66.84</td>
+<td>1.58</td>
+<td>arc</td>
+<td><code>c8187763</code> Years of Grandeur: Alexander Hamilton U.S. Custom House, New York, NY (2007) [gold]</td>
+</tr>
+<tr>
+<td>68.42</td>
+<td>2.17</td>
+<td>vec</td>
+<td>vector: sheet</td>
+</tr>
+<tr>
+<td>70.59</td>
+<td>2.21</td>
+<td>vec</td>
+<td>vector: sheet</td>
+</tr>
+<tr>
+<td>72.80</td>
+<td>1.24</td>
+<td>cast</td>
+<td>cast: hand_can</td>
+</tr>
+<tr>
+<td>74.04</td>
+<td>1.24</td>
+<td>cast</td>
+<td>cast: desk_turn</td>
+</tr>
+<tr>
+<td>75.28</td>
+<td>1.27</td>
+<td>vec</td>
+<td>vector: text "EVERYBODY RELAX THIS SOME CAPITAL"</td>
+</tr>
+<tr>
+<td>76.55</td>
+<td>1.31</td>
+<td>dip</td>
+<td>diptych gold</td>
+</tr>
+<tr>
+<td>77.86</td>
+<td>2.44</td>
+<td>vec</td>
+<td>vector: ruler</td>
+</tr>
+<tr>
+<td>80.30</td>
+<td>2.02</td>
+<td>vec</td>
+<td>vector: ruler</td>
+</tr>
+<tr>
+<td>82.31</td>
+<td>0.95</td>
+<td>arc</td>
+<td><code>98fd564a</code> Seeing London (n.d.) [gold]</td>
+</tr>
+<tr>
+<td>83.27</td>
+<td>1.07</td>
+<td>arc</td>
+<td><code>3be7470b</code> Onthulling van de Gijselaarsbank (1923) [gold]</td>
+</tr>
+<tr>
+<td>84.33</td>
+<td>0.63</td>
+<td>dip</td>
+<td>diptych gold</td>
+</tr>
+<tr>
+<td>84.96</td>
+<td>1.25</td>
+<td>dip</td>
+<td>diptych gold</td>
+</tr>
+<tr>
+<td>86.22</td>
+<td>1.24</td>
+<td>dip</td>
+<td>diptych gold</td>
+</tr>
+<tr>
+<td>87.46</td>
+<td>0.96</td>
+<td>dip</td>
+<td>diptych gold</td>
+</tr>
+<tr>
+<td>88.42</td>
+<td>0.95</td>
+<td>dip</td>
+<td>diptych gold</td>
+</tr>
+<tr>
+<td>89.37</td>
+<td>0.93</td>
+<td>arc</td>
+<td><code>7c8cecb3</code> Sixth Chair, The (1949) [green]</td>
+</tr>
+<tr>
+<td>90.30</td>
+<td>1.24</td>
+<td>arc</td>
+<td><code>ea60da45</code> Broadway Limited (1941) [green]</td>
+</tr>
+<tr>
+<td>91.55</td>
+<td>1.54</td>
+<td>arc</td>
+<td><code>f2894ed0</code> Fire and Police Service (1947) [green]</td>
+</tr>
+<tr>
+<td>93.09</td>
+<td>0.95</td>
+<td>arc</td>
+<td><code>aab1cec3</code> What Is A Corporation? (1949) [green]</td>
+</tr>
+<tr>
+<td>94.04</td>
+<td>0.92</td>
+<td>arc</td>
+<td><code>3b9d2889</code> Two Pay Days (Part I) (1927) [green]</td>
+</tr>
+<tr>
+<td>94.96</td>
+<td>1.25</td>
+<td>arc</td>
+<td><code>96beebf8</code> Drive-in Intermission 9 (n.d.) [split]</td>
+</tr>
+<tr>
+<td>96.21</td>
+<td>2.36</td>
+<td>cast</td>
+<td>cast: breakfast</td>
+</tr>
+<tr>
+<td>98.57</td>
+<td>1.38</td>
+<td>arc</td>
+<td><code>b58f0372</code> Girls Beware (1961) [split]</td>
+</tr>
+<tr>
+<td>99.95</td>
+<td>0.98</td>
+<td>dip</td>
+<td>diptych gold</td>
+</tr>
+<tr>
+<td>100.93</td>
+<td>1.21</td>
+<td>dip</td>
+<td>diptych gold</td>
+</tr>
+<tr>
+<td>102.13</td>
+<td>1.58</td>
+<td>cast</td>
+<td>cast: shadow_wall</td>
+</tr>
+<tr>
+<td>103.71</td>
+<td>1.58</td>
+<td>arc</td>
+<td><code>da47f103</code> This Is My Railroad (Part I) (1940) [green]</td>
+</tr>
+<tr>
+<td>105.29</td>
+<td>0.92</td>
+<td>arc</td>
+<td><code>72581186</code> Onbekende film legerparade (1920) [gold]</td>
+</tr>
+<tr>
+<td>106.21</td>
+<td>0.94</td>
+<td>arc</td>
+<td><code>7507294e</code> More Power to You (n.d.) [gold]</td>
+</tr>
+<tr>
+<td>107.15</td>
+<td>0.65</td>
+<td>arc</td>
+<td><code>e6f21a58</code> St. John Virgin Islands National park (1990) [gold]</td>
+</tr>
+<tr>
+<td>107.80</td>
+<td>0.77</td>
+<td>arc</td>
+<td><code>1e13e74d</code> Invitation to a Nation (1946) [gold]</td>
+</tr>
+<tr>
+<td>108.56</td>
+<td>0.64</td>
+<td>arc</td>
+<td><code>1907812f</code> Horse And Carriage - Rich Lady Gets Out (1927) [gold]</td>
+</tr>
+<tr>
+<td>109.20</td>
+<td>1.09</td>
+<td>arc</td>
+<td><code>28d28196</code> Dynamic American City, The (Part II) (1956) [gold]</td>
+</tr>
+<tr>
+<td>110.30</td>
+<td>0.92</td>
+<td>arc</td>
+<td><code>99084d6e</code> American Look (Part III) (1958) [gold]</td>
+</tr>
+<tr>
+<td>111.21</td>
+<td>1.11</td>
+<td>arc</td>
+<td><code>919c8ebd</code> Stoomschip 'Rotterdam' in dok (1921) [gold]</td>
+</tr>
+<tr>
+<td>112.33</td>
+<td>1.44</td>
+<td>arc</td>
+<td><code>408b1444</code> Something New From Something Old (1958) [green]</td>
+</tr>
+<tr>
+<td>113.77</td>
+<td>1.52</td>
+<td>arc</td>
+<td><code>4fe175d4</code> Three to Get Ready: A Progress Report from BART (1967) [split]</td>
+</tr>
+<tr>
+<td>115.29</td>
+<td>2.17</td>
+<td>cast</td>
+<td>cast: oracle_flare</td>
+</tr>
+<tr>
+<td>117.46</td>
+<td>2.37</td>
+<td>cast</td>
+<td>cast: shadow_wall</td>
+</tr>
+<tr>
+<td>119.83</td>
+<td>1.09</td>
+<td>wall</td>
+<td>2x2 monitor wall: <code>d2ed8576</code>, <code>693dc5be</code>, <code>88b6baf2</code>, <code>0dcb05f1</code>, <code>f6433334</code>, <code>5a8ed43b</code></td>
+</tr>
+<tr>
+<td>120.92</td>
+<td>1.40</td>
+<td>wall</td>
+<td>2x2 monitor wall: <code>c2a64396</code>, <code>d1a53bd9</code>, <code>2293f718</code>, <code>f5f048cf</code>, <code>97e9dfbc</code>, <code>0fa14077</code></td>
+</tr>
+<tr>
+<td>122.32</td>
+<td>1.39</td>
+<td>wall</td>
+<td>3x3 monitor wall: <code>f221f77a</code>, <code>6f4290de</code>, <code>72f206a1</code>, <code>b7c2d9ea</code>, <code>43c87583</code>, <code>db558592</code>, <code>4ac66a9f</code>, <code>220f3bfb</code>, <code>47af3fa7</code>, <code>c7589243</code>, <code>39d6b8c4</code>, <code>cde15650</code></td>
+</tr>
+<tr>
+<td>123.72</td>
+<td>1.27</td>
+<td>wall</td>
+<td>3x3 monitor wall: <code>72581186</code>, <code>7a4f7c1d</code>, <code>325aa49a</code>, <code>99084d6e</code>, <code>8ffeee5d</code>, <code>e9b6df36</code>, <code>8b94b9e1</code>, <code>799360eb</code>, <code>d0efafc1</code></td>
+</tr>
+<tr>
+<td>124.98</td>
+<td>1.23</td>
+<td>arc</td>
+<td><code>36819db7</code> This is Coffee (1961) [split]</td>
+</tr>
+<tr>
+<td>126.21</td>
+<td>1.11</td>
+<td>arc</td>
+<td><code>0407058f</code> This is Coffee (1961) [green]</td>
+</tr>
+<tr>
+<td>127.33</td>
+<td>1.38</td>
+<td>cast</td>
+<td>cast: burner</td>
+</tr>
+<tr>
+<td>128.71</td>
+<td>0.96</td>
+<td>wall</td>
+<td>2x2 monitor wall: <code>36819db7</code>, <code>704b05e2</code>, <code>7d284657</code>, <code>0407058f</code>, <code>6e3fa731</code></td>
+</tr>
+<tr>
+<td>129.67</td>
+<td>1.09</td>
+<td>cast</td>
+<td>cast: frog</td>
+</tr>
+<tr>
+<td>130.76</td>
+<td>1.25</td>
+<td>arc</td>
+<td><code>3f52e211</code> Caribbean Islands in Peril (2005) [green]</td>
+</tr>
+<tr>
+<td>132.02</td>
+<td>0.44</td>
+<td>arc</td>
+<td><code>7d284657</code> Alchemist In Hollywood, The (Part I) (1940) [green]</td>
+</tr>
+<tr>
+<td>132.46</td>
+<td>1.12</td>
+<td>arc</td>
+<td><code>2b7dc36c</code> Kentucky Pioneers (1941) [split]</td>
+</tr>
+<tr>
+<td>133.57</td>
+<td>2.02</td>
+<td>cast</td>
+<td>cast: stroke_lid</td>
+</tr>
+<tr>
+<td>135.59</td>
+<td>0.94</td>
+<td>arc</td>
+<td><code>704b05e2</code> Fire (1946) [split]</td>
+</tr>
+<tr>
+<td>136.53</td>
+<td>0.79</td>
+<td>arc</td>
+<td><code>704b05e2</code> Fire (1946) [split]</td>
+</tr>
+<tr>
+<td>137.32</td>
+<td>1.25</td>
+<td>arc</td>
+<td><code>32d6cbbc</code> His Royal Highness - Rare Australian Trailer (1932) [split]</td>
+</tr>
+<tr>
+<td>138.58</td>
+<td>1.08</td>
+<td>arc</td>
+<td><code>2afc78a1</code> Rochester: A City of Quality (Part II) (1963) [split]</td>
+</tr>
+<tr>
+<td>139.66</td>
+<td>1.42</td>
+<td>arc</td>
+<td><code>8fa2b113</code> Berlin: Symphony of a Great City (n.d.) [split]</td>
+</tr>
+<tr>
+<td>141.07</td>
+<td>0.77</td>
+<td>arc</td>
+<td><code>2343b254</code> Onthulling van de Gijselaarsbank (1923) [gold]</td>
+</tr>
+<tr>
+<td>141.84</td>
+<td>0.95</td>
+<td>arc</td>
+<td><code>eb89b8cc</code> What's It to You? (Part II) (1955) [gold]</td>
+</tr>
+<tr>
+<td>142.79</td>
+<td>1.25</td>
+<td>cast</td>
+<td>cast: frog</td>
+</tr>
+<tr>
+<td>144.04</td>
+<td>0.78</td>
+<td>arc</td>
+<td><code>1454135c</code> Spring Comes to a Pond (1952) [split]</td>
+</tr>
+<tr>
+<td>144.82</td>
+<td>1.25</td>
+<td>cast</td>
+<td>cast: widow</td>
+</tr>
+<tr>
+<td>146.08</td>
+<td>1.25</td>
+<td>cast</td>
+<td>cast: widow_close</td>
+</tr>
+<tr>
+<td>147.33</td>
+<td>1.24</td>
+<td>vec</td>
+<td>vector: rosette</td>
+</tr>
+<tr>
+<td>148.57</td>
+<td>0.63</td>
+<td>arc</td>
+<td><code>65cc3803</code> The Money Story (2000) [gold]</td>
+</tr>
+<tr>
+<td>149.20</td>
+<td>1.09</td>
+<td>arc</td>
+<td><code>715d2a98</code> The Money Story (2000) [gold]</td>
+</tr>
+<tr>
+<td>150.29</td>
+<td>0.79</td>
+<td>cast</td>
+<td>cast: palm</td>
+</tr>
+<tr>
+<td>151.08</td>
+<td>1.24</td>
+<td>arc</td>
+<td><code>7a6ff37f</code> Door to Heaven, The (1941) [gold]</td>
+</tr>
+<tr>
+<td>152.32</td>
+<td>2.01</td>
+<td>wall</td>
+<td>4x4 monitor wall: <code>ed6c2a94</code>, <code>8d13b8fc</code>, <code>4ac66a9f</code>, <code>daafc48c</code>, <code>623e9711</code>, <code>c20c3729</code>, <code>f22b6dc8</code>, <code>6a6f1d6a</code>, <code>78d2eed8</code>, <code>eafdeced</code>, <code>d480d9ba</code>, <code>e5836bb8</code></td>
+</tr>
+<tr>
+<td>154.33</td>
+<td>2.21</td>
+<td>vec</td>
+<td>vector: rosette</td>
+</tr>
+<tr>
+<td>156.54</td>
+<td>1.24</td>
+<td>arc</td>
+<td><code>5d3164d0</code> The Money Story (2000) [gold]</td>
+</tr>
+<tr>
+<td>157.78</td>
+<td>1.43</td>
+<td>vec</td>
+<td>vector: rosette</td>
+</tr>
+<tr>
+<td>159.21</td>
+<td>0.75</td>
+<td>arc</td>
+<td><code>a725e070</code> Adelante Cubanos (Part I) (1959) [gold]</td>
+</tr>
+<tr>
+<td>159.96</td>
+<td>1.28</td>
+<td>arc</td>
+<td><code>c511aae4</code> Big Train, The (Part II) (1950) [green]</td>
+</tr>
+<tr>
+<td>161.24</td>
+<td>0.89</td>
+<td>arc</td>
+<td><code>7eab61be</code> Wheels of Progress (1950) [green]</td>
+</tr>
+<tr>
+<td>162.13</td>
+<td>1.29</td>
+<td>vec</td>
+<td>vector: grow</td>
+</tr>
+<tr>
+<td>163.42</td>
+<td>1.20</td>
+<td>arc</td>
+<td><code>7daac9f1</code> Pennsylvania Fish Commission (1953) [green]</td>
+</tr>
+<tr>
+<td>164.62</td>
+<td>1.94</td>
+<td>cast</td>
+<td>cast: tiny_far</td>
+</tr>
+<tr>
+<td>166.56</td>
+<td>1.22</td>
+<td>arc</td>
+<td><code>64da8189</code> Brandkastenfabriek De Haas (1926) [split]</td>
+</tr>
+<tr>
+<td>167.78</td>
+<td>1.41</td>
+<td>arc</td>
+<td><code>4c951b23</code> Reineveld Delft Holland derde deel (1930) [split]</td>
+</tr>
+<tr>
+<td>169.18</td>
+<td>0.93</td>
+<td>arc</td>
+<td><code>988e2d32</code> Looking Ahead Through Plexiglas A (n.d.) [green]</td>
+</tr>
+<tr>
+<td>170.11</td>
+<td>1.09</td>
+<td>arc</td>
+<td><code>86990282</code> Years of Grandeur: Alexander Hamilton U.S. Custom House, New York, NY (2007) [gold]</td>
+</tr>
+<tr>
+<td>171.20</td>
+<td>1.24</td>
+<td>arc</td>
+<td><code>ec168197</code> Miss Clark Introduces Panorama (1960) [gold]</td>
+</tr>
+<tr>
+<td>172.44</td>
+<td>0.82</td>
+<td>vec</td>
+<td>vector: meter</td>
+</tr>
+<tr>
+<td>173.27</td>
+<td>0.77</td>
+<td>arc</td>
+<td><code>e60ea75b</code> Twenty-Four Hours of Progress (Part II) (1950) [gold]</td>
+</tr>
+<tr>
+<td>174.03</td>
+<td>0.91</td>
+<td>arc</td>
+<td><code>33e35faa</code> Berlin: Symphony of a Great City (n.d.) [gold]</td>
+</tr>
+<tr>
+<td>174.94</td>
+<td>1.27</td>
+<td>wall</td>
+<td>3x3 monitor wall: <code>e9b6df36</code>, <code>8ffeee5d</code>, <code>925ae363</code>, <code>32d6cbbc</code>, <code>8654fdf2</code>, <code>8b94b9e1</code>, <code>2afc78a1</code>, <code>8fa2b113</code>, <code>e60ea75b</code></td>
+</tr>
+<tr>
+<td>176.21</td>
+<td>0.94</td>
+<td>arc</td>
+<td><code>84eeef5e</code> Money Connection (1997) [green]</td>
+</tr>
+<tr>
+<td>177.15</td>
+<td>0.64</td>
+<td>arc</td>
+<td><code>7f6bb622</code> Banks And Credits (1948) [green]</td>
+</tr>
+<tr>
+<td>177.78</td>
+<td>1.40</td>
+<td>arc</td>
+<td><code>b291dfb5</code> Inside the Fed (1994) [green]</td>
+</tr>
+<tr>
+<td>179.19</td>
+<td>0.76</td>
+<td>arc</td>
+<td><code>e8288b13</code> Banks And Credits (1948) [green]</td>
+</tr>
+<tr>
+<td>179.94</td>
+<td>0.97</td>
+<td>arc</td>
+<td><code>b3f98e03</code> The Money Story (2000) [gold]</td>
+</tr>
+<tr>
+<td>180.92</td>
+<td>1.39</td>
+<td>arc</td>
+<td><code>e2feb513</code> Kinderen naar buiten (1935) [split]</td>
+</tr>
+<tr>
+<td>182.31</td>
+<td>1.38</td>
+<td>arc</td>
+<td><code>1f497bb4</code> National Archives Building (1937) [green]</td>
+</tr>
+<tr>
+<td>183.69</td>
+<td>1.25</td>
+<td>arc</td>
+<td><code>838a8429</code> The National Library of Medicine (1963) [green]</td>
+</tr>
+<tr>
+<td>184.95</td>
+<td>0.63</td>
+<td>arc</td>
+<td><code>b60d2e57</code> Drive-in Intermission 2 (n.d.) [split]</td>
+</tr>
+<tr>
+<td>185.57</td>
+<td>0.63</td>
+<td>arc</td>
+<td><code>683d17db</code> Verkade's fabrieken te Zaandam (1930) [split]</td>
+</tr>
+<tr>
+<td>186.20</td>
+<td>0.62</td>
+<td>arc</td>
+<td><code>dd6054fd</code> To Market, To Market (Part II) (1942) [split]</td>
+</tr>
+<tr>
+<td>186.82</td>
+<td>0.64</td>
+<td>arc</td>
+<td><code>53451974</code> To Market, To Market (Part II) (1942) [split]</td>
+</tr>
+<tr>
+<td>187.46</td>
+<td>1.11</td>
+<td>arc</td>
+<td><code>edfe5b00</code> Auto-Lite on Parade (1940) [split]</td>
+</tr>
+<tr>
+<td>188.57</td>
+<td>0.78</td>
+<td>arc</td>
+<td><code>f942c683</code> This Is My Railroad (Part II) (1940) [split]</td>
+</tr>
+<tr>
+<td>189.35</td>
+<td>0.59</td>
+<td>arc</td>
+<td><code>95189fec</code> Town and the Telephone, The (1950) [split]</td>
+</tr>
+<tr>
+<td>189.94</td>
+<td>1.59</td>
+<td>eye</td>
+<td>needle's-eye composite: <code>8d9a9fc4</code> Wonderful World (Part II) (n.d.)</td>
+</tr>
+<tr>
+<td>191.53</td>
+<td>1.54</td>
+<td>eye</td>
+<td>needle's-eye composite: <code>662b7668</code> Oil Across Arabia (1950)</td>
+</tr>
+<tr>
+<td>193.07</td>
+<td>1.56</td>
+<td>arc</td>
+<td><code>b1c278e3</code> Something New From Something Old (1958) [green]</td>
+</tr>
+<tr>
+<td>194.63</td>
+<td>1.57</td>
+<td>cast</td>
+<td>cast: lenses_ticker</td>
+</tr>
+<tr>
+<td>196.20</td>
+<td>1.12</td>
+<td>arc</td>
+<td><code>c33d39ad</code> What Is Money? (1947) [split]</td>
+</tr>
+<tr>
+<td>197.31</td>
+<td>1.24</td>
+<td>arc</td>
+<td><code>812ea34b</code> Pocosin Lakes National Wildlife Refuge (2005) [split]</td>
+</tr>
+<tr>
+<td>198.55</td>
+<td>1.39</td>
+<td>arc</td>
+<td><code>47af3fa7</code> Alaska's Silver Millions (Part II) (1936) [gold]</td>
+</tr>
+<tr>
+<td>199.95</td>
+<td>1.25</td>
+<td>arc</td>
+<td><code>c7589243</code> Spanish Empire in the New World (1992) [gold]</td>
+</tr>
+<tr>
+<td>201.20</td>
+<td>0.62</td>
+<td>arc</td>
+<td><code>4d9c1fbd</code> Why Doesn't Cathy Eat Breakfast? (1972) [split]</td>
+</tr>
+<tr>
+<td>201.82</td>
+<td>0.64</td>
+<td>arc</td>
+<td><code>a71b33dd</code> Flying Businessman (1953) [split]</td>
+</tr>
+<tr>
+<td>202.46</td>
+<td>1.24</td>
+<td>cast</td>
+<td>cast: house_night</td>
+</tr>
+<tr>
+<td>203.70</td>
+<td>1.12</td>
+<td>arc</td>
+<td><code>b7c2d9ea</code> Golden Gate City (n.d.) [gold]</td>
+</tr>
+<tr>
+<td>204.81</td>
+<td>0.77</td>
+<td>cast</td>
+<td>cast: frog</td>
+</tr>
+<tr>
+<td>205.58</td>
+<td>0.96</td>
+<td>super</td>
+<td>double exposure: <code>b6ba55d2</code> National Wildlife Refuge System (2005) + <code>6e3fa731</code> Alchemist In Hollywood, The (Part II) (1940)</td>
+</tr>
+<tr>
+<td>206.54</td>
+<td>1.24</td>
+<td>arc</td>
+<td><code>35524093</code> Safety: Harm Hides at Home (n.d.) [split]</td>
+</tr>
+<tr>
+<td>207.78</td>
+<td>1.41</td>
+<td>cast</td>
+<td>cast: sink</td>
+</tr>
+<tr>
+<td>209.19</td>
+<td>0.75</td>
+<td>arc</td>
+<td><code>1f856017</code> Het crematorium Westerveld (1925) [green]</td>
+</tr>
+<tr>
+<td>209.94</td>
+<td>0.81</td>
+<td>arc</td>
+<td><code>70ca4d78</code> Along the Way (1968) [split]</td>
+</tr>
+<tr>
+<td>210.76</td>
+<td>1.06</td>
+<td>arc</td>
+<td><code>adfad259</code> ALASKAN EARTHQUAKE (1966) [green]</td>
+</tr>
+<tr>
+<td>211.81</td>
+<td>1.44</td>
+<td>arc</td>
+<td><code>aebd6237</code> Welding Operator, The (1942) [green]</td>
+</tr>
+<tr>
+<td>213.25</td>
+<td>1.56</td>
+<td>wall</td>
+<td>4x4 monitor wall: <code>d2ed8576</code>, <code>72f206a1</code>, <code>7346d01a</code>, <code>8d9a9fc4</code>, <code>5a8ed43b</code>, <code>db558592</code>, <code>aebd6237</code>, <code>1f05d828</code>, <code>ffa9938b</code>, <code>f221f77a</code>, <code>c2a64396</code>, <code>3f52e211</code></td>
+</tr>
+<tr>
+<td>214.81</td>
+<td>14.09</td>
+<td>crt</td>
+<td>CRT finale: coevolution replay with archive flashes inside the camel (onsets), tape slow, eye = camel + 1 px shown with a ruler and flash, the camel slides through the eye, beam off 224.62, dot, black 228.6</td>
+</tr>
+<tr>
+<td>## Checks and honest notes</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>* <strong>Hard line (racist caricature).</strong> Every library clip carries the library's 1 fps <code>caricature_checked</code> / <code>content_check</code> sweep. The four live-search clips (<code>8f1c5620</code> sewing needle, <code>1f497bb4</code> archive stacks, <code>838a8429</code> reading room, <code>28d28196</code> car park) were checked by eye in previews and in the strips. Both strips and the act-turn frames were looked at, and nothing racist was found. The dining-car cells (<code>684c2166</code>, <code>8a16625d</code>) were REMOVED in the repair (see below); no dining-car steward footage remains anywhere in the film.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>* <strong>On-screen text.</strong> On-screen text is either lyric-of-record vector typography (A SMALL BIBLICAL COMPLICATION · EASIER FOR A CAMEL · A SLIGHTLY LARGER NUMBER · EVERYBODY RELAX / THIS SOME CAPITAL · THIS A RULER · WATCH ME SOW) or diegetic (archival signs and cards). The two other text elements are obviously invented: the spreadsheet numbers (157,000,000,000 +1) and the cast's ticker lenses. Nothing is put in the Oracle's mouth.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>* <strong>Rights and resolution.</strong> Rights are unverified for every clip. Several clips are post-1990 (The Money Story 2000, Inside the Fed 1994, Open and Operating 2007, Years of Grandeur 2007, Where the Bankers Bank 1989, Spanish Empire 1992). Most sources are 320x240; the phosphor tube is the sanctioned cover for full-frame use.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>* <strong>Weak spots.</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>* The opening 0–9 s is sparse vector on black. It is deliberate over the quiet intro (−30 dB), but it is slow.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>* The vector camel in Act VI shows P31 persistence doubles.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>* The cast Oracle's face still reads more cartoon than menace in wide shots. The lens close-ups and the shadow wall carry the menace.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>* The lines between 31.7 s and 75.3 s are untimed in cues.json, so Act II lyric alignment is approximate.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>* The 222.8–228.6 s tail is a single pulsing dot over near-silence.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="repair-after-the-independent-critic-verdict-saved-as-watchjson">Repair (after the independent critic, verdict saved as <code>WATCH.json</code>)</h2>
+<p>The critic lost interest at 177 s. Every must-fix item and content flag was handled at the root in <code>final.py</code>, and the film was re-rendered: <code>out/final.mp4</code>, 1280x720/24 fps, crf 23, 228.92 s, 86 MB, master muxed unaltered. Afterwards both strips were rebuilt and looked at, and the changed passages (12–16, 23–50, 115–119, 129–147, 160–184, 205–229 s) were re-watched at 2 fps from the rendered file.</p>
+<p><strong>Content flag (dining-car steward).</strong> <code>684c2166</code> and <code>8a16625d</code> are gone from every wall (123.7 s and 174.9 s). In their place: <code>8b94b9e1</code> (gentlemen at a 1922 lunch, HD), <code>8654fdf2</code> (old gentlemen raising glasses, HD) and <code>e60ea75b</code> (chandelier). <code>8e9000a2</code> (Big Trains Rolling private table) was considered and rejected for the same risk: the steward's face crushes under the grade. Every new source was swept at six frames across its window. The actuarial "PERSONS DIE" card is cut; only the FDIC plaque remains, at 0.64 s.</p>
+<p><strong>Act VI escalates.</strong> During the loudest bars (214.8–220.3 s), the archive flashes INSIDE the camel's filled silhouette, a new source on every measured onset ≥ 0.2. The pool is 24 motifs: bullion, ingots, molten silver, the safe wheel, the palace, the limo, the yacht, coin cascades, cash conveyors, the time clock, shift crowds, clerks, the railroad gang, assembly lines, camels, the burner and the boil. A dim full-frame echo runs behind it. The flashes fade through the tape slow (220.3–221.2 s).</p>
+<p><strong>The payoff is legible.</strong> At 221.46 s the camel freezes and is lifted into the eye's span, and the eye becomes camel + 1 px. One flash marks it, and gold rules from the camel's top and foot to the eye, plus a ticked ruler, show the equality (221.5–223 s). From 222.46 s the camel slides through the eye, and the part that has passed turns gold. The beam goes off at 224.62 s (a measured onset, moved from 222.64 s). Then the dot pulses on the tail onsets, slips through the eye and cuts to black at 228.6 s. The tail dot now lasts about 3.6 s, down from 5.5 s.</p>
+<p><strong>Act V dead run (172.5–182.5 s) is gone.</strong> The meter is cut to 0.82 s, then the chandelier, the roulette wheel and the banquet wall. After that comes counting-room work: the currency counter <code>84eeef5e</code>, ONE FDIC card at 0.64 s, the teller sweeping cash <code>b291dfb5</code> and the banker counting bills <code>e8288b13</code>. The repeated ceiling is replaced by the mint press in furnace light <code>b3f98e03</code> and the chauffeured car on the estate drive <code>e2feb513</code> (HD). No shot in 160–214 s is longer than 1.6 s, except the 1.94 s new Oracle device, which moves throughout.</p>
+<p><strong>Repeated presets are replaced.</strong>
+* The third window back-view (164.5 s) is now a NEW device, <code>tiny_far</code>. He is tiny and far off, seen from behind in a pool of light. His shadow fills the factory wall, the lenses burn in it, and the six workers walking under it vanish one by one.
+* The second vault walk-in (166.6 s) is now the HD vault gate <code>64da8189</code>, then the tiny figure in the giant vault hatch <code>4c951b23</code>, then the vault bolts <code>988e2d32</code>.
+* The vault walk-in at 12 s is replaced by the HD safe wheel <code>1dccd3c3</code>, bullion and coin cascades cut at 0.5–0.7 s.
+* The repeated coins-into-palm (196 s) is replaced by a coin passing hand to hand (<code>c33d39ad</code>), then the real frog sitting in an open palm (<code>812ea34b</code>).</p>
+<p><strong>Mush is cut or replaced.</strong>
+* The 47–49.5 s needle-eye insert becomes the real camel herd full frame, then a vector needle whose eye NARROWS as the camel tries it, then camels at a trough.
+* The 132 s fog is cut to 0.44 s, followed by the sharp kettle boiling over.
+* The 141 s top-hat backs are cut to 0.77 s, followed by his cuffed hands toying with money (<code>eb89b8cc</code>).
+* The 151 s amber hand is replaced by gems and coins scattering (<code>7a6ff37f</code>, 640x480).
+* The 156.5 s coin bokeh is replaced by the coin die held to the light (<code>5d3164d0</code>).
+* The 159 s gold-heap blur is replaced by the white-hot pour (<code>a725e070</code>).</p>
+<p><strong>Needle's-eye composites are down to two.</strong> One is at 7.8 s. The other is at 190–193 s, where the eye now visibly NARROWS (<code>widen</code> &lt; 0) while the camels grow.</p>
+<p><strong>A more sinister Oracle in the wides.</strong> At 11.2 s and 115.3 s a new <code>oracle_wide</code> renders in two passes. The bust is drawn hooded (raise −20), with a flat menace brow, head tilt (roll .14) and a 3/4 yaw. It is then sunk into a hard top-down shadow (γ 2.4 × a bottom-lit ramp), so the face goes dark, and the opaque gold/white lenses are composited back on top as the only light. He is smaller in frame. The shadow wall (102 s, 117.5 s) now pushes in.</p>
+<p><strong>A less cute frog.</strong> The smile is driven by heat (<code>smile = .85 − 2.2·heat</code>). It is flat by heat .4 and turns down at the boil, with no blush. At 205.6 s the REAL frog's eye (<code>b6ba55d2</code>) is double-exposed with the boiling surface as it pushes in.</p>
+<p><strong>Holds are trimmed.</strong> Each of these is now split on a measured onset:
+* clerks: 88b6baf2, then typist's fingers
+* crowd: replaced by c2a64396, then 15241122
+* top hats: 98fd564a, then 3be7470b (HD)
+* widow: wide offer, then close on the two coins slipping (1.25 s each)
+* coin: 0.63 s, then the gold eagle proof
+* crematorium: 0.75 s, then the empty parlour-car chair</p>
+<p>Also split: NYSE, office, timeclock, factory, board room, stock certificate, the chorus line, the freight and every diptych over 1.3 s. The only shot over 2.5 s is the Act VI CRT, which cuts inside itself on every onset.</p>
+<p><strong>Type artifact fixed.</strong> The partial-string beam head is now a tall bar cursor, not a dot. "A S|" can no longer read as "A." or a bulleted list.</p>
+<p><strong>The opening hold (5–8 s) moves.</strong> The vector camel walks at the needle as the needle closes, and a real caravan flashes at 7.14 s.</p>
+<p><strong>Still weak.</strong>
+* Mean shot length is 1.25 s in the first half and 1.30 s for 115–215 s. The second half escalates through density (monitor walls, the burner and frog arc, the brand barrage, the drain, the Act VI flashes on every onset), not through a shorter average cut.
+* The cast Oracle in the wides is darker and hooded, but the drawn grin is still visible in the shadow. cast.py is being revised concurrently.
+* The 0–4 s boot is still sparse by design (−30 dB intro).
+* Act II lyric alignment is still approximate, because cues.json leaves 31.7–75.3 s untimed.
+* Rights are unverified, and several sources are post-1990.
+* This was judged from strips and 2 fps frame sheets, not a real-time viewing.</p></main></body></html>

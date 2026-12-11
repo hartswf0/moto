@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE ACCOUNTABILITY SINK: SCION film slate · The Accountability Sink</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#141110);--ink:light-dark(#17130f,#efe8dc);--line:light-dark(#d9d0c2,#3a332d);--or:#d9631e}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif}
+header{background:#d9631e;color:#120f0d;padding:14px max(5vw,16px);font-weight:800}header a{color:inherit;margin-right:18px}
+main{max-width:980px;margin:0 auto;padding:28px max(4vw,16px) 80px}a{color:inherit;text-decoration-color:var(--or);text-underline-offset:3px}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.1}h1{font-size:clamp(28px,4vw,44px)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:light-dark(#fffaf2,#1d1916);border:1px solid var(--line);padding:14px;border-radius:8px;font-size:13px}
+code{overflow-wrap:anywhere;font-size:.9em}img{max-width:100%;height:auto}blockquote{border-left:4px solid var(--or);margin:0;padding-left:14px}</style></head><body><header><a href="site/index.html">The Accountability Sink: how it was made</a><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/BIBLE.md">source file</a></header>
+<main><h1 id="the-accountability-sink-scion-film-slate">THE ACCOUNTABILITY SINK: SCION film slate</h1>
+<p>There are 13 tracks and 13 films. Each film has one lead SCION swarm, two supporting swarms, a regime and a cinematic apparatus, as assigned by the producer, and each is built with the SCION doctrine (<code>bolas/paeleo/scion/README.md</code>):</p>
+<ul>
+<li>a thesis and a "bland if";</li>
+<li>a hard proof scene first;</li>
+<li>measured invariants;</li>
+<li>an independent critic who never sees the makers' notes;</li>
+<li>honest evidence labels.</li>
+</ul>
+<p>Swarm names are lineages, not endorsements.</p>
+<ul>
+<li><strong>Source of truth for words:</strong> <code>lyrics.md</code> (the producer's transcription of the masters).</li>
+<li><strong>Source of truth for time:</strong> <code>src/beatgrids.json</code> (beats, sections, endings) and <code>cues.json</code> (each lyric line timed by ASR alignment, or marked <code>timed: false</code> for a human). Every cue below is in seconds from the master's first sample and comes from those files. Nothing is hand-timed.</li>
+<li><strong>Pilot:</strong> <code>03-annual-report/</code> (rendered, tests pass, critic round 2 pending).</li>
+</ul>
+<h2 id="album-wide-rules-apply-to-every-film">Album-wide rules (apply to every film)</h2>
+<ol>
+<li><strong>The masters are unaltered.</strong> Films lock to the master. The three mid-phrase endings are measured: 01 and 02 are still loud in their last 250 ms, so they are true hard cuts. 03 also ends at full level. 04 trails off (its last audible sound is at 204.4 s of 206.3 s, which matches the "[trails into solo piano chords]" note), so its vocal is cut mid-phrase but the master does not hard-cut. Every film cuts to black on the master's last sample, and none fades early.</li>
+<li><strong>No likeness of a real person is fabricated.</strong> Warren Buffett is a living public figure as far as this slate assumes, and the songs are satire that address him as if eulogised. The films:
+   * may use genuine, sourced archival material;
+   * may not synthesise photorealistic footage, voices or "news" of him, or of anyone real;
+   * may not stage a fake broadcast, obituary or document that could be clipped and passed off as real.
+   Drawn figures stay emblematic (hands, silhouettes, a man-shaped cut-out, a voting card), never a portrait likeness. The pilot shows hands only.</li>
+<li><strong>Quotations.</strong> The lyrics quote real public statements: "Our favorite holding period is forever"; "We delegate almost to the point of abdication"; "My family and I will give up nothing we need or want"; "There's class warfare, all right…". On-screen text may quote these only with a source line, and only once the exact wording is verified against the primary source (the Berkshire shareholder letters, the Giving Pledge letter, the <em>New York Times</em> 2006). Lyric paraphrase is never set in quotation marks as his words. The Graeber and Davies lines get the same treatment: cite the book.</li>
+<li><strong>Archival footage.</strong> The primary source is the Cineosis Lab archive (movingimagearchive.com shots; see <code>ARCHIVE-LEDGER.md</code> and <code>archive/sheets/</code>). Use only items whose rights are positively established. "Unknown is not permission" (SCION input <code>[RIGHTS_SCOPE]</code>). The candidates in <code>ARCHIVE-LEDGER.md</code> carry a public-domain mark in archive.org's own metadata, or are US-government FSA/OWI photographs. That metadata is a lead, not a clearance: each needs a check before release. Press, TV and Berkshire-meeting footage of Buffett is <strong>not</strong> cleared and is not planned. If wanted, it is a fair-use commentary question for the producer to decide with counsel, not one for the swarm.</li>
+<li><strong>Text on screen</strong> is diegetic or absent. The critic of the pilot was right that burned-in lyrics break the films' "see it without words" bar. Exceptions are designed into the apparatus: Title after Bass in 02, Identity after Scher in 12, the Life A User's Manual card index in 10, and the ledger strips in 03.</li>
+<li><strong>One clock.</strong> Every film that shows a clock binds it to the master's running time from 03:14:00, the pilot's hour. Across the album it is the same night.</li>
+</ol>
+<hr />
+<h2 id="01-the-oracle-of-omaha-445-105-bpm-hard-cut">01 · The Oracle of Omaha (4:45 · ~105 BPM · hard cut)</h2>
+<p><strong>Lead</strong> PAE:003 Max Ernst, Surreal Collage Grammar · <strong>Support</strong> ALL:068 Powers of Ten, IOW:S184 Harris Matrix · <strong>Regime</strong> Stratigraphic · <strong>Apparatus</strong> hinged copperplate scale collage</p>
+<ul>
+<li><strong>Thesis.</strong> The barn and the balance sheet are the same object at different scales. A Luke 12 barn, engraved in 19th-century copperplate, is collaged (Ernst, <em>Une semaine de bonté</em> grammar) and then zoomed out by powers of ten. Barn → grain elevator → rail yard → holding company → the whole American economy as one engraved granary.</li>
+<li><strong>Harris Matrix.</strong> Each zoom is a stratum. A stratigraphic graph builds in the corner as each layer is deposited, and the film is literally read from the bottom up.</li>
+<li><strong>Defining passage.</strong> "$31,500, purchased in 1958" (244.9 s) → "Just the little house" (262.9 s). The zoom finally <em>reverses</em>: from the economy back down through every stratum to one small engraved house. Everything above it remains in the matrix.</li>
+<li><strong>Hard cut</strong> at 284.95 s mid-"means to do—". The last zoom is cut off one power of ten short of its arrival.</li>
+<li><strong>Archival.</strong> FSA 1938 Omaha photographs of grain elevators and rail yards (LoC 2017762791, 2017762716, 2017762787), engraved into copperplate texture as the middle strata. <em>American Harvest</em> (1955) and <em>Midwest Holiday</em> (1952) supply grain-motion plates.</li>
+<li><strong>Bland if</strong> the zoom is a smooth Ken Burns push, rather than hinged plates that visibly swing on their pins.</li>
+<li><strong>Proof scene.</strong> 244.9–270 s (the reverse zoom to the house).</li>
+</ul>
+<h2 id="02-warren-buffett-1-335-122-bpm-hard-cut">02 · Warren Buffett (1) (3:35 · ~122 BPM · hard cut)</h2>
+<p><strong>Lead</strong> MESA:M3 Djibril Diop Mambéty, Griot Collage Cinema · <strong>Support</strong> VID:TITLE_AFTER_BASS, ALL:087 Pigeon (recurrence with accumulating debt) · <strong>Regime</strong> Parasitism · <strong>Apparatus</strong> paper-cut civic parade &amp; bounty</p>
+<ul>
+<li><strong>Thesis.</strong> A griot's parade passes the same paper-cut civic stage again and again; each pass adds a debt.</li>
+<li><strong>Andersson / Pigeon logic.</strong> Recurring tableaux, each slightly worse.</li>
+<li><strong>Bass logic.</strong> Title cards cut like Saul Bass paper. Every "Everybody relax. This a ___" (camel 31.6 s, ruler 87.0 s, capital, sow 144.9 s) is a Bass-cut title in which the noun is a paper object that joins the parade.</li>
+<li><strong>Parasitism.</strong> The parade's bounty (a paper camel loaded with goods) grows only by taking a paper token from each marcher it passes. This is countable, and it is an invariant: the bounty equals the marchers' losses.</li>
+<li><strong>Defining passage.</strong> "the widow gave two coins" (136.8 s). Two paper coins are the only gift in the film that makes a marcher's stack go to zero.</li>
+<li><strong>Hard cut</strong> at 214.74 s, mid "making the needle and wider—", as the camel is half through a needle that the parade has been widening.</li>
+<li><strong>Archival.</strong> <em>Working Dollars</em> (1957) and <em>The Big Board</em> (NYSE) for stock-ticker parade streamers, cut into paper.</li>
+<li><strong>Bland if</strong> the titles are just typography on black.</li>
+<li><strong>Proof scene.</strong> 136.8–160 s.</li>
+</ul>
+<h2 id="03-the-oracles-annual-report-034-pilot-see-03-annual-reportmethodmd">03 · The Oracle's Annual Report (0:34 · pilot) → see <code>03-annual-report/METHOD.md</code></h2>
+<p><strong>Lead</strong> OUL:un-homme-qui-dort · <strong>Support</strong> ALL:092 Hands of Bresson, ALL:090 The Clock · <strong>Regime</strong> Competition · <strong>Apparatus</strong> second-person 35mm split diptych</p>
+<ul>
+<li><strong>Status.</strong> Rendered; all measured invariants pass; critic round 1 answered; round 2 pending.</li>
+<li><strong>Next.</strong> Replace the drawn right-panel hands with real public-domain factory hands: <em>Labor of Thy Hands</em> (1950), <em>Curtiss-Wright Shorts</em> (1944), <em>Look to Lockheed for Leadership</em> (1940). Time them to the measured hits.</li>
+</ul>
+<h2 id="04-the-oracles-moat-326-radio-play-trails-off">04 · The Oracle's Moat (3:26 · radio play · trails off)</h2>
+<p><strong>Lead</strong> MESA:M1 Afewerk Tekle, Leaded-Light Monumental Glass · <strong>Support</strong> PAE:002 Lotte Reiniger, PAE:005 Norstein · <strong>Regime</strong> Mutualism · <strong>Apparatus</strong> backlit leaded glass &amp; shadow play</p>
+<ul>
+<li><strong>Thesis.</strong> "This is not a song. Please watch our video" (0.9 s): the radio play is staged as a church window that never moves. Tekle's rule applies: the glass is cut once, and drama is only light passing through it.</li>
+<li><strong>The window.</strong> A triptych: barn (then), Berkshire (now), grave (after).</li>
+<li><strong>The shadows.</strong> Reiniger silhouette puppets act the multi-voice parts in front of the glass.</li>
+<li><strong>Depth.</strong> Norstein multiplane depth between the puppets and the window.</li>
+<li><strong>Mutualism.</strong> Puppets and window need each other. A puppet is only visible where the window is lit, and the window only changes where a puppet stands.</li>
+<li><strong>Defining passage.</strong> "defensible economic moat" (142.6 s). A ring of dark glass (the moat) floods around the central panel and cuts its light off from everyone else.</li>
+<li><strong>End.</strong> "how reasonably priced…" (trails at about 204.4 s). The light fails one piece at a time as the piano plays out.</li>
+<li><strong>Archival.</strong> None by design: an all-glass film.</li>
+<li><strong>Bland if</strong> the glass animates; it must not.</li>
+<li><strong>Proof scene.</strong> 142.6–170 s.</li>
+</ul>
+<h2 id="05-the-unaccountability-machine-111">05 · The Unaccountability Machine (1:11)</h2>
+<p><strong>Lead</strong> IOW:S111 Homeostat · <strong>Support</strong> IOW:S235 Operational Images, IOW:S080 Mechanical Turk · <strong>Regime</strong> Homeostasis · <strong>Apparatus</strong> 1954 cybernetic relay &amp; vector HUD</p>
+<ul>
+<li><strong>Thesis.</strong> Ashby's homeostat in a working simulation: four coupled units, each with a needle in a water trough, re-wiring themselves by uniselector until they are stable. The question "where is responsibility?" (40.4 s on) is put to the machine as a disturbance. It absorbs every one, and its needles return to centre. That return <em>is</em> the accountability sink.</li>
+<li><strong>Operational Images (Farocki).</strong> A vector HUD labels what the machine "sees". It never sees a person.</li>
+<li><strong>Mechanical Turk.</strong> At "Who is responsible…" (64.7 s) the cabinet door opens and shows that the "automation" had an operator inside all along. The operator is drawn as hands only.</li>
+<li><strong>Invariant.</strong> The homeostat is a real simulation (Ashby's equations); the needles are not keyframed.</li>
+<li><strong>Archival.</strong> <em>A Communications Primer</em> (Eames, 1953; its PD status needs checking, see the ledger) and <em>The Nation at Your Fingertips</em> (1951; telephone switching) for relay inserts.</li>
+<li><strong>Bland if</strong> it looks like a sci-fi UI.</li>
+<li><strong>Proof scene.</strong> 40.4–71.5 s.</li>
+</ul>
+<h2 id="06-the-buck-stops-nowhere-228-142-bpm">06 · The Buck Stops Nowhere (2:28 · ~142 BPM)</h2>
+<p><strong>Lead</strong> ALL:086 Songs from the Second Floor (a tableau that accumulates pressure) · <strong>Support</strong> OUL:cercle-vicieux, PAE:048 State Machines · <strong>Regime</strong> Stigmergy · <strong>Apparatus</strong> palindromic grey desk-ring tableau</p>
+<ul>
+<li><strong>Thesis.</strong> One fixed grey office tableau: a ring of desks around a coffin ("Bring the coffin in", 14.6 s). A single banknote (the buck) passes desk to desk.</li>
+<li><strong>State machines.</strong> Each clerk is a state machine that can <em>refuse</em>: they pass the note on, stamp it, or file it. None is allowed to keep it.</li>
+<li><strong>Stigmergy.</strong> Clerks act only on marks left by the previous clerk (stamps, sticky notes), never on each other.</li>
+<li><strong>Cercle vicieux.</strong> The ring is palindromic. The second half of the film is the first half's state sequence reversed, so the buck ends where it started.</li>
+<li><strong>Invariant.</strong> The buck's location over time is a palindrome, measurable from the state log.</li>
+<li><strong>Defining passage.</strong> "A moment of silence…" (untimed: ASR missed it; a human sets it). Every clerk stops. The tableau's pressure peaks and the coffin lid lifts a centimetre.</li>
+<li><strong>Archival.</strong> <em>Basic Typing</em> (1944) and <em>Powers of Congress</em> (1947) office plates, rephotographed as the grey back wall.</li>
+<li><strong>Proof scene.</strong> 34.6–62.7 s.</li>
+</ul>
+<h2 id="07-the-charitable-trust-122-92-bpm">07 · The Charitable Trust (1:22 · ~92 BPM)</h2>
+<p><strong>Lead</strong> ALL:067 (nostalgia) (anticipated image, vanishing evidence) · <strong>Support</strong> OUL:exercices-de-style-animated, PAE:024 Live2D · <strong>Regime</strong> Decomposition · <strong>Apparatus</strong> eight gilded frames over a hotplate</p>
+<ul>
+<li><strong>Thesis.</strong> <em>(nostalgia)</em> (Frampton) structure: the voice ("You cannot make a king. / You can only ask.", repeated eight times) always describes the <em>next</em> image while the current one burns.</li>
+<li><strong>The frames.</strong> Eight gilded frames on a hotplate, one per repetition. Each holds the same empty throne rendered in a different style (Queneau, <em>Exercices de style</em>).</li>
+<li><strong>The throne.</strong> The Live2D layer gives it a parametric breath, as if it could be occupied.</li>
+<li><strong>Decomposition.</strong> Each frame chars and curls on the hotplate as the next is placed.</li>
+<li><strong>Defining passage.</strong> The telephone vocal ("I'm finna face it", near the end). The eighth frame holds no throne, only the hotplate's own coil.</li>
+<li><strong>Archival.</strong> <em>Your Social Security</em> (1940) and <em>Hope Is in Your Hand</em> as the "vanishing evidence" plates that burn.</li>
+<li><strong>Proof scene.</strong> 0–30.5 s.</li>
+</ul>
+<h2 id="08-camel-through-the-needle-349-96-bpm">08 · Camel Through the Needle (3:49 · ~96 BPM)</h2>
+<p><strong>Lead</strong> PAE:008 Ivan Sutherland, Constraint Sketchpad · <strong>Support</strong> OUL:anemic-cinema, PAE:006 John Whitney · <strong>Regime</strong> Coevolution · <strong>Apparatus</strong> 1963 vector CRT solver &amp; optical rotor</p>
+<ul>
+<li><strong>Thesis.</strong> On a 1963 vector CRT a camel and a needle's eye are joined by Sketchpad constraints. "Camel passes through eye" is unsatisfiable, so the solver relaxes it the only ways it can: it grows the eye, it never shrinks the camel. That is the song's punchline as constraint math.</li>
+<li><strong>Duchamp <em>Anémic Cinéma</em>.</strong> Rotor discs with spiral text between verses.</li>
+<li><strong>Whitney.</strong> Harmonic rosettes of the coins for the Giving Pledge verse (129.7 s).</li>
+<li><strong>Coevolution.</strong> Camel and needle scale together. Invariant: the eye/camel width ratio stays below 1 until the final line.</li>
+<li><strong>Defining passage.</strong> "(pitched-down tape slow) …making the needle any wider" (221.5 s). The CRT refresh visibly slows with the tape. The eye finally exceeds the camel by exactly one pixel, and the beam goes off.</li>
+<li><strong>Archival.</strong> None. Pure vector, period-faithful.</li>
+<li><strong>Proof scene.</strong> 190–228.9 s.</li>
+</ul>
+<h2 id="09-the-gospel-of-the-golden-calf-416-instrumental">09 · The Gospel of the Golden Calf (4:16 · instrumental)</h2>
+<p><strong>Lead</strong> MESA:M2 Lucasfilm Computer Division 1985 (convex-shard CG) · <strong>Support</strong> IOW:S020 Synchromy, MESA:M4 Mœbius/Otomo · <strong>Regime</strong> Resonance · <strong>Apparatus</strong> ray-traced glass shards &amp; light trails</p>
+<ul>
+<li><strong>Thesis.</strong> The only wordless film, and the album's idol. A golden calf assembled from convex glass shards, ray-traced (1985 André &amp; Wally B. vocabulary), slowly reassembles itself from market light trails (Mœbius ligne claire, Otomo speed lines).</li>
+<li><strong>Synchromy (McLaren).</strong> One common source drives sound and image. The arpeggio's pitch classes set shard colour, and its onsets set shard placement. This is measured from the master, not keyed.</li>
+<li><strong>Resonance.</strong> A shard locks in only when its frequency matches the calf's.</li>
+<li><strong>Defining passage.</strong> The measured quiet section 201.7–218.9 s (−26.9 dB, the album's only drop). The calf is complete, and the light trails that built it go out. It stands lit by nothing.</li>
+<li><strong>Archival.</strong> World's Fair 1939 home movies (Medicus collection) refracted inside the shards.</li>
+<li><strong>Proof scene.</strong> 195–225 s.</li>
+</ul>
+<h2 id="10-the-unaccountability-machine-1-438-154-bpm">10 · The Unaccountability Machine (1) (4:38 · ~154 BPM)</h2>
+<p><strong>Lead</strong> PAE:114 Niu Lai, Architectural Naïvism · <strong>Support</strong> IOW:S093 Life A User's Manual, PAE:001 Gilliam · <strong>Regime</strong> Confluence · <strong>Apparatus</strong> 6-story cutaway maquette &amp; marionettes</p>
+<ul>
+<li><strong>Thesis.</strong> Perec's 11 rue Simon-Crubellier, rebuilt as a naïve architectural maquette: six storeys in cutaway, one room per subsidiary.</li>
+<li><strong>Room order.</strong> A knight's tour through the rooms, as in Perec.</li>
+<li><strong>The "This a sink!" scratches.</strong> Each one is a Gilliam cut-out foot flushing a room's responsibility down a shared pipe stack to the basement.</li>
+<li><strong>Confluence.</strong> All pipes meet at one basement sink, and all cash risers meet at one rooftop cup ("only Omaha gets the cup").</li>
+<li><strong>Invariant.</strong> The cash-up and blame-down flows are conserved, and they are visible as a count.</li>
+<li><strong>Defining passage.</strong> "Here lies Warren Buffett" ×3 (untimed: a human sets it). Three inscription cards in the Perec card-index style, each crossed out, before the scratched "Ev-ev-everybody needs a puppet show" (≈ 224 s per the producer's note "at 3:44"). The marionette strings go slack.</li>
+<li><strong>Archival.</strong> <em>A Great Railroad at Work</em> (1942) on the railroad floor ("When the railroad makes money", 62.8 s); <em>Twenty-Four Hours of Progress</em> (1950).</li>
+<li><strong>Proof scene.</strong> 116.7–150.7 s (the thermostat to "holding period is forever").</li>
+</ul>
+<h2 id="11-the-oracles-empty-plate-225-150-bpm">11 · The Oracle's Empty Plate (2:25 · ~150 BPM)</h2>
+<p><strong>Lead</strong> ALL:084 Pickpocket (object transfer as dramatic grammar) · <strong>Support</strong> IOW:S215 Circulating Reference, ALL:061 Matter · <strong>Regime</strong> Extraction · <strong>Apparatus</strong> Bressonian hand-relay &amp; paper swap</p>
+<ul>
+<li><strong>Thesis.</strong> A Bressonian relay of hands, built from Latour's circulating reference. Farmer's hand → butcher's → chef's → a plate; at each handoff a paper receipt replaces the object (<em>Matter</em>: each material keeps its affordance).</li>
+<li><strong>Extraction.</strong> The final hand receives only paper: "the richest man was the one who brought an empty plate" (76.2 s).</li>
+<li><strong>Invariant.</strong> Every object passes through exactly one hand per beat-pair, and the chain of reference is unbroken: each receipt names its predecessor.</li>
+<li><strong>Defining passage.</strong> The gospel choir section (lines untimed, so a human sets it). The relay runs backwards and every receipt is redeemed for its object, except the last.</li>
+<li><strong>Archival.</strong> <em>Another Cup of Coffee</em> (1948) diner plates; <em>Labor of Thy Hands</em> (1950); harvest from <em>American Harvest</em> (1955).</li>
+<li><strong>Proof scene.</strong> 58.3–80 s.</li>
+</ul>
+<h2 id="12-warren-buffett-153-78-bpm">12 · Warren Buffett (1:53 · ~78 BPM)</h2>
+<p><strong>Lead</strong> ALL:070 Report (event and broadcast divergence) · <strong>Support</strong> VID:IDENTITY_AFTER_SCHER, ALL:071 Standard Gauge · <strong>Regime</strong> Occlusion · <strong>Apparatus</strong> strobe press ambush &amp; slab-type walls</p>
+<ul>
+<li><strong>Thesis.</strong> Conner's <em>Report</em> logic: the same short event loops and diverges with each pass. The event is a doorway that a reporter's question never gets through ("Mr. Buffett! I'm sorry, I'll be brief", 31.3 s).</li>
+<li><strong>Scher type.</strong> Slab type walls built from the questions themselves ("WHERE DOES IT GO?") occlude the doorway more with each loop.</li>
+<li><strong>Morrison's <em>Standard Gauge</em>.</strong> The film strip's own edge codes and gauge show as evidence.</li>
+<li><strong>Rule 2 applies hard here.</strong> The ambushed figure is never shown. The doorway is empty, and the occlusion is the image.</li>
+<li><strong>Defining passage.</strong> "Who's responsible for the unaccountability machine?" (104.4 s). The type walls close completely and the strobe fires on solid type.</li>
+<li><strong>Archival.</strong> Newsreel press-pack flashbulb material from <em>News Magazine of the Screen</em> (1950–57, Prelinger PD-marked). Strobe frames only; no identifiable subject is presented as Buffett.</li>
+<li><strong>Proof scene.</strong> 85–112.8 s.</li>
+</ul>
+<h2 id="13-eulogy-for-warren-buffett-148-neo-soul-the-tracked-163-bpm-is-likely-double-time-about-81">13 · Eulogy For Warren Buffett (1:48 · neo-soul; the tracked 163 BPM is likely double-time, about 81)</h2>
+<p><strong>Lead</strong> ALL:088 Le Quattro Volte (relaying attention beyond the human lead) · <strong>Support</strong> ALL:085 Jeanne Dielman, IOW:S124 La Région Centrale · <strong>Regime</strong> Succession · <strong>Apparatus</strong> natural-light 35mm post-satire dawn</p>
+<ul>
+<li><strong>Thesis.</strong> After twelve films of satire, the joke is put down. A real prairie dawn in natural-light 35mm register:</li>
+<li><strong>Frammartino's relay.</strong> Attention passes from a grain elevator to a sparrow, to dust in the light, to a worker's thermos, never to a man.</li>
+<li><strong>Akerman's routine.</strong> A night-shift worker's commute home, as a measuring instrument.</li>
+<li><strong>Snow's nonhuman camera.</strong> The final minute, while "Tell me which one of you deserves to rest in peace" repeats 12 times.</li>
+<li><strong>Succession.</strong> Each attention-holder hands the frame on. No shot returns to an earlier subject.</li>
+<li><strong>Defining passage.</strong> The 12× refrain (from 61.8 s). The camera's sweep finds the 03:14 clock from film 03 at 03:16, and the worker finally asleep.</li>
+<li><strong>Archival.</strong> Ivan Besse amateur films, Britton SD 1938–39 (natural light); <em>Henry Browne, Farmer</em> (1942); FSA 1938 Nebraska. This is the most archival film of the slate.</li>
+<li><strong>Proof scene.</strong> 61.8–107.6 s.</li>
+</ul>
+<hr />
+<h2 id="pipeline-all-films">Pipeline (all films)</h2>
+<pre><code>src/analyze.py    masters → src/beatgrids.json   (tempo, beat times, straight-grid fit and residual, sections, vocal proxy, ending)
+src/transcribe.py masters → src/asr.json         (word-timed ASR; only for timing)
+src/align.py      lyrics.md + asr.json → cues.json (294/347 lyric lines timed; the rest marked untimed)
+src/archive_search.py  Cineosis Lab index (offline CLIP search) → archive/candidates.json
+src/archive_live.py    movingimagearchive.com live search → archive/live.json
+src/archive_sheets.py  → archive/shortlist.json + archive/sheets/NN.jpg (contact sheets)
+NN-slug/src/cues.py   film-specific cues measured from the master
+NN-slug/src/film.py   frame(i) → PIL image; deterministic
+NN-slug/src/render.py frames → ffmpeg, master muxed
+NN-slug/tests/        measured invariants → *-tests.json
+</code></pre>
+<ul>
+<li><strong>Grid caveat (measured).</strong> Several masters drift from a straight tempo grid (p95 residual up to 432 ms on 04, the radio play, and 375 ms on 01). Films lock to the measured <code>beat_times</code>, not the straight-grid fit, wherever the p95 residual exceeds 60 ms.</li>
+<li><strong>Tempo octave.</strong> The tempo octave is not verified for 07, 11 and 13.</li>
+<li><strong>Audio.</strong> The masters are not committed here; they are already in <code>The Accountability Sink/</code>. Point the scripts at a folder holding <code>01.ogg … 13.ogg</code> in <code>sequence.json</code> order. Their sha256 hashes are in <code>beatgrids.json</code>.</li>
+</ul></main></body></html>

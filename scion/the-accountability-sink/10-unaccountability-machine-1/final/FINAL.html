@@ -1,0 +1,2102 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10 · The Unaccountability Machine (1): FINAL · The Accountability Sink</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#141110);--ink:light-dark(#17130f,#efe8dc);--line:light-dark(#d9d0c2,#3a332d);--or:#d9631e}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif}
+header{background:#d9631e;color:#120f0d;padding:14px max(5vw,16px);font-weight:800}header a{color:inherit;margin-right:18px}
+main{max-width:980px;margin:0 auto;padding:28px max(4vw,16px) 80px}a{color:inherit;text-decoration-color:var(--or);text-underline-offset:3px}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.1}h1{font-size:clamp(28px,4vw,44px)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:light-dark(#fffaf2,#1d1916);border:1px solid var(--line);padding:14px;border-radius:8px;font-size:13px}
+code{overflow-wrap:anywhere;font-size:.9em}img{max-width:100%;height:auto}blockquote{border-left:4px solid var(--or);margin:0;padding-left:14px}</style></head><body><header><a href="../../site/index.html">The Accountability Sink: how it was made</a><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/10-unaccountability-machine-1/final/FINAL.md">source file</a></header>
+<main><h1 id="10-the-unaccountability-machine-1-final">10 · The Unaccountability Machine (1): FINAL</h1>
+<ul>
+<li><strong>File:</strong> <code>final/out/final.mp4</code>. It runs 278.21 s (the whole song, 0 → end) at 1280×720 and 24 fps. Video is H.264 at crf 23. Audio is the <strong>unaltered master</strong> <code>.masters/10.ogg</code>, muxed as AAC 192k with no edit, fade or offset. The file is 77 MB.</li>
+<li><strong>Code:</strong></li>
+<li><code>final/final.py</code> renders the film and is re-runnable: <code>python3 final.py</code>, <code>--still t1,t2</code>, or <code>--frames a:b</code>.</li>
+<li><code>final/house.py</code> builds the dollhouse.</li>
+<li><code>final/clips.py</code> fetches and trims the archive.</li>
+<li><code>final/measure.py</code> measures the onsets of the master.</li>
+<li><code>final/ledger.py</code> writes the source ledger.</li>
+<li><code>final/strip.py</code> makes the 1 fps strips.</li>
+<li><strong>Strips:</strong> <code>final/final-strip.jpg</code> (0:00–2:18) and <code>final/final-strip-2.jpg</code> (2:19–4:37), at 1 fps.</li>
+<li><strong>Ledger:</strong> <code>final/source-ledger.json</code> lists 70 archival clips. Each entry gives the id, URL, title, year, source in/out and resolution, plus the song seconds where the clip is visible and how long it is shown large.</li>
+</ul>
+<h2 id="medium-and-palette-brief-rebuild-dollhouse-pastels">Medium and palette (brief: REBUILD, dollhouse pastels)</h2>
+<p>The film is a <strong>six-storey cutaway dollhouse</strong> drawn in code. It has two rooms per floor around a zig-zag stairwell. A glass <strong>pipe stack</strong> on the right carries blame down to one <strong>basement sink</strong>, next to a septic tank. A glass <strong>cash riser</strong> on the left carries coins up to one <strong>gold cup</strong> on the roof ridge. Above the roof hangs the <strong>control bar</strong>, and every marionette's strings run to it. His hand holds the bar.</p>
+<p>The palette is pastel: rose, peach, mint, butter, baby blue and lilac wallpapers, a pink clapboard façade, and a street of little pastel houses on either side. The sky turns from night to day, then cold, dusk, storm, and back to night. Nothing is sepia.</p>
+<p>Archive appears <strong>only inside the house's own TVs, gilt portraits, curtained windows and a basement porthole</strong>, at 2× or less. Black-and-white clips are duotoned into each room's pastel, and scanlines are added past 1.5×.</p>
+<p>The rooms, one subsidiary floor each:</p>
+<table>
+<thead>
+<tr>
+<th>floor</th>
+<th>left room</th>
+<th>right room</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td><strong>OMAHA</strong>: the empty chairman's office. The leather chair is empty, with a Cherry Coke can, glasses and a newspaper on the desk, a thermostat, and a window onto stand-ins seen from behind.</td>
+<td>Boardroom: ticker, board meeting.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Counting room</td>
+<td>Vault</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Railroad: a toy train and a streamliner window</td>
+<td>Rail crew</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Insurance typing pool</td>
+<td>Claims: clocks, hourglass</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Candy (See's category)</td>
+<td>Soda / burger / Dairy Queen</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Factory (batteries, bobbins)</td>
+<td>Time clock and factory gate</td>
+</tr>
+</tbody>
+</table>
+<p>The marionettes are wooden dolls built from a 6-part skeleton. Their mode follows the act: slack → rise → work → shiver (cold) → blame (pointing) → thrash (chaos) → hang → collapse → dance.</p>
+<h2 id="acts-song-time">Acts (song time)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>span</th>
+<th>act</th>
+<th>turn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I</td>
+<td>0:00–0:15</td>
+<td><strong>Lights in the dollhouse.</strong> Night. The shut pink façade carries the Oracle's moon-shadow, and its lenses flare. Windows light up floor by floor on "The unaccountability machine". On the three "this a sink!" scratches (2.9 / 6.54 / 9.72) the façade swings open on its hinge in three jolts. The bar is lifted by his hand at 12–14 s, and the strings snap the slack puppets upright.</td>
+<td>reveal</td>
+</tr>
+<tr>
+<td>II</td>
+<td>0:15–0:38</td>
+<td><strong>Three hundred thousand moving parts.</strong> Tour of the floors on onsets, with workers and corporate film on the room TVs. The empty office and its traces sit under "My brother, let me think". "Septic tank" goes to the basement and the porthole (outflow). On "flushed away" (31.6) the camera <strong>follows the first buck</strong> from the boardroom down the glass stack to the sink, then to the drain swirl in the porthole.</td>
+<td>scale (house → pipe)</td>
+</tr>
+<tr>
+<td>III</td>
+<td>0:38–1:03</td>
+<td><strong>Delegation: his presence.</strong> "We delegate…": his silhouette from behind at the window, with the Cherry Coke. "abdication!": his hand yanks the bar. "empire's compensation": coins slide into his palm; counting room; coins ride the riser to the cup. His shadow covers the workers on the wall, and the lenses blaze. "A king…": the Oracle bust from below, hard underlight, opaque gold lenses. "throne": the empty chair. "crown": the cup, then the lenses fill the frame and flare. The buck tumbles one floor per beat.</td>
+<td>medium (house → cut-paper Oracle)</td>
+</tr>
+<tr>
+<td>IV</td>
+<td>1:03–1:23</td>
+<td><strong>Railroad / grievance / reputation.</strong> Toy train and streamliner, with coins up the riser. "Grievance": the camera <strong>follows the buck handed down</strong> rail crew → insurance → soda → factory. The factory gate on the TV. "Stock goes up": the digits climb. "Warren's reputation": <strong>the cosy MASK</strong> (front, smiling). "System breaks down": the mask drops to ticker lenses, the lights flicker, every puppet points at the next, and the buck plunges down the stack.</td>
+<td>POV (follow-cam)</td>
+</tr>
+<tr>
+<td>V</td>
+<td>1:23–1:53</td>
+<td><strong>The heating pot.</strong> The quiet goes to the basement stove: the Frog, then his hand <strong>stroking the pot lid</strong> under a lamp. In the soul-sample section the cutting is every 4 beats, then every 2 beats from 104 s. Room portraits fill with <strong>money shots</strong>, cut hard against <strong>his hand turning the burner up a notch</strong> (each notch higher) and the frog reddening.</td>
+<td>medium + rhythm</td>
+</tr>
+<tr>
+<td>VI</td>
+<td>1:53–2:18</td>
+<td><strong>Thermostat → the scale reveal (midpoint).</strong> The house goes ice-blue room by room and the puppets shiver. Only the chairman's thermostat glows gold. TVs show floods and rows of clerks. "Congratulations, Warren": the camera pulls back and <strong>the Oracle is a giant behind the dollhouse</strong>: underlit, ticker lenses, his hand holding the rig. On "mathematics" the lenses go white and flare. Then the ticker lenses fill the frame, the burner goes up two clicks, and the frog boils.</td>
+<td><strong>scale</strong></td>
+</tr>
+<tr>
+<td>VII</td>
+<td>2:18–2:31</td>
+<td><strong>Buck down, bucks up (peak).</strong> Every room passes its buck at once, by stairs and pipe. A whip down with the bucks, then up the riser with the coins. "Only Omaha gets the cup": the cup overflows and coins spill down the roof. The giant's gold lenses flare on onsets, and the burner goes to high.</td>
+<td>intensity</td>
+</tr>
+<tr>
+<td>VIII</td>
+<td>2:31–2:58</td>
+<td><strong>Forever.</strong> Dusk. The office newspaper, then his back at the window with the paper. Stopped clock and ticker tape. "Six feet of real estate": a coffin-shaped pit opens under the basement, and little houses show on the TVs. "The chairman passed away…" starts <strong>the chaos</strong>: storm sky, the house shaking, a buck relay through every room twice, thrashing puppets. On "subsidiaries passed the cash" <strong>the sink overflows</strong> and the flood starts rising.</td>
+<td>weather / flood</td>
+</tr>
+<tr>
+<td>IX</td>
+<td>2:58–3:11</td>
+<td><strong>Destination.</strong> Coins torrent up through the flooding house. TVs show money, with static bursts. The cup is overflowing, and the water is at the third floor.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>X</td>
+<td>3:11–3:36</td>
+<td><strong>The inscription.</strong> "What should we write?": the façade swings shut. GREAT INVESTOR / FINANCIAL INNOVATOR / LEGENDARY CAPITAL ALLOCATOR gild into the gable plaque, each in a new framing. On "No." the gilt is scraped off in gold dust. The quiet trough (−34 dB) is a dark house whose floors go out top to bottom. Then his back at the window, a descent of the stairwell, the empty rocking chair in silhouette, his hand on the lid, and the frog at a boil, still smiling.</td>
+<td>reveal (façade as headstone)</td>
+</tr>
+<tr>
+<td>XI</td>
+<td>3:36–4:14</td>
+<td><strong>HERE LIES / the puppet show.</strong> Three carved strikes (215.67 / 217.23 / 220.35), each with a flash and shake: the plaque; the whole façade as a headstone; the pull-back to the house as a grave marker. The name line stays <strong>empty</strong>. "Ev-ev-" opens the façade; "puppet show" (223.88) snaps every string <strong>slack</strong>, then he yanks and the house <strong>dances</strong>. The movements: dancing floors → TVs (1939 marionette stage, sales-convention chorus line, Frigidaire dancers, acrobats on wires, money) → <strong>the giant puppeteer</strong> and his shadow over the workers → burner on high. The flood rises to the top floors.</td>
+<td>climax</td>
+</tr>
+<tr>
+<td>XII</td>
+<td>4:14–4:38</td>
+<td><strong>Down the drain.</strong> The sink from above: a coin, the frog and a little house circle into the drain. The house drains, dark and still. The empty chair rocks. The cup glints alone. His long fingers close round the Cherry Coke. The chairman's office goes dark with the lamp (black at 277.2, last audio 277.6).</td>
+<td>coda</td>
+</tr>
+</tbody>
+</table>
+<p>The second half is more intense than the first. It has the giant reveal, the cold, the flood, a shaking house, the storm sky, cuts every 0.6–1.2 s in chaos and the show, saturation lift and exposure kicks on onsets.</p>
+<h2 id="motifs-and-cast-used">Motifs and cast used</h2>
+<ul>
+<li><strong>The Frog in the heating pot</strong> (cast <code>frog</code>): basement stove; quiet at 1:25; heat ladder 1:31–1:52; boiling at 2:16, 3:33 and 3:56–4:11. It goes down the drain at 4:15.</li>
+<li><strong>The Oracle, sinister:</strong> never a real face.</li>
+<li>The moon-shadow with flaring lenses on the façade (0:00–0:09).</li>
+<li>The silhouette from behind at the window, with the coke or the paper (<code>oracle_desk</code>).</li>
+<li>The bust from below with underlight and opaque gold, ticker or white lenses. Its flare lands on onsets.</li>
+<li>The cosy MASK, used once on "reputation".</li>
+<li>The <strong>giant behind the dollhouse</strong> holding the rig (2:07–2:10, 2:27–2:28, 4:03–4:05).</li>
+<li>His shadow huge over the walking workers (0:49, 4:01, 4:06).</li>
+<li>Hands: on the rig bar, coins into the palm, stroking the lid, the burner notch, the Cherry Coke.</li>
+<li>Traces: Cherry Coke can, glasses, newspaper and the empty chair in the office; the rocking chair.</li>
+<li><strong>Sink / water:</strong> the basement sink where all pipes meet, the septic tank, the porthole (outflow, drain swirl, drain abyss, penstock, faucet, basin), the flood, and the top-down sink drain (cast <code>sink</code>).</li>
+<li><strong>Workers:</strong> the marionettes, plus archive in the room TVs: factory gate, time clock, typing pool, clerks, rows, TV line, rail gang, sledge, lathe, bobbins.</li>
+<li><strong>Business stock:</strong> board meeting, division superintendent, ticker, climbing digits, quote board, Chevrolet sales-convention chorus line, Frigidaire finale.</li>
+<li><strong>Brands (category stand-ins, plus real DQ and Coca-Cola):</strong> Dairy Queen intermission ad, Coca-Cola billboard, burger ad, See's-category chocolates, marching batteries (Duracell category), streamliner and freight (BNSF category), tract houses and trailer (Clayton category), jewels (Borsheims category).</li>
+<li><strong>Little houses:</strong> the street either side of the dollhouse, the little-house clips during "six feet of real estate", and the tiny house down the drain.</li>
+<li><strong>Clocks:</strong> racing clock, stopped clock, hourglass, time clock.</li>
+</ul>
+<h2 id="money-shots-on-screen-large-from-the-library">Money shots (on screen large, from the library)</h2>
+<p>The seconds below count time on screen at TV width over 300 px. The source ledger has the exact spans.</p>
+<ol>
+<li><code>b7c2d9ea</code> <em>Golden Gate City</em>: mint men over a hand-cart of bullion (5.5 s large).</li>
+<li><code>f221f77a</code> <em>Inside the Fed</em>: bricks of banknotes on a conveyor into the vault (4.8 s).</li>
+<li><code>c7589243</code> gold ingots heaped in an iron-bound chest (2.6 s).</li>
+<li><code>43c87583</code> <em>Where the Bankers Bank</em>: clerks heap a counting table with cash (2.5 s).</li>
+<li><code>db558592</code> <em>Using the Bank</em>: the colossal round vault door (1.8 s).</li>
+<li><code>5b5fe38d</code> <em>The Money Story</em>: a hand plunges into golden coins (1.8 s).</li>
+<li><code>72581186</code> 1920 HD palace staircase (1.5 s).</li>
+<li><code>623e9711</code> a mountain of silver coins (1.5 s).</li>
+<li><code>4c951b23</code> the HD vault hatch with a tiny figure (1.5 s).</li>
+</ol>
+<p>The money montage also shows smaller cuts: <code>e5836bb8</code> uncut $100 sheets, <code>6f4290de</code> silver-dollar bin, <code>7a4f7c1d</code> island castle, <code>99084d6e</code> limousine, <code>eb89b8cc</code> French-cuffed hands, <code>47af3fa7</code> ingot racks, <code>8d13b8fc</code> coin cascade, <code>325aa49a</code> yacht, <code>f036a407</code> NYSE, <code>8ffeee5d</code> banquet table, <code>cde15650</code> jewels, <code>9259a269</code> bank hall, <code>1dccd3c3</code> safe wheel and <code>91eea98b</code> molten silver.</p>
+<h2 id="lyric-typography-text-of-record-only">Lyric typography (text of record only)</h2>
+<ul>
+<li>GREAT INVESTOR, FINANCIAL INNOVATOR and LEGENDARY CAPITAL ALLOCATOR, gilt on the gable plaque, then scraped.</li>
+<li>HERE LIES, carved three times, with the name line left empty.</li>
+</ul>
+<p>No other on-screen words are added. The diegetic text inside archive clips (bank signs, ad billboards, DQ) and the cast's ticker-lens numbers are obviously invented, as the cast specifies.</p>
+<h2 id="cut-list">Cut list</h2>
+<p>Measured cuts: <code>measure.py</code> runs librosa onset detection on the master (hop 256) and finds 1031 onsets. Lyric times come from <code>cues.json</code>, snapped to the strongest onset within ±0.18 s.</p>
+<p>The untimed lines (H1–H3, P) use the reel and look-test measurements (215.81 / 217.29 / 220.36 / 223.89), snapped to onsets. A human should confirm them.</p>
+<p>Shots longer than 3 s while the music is up are split on their strongest middle onset (<code>_split_long</code>). The only shots over 2.6 s are in the quiet intro (−28 to −36 dB), the −43 dB trough, the −28 to −38 dB outro, and five 2.6–2.9 s camera moves.</p>
+<p>Each row gives the start (s), the length (s) and the shot. <code>house</code> is a dollhouse camera move. <code>follow</code> rides the buck. <code>giant</code> is the Oracle behind the house. <code>cast:*</code> is a cut-paper cast scene. <code>tv=</code> overrides what plays on a screen.</p>
+<table>
+<thead>
+<tr>
+<th>t0</th>
+<th>dur</th>
+<th>shot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.00</td>
+<td>2.90</td>
+<td>house</td>
+</tr>
+<tr>
+<td>2.90</td>
+<td>3.64</td>
+<td>house</td>
+</tr>
+<tr>
+<td>6.54</td>
+<td>3.18</td>
+<td>house</td>
+</tr>
+<tr>
+<td>9.72</td>
+<td>2.48</td>
+<td>house</td>
+</tr>
+<tr>
+<td>12.20</td>
+<td>2.89</td>
+<td>house</td>
+</tr>
+<tr>
+<td>15.09</td>
+<td>2.49</td>
+<td>house</td>
+</tr>
+<tr>
+<td>17.58</td>
+<td>2.46</td>
+<td>house</td>
+</tr>
+<tr>
+<td>20.04</td>
+<td>1.96</td>
+<td>house</td>
+</tr>
+<tr>
+<td>22.00</td>
+<td>1.64</td>
+<td>house</td>
+</tr>
+<tr>
+<td>23.64</td>
+<td>1.56</td>
+<td>house</td>
+</tr>
+<tr>
+<td>25.19</td>
+<td>0.79</td>
+<td>house</td>
+</tr>
+<tr>
+<td>25.98</td>
+<td>1.54</td>
+<td>house</td>
+</tr>
+<tr>
+<td>27.53</td>
+<td>1.51</td>
+<td>house tv=0C:outflow</td>
+</tr>
+<tr>
+<td>29.04</td>
+<td>2.36</td>
+<td>house</td>
+</tr>
+<tr>
+<td>31.40</td>
+<td>2.35</td>
+<td>follow</td>
+</tr>
+<tr>
+<td>33.75</td>
+<td>1.65</td>
+<td>follow</td>
+</tr>
+<tr>
+<td>35.40</td>
+<td>1.50</td>
+<td>house</td>
+</tr>
+<tr>
+<td>36.90</td>
+<td>1.32</td>
+<td>house tv=0C:drainswirl</td>
+</tr>
+<tr>
+<td>38.22</td>
+<td>2.18</td>
+<td>cast:desk</td>
+</tr>
+<tr>
+<td>40.40</td>
+<td>1.44</td>
+<td>house</td>
+</tr>
+<tr>
+<td>41.84</td>
+<td>2.16</td>
+<td>cast:palm</td>
+</tr>
+<tr>
+<td>44.00</td>
+<td>1.62</td>
+<td>house</td>
+</tr>
+<tr>
+<td>45.62</td>
+<td>1.78</td>
+<td>house</td>
+</tr>
+<tr>
+<td>47.40</td>
+<td>1.90</td>
+<td>house</td>
+</tr>
+<tr>
+<td>49.30</td>
+<td>1.36</td>
+<td>cast:shadow</td>
+</tr>
+<tr>
+<td>50.65</td>
+<td>2.72</td>
+<td>cast:oracle</td>
+</tr>
+<tr>
+<td>53.37</td>
+<td>1.78</td>
+<td>house</td>
+</tr>
+<tr>
+<td>55.15</td>
+<td>1.15</td>
+<td>house tv=6L:emptychair</td>
+</tr>
+<tr>
+<td>56.30</td>
+<td>1.60</td>
+<td>house</td>
+</tr>
+<tr>
+<td>57.90</td>
+<td>1.40</td>
+<td>cast:oracle</td>
+</tr>
+<tr>
+<td>59.30</td>
+<td>1.66</td>
+<td>follow</td>
+</tr>
+<tr>
+<td>60.95</td>
+<td>1.95</td>
+<td>follow</td>
+</tr>
+<tr>
+<td>62.90</td>
+<td>1.94</td>
+<td>house</td>
+</tr>
+<tr>
+<td>64.84</td>
+<td>2.91</td>
+<td>house tv=4L:streamliner</td>
+</tr>
+<tr>
+<td>67.76</td>
+<td>2.15</td>
+<td>follow</td>
+</tr>
+<tr>
+<td>69.90</td>
+<td>2.25</td>
+<td>follow</td>
+</tr>
+<tr>
+<td>72.16</td>
+<td>1.51</td>
+<td>house tv=1R:gate</td>
+</tr>
+<tr>
+<td>73.67</td>
+<td>1.68</td>
+<td>house</td>
+</tr>
+<tr>
+<td>75.35</td>
+<td>1.65</td>
+<td>house tv=6R:digits</td>
+</tr>
+<tr>
+<td>77.00</td>
+<td>2.28</td>
+<td>cast:oracle</td>
+</tr>
+<tr>
+<td>79.28</td>
+<td>1.43</td>
+<td>cast:oracle</td>
+</tr>
+<tr>
+<td>80.71</td>
+<td>2.05</td>
+<td>follow</td>
+</tr>
+<tr>
+<td>82.76</td>
+<td>2.24</td>
+<td>house</td>
+</tr>
+<tr>
+<td>85.00</td>
+<td>2.30</td>
+<td>cast:frog</td>
+</tr>
+<tr>
+<td>87.30</td>
+<td>2.24</td>
+<td>cast:stroke</td>
+</tr>
+<tr>
+<td>89.54</td>
+<td>1.56</td>
+<td>house tv=5R:vaultdoor</td>
+</tr>
+<tr>
+<td>91.09</td>
+<td>1.54</td>
+<td>cast:burner</td>
+</tr>
+<tr>
+<td>92.64</td>
+<td>1.56</td>
+<td>house tv=5L:cashbelt</td>
+</tr>
+<tr>
+<td>94.19</td>
+<td>1.57</td>
+<td>cast:frog</td>
+</tr>
+<tr>
+<td>95.76</td>
+<td>1.56</td>
+<td>house tv=6R:palace</td>
+</tr>
+<tr>
+<td>97.31</td>
+<td>1.54</td>
+<td>cast:burner</td>
+</tr>
+<tr>
+<td>98.86</td>
+<td>1.56</td>
+<td>house tv=3R:coinheap</td>
+</tr>
+<tr>
+<td>100.42</td>
+<td>1.57</td>
+<td>house tv=2L:bullioncart</td>
+</tr>
+<tr>
+<td>101.98</td>
+<td>1.56</td>
+<td>house tv=4L:vaulthatch</td>
+</tr>
+<tr>
+<td>103.54</td>
+<td>1.54</td>
+<td>cast:burner</td>
+</tr>
+<tr>
+<td>105.08</td>
+<td>0.78</td>
+<td>house tv=1R:castle</td>
+</tr>
+<tr>
+<td>105.86</td>
+<td>0.78</td>
+<td>cast:frog</td>
+</tr>
+<tr>
+<td>106.64</td>
+<td>0.77</td>
+<td>house tv=2R:ingotrack</td>
+</tr>
+<tr>
+<td>107.40</td>
+<td>0.79</td>
+<td>cast:burner</td>
+</tr>
+<tr>
+<td>108.19</td>
+<td>0.78</td>
+<td>house tv=6L:goldchest</td>
+</tr>
+<tr>
+<td>108.97</td>
+<td>0.78</td>
+<td>house tv=5R:silverbin</td>
+</tr>
+<tr>
+<td>109.75</td>
+<td>0.78</td>
+<td>house tv=5L:limo</td>
+</tr>
+<tr>
+<td>110.53</td>
+<td>0.77</td>
+<td>cast:burner</td>
+</tr>
+<tr>
+<td>111.29</td>
+<td>0.78</td>
+<td>house tv=6R:cufflinks</td>
+</tr>
+<tr>
+<td>112.07</td>
+<td>0.96</td>
+<td>cast:frog</td>
+</tr>
+<tr>
+<td>113.03</td>
+<td>1.94</td>
+<td>house</td>
+</tr>
+<tr>
+<td>114.97</td>
+<td>1.78</td>
+<td>house</td>
+</tr>
+<tr>
+<td>116.75</td>
+<td>2.25</td>
+<td>house</td>
+</tr>
+<tr>
+<td>119.00</td>
+<td>2.84</td>
+<td>house</td>
+</tr>
+<tr>
+<td>121.85</td>
+<td>1.70</td>
+<td>house</td>
+</tr>
+<tr>
+<td>123.54</td>
+<td>1.76</td>
+<td>house</td>
+</tr>
+<tr>
+<td>125.31</td>
+<td>1.74</td>
+<td>house</td>
+</tr>
+<tr>
+<td>127.05</td>
+<td>2.53</td>
+<td>giant</td>
+</tr>
+<tr>
+<td>129.58</td>
+<td>1.75</td>
+<td>giant</td>
+</tr>
+<tr>
+<td>131.33</td>
+<td>2.27</td>
+<td>cast:oracle</td>
+</tr>
+<tr>
+<td>133.60</td>
+<td>2.00</td>
+<td>cast:burner</td>
+</tr>
+<tr>
+<td>135.60</td>
+<td>1.95</td>
+<td>cast:frog</td>
+</tr>
+<tr>
+<td>137.56</td>
+<td>2.66</td>
+<td>house</td>
+</tr>
+<tr>
+<td>140.21</td>
+<td>2.00</td>
+<td>house</td>
+</tr>
+<tr>
+<td>142.21</td>
+<td>1.37</td>
+<td>house</td>
+</tr>
+<tr>
+<td>143.58</td>
+<td>1.74</td>
+<td>house</td>
+</tr>
+<tr>
+<td>145.32</td>
+<td>1.56</td>
+<td>house</td>
+</tr>
+<tr>
+<td>146.88</td>
+<td>1.94</td>
+<td>giant</td>
+</tr>
+<tr>
+<td>148.82</td>
+<td>1.79</td>
+<td>cast:burner</td>
+</tr>
+<tr>
+<td>150.62</td>
+<td>2.54</td>
+<td>house</td>
+</tr>
+<tr>
+<td>153.16</td>
+<td>1.88</td>
+<td>house</td>
+</tr>
+<tr>
+<td>155.04</td>
+<td>2.06</td>
+<td>cast:desk</td>
+</tr>
+<tr>
+<td>157.10</td>
+<td>1.63</td>
+<td>house tv=3R:stopclock</td>
+</tr>
+<tr>
+<td>158.73</td>
+<td>1.74</td>
+<td>house tv=6R:tape</td>
+</tr>
+<tr>
+<td>160.47</td>
+<td>2.33</td>
+<td>house</td>
+</tr>
+<tr>
+<td>162.81</td>
+<td>2.67</td>
+<td>house tv=1L:littlehouse</td>
+</tr>
+<tr>
+<td>165.48</td>
+<td>1.99</td>
+<td>house</td>
+</tr>
+<tr>
+<td>167.47</td>
+<td>1.52</td>
+<td>house</td>
+</tr>
+<tr>
+<td>169.00</td>
+<td>1.60</td>
+<td>house tv=6R:gate</td>
+</tr>
+<tr>
+<td>170.60</td>
+<td>1.16</td>
+<td>follow</td>
+</tr>
+<tr>
+<td>171.76</td>
+<td>1.16</td>
+<td>house</td>
+</tr>
+<tr>
+<td>172.92</td>
+<td>1.74</td>
+<td>house</td>
+</tr>
+<tr>
+<td>174.66</td>
+<td>1.77</td>
+<td>house</td>
+</tr>
+<tr>
+<td>176.43</td>
+<td>1.56</td>
+<td>house tv=3L:clerks</td>
+</tr>
+<tr>
+<td>177.98</td>
+<td>1.94</td>
+<td>house</td>
+</tr>
+<tr>
+<td>179.92</td>
+<td>1.56</td>
+<td>house tv=5L:countroom</td>
+</tr>
+<tr>
+<td>181.48</td>
+<td>1.54</td>
+<td>house</td>
+</tr>
+<tr>
+<td>183.02</td>
+<td>1.55</td>
+<td>house</td>
+</tr>
+<tr>
+<td>184.57</td>
+<td>1.56</td>
+<td>house</td>
+</tr>
+<tr>
+<td>186.13</td>
+<td>1.95</td>
+<td>house</td>
+</tr>
+<tr>
+<td>188.08</td>
+<td>2.73</td>
+<td>house tv=4L:bullioncart</td>
+</tr>
+<tr>
+<td>190.81</td>
+<td>2.19</td>
+<td>house</td>
+</tr>
+<tr>
+<td>193.00</td>
+<td>1.36</td>
+<td>house</td>
+</tr>
+<tr>
+<td>194.36</td>
+<td>1.92</td>
+<td>house</td>
+</tr>
+<tr>
+<td>196.28</td>
+<td>1.60</td>
+<td>house</td>
+</tr>
+<tr>
+<td>197.88</td>
+<td>1.30</td>
+<td>house</td>
+</tr>
+<tr>
+<td>199.18</td>
+<td>2.60</td>
+<td>house</td>
+</tr>
+<tr>
+<td>201.78</td>
+<td>2.40</td>
+<td>cast:desk</td>
+</tr>
+<tr>
+<td>204.18</td>
+<td>1.78</td>
+<td>house</td>
+</tr>
+<tr>
+<td>205.96</td>
+<td>1.64</td>
+<td>house</td>
+</tr>
+<tr>
+<td>207.60</td>
+<td>2.60</td>
+<td>cast:chair</td>
+</tr>
+<tr>
+<td>210.20</td>
+<td>2.40</td>
+<td>cast:stroke</td>
+</tr>
+<tr>
+<td>212.60</td>
+<td>3.07</td>
+<td>cast:frog</td>
+</tr>
+<tr>
+<td>215.67</td>
+<td>1.57</td>
+<td>house</td>
+</tr>
+<tr>
+<td>217.23</td>
+<td>1.54</td>
+<td>house</td>
+</tr>
+<tr>
+<td>218.78</td>
+<td>1.57</td>
+<td>house</td>
+</tr>
+<tr>
+<td>220.35</td>
+<td>1.55</td>
+<td>house</td>
+</tr>
+<tr>
+<td>221.90</td>
+<td>1.97</td>
+<td>house</td>
+</tr>
+<tr>
+<td>223.88</td>
+<td>0.90</td>
+<td>house</td>
+</tr>
+<tr>
+<td>224.78</td>
+<td>0.62</td>
+<td>house</td>
+</tr>
+<tr>
+<td>225.40</td>
+<td>0.98</td>
+<td>house</td>
+</tr>
+<tr>
+<td>226.37</td>
+<td>1.36</td>
+<td>house</td>
+</tr>
+<tr>
+<td>227.73</td>
+<td>1.17</td>
+<td>house</td>
+</tr>
+<tr>
+<td>228.90</td>
+<td>0.77</td>
+<td>house</td>
+</tr>
+<tr>
+<td>229.67</td>
+<td>0.97</td>
+<td>house</td>
+</tr>
+<tr>
+<td>230.64</td>
+<td>0.97</td>
+<td>house</td>
+</tr>
+<tr>
+<td>231.62</td>
+<td>1.16</td>
+<td>house</td>
+</tr>
+<tr>
+<td>232.78</td>
+<td>0.97</td>
+<td>house tv=1R:goldchest</td>
+</tr>
+<tr>
+<td>233.75</td>
+<td>0.96</td>
+<td>house tv=4L:cashbelt</td>
+</tr>
+<tr>
+<td>234.72</td>
+<td>0.79</td>
+<td>house tv=2L:frigidaire</td>
+</tr>
+<tr>
+<td>235.51</td>
+<td>1.35</td>
+<td>cast:frog tv=6R:dq</td>
+</tr>
+<tr>
+<td>236.85</td>
+<td>0.98</td>
+<td>house tv=4R:bullioncart</td>
+</tr>
+<tr>
+<td>237.83</td>
+<td>0.66</td>
+<td>house tv=2R:handcoins</td>
+</tr>
+<tr>
+<td>238.49</td>
+<td>1.48</td>
+<td>house tv=5L:pegasus</td>
+</tr>
+<tr>
+<td>239.97</td>
+<td>1.18</td>
+<td>cast:frog tv=3L:acro</td>
+</tr>
+<tr>
+<td>241.15</td>
+<td>0.77</td>
+<td>cast:shadow</td>
+</tr>
+<tr>
+<td>241.92</td>
+<td>0.99</td>
+<td>house</td>
+</tr>
+<tr>
+<td>242.90</td>
+<td>0.75</td>
+<td>giant</td>
+</tr>
+<tr>
+<td>243.66</td>
+<td>0.78</td>
+<td>cast:shadow</td>
+</tr>
+<tr>
+<td>244.44</td>
+<td>0.78</td>
+<td>house</td>
+</tr>
+<tr>
+<td>245.21</td>
+<td>0.99</td>
+<td>giant</td>
+</tr>
+<tr>
+<td>246.20</td>
+<td>0.96</td>
+<td>cast:shadow</td>
+</tr>
+<tr>
+<td>247.16</td>
+<td>0.78</td>
+<td>house</td>
+</tr>
+<tr>
+<td>247.94</td>
+<td>1.36</td>
+<td>house</td>
+</tr>
+<tr>
+<td>249.30</td>
+<td>0.98</td>
+<td>follow</td>
+</tr>
+<tr>
+<td>250.28</td>
+<td>0.78</td>
+<td>house</td>
+</tr>
+<tr>
+<td>251.05</td>
+<td>1.36</td>
+<td>cast:burner</td>
+</tr>
+<tr>
+<td>252.41</td>
+<td>0.97</td>
+<td>house</td>
+</tr>
+<tr>
+<td>253.39</td>
+<td>0.80</td>
+<td>follow</td>
+</tr>
+<tr>
+<td>254.19</td>
+<td>2.69</td>
+<td>cast:sink</td>
+</tr>
+<tr>
+<td>256.88</td>
+<td>2.81</td>
+<td>cast:sink</td>
+</tr>
+<tr>
+<td>259.69</td>
+<td>2.63</td>
+<td>house</td>
+</tr>
+<tr>
+<td>262.32</td>
+<td>1.87</td>
+<td>house</td>
+</tr>
+<tr>
+<td>264.19</td>
+<td>2.00</td>
+<td>cast:chair</td>
+</tr>
+<tr>
+<td>266.19</td>
+<td>2.00</td>
+<td>house</td>
+</tr>
+<tr>
+<td>268.19</td>
+<td>2.20</td>
+<td>house</td>
+</tr>
+<tr>
+<td>270.39</td>
+<td>2.30</td>
+<td>cast:handcan</td>
+</tr>
+<tr>
+<td>272.69</td>
+<td>3.12</td>
+<td>house</td>
+</tr>
+<tr>
+<td>275.81</td>
+<td>3.41</td>
+<td>house</td>
+</tr>
+</tbody>
+</table>
+<h2 id="watching-it-self-critique-from-the-1-fps-strips-and-full-frames-at-the-turns">Watching it (self-critique, from the 1 fps strips and full frames at the turns)</h2>
+<ul>
+<li><strong>Fixed after the first full render:</strong></li>
+<li>The giant was hidden behind the roof. He now looms above the house, and his arm enters from the right holding the rig.</li>
+<li>HERE LIES overflowed the façade. It is now sized to fit.</li>
+<li>Two empty-basement holds (0:26–0:28, 0:35–0:37) now show the porthole archive of drains.</li>
+<li>The 3.3 s cup hold before "king" is now split with the Oracle's shadow over the workers.</li>
+<li>The cold wide is split with a shivering room.</li>
+<li>The pale-background silhouettes now sit on a pink-to-plum glow.</li>
+<li>The murky submerged ending now drains before the coda.</li>
+<li>Every long shot is split on an onset.</li>
+<li><strong>Honest weak points:</strong></li>
+<li>The marionettes are small in the wide shots. They read as dolls, not characters.</li>
+<li>The archive is 320×240 inside the rooms. It is never over 2× full size, but it is soft.</li>
+<li>The silhouette at the window (<code>oracle_desk</code>) is used three times: coke, paper, coke.</li>
+<li>The giant-Oracle composite is flat cut paper over the night sky, with no cast shadow onto the house.</li>
+<li>The H1–H3 / P timings are measured but low-confidence, and need a human check.</li>
+<li>Rights for every clip are unverified (see the ledger).</li>
+<li><strong>Hard line:</strong> every library clip carries the library's caricature sweep. I checked the three non-library clips at 1 fps myself:</li>
+<li><code>3d112400</code>, the Medicus 1939 Pegasus marionette stage (animals and a winged horse);</li>
+<li><code>a0786004</code>, the <em>Berlin</em> 1927 acrobats on wires.</li>
+</ul>
+<p>The Medicus Reel 3 marionette stage (<code>016b2487</code>) was fetched but <strong>not used</strong>, because its small dolls could not be cleared at that resolution. No face of Buffett appears anywhere, no quotation is put in his mouth, and no document or news item is imitated.</p>
+<hr />
+<h2 id="repair-after-the-critics-verdict-saved-as-finalwatchjson">Repair (after the critic's verdict, saved as <code>final/WATCH.json</code>)</h2>
+<p>The re-render is <code>final/out/final.mp4</code>: 278.21 s, 1280×720, 24 fps, H.264 at crf 22, 107 MB, with the unaltered master muxed as AAC. There are 190 shots. The strips are rebuilt as <code>final-strip.jpg</code> and <code>final-strip-2.jpg</code>, and the ledger is regenerated as <code>source-ledger.json</code> with 62 clips. That count is down from 70 because <code>goldchest</code> was dropped and fewer TV fills are visible. Every clip now carries <code>seconds_full_frame</code>. The tables above describe the first cut. This section and the cut list below replace them where they disagree.</p>
+<h3 id="must-fixes-at-the-root">Must-fixes, at the root</h3>
+<ol>
+<li><strong>Money shots are now full frame.</strong> A new shot kind, <code>full</code>, has the camera <strong>punch through the TV or portrait glass</strong> (0.15–0.2 s crash zoom with motion blur). The archive then plays full frame: a 16:9 crop with heavy grain and scanlines to hide the 320×240 source, a slow push and gate weave. B&amp;W money is duotoned gilt (plum to gold), and B&amp;W workers are duotoned cold steel-blue.
+   * <strong>Soul section (1:29–1:53):</strong> the montage is now full-frame money (bullion cart, cash belt, coin heap, vault door, hand in coins, gold bars, palace, limousine, counting room) slammed against full-frame workers (factory, gate, typing pool) and the burner and frog cut-ins.
+   * <strong>More full frames elsewhere:</strong> the counting room (0:44), the streamliner (1:06), the quote board and racing clock (2:35, 2:38), the little house (2:42), money in Destination (3:00, 3:07), and the show (3:54–3:59: Pegasus marionette stage, Chevrolet chorus line, Frigidaire, acrobats, palace).
+   * <strong>Total:</strong> 10 genuine money clips play full frame. The <code>goldchest</code> clip is removed entirely, since it was flagged for a human look.</li>
+<li><strong>The buck is a greenback.</strong> It is a green bill with a cream border, a dark-green oval and a drawn <code>$</code>. It is never smaller than about 34 px on screen, flutters but never flips, and moving bucks get a soft highlight and a yellow-green motion trail. It no longer reads as a flag.</li>
+<li><strong>Peak (2:17.6–2:30.6): new camera grammar.</strong>
+   * A crash zoom into the boardroom on "the buck gets passed".
+   * Four close follow-cams, 460–640 units wide, each riding a different room's bill down the pipe or stairs, with motion blur and alternating dutch roll.
+   * A whip pan down the stairwell full of bills.
+   * On "down", the camera <strong>falls with one bill down the glass stack into the sink</strong>, rolling to 14°.
+   * A whip back up the riser with the coins, then the cup tipping as it overflows.
+   * The giant jerks the whole house, then the burner on high and the boiling frog.</li>
+</ol>
+<p><strong>Chaos (2:45–2:58):</strong>
+   * A visible storm: rain streaks, lightning bolts and sky flashes on strong onsets.
+   * Every shot tilts (±5–8° roll plus roll kicks on hits). Marionettes are yanked off their feet on each hit.
+   * One in three <strong>strings snap</strong>: the puppet drops slack and the string's end dangles from the bar.
+   * The roof under lightning, the sink overflowing, and cold full-frame worker cuts.
+4. <strong>"Puppet show" (3:43.88).</strong>
+   * The scratch lands on a <strong>close-up of the typing pool as every head drops</strong>. Then <strong>the yank</strong>: a 0.2 s crash zoom from the wide house up into his hand on the bar, with the bar jerking.
+   * The dance never reuses a framing. It moves through:
+     * a low-angle whip tilt from the basement up through every floor;
+     * dutch-angled room close-ups;
+     * the full-frame show and money cut against the boiling frog;
+     * the giant with the house jerking on the rig;
+     * <strong>his POV down the rig</strong> (huge hand in the foreground, the roof below);
+     * the shadow's hand reaching over the workers;
+     * the lens filling the soda-fountain window;
+     * flood rooms, follows and the burner on high.
+   * Flood opacity drops from 0.45 to 0.24, so the TVs stay legible.
+5. <strong>Midpoint (1:53–2:07).</strong> The cold now reads in about 6 s:
+   * Frost creeps in from each room's corners, crystalline, everywhere except the chairman's warm office.
+   * Breath puffs rise over every marionette, and the shiver is three times bigger: hugging, chattering, shaking.
+   * At 1:56.4 the thermostat is a <strong>big glowing cut-paper close-up</strong>. His hand turns it up one notch per onset, while frost rims the frame.
+   * At 1:59.6 comes a new angle <strong>from inside the rail room, looking out of its window at his gold lens filling it</strong>.</p>
+<p>The giant reveal now starts at 2:01.9 ("colder"), not 2:07. It is a three-step pull-back as he looms behind the house, then the full scale on "Congratulations, Warren".
+6. <strong>Repeats removed or made to reveal something new.</strong>
+   * <strong>The office chair:</strong>
+     * 0:20 is the first look at the office.
+     * 0:53 is now <em>his shadow falling across the empty throne</em>.
+     * 0:55.5 is a trace close-up of the can and glasses.
+     * 2:31.9 is the newspaper on the desk.
+     * 4:32 is the wide office before the lamp-out.
+   * <strong>The silhouette:</strong>
+     * 0:38: the coke.
+     * 2:33: the paper, and <strong>he turns his head</strong>.
+     * 3:22: a tighter framing where his head turns back to the window.
+   * <strong>The shadow over the workers:</strong> once (0:49). In the show it is replaced by the <strong>shadow's hand reaching out over them</strong>.
+   * <strong>The cup:</strong>
+     * 0:47: plain.
+     * 0:56: the crown tilting.
+     * 2:25: overflowing and tipping.
+     * 3:05: in the storm.
+     * 4:24: alone in the dark.
+   * <strong>The rocking chair:</strong> it rocks at 3:28. At 4:22 it <strong>rocks and stops</strong>.
+7. <strong>Long holds.</strong> <code>_split_long</code> now splits any shot over 2.5 s with a mean level above −31 dB, and any shot over 3.4 s anywhere, on its strongest middle onset. The second piece is reframed: tighter house, tighter follow, a re-zoomed cast scene, a later clip offset, or a tighter giant. Every hold the critic listed is gone. The bust is split with a push into the gold lens, the railroad becomes the full-frame streamliner, the coffin pit gets a crash zoom, and the long wide at "puppet show" is replaced.</p>
+<p>The only shots over 2.5 s left are in near-silence: the trough wide at 3:19 (2.6 s), the chair at 3:28 (2.7 s), the frog at 4:27.6 (2.5 s), and the final lamp-out (3.2 s).
+8. <strong>The giant menaces the house.</strong>
+   * His cast shadow slides over the roof and facade.
+   * A cold rim light rakes the house walls.
+   * On every hit the rig jerks the whole house up on its strings, and the bar lifts.
+   * The window angles described above: the rail room at 1:59.6 and the soda fountain in the show.
+9. <strong>The marionettes are characters.</strong> Each floor has its own silhouette:
+   * the board: top hats, red ties;
+   * counting and vault: green eyeshades and sleeve garters;
+   * rail: striped engineer caps and bandanas;
+   * insurance: bobbed hair and specs;
+   * claims: bowlers;
+   * candy and soda: paper hats and aprons;
+   * factory: flat caps and leather aprons;
+   * the clock room: hard hats.</p>
+<p>Gestures differ by job: typists and counters tap fast, rail and factory hands swing hammers or levers, the board points down at the floor below. Faces go from painted smile to blank, then to worried brows and a frown, as the heat rises and in each crisis. The <strong>blame gesture is shown big</strong>: a close-up at 1:20 of the typists jabbing accusing fingers at each other, with roll kicks. Dimmed rooms tint the puppets the same night-blue as the walls, so no face ever reads as a different skin tone. There are no white-ringed eyes and no gaping mouths.
+10. <strong>Typography.</strong> Every epitaph is framed so the plaque fills about 55% of the frame width. The plaque ground turns dark plum, the gilt has a dark outline and drop shadow, and text auto-fits (LEGENDARY CAPITAL / ALLOCATOR on two lines). HERE LIES strike 3 holds big for its first beat, then pulls back. The H1/H2/H3/P times (215.67 / 217.23 / 220.35 / 223.88) still need a human to confirm them.
+11. <strong>Coda.</strong> From 4:19 the floors <strong>black out one by one</strong>, top to bottom, at 0.33 s steps, and the exterior darkens. Only the chairman's office stays lit. Then the chair stops, the cup glints alone, his fingers close round the Coke, the boiled frog, the dark house with one lit window, and the office. The lamp goes out on the 276.35 onset.</p>
+<h3 id="content-check">Content check</h3>
+<ul>
+<li>I made a full-size contact sheet of every full-frame clip, two frames each (<code>countroom streamliner bullioncart factory cashbelt coinheap vaultdoor gate handcoins goldbars palace limo typing quoteboard racingclock littlehouse clerks pegasus chevy frigidaire acro</code>). It shows no racist caricature.</li>
+<li><code>goldchest</code> is gone.</li>
+<li>The Pegasus stage shows only a winged horse and small stage figures.</li>
+</ul>
+<h3 id="repair-cut-list-t0-s-dur-s-shot">Repair cut list (t0 s | dur s | shot)</h3>
+<table>
+<thead>
+<tr>
+<th>t0</th>
+<th>dur</th>
+<th>shot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.00</td>
+<td>1.45</td>
+<td>house</td>
+</tr>
+<tr>
+<td>1.45</td>
+<td>1.45</td>
+<td>house</td>
+</tr>
+<tr>
+<td>2.90</td>
+<td>2.08</td>
+<td>house</td>
+</tr>
+<tr>
+<td>4.98</td>
+<td>1.56</td>
+<td>house crash</td>
+</tr>
+<tr>
+<td>6.54</td>
+<td>1.93</td>
+<td>house</td>
+</tr>
+<tr>
+<td>8.47</td>
+<td>1.25</td>
+<td>house</td>
+</tr>
+<tr>
+<td>9.72</td>
+<td>1.48</td>
+<td>house</td>
+</tr>
+<tr>
+<td>11.20</td>
+<td>1.56</td>
+<td>house</td>
+</tr>
+<tr>
+<td>12.76</td>
+<td>1.54</td>
+<td>house</td>
+</tr>
+<tr>
+<td>14.30</td>
+<td>0.79</td>
+<td>house crash</td>
+</tr>
+<tr>
+<td>15.09</td>
+<td>2.49</td>
+<td>house</td>
+</tr>
+<tr>
+<td>17.58</td>
+<td>2.46</td>
+<td>house</td>
+</tr>
+<tr>
+<td>20.04</td>
+<td>1.96</td>
+<td>house</td>
+</tr>
+<tr>
+<td>22.00</td>
+<td>1.64</td>
+<td>house</td>
+</tr>
+<tr>
+<td>23.64</td>
+<td>1.56</td>
+<td>house</td>
+</tr>
+<tr>
+<td>25.19</td>
+<td>0.79</td>
+<td>house</td>
+</tr>
+<tr>
+<td>25.98</td>
+<td>1.54</td>
+<td>house</td>
+</tr>
+<tr>
+<td>27.53</td>
+<td>1.51</td>
+<td>house tv</td>
+</tr>
+<tr>
+<td>29.04</td>
+<td>2.36</td>
+<td>house</td>
+</tr>
+<tr>
+<td>31.40</td>
+<td>2.20</td>
+<td>follow 6R mblur</td>
+</tr>
+<tr>
+<td>33.60</td>
+<td>1.80</td>
+<td>follow 6R mblur</td>
+</tr>
+<tr>
+<td>35.40</td>
+<td>1.50</td>
+<td>house</td>
+</tr>
+<tr>
+<td>36.90</td>
+<td>1.32</td>
+<td>house tv</td>
+</tr>
+<tr>
+<td>38.22</td>
+<td>2.18</td>
+<td>cast:desk</td>
+</tr>
+<tr>
+<td>40.40</td>
+<td>1.44</td>
+<td>house</td>
+</tr>
+<tr>
+<td>41.84</td>
+<td>2.16</td>
+<td>cast:palm</td>
+</tr>
+<tr>
+<td>44.00</td>
+<td>1.62</td>
+<td>FULL countroom (punch from 5L)</td>
+</tr>
+<tr>
+<td>45.62</td>
+<td>2.11</td>
+<td>house mblur</td>
+</tr>
+<tr>
+<td>47.73</td>
+<td>1.57</td>
+<td>house</td>
+</tr>
+<tr>
+<td>49.30</td>
+<td>1.35</td>
+<td>cast:shadow</td>
+</tr>
+<tr>
+<td>50.65</td>
+<td>1.37</td>
+<td>cast:oracle</td>
+</tr>
+<tr>
+<td>52.02</td>
+<td>1.35</td>
+<td>cast:oracle</td>
+</tr>
+<tr>
+<td>53.37</td>
+<td>2.15</td>
+<td>house</td>
+</tr>
+<tr>
+<td>55.52</td>
+<td>0.78</td>
+<td>house</td>
+</tr>
+<tr>
+<td>56.30</td>
+<td>1.55</td>
+<td>house roll</td>
+</tr>
+<tr>
+<td>57.85</td>
+<td>1.74</td>
+<td>cast:oracle</td>
+</tr>
+<tr>
+<td>59.59</td>
+<td>1.76</td>
+<td>follow mblur</td>
+</tr>
+<tr>
+<td>61.35</td>
+<td>1.55</td>
+<td>follow mblur</td>
+</tr>
+<tr>
+<td>62.90</td>
+<td>1.94</td>
+<td>house</td>
+</tr>
+<tr>
+<td>64.84</td>
+<td>1.56</td>
+<td>house tv</td>
+</tr>
+<tr>
+<td>66.40</td>
+<td>1.36</td>
+<td>FULL streamliner (punch from 4L)</td>
+</tr>
+<tr>
+<td>67.76</td>
+<td>2.24</td>
+<td>follow mblur</td>
+</tr>
+<tr>
+<td>70.00</td>
+<td>2.16</td>
+<td>follow mblur</td>
+</tr>
+<tr>
+<td>72.16</td>
+<td>1.51</td>
+<td>house tv</td>
+</tr>
+<tr>
+<td>73.67</td>
+<td>1.68</td>
+<td>house</td>
+</tr>
+<tr>
+<td>75.35</td>
+<td>1.65</td>
+<td>house tv</td>
+</tr>
+<tr>
+<td>77.00</td>
+<td>2.28</td>
+<td>cast:oracle</td>
+</tr>
+<tr>
+<td>79.28</td>
+<td>0.97</td>
+<td>cast:oracle</td>
+</tr>
+<tr>
+<td>80.25</td>
+<td>1.30</td>
+<td>house roll_hits</td>
+</tr>
+<tr>
+<td>81.55</td>
+<td>1.21</td>
+<td>follow mblur</td>
+</tr>
+<tr>
+<td>82.76</td>
+<td>2.24</td>
+<td>house</td>
+</tr>
+<tr>
+<td>85.00</td>
+<td>2.30</td>
+<td>cast:frog</td>
+</tr>
+<tr>
+<td>87.30</td>
+<td>2.24</td>
+<td>cast:stroke</td>
+</tr>
+<tr>
+<td>89.54</td>
+<td>1.56</td>
+<td>FULL bullioncart (punch from 5R)</td>
+</tr>
+<tr>
+<td>91.09</td>
+<td>1.54</td>
+<td>cast:burner</td>
+</tr>
+<tr>
+<td>92.64</td>
+<td>1.56</td>
+<td>FULL factory</td>
+</tr>
+<tr>
+<td>94.19</td>
+<td>1.57</td>
+<td>cast:frog</td>
+</tr>
+<tr>
+<td>95.76</td>
+<td>1.56</td>
+<td>FULL cashbelt</td>
+</tr>
+<tr>
+<td>97.31</td>
+<td>1.54</td>
+<td>cast:burner</td>
+</tr>
+<tr>
+<td>98.86</td>
+<td>1.56</td>
+<td>FULL coinheap (punch from 6R)</td>
+</tr>
+<tr>
+<td>100.42</td>
+<td>1.57</td>
+<td>FULL countroom</td>
+</tr>
+<tr>
+<td>101.98</td>
+<td>1.56</td>
+<td>FULL vaultdoor (punch from 2L)</td>
+</tr>
+<tr>
+<td>103.54</td>
+<td>1.54</td>
+<td>cast:burner</td>
+</tr>
+<tr>
+<td>105.08</td>
+<td>0.78</td>
+<td>FULL gate</td>
+</tr>
+<tr>
+<td>105.86</td>
+<td>0.78</td>
+<td>cast:frog</td>
+</tr>
+<tr>
+<td>106.64</td>
+<td>0.77</td>
+<td>FULL handcoins</td>
+</tr>
+<tr>
+<td>107.40</td>
+<td>0.79</td>
+<td>cast:burner</td>
+</tr>
+<tr>
+<td>108.19</td>
+<td>0.78</td>
+<td>FULL goldbars</td>
+</tr>
+<tr>
+<td>108.97</td>
+<td>0.78</td>
+<td>FULL palace</td>
+</tr>
+<tr>
+<td>109.75</td>
+<td>0.78</td>
+<td>FULL limo</td>
+</tr>
+<tr>
+<td>110.53</td>
+<td>0.77</td>
+<td>cast:burner</td>
+</tr>
+<tr>
+<td>111.29</td>
+<td>0.78</td>
+<td>FULL typing</td>
+</tr>
+<tr>
+<td>112.07</td>
+<td>0.96</td>
+<td>cast:frog</td>
+</tr>
+<tr>
+<td>113.03</td>
+<td>1.94</td>
+<td>house</td>
+</tr>
+<tr>
+<td>114.97</td>
+<td>1.41</td>
+<td>house tv</td>
+</tr>
+<tr>
+<td>116.38</td>
+<td>2.24</td>
+<td>thermostat close-up</td>
+</tr>
+<tr>
+<td>118.62</td>
+<td>0.94</td>
+<td>house</td>
+</tr>
+<tr>
+<td>119.56</td>
+<td>2.29</td>
+<td>lens at the window 4L</td>
+</tr>
+<tr>
+<td>121.85</td>
+<td>1.56</td>
+<td>giant</td>
+</tr>
+<tr>
+<td>123.41</td>
+<td>1.90</td>
+<td>giant</td>
+</tr>
+<tr>
+<td>125.31</td>
+<td>1.74</td>
+<td>giant</td>
+</tr>
+<tr>
+<td>127.05</td>
+<td>1.55</td>
+<td>giant</td>
+</tr>
+<tr>
+<td>128.60</td>
+<td>0.98</td>
+<td>giant</td>
+</tr>
+<tr>
+<td>129.58</td>
+<td>1.75</td>
+<td>giant</td>
+</tr>
+<tr>
+<td>131.33</td>
+<td>2.27</td>
+<td>cast:oracle</td>
+</tr>
+<tr>
+<td>133.60</td>
+<td>2.00</td>
+<td>cast:burner</td>
+</tr>
+<tr>
+<td>135.60</td>
+<td>1.95</td>
+<td>cast:frog</td>
+</tr>
+<tr>
+<td>137.56</td>
+<td>0.78</td>
+<td>house crash mblur roll_hits</td>
+</tr>
+<tr>
+<td>138.33</td>
+<td>0.65</td>
+<td>follow 6R mblur roll</td>
+</tr>
+<tr>
+<td>138.98</td>
+<td>0.51</td>
+<td>follow 5L mblur roll</td>
+</tr>
+<tr>
+<td>139.49</td>
+<td>0.90</td>
+<td>follow 4R mblur roll</td>
+</tr>
+<tr>
+<td>140.39</td>
+<td>0.66</td>
+<td>follow 3L mblur roll</td>
+</tr>
+<tr>
+<td>141.05</td>
+<td>1.16</td>
+<td>house whip mblur roll_hits</td>
+</tr>
+<tr>
+<td>142.21</td>
+<td>1.56</td>
+<td>follow 6R mblur roll</td>
+</tr>
+<tr>
+<td>143.77</td>
+<td>1.55</td>
+<td>house whip mblur roll</td>
+</tr>
+<tr>
+<td>145.32</td>
+<td>1.94</td>
+<td>house roll</td>
+</tr>
+<tr>
+<td>147.26</td>
+<td>1.56</td>
+<td>giant</td>
+</tr>
+<tr>
+<td>148.82</td>
+<td>0.77</td>
+<td>cast:burner</td>
+</tr>
+<tr>
+<td>149.59</td>
+<td>1.03</td>
+<td>cast:frog</td>
+</tr>
+<tr>
+<td>150.62</td>
+<td>1.31</td>
+<td>house</td>
+</tr>
+<tr>
+<td>151.93</td>
+<td>1.23</td>
+<td>house</td>
+</tr>
+<tr>
+<td>153.16</td>
+<td>1.88</td>
+<td>cast:desk</td>
+</tr>
+<tr>
+<td>155.04</td>
+<td>2.06</td>
+<td>FULL quoteboard (punch from 6R)</td>
+</tr>
+<tr>
+<td>157.10</td>
+<td>1.05</td>
+<td>house tv</td>
+</tr>
+<tr>
+<td>158.15</td>
+<td>2.32</td>
+<td>FULL racingclock</td>
+</tr>
+<tr>
+<td>160.47</td>
+<td>0.78</td>
+<td>house crash</td>
+</tr>
+<tr>
+<td>161.25</td>
+<td>1.56</td>
+<td>house</td>
+</tr>
+<tr>
+<td>162.81</td>
+<td>1.37</td>
+<td>FULL littlehouse (punch from 1L)</td>
+</tr>
+<tr>
+<td>164.18</td>
+<td>1.30</td>
+<td>house crash mblur</td>
+</tr>
+<tr>
+<td>165.48</td>
+<td>0.65</td>
+<td>house roll roll_hits</td>
+</tr>
+<tr>
+<td>166.13</td>
+<td>0.95</td>
+<td>follow mblur roll</td>
+</tr>
+<tr>
+<td>167.08</td>
+<td>1.92</td>
+<td>house roll</td>
+</tr>
+<tr>
+<td>169.00</td>
+<td>1.18</td>
+<td>house roll roll_hits</td>
+</tr>
+<tr>
+<td>170.18</td>
+<td>1.58</td>
+<td>FULL clerks</td>
+</tr>
+<tr>
+<td>171.76</td>
+<td>0.78</td>
+<td>house roll roll_hits</td>
+</tr>
+<tr>
+<td>172.54</td>
+<td>1.16</td>
+<td>house roll roll_hits</td>
+</tr>
+<tr>
+<td>173.70</td>
+<td>0.96</td>
+<td>follow mblur roll</td>
+</tr>
+<tr>
+<td>174.66</td>
+<td>1.17</td>
+<td>house roll</td>
+</tr>
+<tr>
+<td>175.83</td>
+<td>0.97</td>
+<td>house roll roll_hits</td>
+</tr>
+<tr>
+<td>176.81</td>
+<td>1.17</td>
+<td>house roll</td>
+</tr>
+<tr>
+<td>177.98</td>
+<td>1.94</td>
+<td>house mblur roll</td>
+</tr>
+<tr>
+<td>179.92</td>
+<td>1.56</td>
+<td>FULL limo (punch from 5L)</td>
+</tr>
+<tr>
+<td>181.48</td>
+<td>1.54</td>
+<td>house roll</td>
+</tr>
+<tr>
+<td>183.02</td>
+<td>1.55</td>
+<td>house roll</td>
+</tr>
+<tr>
+<td>184.57</td>
+<td>1.56</td>
+<td>house roll</td>
+</tr>
+<tr>
+<td>186.13</td>
+<td>0.97</td>
+<td>house mblur roll</td>
+</tr>
+<tr>
+<td>187.11</td>
+<td>0.98</td>
+<td>FULL bullioncart (punch from 4L)</td>
+</tr>
+<tr>
+<td>188.08</td>
+<td>1.16</td>
+<td>house roll</td>
+</tr>
+<tr>
+<td>189.24</td>
+<td>1.57</td>
+<td>house roll</td>
+</tr>
+<tr>
+<td>190.81</td>
+<td>2.19</td>
+<td>house</td>
+</tr>
+<tr>
+<td>193.00</td>
+<td>1.36</td>
+<td>house</td>
+</tr>
+<tr>
+<td>194.36</td>
+<td>1.92</td>
+<td>house</td>
+</tr>
+<tr>
+<td>196.28</td>
+<td>1.60</td>
+<td>house</td>
+</tr>
+<tr>
+<td>197.88</td>
+<td>1.30</td>
+<td>house</td>
+</tr>
+<tr>
+<td>199.18</td>
+<td>2.60</td>
+<td>house</td>
+</tr>
+<tr>
+<td>201.78</td>
+<td>2.40</td>
+<td>cast:desk</td>
+</tr>
+<tr>
+<td>204.18</td>
+<td>2.16</td>
+<td>house</td>
+</tr>
+<tr>
+<td>206.34</td>
+<td>1.26</td>
+<td>house</td>
+</tr>
+<tr>
+<td>207.60</td>
+<td>1.86</td>
+<td>cast:chair</td>
+</tr>
+<tr>
+<td>209.46</td>
+<td>1.55</td>
+<td>cast:stroke</td>
+</tr>
+<tr>
+<td>211.01</td>
+<td>1.17</td>
+<td>cast:burner</td>
+</tr>
+<tr>
+<td>212.18</td>
+<td>1.93</td>
+<td>cast:frog</td>
+</tr>
+<tr>
+<td>214.11</td>
+<td>1.56</td>
+<td>cast:frog</td>
+</tr>
+<tr>
+<td>215.67</td>
+<td>1.57</td>
+<td>house</td>
+</tr>
+<tr>
+<td>217.23</td>
+<td>1.16</td>
+<td>house</td>
+</tr>
+<tr>
+<td>218.40</td>
+<td>1.95</td>
+<td>house</td>
+</tr>
+<tr>
+<td>220.35</td>
+<td>1.55</td>
+<td>house</td>
+</tr>
+<tr>
+<td>221.90</td>
+<td>1.97</td>
+<td>house</td>
+</tr>
+<tr>
+<td>223.88</td>
+<td>0.54</td>
+<td>house</td>
+</tr>
+<tr>
+<td>224.42</td>
+<td>0.98</td>
+<td>house crash mblur</td>
+</tr>
+<tr>
+<td>225.40</td>
+<td>0.97</td>
+<td>house roll roll_hits</td>
+</tr>
+<tr>
+<td>226.37</td>
+<td>1.36</td>
+<td>house roll</td>
+</tr>
+<tr>
+<td>227.73</td>
+<td>1.17</td>
+<td>house roll_hits</td>
+</tr>
+<tr>
+<td>228.90</td>
+<td>0.77</td>
+<td>house whip mblur</td>
+</tr>
+<tr>
+<td>229.67</td>
+<td>0.97</td>
+<td>house roll</td>
+</tr>
+<tr>
+<td>230.64</td>
+<td>0.97</td>
+<td>house roll_hits</td>
+</tr>
+<tr>
+<td>231.62</td>
+<td>1.16</td>
+<td>house roll roll_hits</td>
+</tr>
+<tr>
+<td>232.78</td>
+<td>0.97</td>
+<td>cast:frog</td>
+</tr>
+<tr>
+<td>233.75</td>
+<td>0.96</td>
+<td>FULL pegasus (punch from 1R)</td>
+</tr>
+<tr>
+<td>234.72</td>
+<td>0.79</td>
+<td>FULL chevy</td>
+</tr>
+<tr>
+<td>235.51</td>
+<td>1.35</td>
+<td>FULL frigidaire (punch from 2L)</td>
+</tr>
+<tr>
+<td>236.85</td>
+<td>0.98</td>
+<td>cast:frog</td>
+</tr>
+<tr>
+<td>237.83</td>
+<td>0.66</td>
+<td>FULL acro (punch from 4R)</td>
+</tr>
+<tr>
+<td>238.49</td>
+<td>1.48</td>
+<td>FULL palace</td>
+</tr>
+<tr>
+<td>239.97</td>
+<td>1.18</td>
+<td>giant</td>
+</tr>
+<tr>
+<td>241.15</td>
+<td>0.77</td>
+<td>giant</td>
+</tr>
+<tr>
+<td>241.92</td>
+<td>0.99</td>
+<td>house roll</td>
+</tr>
+<tr>
+<td>242.90</td>
+<td>0.75</td>
+<td>cast:shadowhand</td>
+</tr>
+<tr>
+<td>243.66</td>
+<td>0.78</td>
+<td>lens at the window 2R</td>
+</tr>
+<tr>
+<td>244.44</td>
+<td>0.78</td>
+<td>giant</td>
+</tr>
+<tr>
+<td>245.21</td>
+<td>0.99</td>
+<td>giant</td>
+</tr>
+<tr>
+<td>246.20</td>
+<td>0.96</td>
+<td>house roll</td>
+</tr>
+<tr>
+<td>247.16</td>
+<td>0.78</td>
+<td>house roll_hits</td>
+</tr>
+<tr>
+<td>247.94</td>
+<td>1.36</td>
+<td>cast:burner</td>
+</tr>
+<tr>
+<td>249.30</td>
+<td>0.98</td>
+<td>house roll</td>
+</tr>
+<tr>
+<td>250.28</td>
+<td>0.78</td>
+<td>follow mblur roll</td>
+</tr>
+<tr>
+<td>251.05</td>
+<td>1.36</td>
+<td>house roll_hits</td>
+</tr>
+<tr>
+<td>252.41</td>
+<td>0.97</td>
+<td>cast:burner</td>
+</tr>
+<tr>
+<td>253.39</td>
+<td>0.80</td>
+<td>house roll</td>
+</tr>
+<tr>
+<td>254.19</td>
+<td>1.90</td>
+<td>cast:sink</td>
+</tr>
+<tr>
+<td>256.09</td>
+<td>1.57</td>
+<td>cast:sink</td>
+</tr>
+<tr>
+<td>257.66</td>
+<td>2.33</td>
+<td>house</td>
+</tr>
+<tr>
+<td>259.99</td>
+<td>2.33</td>
+<td>house</td>
+</tr>
+<tr>
+<td>262.32</td>
+<td>1.55</td>
+<td>cast:chair</td>
+</tr>
+<tr>
+<td>263.87</td>
+<td>1.56</td>
+<td>house</td>
+</tr>
+<tr>
+<td>265.43</td>
+<td>2.16</td>
+<td>cast:handcan</td>
+</tr>
+<tr>
+<td>267.59</td>
+<td>2.54</td>
+<td>cast:frog</td>
+</tr>
+<tr>
+<td>270.13</td>
+<td>2.30</td>
+<td>house</td>
+</tr>
+<tr>
+<td>272.43</td>
+<td>2.56</td>
+<td>house</td>
+</tr>
+<tr>
+<td>274.99</td>
+<td>3.23</td>
+<td>house</td>
+</tr>
+</tbody>
+</table></main></body></html>

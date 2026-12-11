@@ -1,0 +1,2504 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09 · The Gospel of the Golden Calf: FINAL · The Accountability Sink</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#141110);--ink:light-dark(#17130f,#efe8dc);--line:light-dark(#d9d0c2,#3a332d);--or:#d9631e}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif}
+header{background:#d9631e;color:#120f0d;padding:14px max(5vw,16px);font-weight:800}header a{color:inherit;margin-right:18px}
+main{max-width:980px;margin:0 auto;padding:28px max(4vw,16px) 80px}a{color:inherit;text-decoration-color:var(--or);text-underline-offset:3px}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.1}h1{font-size:clamp(28px,4vw,44px)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:light-dark(#fffaf2,#1d1916);border:1px solid var(--line);padding:14px;border-radius:8px;font-size:13px}
+code{overflow-wrap:anywhere;font-size:.9em}img{max-width:100%;height:auto}blockquote{border-left:4px solid var(--or);margin:0;padding-left:14px}</style></head><body><header><a href="../../site/index.html">The Accountability Sink: how it was made</a><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/09-golden-calf/final/FINAL.md">source file</a></header>
+<main><h1 id="09-the-gospel-of-the-golden-calf-final">09 · The Gospel of the Golden Calf: FINAL</h1>
+<ul>
+<li><strong>File:</strong> <code>out/final.mp4</code>. 1280×720, 24 fps, H.264 (crf 24), about 113 MB. It covers the whole song, 0 → 256.302 s, with the unaltered master <code>.masters/09.ogg</code> muxed in as AAC 192k (audio duration 256.302 s).</li>
+<li><strong>Code:</strong> <code>final.py</code> renders the film in chunks of 240 frames on a pool of 4, cached in <code>out/chunks</code> and keyed by shot spec + <code>calf3d.py</code> + <code>VERSION</code>.</li>
+<li><code>python3 final.py</code>: render.</li>
+<li><code>final.py stills t …</code></li>
+<li><code>final.py strip</code></li>
+<li><code>final.py ledger</code></li>
+<li><strong>3-D calf:</strong> <code>calf3d.py</code> is the 3-D faceted-glass calf and its software renderer.</li>
+<li><strong>Strips:</strong> <code>final-strip.jpg</code> (0–131 s) and <code>final-strip-2.jpg</code> (132–256 s), 1 fps.</li>
+<li><strong>Text:</strong> none. The track is instrumental and has no lyric of record, so the film is wordless: no labels, no UI.</li>
+</ul>
+<h2 id="medium-and-palette-brief-table-row-09">Medium and palette (brief table, row 09)</h2>
+<p><strong>The glass-shard calf now moves, turns and has mass.</strong> The calf is no longer a flat pictogram. It is a real 3-D low-poly bovine mesh:
+* ellipsoid torso, chest and haunch, a dewlap, a tube neck, the head and muzzle, lyre horns, ears, four two-segment legs with knees, and a tail with a tuft;
+* cut into 207 glass shards by k-means of the triangle centroids per body part. Each shard has its own tilt and a convex per-pixel normal. Every shard is therefore a small lens holding an inverted image of the archive it reflects. This is the reel's MESA:M2 idea, now in 3-D.</p>
+<p><strong>Renderer:</strong>
+* painter-sorted shard-id buffer (OpenCV);
+* per-pixel shading in numpy: hard key underlight, rim, a Blinn glint that sparks as facets turn, an environment/lens image, blackbody heat, and onset flash ripples;
+* shard seams with a gold bevel, 2× anti-aliased coverage;
+* a mirrored <strong>floor reflection</strong> on glossy black and a horizon glow, which give it weight and a ground.</p>
+<p><strong>What the calf can do:</strong>
+* walk, with a real gait: legs swing and knees fold;
+* charge, with the head down and a faster gait;
+* rear up;
+* breathe and flick its tail;
+* turn on an orbiting camera;
+* multiply into a herd;
+* tower over a town of little glass houses;
+* assemble shard by shard and leave shard by shard.</p>
+<p><strong>Archive only through glass.</strong> All archive appears in one of two ways:
+* as <strong>shattered-pane mosaics</strong> (Voronoi panes, each refracted, darker or lighter, swept by a specular band on onsets, some "compound-eye" panes holding a whole small frame, gold-bevel seams, black-glass panes);
+* as the lens images inside the calf's shards and the Oracle's lenses.</p>
+<p>320×240 sources are deblocked and denoised and seen only under that glass texture (the library's display rule for 09).</p>
+<p><strong>Palette:</strong> gold / black / foundry orange.
+* One luminance ramp (black → umber → foundry orange → gold → white-gold) with a per-frame 2–98 % auto-level, so flat 1940s prints read as metal.
+* A little of each source's own colour is kept.</p>
+<p>It is not a sepia wash: blacks are crushed and the highlights are molten.</p>
+<h2 id="acts-a-turn-every-1345-s-second-half-louder-denser-more-violent">Acts (a turn every 13–45 s; second half louder, denser, more violent)</h2>
+<table>
+<thead>
+<tr>
+<th>act</th>
+<th>timecode</th>
+<th>turn</th>
+<th>what happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I THE OFFERING</td>
+<td>0:00–0:37.9</td>
+<td>opening</td>
+<td>Wages, a widow's two coins, the time clock, the shift gate, molten gold and silver go into the fire. The idol <strong>assembles from the hooves up</strong>: one batch of shards per measured onset (4.1–36.7 s), each landing white-hot and cooling. First frog (heat 0.1, cool water). The man from behind at the wheel. A hand turns the gas knob.</td>
+</tr>
+<tr>
+<td>II THE IDOL TURNS</td>
+<td>0:37.9–0:55.4</td>
+<td>reveal + medium</td>
+<td>Complete. A real 3-D orbit around it on a fire ground, its shards holding bullion bars, the vault door, the bar cart, uncut $100 sheets, the silver-dollar bin and the ingot chest. <strong>51.0–55.4:</strong> the Oracle from below, under-lit, opaque gold lenses each holding the turning idol, flare on the beat.</td>
+</tr>
+<tr>
+<td>III THE MARKET DANCES</td>
+<td>0:55.4–1:19</td>
+<td>motion</td>
+<td>The idol <strong>walks</strong> for the first time: tracking shots through panes of the NYSE floor, the ticker, the Chevrolet sales-convention chorus line, Dairy Queen, Coca-Cola billboard and sign, Auto-Lite marching batteries, the Southern Pacific streamliner and freight, chocolate on the line, a burger, jewels, the brokerage board, climbing digits.</td>
+</tr>
+<tr>
+<td>III-b THE WATCHER</td>
+<td>1:19–1:43.4</td>
+<td>POV</td>
+<td>Into his world: <strong>his shadow huge on the factory wall over the small workers, lenses glinting</strong>. The from-behind banker walking into the bank. <strong>His back at the window with the blazing idol outside over the town.</strong> The long fingers round the Cherry Coke can. <strong>The burner turned up one click per strong onset</strong> while the frog above heats. Coins slide into his palm. Banquets, Rotary dinner and the palace staircase are cut against desks of clerks and the shift gate. The lenses now hold the <strong>workers</strong>.</td>
+</tr>
+<tr>
+<td>IV THE GIANT (midpoint)</td>
+<td>1:43.4–2:11.8</td>
+<td><strong>scale</strong></td>
+<td>The camera drops to ground level: the idol <strong>towers and walks through a town of little glass houses</strong> (156 houses), the ground kicking on onsets. Floods, the cash conveyor, the counting room, bills shovelled, the rail gang, silver ingot racks, factory machines, the safe wheel. His hand strokes the frog's pot lid. His lenses hold the giant among the houses.</td>
+</tr>
+<tr>
+<td>V-a THE HERD</td>
+<td>2:11.8–2:24.8</td>
+<td>multiplication</td>
+<td>The idol becomes a <strong>stampede</strong> (7–9 calves: the subsidiaries), intercut with yacht, limousine, private plane and liner. 2:20.5: his lenses hold the herd.</td>
+</tr>
+<tr>
+<td>V THE BOIL</td>
+<td>2:24.8–3:21.7</td>
+<td>maximum</td>
+<td>The fastest cutting (mean 1.26 s). Head-on charges at the camera, the burner to the top, sink and drain (coins and the frog circling down), penstock, outflow, floods, the frog at a rolling boil and then on fire, <strong>still smiling</strong>. His lenses hold the <strong>boiling frog</strong>. His shadow fills the wall. The idol <strong>rears</strong> twice and the lenses flare blinding white on the strongest onsets, into the drop.</td>
+</tr>
+<tr>
+<td>VI LIT BY NOTHING</td>
+<td>3:21.7–3:38.4</td>
+<td>stillness (near-silent, −26.9 dB)</td>
+<td>The fix for the reel's sag: six moving framings instead of one locked shot. They are a wide orbit, a hoof-level push past the legs, his <strong>back-of-head silhouette huge in the foreground with the idol tiny and far away</strong>, a macro on the horns and head, and a high orbit. The idol cools white → orange → red over a glossy floor (the floor never drops to pure black), and <strong>every measured onset strikes one shard and the flash runs outward across the body as a visible ripple</strong>.</td>
+</tr>
+<tr>
+<td>VII THE RECKONING</td>
+<td>3:38.4–4:16.3</td>
+<td>ignition → dissolution</td>
+<td>Ignition on the strongest onset of the return (218.43 s, 0.87). The blaze intercut with bars, $100s, the gate and the clock. A head-on charge. His lenses hold the workers once more. <strong>From 234 s the idol leaves shard by shard: a batch at each of 27 onsets ≥ 0.40 up to 247.5 s.</strong> Then the cartoon sink drain, the frog boiled and smiling, <strong>the empty rocking chair</strong> (silhouette against fire), pour and gate panes, the frog, and the last pour. Fade 253.3 → 255.211 s (the last audible sound), then black to the last sample.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="motifs-and-cast-used">Motifs and cast used</h2>
+<ul>
+<li><strong>The calf (this film's idol):</strong> in about 45 % of the running time.</li>
+<li><strong>The Oracle, felt and never shown straight</strong> (<code>cast/cast.py</code>, imported, staged per the SINISTER note):</li>
+<li><strong>Busts:</strong> 8 <code>oracle(...)</code> busts in cut paper under the gold grade: <code>watch</code> 3/4, camera below him (<code>low=1</code>), one brow up, hard underlight (the face darkens toward the brow), and opaque gold lenses that hold a different revelation each time. The sequence is: the idol → the idol close → the workers → the giant over the houses → the herd → the boiling frog → the idol with a blinding flare → the workers again.</li>
+<li><strong>Other cast pieces:</strong><ul>
+<li><code>render_shadow_wall</code>: his shadow over the workers, looming, with lens glints on onsets;</li>
+<li><code>oracle_desk</code>: his back at the window with the idol outside (coke pose, then paper pose);</li>
+<li><code>oracle_back</code>: in the quiet;</li>
+<li><code>oracle_hand_can</code>: the Cherry Coke can;</li>
+<li><code>oracle_burner</code>: he turns the burner, notches on onsets;</li>
+<li><code>oracle_stroke_lid</code>;</li>
+<li><code>coins_to_palm</code>.</li>
+</ul>
+</li>
+<li><strong>Archival from-behind stand-ins:</strong> <code>54555588</code> (driver), <code>45b6dc95</code> (banker walking in), <code>db558592</code> (vault walk). They are never shown face-on.</li>
+<li><strong>The Frog</strong> (<code>frog</code>): heat rises along the film, 0.06 → 0.12 → 0.3 → 0.48 → 0.62 → 0.74 → 1.0. Glass pot, plus archive saucepan, simmer, rolling boil, boil from above and the pan bursting into flame.</li>
+<li><strong>Sink / water:</strong> cast <code>sink</code> (coins and the frog circling the drain), plus the drain throat, outflow pipe, Boulder Dam penstock and two floods.</li>
+<li><strong>Workers:</strong> shift gate, time clock, rows of desks, the clerks' hall, the assembly line, factory machines, foundry, rail gang, counting-room clerks. They are cut hard against banquets and money.</li>
+<li><strong>Corporate, training and ads:</strong></li>
+<li>Chevrolet sales convention, Rotary banquet, <em>What Is A Corporation?</em> board room;</li>
+<li>ticker, digits;</li>
+<li>Dairy Queen, Coca-Cola ×2, Auto-Lite batteries (Duracell category), Southern Pacific streamliner and freight (BNSF category), chocolate (See's category), burger (McDonald's category), jewels and watches (Borsheims category).</li>
+<li><strong>Little houses:</strong> the 3-D glass town in act IV.</li>
+<li><strong>Widow's coins:</strong> <code>widows_coins</code> (act I).</li>
+<li><strong>Empty chair:</strong> <code>empty_chair</code> with paper and can (act VII).</li>
+</ul>
+<h2 id="money-shots-24-used">Money shots (24 used)</h2>
+<ul>
+<li><strong>Metal:</strong></li>
+<li>gold pour into the ladle <code>a725e070</code>;</li>
+<li>molten silver poured at the SF Mint <code>91eea98b</code>;</li>
+<li>stamped bullion bars <code>72f206a1</code>;</li>
+<li>mint cart of bullion <code>b7c2d9ea</code>;</li>
+<li>gold ingots in a chest <code>c7589243</code>;</li>
+<li>racks of silver ingots <code>47af3fa7</code>.</li>
+<li><strong>Coins:</strong></li>
+<li>coins cascade <code>8d13b8fc</code>;</li>
+<li>hand plunges into gold coins <code>5b5fe38d</code>;</li>
+<li>bin of silver dollars <code>6f4290de</code>;</li>
+<li>gold coins tumbling <code>f22b6dc8</code>.</li>
+<li><strong>Cash:</strong></li>
+<li>uncut $100 sheets <code>e5836bb8</code>;</li>
+<li>cash conveyor into the Fed vault <code>f221f77a</code>;</li>
+<li>$100s shovelled <code>c20c3729</code>;</li>
+<li>counting-room table <code>43c87583</code>.</li>
+<li><strong>Vaults:</strong></li>
+<li>colossal vault door and the walk-in <code>db558592</code>;</li>
+<li>safe wheel (HD) <code>1dccd3c3</code>;</li>
+<li>vault hatch (HD) <code>4c951b23</code>.</li>
+<li><strong>Markets:</strong></li>
+<li>NYSE floor <code>f036a407</code>;</li>
+<li>1949 brokerage board room <code>9af58e95</code>;</li>
+<li>ticker <code>8287cff3</code>.</li>
+<li><strong>Opulence and transport:</strong></li>
+<li>palace staircase (HD) <code>72581186</code>;</li>
+<li>mansion banquet table <code>8ffeee5d</code>;</li>
+<li>1932 banquet hall <code>32d6cbbc</code>;</li>
+<li>Berlin restaurant <code>e9b6df36</code>;</li>
+<li>motor yacht <code>325aa49a</code>;</li>
+<li>limousine <code>99084d6e</code>;</li>
+<li>private plane <code>577575d3</code>;</li>
+<li>liner <code>919c8ebd</code> (HD).</li>
+</ul>
+<h2 id="measured-timing">Measured timing</h2>
+<ul>
+<li><strong>Onsets:</strong> librosa <code>onset_detect</code> on the master (hop 512 at 22.05 kHz), with strength normalised to the track maximum (<code>out/onsets.json</code>).</li>
+<li><strong>Cuts:</strong></li>
+<li>Scenes are anchored at section boundaries: 37.895, 50.968, 55.356, 103.352, 131.773, 140.504, 144.846, 201.665, the return ignition at 218.43, and 234.0.</li>
+<li>Inside a scene, each cut snaps to the strongest onset within ±0.3 s of an equal division (strength minus a distance penalty).</li>
+<li><strong>Within shots:</strong></li>
+<li>camera kicks, specular gain, pane sweeps and cut flashes follow the onset accent, normalised to the loudest onset within ±4 s;</li>
+<li>speed lines follow RMS + accent;</li>
+<li>the burner clicks one notch per onset ≥ 0.3;</li>
+<li>build, departure and flash-ripple schedules are all onset-driven (see <code>final.py</code>: <code>ARRIVE</code>, <code>LEAVE</code>, <code>flash_ripple</code>).</li>
+<li><strong>Shot statistics:</strong></li>
+<li>167 shots, mean length per act: I 1.72 · II 1.34 · III 1.31 · III-b 1.52 · IV 1.78 · V-a 1.63 · V 1.26 · VI 2.79 (quiet) · VII 1.65 s.</li>
+<li>Outside the near-silent act VI, no shot is longer than 2.5 s.</li>
+<li>In act VI the shots are up to 4.3 s, all with a moving camera, cooling and ripples.</li>
+</ul>
+<h2 id="self-review-strips-and-full-frames-at-every-act-turn-were-viewed-three-render-passes">Self-review (strips and full frames at every act turn were viewed; three render passes)</h2>
+<p><strong>Pass 1 → 2:</strong>
+* The grade was too sepia, so it was rebuilt to crush the blacks with a molten ramp.
+* The panes got black-glass cells and thicker seams.
+* The calf was in too little of the film, so every third mosaic after act I became the idol walking in front of those panes, its shards reflecting them.
+* The Oracle's lenses repeated one preset, so each appearance now reveals something different.
+* His window shot was black, so it was reframed onto the window and the idol was moved clear of his head.
+* The muddy boil and drain panes were swapped out.
+* The calf had re-appeared whole after its own shattering, so the end scene was fixed.
+* The last 9 s was one long hold, so it was split into four shots.</p>
+<p><strong>Pass 2 → 3:</strong>
+* The midtones were lifted (gamma 0.85) because act I read too dark.
+* The fire was brighter behind the departing shards.
+* The bitrate was cut to fit under 120 MB.</p>
+<h2 id="honest-weak-points">Honest weak points</h2>
+<ul>
+<li><strong>The Oracle's face.</strong> The cut-paper bust under the gold grade is still a pale, smiling face. The menace comes from staging (from below, underlight, opaque lenses holding the idol, frog and herd, flares), not from the drawing. The cast module is being revised concurrently, and later cast changes will flow in on re-render.</li>
+<li><strong>Painter's-sort artefacts.</strong> The calf renderer sorts triangles globally (no z-buffer), so occasional slivers show where parts intersect (leg tops, horn roots). In motion they read as glass seams.</li>
+<li><strong>Desk shot.</strong> His back at the window is a dark silhouette that is partly hidden: it reads, but it is not iconic.</li>
+<li><strong>Archive sharpness.</strong> Most archive is 320×240 under the glass texture. It is sharp enough as panes, but soft when a single big pane fills a third of the frame.</li>
+<li><strong>Act VI holds.</strong> These are up to 4.3 s. They are allowed by the near-silence rule and always moving, but they are still the slowest passage.</li>
+<li><strong>Rights.</strong> All archive rights are unverified (see <code>source-ledger.json</code>). Most items are PD-leaning (Prelinger and government films). <em>Inside the Fed</em> (1994), <em>The Money Story</em> (2000), <em>Where the Bankers Bank</em> (1989) and <em>Open and Operating</em> (2007) need positive clearance before release.</li>
+</ul>
+<h2 id="content-checks">Content checks</h2>
+<ul>
+<li>Every archive clip comes from the shared library. Its windows were swept at 1 fps for caricature, and the record is kept in <code>caricature_checked</code> / <code>content_check</code> per clip in the ledger.</li>
+<li>All 61 windows were also seen here on the strips and on the pick sheet.</li>
+<li>I dropped the 1940 dining-car clip (<code>8a16625d</code>, a Black steward serving white diners) so it could not be read as a racial joke against wealth.</li>
+<li>There is no racist caricature in any frame, including the panes and the lens images.</li>
+<li>There is no real face of Buffett, no fabricated quote, and no fake document or news.</li>
+</ul>
+<h2 id="cut-list">Cut list</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>in (s)</th>
+<th>out (s)</th>
+<th>len</th>
+<th>kind</th>
+<th>content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.000</td>
+<td>2.183</td>
+<td>2.18</td>
+<td>calf</td>
+<td>3-D calf: assembling, reflects gold_pour</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2.183</td>
+<td>4.350</td>
+<td>2.17</td>
+<td>mos</td>
+<td>pane mosaic: gold_pour</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4.350</td>
+<td>5.712</td>
+<td>1.36</td>
+<td>cast</td>
+<td>cast: widow</td>
+</tr>
+<tr>
+<td>4</td>
+<td>5.712</td>
+<td>7.361</td>
+<td>1.65</td>
+<td>mos</td>
+<td>pane mosaic: coin_hand</td>
+</tr>
+<tr>
+<td>5</td>
+<td>7.361</td>
+<td>8.986</td>
+<td>1.63</td>
+<td>calf</td>
+<td>3-D calf: assembling, reflects coin_fall</td>
+</tr>
+<tr>
+<td>6</td>
+<td>8.986</td>
+<td>10.519</td>
+<td>1.53</td>
+<td>mos</td>
+<td>pane mosaic: timeclock</td>
+</tr>
+<tr>
+<td>7</td>
+<td>10.519</td>
+<td>12.005</td>
+<td>1.49</td>
+<td>mos</td>
+<td>pane mosaic: silver_pour</td>
+</tr>
+<tr>
+<td>8</td>
+<td>12.005</td>
+<td>13.400</td>
+<td>1.39</td>
+<td>calf</td>
+<td>3-D calf: assembling, reflects silver_pour</td>
+</tr>
+<tr>
+<td>9</td>
+<td>13.400</td>
+<td>15.534</td>
+<td>2.13</td>
+<td>mos</td>
+<td>pane mosaic: gate</td>
+</tr>
+<tr>
+<td>10</td>
+<td>15.534</td>
+<td>17.033</td>
+<td>1.50</td>
+<td>mos</td>
+<td>pane mosaic: coin_fall</td>
+</tr>
+<tr>
+<td>11</td>
+<td>17.033</td>
+<td>18.808</td>
+<td>1.77</td>
+<td>calf</td>
+<td>3-D calf: assembling, reflects gold_pour</td>
+</tr>
+<tr>
+<td>12</td>
+<td>18.808</td>
+<td>20.712</td>
+<td>1.90</td>
+<td>mos</td>
+<td>pane mosaic: foundry</td>
+</tr>
+<tr>
+<td>13</td>
+<td>20.712</td>
+<td>22.500</td>
+<td>1.79</td>
+<td>mos</td>
+<td>pane mosaic: desks + coin_hand</td>
+</tr>
+<tr>
+<td>14</td>
+<td>22.500</td>
+<td>24.300</td>
+<td>1.80</td>
+<td>calf</td>
+<td>3-D calf: assembling, reflects coin_fall</td>
+</tr>
+<tr>
+<td>15</td>
+<td>24.300</td>
+<td>25.890</td>
+<td>1.59</td>
+<td>cast</td>
+<td>cast: frog</td>
+</tr>
+<tr>
+<td>16</td>
+<td>25.890</td>
+<td>27.539</td>
+<td>1.65</td>
+<td>mos</td>
+<td>pane mosaic: saucepan</td>
+</tr>
+<tr>
+<td>17</td>
+<td>27.539</td>
+<td>29.466</td>
+<td>1.93</td>
+<td>calf</td>
+<td>3-D calf: assembling, reflects silver_pour</td>
+</tr>
+<tr>
+<td>18</td>
+<td>29.466</td>
+<td>31.300</td>
+<td>1.83</td>
+<td>mos</td>
+<td>pane mosaic: driver</td>
+</tr>
+<tr>
+<td>19</td>
+<td>31.300</td>
+<td>32.996</td>
+<td>1.70</td>
+<td>mos</td>
+<td>pane mosaic: burner_knob</td>
+</tr>
+<tr>
+<td>20</td>
+<td>32.996</td>
+<td>34.644</td>
+<td>1.65</td>
+<td>calf</td>
+<td>3-D calf: assembling, reflects gold_pour</td>
+</tr>
+<tr>
+<td>21</td>
+<td>34.644</td>
+<td>36.246</td>
+<td>1.60</td>
+<td>mos</td>
+<td>pane mosaic: gold_pour + line</td>
+</tr>
+<tr>
+<td>22</td>
+<td>36.246</td>
+<td>37.895</td>
+<td>1.65</td>
+<td>calf</td>
+<td>3-D calf: assembling, reflects gold_pour</td>
+</tr>
+<tr>
+<td>23</td>
+<td>37.895</td>
+<td>39.265</td>
+<td>1.37</td>
+<td>calf</td>
+<td>3-D calf: reflects bars</td>
+</tr>
+<tr>
+<td>24</td>
+<td>39.265</td>
+<td>40.078</td>
+<td>0.81</td>
+<td>mos</td>
+<td>pane mosaic: bars</td>
+</tr>
+<tr>
+<td>25</td>
+<td>40.078</td>
+<td>41.448</td>
+<td>1.37</td>
+<td>calf</td>
+<td>3-D calf: reflects vault</td>
+</tr>
+<tr>
+<td>26</td>
+<td>41.448</td>
+<td>42.794</td>
+<td>1.35</td>
+<td>mos</td>
+<td>pane mosaic: vault</td>
+</tr>
+<tr>
+<td>27</td>
+<td>42.794</td>
+<td>43.886</td>
+<td>1.09</td>
+<td>calf</td>
+<td>3-D calf: reflects bar_cart</td>
+</tr>
+<tr>
+<td>28</td>
+<td>43.886</td>
+<td>44.954</td>
+<td>1.07</td>
+<td>calf</td>
+<td>3-D calf: over panes of bar_cart, reflects bar_cart</td>
+</tr>
+<tr>
+<td>29</td>
+<td>44.954</td>
+<td>45.952</td>
+<td>1.00</td>
+<td>mos</td>
+<td>pane mosaic: hundreds</td>
+</tr>
+<tr>
+<td>30</td>
+<td>45.952</td>
+<td>47.160</td>
+<td>1.21</td>
+<td>calf</td>
+<td>3-D calf: reflects hundreds</td>
+</tr>
+<tr>
+<td>31</td>
+<td>47.160</td>
+<td>48.785</td>
+<td>1.62</td>
+<td>mos</td>
+<td>pane mosaic: silver_bin</td>
+</tr>
+<tr>
+<td>32</td>
+<td>48.785</td>
+<td>49.876</td>
+<td>1.09</td>
+<td>calf</td>
+<td>3-D calf: over panes of ingot_chest, reflects ingot_chest</td>
+</tr>
+<tr>
+<td>33</td>
+<td>49.876</td>
+<td>50.968</td>
+<td>1.09</td>
+<td>calf</td>
+<td>3-D calf: reflects ingot_chest</td>
+</tr>
+<tr>
+<td>34</td>
+<td>50.968</td>
+<td>53.150</td>
+<td>2.18</td>
+<td>cast</td>
+<td>cast: oracle (lenses hold: calf)</td>
+</tr>
+<tr>
+<td>35</td>
+<td>53.150</td>
+<td>55.356</td>
+<td>2.21</td>
+<td>cast</td>
+<td>cast: oracle (lenses hold: calf)</td>
+</tr>
+<tr>
+<td>36</td>
+<td>55.356</td>
+<td>56.982</td>
+<td>1.63</td>
+<td>calf</td>
+<td>3-D calf: walking, over panes of nyse, reflects nyse</td>
+</tr>
+<tr>
+<td>37</td>
+<td>56.982</td>
+<td>58.073</td>
+<td>1.09</td>
+<td>mos</td>
+<td>pane mosaic: ticker</td>
+</tr>
+<tr>
+<td>38</td>
+<td>58.073</td>
+<td>59.699</td>
+<td>1.63</td>
+<td>mos</td>
+<td>pane mosaic: chorus</td>
+</tr>
+<tr>
+<td>39</td>
+<td>59.699</td>
+<td>60.651</td>
+<td>0.95</td>
+<td>calf</td>
+<td>3-D calf: walking, over panes of chorus+batteries, reflects chorus</td>
+</tr>
+<tr>
+<td>40</td>
+<td>60.651</td>
+<td>62.438</td>
+<td>1.79</td>
+<td>calf</td>
+<td>3-D calf: walking, over panes of dq, reflects dq</td>
+</tr>
+<tr>
+<td>41</td>
+<td>62.438</td>
+<td>63.251</td>
+<td>0.81</td>
+<td>mos</td>
+<td>pane mosaic: batteries</td>
+</tr>
+<tr>
+<td>42</td>
+<td>63.251</td>
+<td>64.621</td>
+<td>1.37</td>
+<td>calf</td>
+<td>3-D calf: walking, reflects coke_bill</td>
+</tr>
+<tr>
+<td>43</td>
+<td>64.621</td>
+<td>66.200</td>
+<td>1.58</td>
+<td>mos</td>
+<td>pane mosaic: coke_bill</td>
+</tr>
+<tr>
+<td>44</td>
+<td>66.200</td>
+<td>67.617</td>
+<td>1.42</td>
+<td>calf</td>
+<td>3-D calf: walking, over panes of brokerage, reflects brokerage</td>
+</tr>
+<tr>
+<td>45</td>
+<td>67.617</td>
+<td>68.429</td>
+<td>0.81</td>
+<td>mos</td>
+<td>pane mosaic: streamliner</td>
+</tr>
+<tr>
+<td>46</td>
+<td>68.429</td>
+<td>70.055</td>
+<td>1.63</td>
+<td>calf</td>
+<td>3-D calf: walking, over panes of freight, reflects streamliner</td>
+</tr>
+<tr>
+<td>47</td>
+<td>70.055</td>
+<td>71.169</td>
+<td>1.11</td>
+<td>mos</td>
+<td>pane mosaic: chocolate + desks</td>
+</tr>
+<tr>
+<td>48</td>
+<td>71.169</td>
+<td>72.678</td>
+<td>1.51</td>
+<td>calf</td>
+<td>3-D calf: walking, over panes of digits, reflects digits</td>
+</tr>
+<tr>
+<td>49</td>
+<td>72.678</td>
+<td>73.909</td>
+<td>1.23</td>
+<td>mos</td>
+<td>pane mosaic: coke_sign</td>
+</tr>
+<tr>
+<td>50</td>
+<td>73.909</td>
+<td>74.977</td>
+<td>1.07</td>
+<td>calf</td>
+<td>3-D calf: walking, reflects digits</td>
+</tr>
+<tr>
+<td>51</td>
+<td>74.977</td>
+<td>76.626</td>
+<td>1.65</td>
+<td>mos</td>
+<td>pane mosaic: burger + line</td>
+</tr>
+<tr>
+<td>52</td>
+<td>76.626</td>
+<td>77.717</td>
+<td>1.09</td>
+<td>calf</td>
+<td>3-D calf: walking, over panes of jewels, reflects jewels</td>
+</tr>
+<tr>
+<td>53</td>
+<td>77.717</td>
+<td>79.000</td>
+<td>1.28</td>
+<td>calf</td>
+<td>3-D calf: walking, reflects jewels</td>
+</tr>
+<tr>
+<td>54</td>
+<td>79.000</td>
+<td>80.434</td>
+<td>1.43</td>
+<td>cast</td>
+<td>cast: wall</td>
+</tr>
+<tr>
+<td>55</td>
+<td>80.434</td>
+<td>82.083</td>
+<td>1.65</td>
+<td>mos</td>
+<td>pane mosaic: bank_walk</td>
+</tr>
+<tr>
+<td>56</td>
+<td>82.083</td>
+<td>83.708</td>
+<td>1.62</td>
+<td>cast</td>
+<td>cast: desk</td>
+</tr>
+<tr>
+<td>57</td>
+<td>83.708</td>
+<td>85.078</td>
+<td>1.37</td>
+<td>mos</td>
+<td>pane mosaic: clerks + banquet_hall</td>
+</tr>
+<tr>
+<td>58</td>
+<td>85.078</td>
+<td>86.982</td>
+<td>1.90</td>
+<td>cast</td>
+<td>cast: can</td>
+</tr>
+<tr>
+<td>59</td>
+<td>86.982</td>
+<td>88.073</td>
+<td>1.09</td>
+<td>calf</td>
+<td>3-D calf: walking, over panes of staircase, reflects staircase</td>
+</tr>
+<tr>
+<td>60</td>
+<td>88.073</td>
+<td>89.861</td>
+<td>1.79</td>
+<td>cast</td>
+<td>cast: burner</td>
+</tr>
+<tr>
+<td>61</td>
+<td>89.861</td>
+<td>91.400</td>
+<td>1.54</td>
+<td>cast</td>
+<td>cast: frog</td>
+</tr>
+<tr>
+<td>62</td>
+<td>91.400</td>
+<td>92.996</td>
+<td>1.60</td>
+<td>mos</td>
+<td>pane mosaic: desks</td>
+</tr>
+<tr>
+<td>63</td>
+<td>92.996</td>
+<td>94.621</td>
+<td>1.62</td>
+<td>mos</td>
+<td>pane mosaic: banquet_table</td>
+</tr>
+<tr>
+<td>64</td>
+<td>94.621</td>
+<td>95.713</td>
+<td>1.09</td>
+<td>calf</td>
+<td>3-D calf: walking, reflects banquet_table</td>
+</tr>
+<tr>
+<td>65</td>
+<td>95.713</td>
+<td>97.361</td>
+<td>1.65</td>
+<td>cast</td>
+<td>cast: palm</td>
+</tr>
+<tr>
+<td>66</td>
+<td>97.361</td>
+<td>98.987</td>
+<td>1.63</td>
+<td>calf</td>
+<td>3-D calf: walking, over panes of rotary, reflects rotary</td>
+</tr>
+<tr>
+<td>67</td>
+<td>98.987</td>
+<td>100.357</td>
+<td>1.37</td>
+<td>mos</td>
+<td>pane mosaic: gate + restaurant</td>
+</tr>
+<tr>
+<td>68</td>
+<td>100.357</td>
+<td>101.866</td>
+<td>1.51</td>
+<td>cast</td>
+<td>cast: oracle (lenses hold: mos)</td>
+</tr>
+<tr>
+<td>69</td>
+<td>101.866</td>
+<td>103.352</td>
+<td>1.49</td>
+<td>calf</td>
+<td>3-D calf: walking, reflects rotary</td>
+</tr>
+<tr>
+<td>70</td>
+<td>103.352</td>
+<td>105.001</td>
+<td>1.65</td>
+<td>calf</td>
+<td>3-D calf: giant among little houses, walking, reflects flood_boat</td>
+</tr>
+<tr>
+<td>71</td>
+<td>105.001</td>
+<td>106.951</td>
+<td>1.95</td>
+<td>mos</td>
+<td>pane mosaic: flood_boat</td>
+</tr>
+<tr>
+<td>72</td>
+<td>106.951</td>
+<td>108.716</td>
+<td>1.77</td>
+<td>calf</td>
+<td>3-D calf: walking, over panes of conveyor, reflects conveyor</td>
+</tr>
+<tr>
+<td>73</td>
+<td>108.716</td>
+<td>110.759</td>
+<td>2.04</td>
+<td>calf</td>
+<td>3-D calf: giant among little houses, walking, reflects gate</td>
+</tr>
+<tr>
+<td>74</td>
+<td>110.759</td>
+<td>111.990</td>
+<td>1.23</td>
+<td>cast</td>
+<td>cast: stroke</td>
+</tr>
+<tr>
+<td>75</td>
+<td>111.990</td>
+<td>113.987</td>
+<td>2.00</td>
+<td>mos</td>
+<td>pane mosaic: counting</td>
+</tr>
+<tr>
+<td>76</td>
+<td>113.987</td>
+<td>115.821</td>
+<td>1.83</td>
+<td>calf</td>
+<td>3-D calf: giant among little houses, walking, reflects counting</td>
+</tr>
+<tr>
+<td>77</td>
+<td>115.821</td>
+<td>117.600</td>
+<td>1.78</td>
+<td>mos</td>
+<td>pane mosaic: shovel + rail_gang</td>
+</tr>
+<tr>
+<td>78</td>
+<td>117.600</td>
+<td>119.443</td>
+<td>1.84</td>
+<td>calf</td>
+<td>3-D calf: giant among little houses, walking, reflects ingot_racks</td>
+</tr>
+<tr>
+<td>79</td>
+<td>119.443</td>
+<td>121.092</td>
+<td>1.65</td>
+<td>calf</td>
+<td>3-D calf: walking, over panes of ingot_racks, reflects ingot_racks</td>
+</tr>
+<tr>
+<td>80</td>
+<td>121.092</td>
+<td>123.019</td>
+<td>1.93</td>
+<td>cast</td>
+<td>cast: oracle (lenses hold: houses)</td>
+</tr>
+<tr>
+<td>81</td>
+<td>123.019</td>
+<td>124.900</td>
+<td>1.88</td>
+<td>mos</td>
+<td>pane mosaic: machines</td>
+</tr>
+<tr>
+<td>82</td>
+<td>124.900</td>
+<td>126.293</td>
+<td>1.39</td>
+<td>calf</td>
+<td>3-D calf: giant among little houses, walking, reflects machines</td>
+</tr>
+<tr>
+<td>83</td>
+<td>126.293</td>
+<td>128.174</td>
+<td>1.88</td>
+<td>cast</td>
+<td>cast: frog</td>
+</tr>
+<tr>
+<td>84</td>
+<td>128.174</td>
+<td>129.800</td>
+<td>1.63</td>
+<td>mos</td>
+<td>pane mosaic: safe</td>
+</tr>
+<tr>
+<td>85</td>
+<td>129.800</td>
+<td>131.773</td>
+<td>1.97</td>
+<td>calf</td>
+<td>3-D calf: giant among little houses, walking, reflects safe</td>
+</tr>
+<tr>
+<td>86</td>
+<td>131.773</td>
+<td>133.097</td>
+<td>1.32</td>
+<td>calf</td>
+<td>3-D calf: herd x7, charging, reflects yacht</td>
+</tr>
+<tr>
+<td>87</td>
+<td>133.097</td>
+<td>134.722</td>
+<td>1.62</td>
+<td>calf</td>
+<td>3-D calf: charging, over panes of yacht, reflects yacht</td>
+</tr>
+<tr>
+<td>88</td>
+<td>134.722</td>
+<td>136.092</td>
+<td>1.37</td>
+<td>mos</td>
+<td>pane mosaic: limo</td>
+</tr>
+<tr>
+<td>89</td>
+<td>136.092</td>
+<td>137.625</td>
+<td>1.53</td>
+<td>calf</td>
+<td>3-D calf: herd x8, charging, reflects limo</td>
+</tr>
+<tr>
+<td>90</td>
+<td>137.625</td>
+<td>139.088</td>
+<td>1.46</td>
+<td>mos</td>
+<td>pane mosaic: jet</td>
+</tr>
+<tr>
+<td>91</td>
+<td>139.088</td>
+<td>140.504</td>
+<td>1.42</td>
+<td>calf</td>
+<td>3-D calf: charging, over panes of liner, reflects liner</td>
+</tr>
+<tr>
+<td>92</td>
+<td>140.504</td>
+<td>142.896</td>
+<td>2.39</td>
+<td>cast</td>
+<td>cast: oracle (lenses hold: herd)</td>
+</tr>
+<tr>
+<td>93</td>
+<td>142.896</td>
+<td>144.846</td>
+<td>1.95</td>
+<td>calf</td>
+<td>3-D calf: herd x9, charging, reflects gold_coins</td>
+</tr>
+<tr>
+<td>94</td>
+<td>144.846</td>
+<td>145.914</td>
+<td>1.07</td>
+<td>calf</td>
+<td>3-D calf: charging, reflects gold_coins</td>
+</tr>
+<tr>
+<td>95</td>
+<td>145.914</td>
+<td>147.029</td>
+<td>1.12</td>
+<td>mos</td>
+<td>pane mosaic: gold_coins</td>
+</tr>
+<tr>
+<td>96</td>
+<td>147.029</td>
+<td>148.376</td>
+<td>1.35</td>
+<td>cast</td>
+<td>cast: burner</td>
+</tr>
+<tr>
+<td>97</td>
+<td>148.376</td>
+<td>149.444</td>
+<td>1.07</td>
+<td>mos</td>
+<td>pane mosaic: coin_fall + gate</td>
+</tr>
+<tr>
+<td>98</td>
+<td>149.444</td>
+<td>150.535</td>
+<td>1.09</td>
+<td>calf</td>
+<td>3-D calf: charging, over panes of boil_top, reflects boil_top</td>
+</tr>
+<tr>
+<td>99</td>
+<td>150.535</td>
+<td>151.626</td>
+<td>1.09</td>
+<td>calf</td>
+<td>3-D calf: herd x4, charging, reflects hundreds</td>
+</tr>
+<tr>
+<td>100</td>
+<td>151.626</td>
+<td>152.718</td>
+<td>1.09</td>
+<td>mos</td>
+<td>pane mosaic: hundreds + desks</td>
+</tr>
+<tr>
+<td>101</td>
+<td>152.718</td>
+<td>153.809</td>
+<td>1.09</td>
+<td>cast</td>
+<td>cast: frog</td>
+</tr>
+<tr>
+<td>102</td>
+<td>153.809</td>
+<td>154.900</td>
+<td>1.09</td>
+<td>mos</td>
+<td>pane mosaic: vault_walk</td>
+</tr>
+<tr>
+<td>103</td>
+<td>154.900</td>
+<td>155.992</td>
+<td>1.09</td>
+<td>calf</td>
+<td>3-D calf: charging, over panes of outflow, reflects outflow</td>
+</tr>
+<tr>
+<td>104</td>
+<td>155.992</td>
+<td>157.640</td>
+<td>1.65</td>
+<td>calf</td>
+<td>3-D calf: charging, reflects bars</td>
+</tr>
+<tr>
+<td>105</td>
+<td>157.640</td>
+<td>158.500</td>
+<td>0.86</td>
+<td>mos</td>
+<td>pane mosaic: bars + clerks</td>
+</tr>
+<tr>
+<td>106</td>
+<td>158.500</td>
+<td>159.823</td>
+<td>1.32</td>
+<td>cast</td>
+<td>cast: wall</td>
+</tr>
+<tr>
+<td>107</td>
+<td>159.823</td>
+<td>161.193</td>
+<td>1.37</td>
+<td>mos</td>
+<td>pane mosaic: drain</td>
+</tr>
+<tr>
+<td>108</td>
+<td>161.193</td>
+<td>162.284</td>
+<td>1.09</td>
+<td>cast</td>
+<td>cast: sink</td>
+</tr>
+<tr>
+<td>109</td>
+<td>162.284</td>
+<td>163.631</td>
+<td>1.35</td>
+<td>calf</td>
+<td>3-D calf: charging, over panes of boil_top, reflects boil_top</td>
+</tr>
+<tr>
+<td>110</td>
+<td>163.631</td>
+<td>164.722</td>
+<td>1.09</td>
+<td>calf</td>
+<td>3-D calf: rears, reflects gold_pour</td>
+</tr>
+<tr>
+<td>111</td>
+<td>164.722</td>
+<td>166.069</td>
+<td>1.35</td>
+<td>mos</td>
+<td>pane mosaic: flood</td>
+</tr>
+<tr>
+<td>112</td>
+<td>166.069</td>
+<td>167.439</td>
+<td>1.37</td>
+<td>mos</td>
+<td>pane mosaic: silver_pour + machines</td>
+</tr>
+<tr>
+<td>113</td>
+<td>167.439</td>
+<td>168.530</td>
+<td>1.09</td>
+<td>cast</td>
+<td>cast: oracle (lenses hold: frog)</td>
+</tr>
+<tr>
+<td>114</td>
+<td>168.530</td>
+<td>169.900</td>
+<td>1.37</td>
+<td>calf</td>
+<td>3-D calf: charging, over panes of penstock, reflects penstock</td>
+</tr>
+<tr>
+<td>115</td>
+<td>169.900</td>
+<td>171.247</td>
+<td>1.35</td>
+<td>calf</td>
+<td>3-D calf: herd x9, charging, reflects coin_hand</td>
+</tr>
+<tr>
+<td>116</td>
+<td>171.247</td>
+<td>172.500</td>
+<td>1.25</td>
+<td>mos</td>
+<td>pane mosaic: coin_hand + timeclock</td>
+</tr>
+<tr>
+<td>117</td>
+<td>172.500</td>
+<td>173.848</td>
+<td>1.35</td>
+<td>cast</td>
+<td>cast: frog</td>
+</tr>
+<tr>
+<td>118</td>
+<td>173.848</td>
+<td>175.078</td>
+<td>1.23</td>
+<td>mos</td>
+<td>pane mosaic: pan_fire</td>
+</tr>
+<tr>
+<td>119</td>
+<td>175.078</td>
+<td>176.170</td>
+<td>1.09</td>
+<td>calf</td>
+<td>3-D calf: charging, over panes of ingot_chest+rail_gang, reflects ingot_chest</td>
+</tr>
+<tr>
+<td>120</td>
+<td>176.170</td>
+<td>177.261</td>
+<td>1.09</td>
+<td>calf</td>
+<td>3-D calf: charging, reflects ingot_chest</td>
+</tr>
+<tr>
+<td>121</td>
+<td>177.261</td>
+<td>178.631</td>
+<td>1.37</td>
+<td>mos</td>
+<td>pane mosaic: nyse + flood_boat</td>
+</tr>
+<tr>
+<td>122</td>
+<td>178.631</td>
+<td>179.722</td>
+<td>1.09</td>
+<td>cast</td>
+<td>cast: can</td>
+</tr>
+<tr>
+<td>123</td>
+<td>179.722</td>
+<td>180.814</td>
+<td>1.09</td>
+<td>mos</td>
+<td>pane mosaic: gold_pour</td>
+</tr>
+<tr>
+<td>124</td>
+<td>180.814</td>
+<td>182.161</td>
+<td>1.35</td>
+<td>cast</td>
+<td>cast: burner</td>
+</tr>
+<tr>
+<td>125</td>
+<td>182.161</td>
+<td>183.275</td>
+<td>1.11</td>
+<td>calf</td>
+<td>3-D calf: charging, over panes of shovel+gate, reflects shovel</td>
+</tr>
+<tr>
+<td>126</td>
+<td>183.275</td>
+<td>184.900</td>
+<td>1.62</td>
+<td>calf</td>
+<td>3-D calf: herd x12, charging, reflects shovel</td>
+</tr>
+<tr>
+<td>127</td>
+<td>184.900</td>
+<td>185.992</td>
+<td>1.09</td>
+<td>mos</td>
+<td>pane mosaic: pan_fire + boil_top</td>
+</tr>
+<tr>
+<td>128</td>
+<td>185.992</td>
+<td>187.000</td>
+<td>1.01</td>
+<td>cast</td>
+<td>cast: palm</td>
+</tr>
+<tr>
+<td>129</td>
+<td>187.000</td>
+<td>188.453</td>
+<td>1.45</td>
+<td>mos</td>
+<td>pane mosaic: coin_fall + desks</td>
+</tr>
+<tr>
+<td>130</td>
+<td>188.453</td>
+<td>189.800</td>
+<td>1.35</td>
+<td>calf</td>
+<td>3-D calf: rears, reflects gold_pour</td>
+</tr>
+<tr>
+<td>131</td>
+<td>189.800</td>
+<td>191.449</td>
+<td>1.65</td>
+<td>calf</td>
+<td>3-D calf: charging, over panes of hatch, reflects hatch</td>
+</tr>
+<tr>
+<td>132</td>
+<td>191.449</td>
+<td>192.819</td>
+<td>1.37</td>
+<td>cast</td>
+<td>cast: oracle (lenses hold: calf)</td>
+</tr>
+<tr>
+<td>133</td>
+<td>192.819</td>
+<td>194.165</td>
+<td>1.35</td>
+<td>mos</td>
+<td>pane mosaic: boil_top + line</td>
+</tr>
+<tr>
+<td>134</td>
+<td>194.165</td>
+<td>195.814</td>
+<td>1.65</td>
+<td>calf</td>
+<td>3-D calf: charging, reflects hundreds</td>
+</tr>
+<tr>
+<td>135</td>
+<td>195.814</td>
+<td>197.184</td>
+<td>1.37</td>
+<td>mos</td>
+<td>pane mosaic: vault + gate</td>
+</tr>
+<tr>
+<td>136</td>
+<td>197.184</td>
+<td>198.531</td>
+<td>1.35</td>
+<td>cast</td>
+<td>cast: desk</td>
+</tr>
+<tr>
+<td>137</td>
+<td>198.531</td>
+<td>200.179</td>
+<td>1.65</td>
+<td>calf</td>
+<td>3-D calf: charging, over panes of silver_bin+boil, reflects silver_bin</td>
+</tr>
+<tr>
+<td>138</td>
+<td>200.179</td>
+<td>201.665</td>
+<td>1.49</td>
+<td>calf</td>
+<td>3-D calf: rears, reflects gold_pour</td>
+</tr>
+<tr>
+<td>139</td>
+<td>201.665</td>
+<td>205.900</td>
+<td>4.24</td>
+<td>calf</td>
+<td>3-D calf: cooling, onset ripples</td>
+</tr>
+<tr>
+<td>140</td>
+<td>205.900</td>
+<td>207.958</td>
+<td>2.06</td>
+<td>calf</td>
+<td>3-D calf: cooling, onset ripples</td>
+</tr>
+<tr>
+<td>141</td>
+<td>207.958</td>
+<td>209.900</td>
+<td>1.94</td>
+<td>calf</td>
+<td>3-D calf: cooling, onset ripples</td>
+</tr>
+<tr>
+<td>142</td>
+<td>209.900</td>
+<td>214.200</td>
+<td>4.30</td>
+<td>cast</td>
+<td>cast: back</td>
+</tr>
+<tr>
+<td>143</td>
+<td>214.200</td>
+<td>216.247</td>
+<td>2.05</td>
+<td>calf</td>
+<td>3-D calf: cooling, onset ripples</td>
+</tr>
+<tr>
+<td>144</td>
+<td>216.247</td>
+<td>218.430</td>
+<td>2.18</td>
+<td>calf</td>
+<td>3-D calf: cooling, onset ripples</td>
+</tr>
+<tr>
+<td>145</td>
+<td>218.430</td>
+<td>219.800</td>
+<td>1.37</td>
+<td>calf</td>
+<td>3-D calf: ignition, reflects gold_pour</td>
+</tr>
+<tr>
+<td>146</td>
+<td>219.800</td>
+<td>221.170</td>
+<td>1.37</td>
+<td>mos</td>
+<td>pane mosaic: bars</td>
+</tr>
+<tr>
+<td>147</td>
+<td>221.170</td>
+<td>222.540</td>
+<td>1.37</td>
+<td>mos</td>
+<td>pane mosaic: gate + hundreds</td>
+</tr>
+<tr>
+<td>148</td>
+<td>222.540</td>
+<td>224.165</td>
+<td>1.62</td>
+<td>calf</td>
+<td>3-D calf: walking, reflects coin_fall</td>
+</tr>
+<tr>
+<td>149</td>
+<td>224.165</td>
+<td>225.535</td>
+<td>1.37</td>
+<td>calf</td>
+<td>3-D calf: charging, over panes of silver_pour, reflects silver_pour</td>
+</tr>
+<tr>
+<td>150</td>
+<td>225.535</td>
+<td>226.905</td>
+<td>1.37</td>
+<td>cast</td>
+<td>cast: oracle (lenses hold: mos)</td>
+</tr>
+<tr>
+<td>151</td>
+<td>226.905</td>
+<td>228.531</td>
+<td>1.63</td>
+<td>mos</td>
+<td>pane mosaic: conveyor + timeclock</td>
+</tr>
+<tr>
+<td>152</td>
+<td>228.531</td>
+<td>229.622</td>
+<td>1.09</td>
+<td>calf</td>
+<td>3-D calf: charging, reflects vault</td>
+</tr>
+<tr>
+<td>153</td>
+<td>229.622</td>
+<td>230.992</td>
+<td>1.37</td>
+<td>mos</td>
+<td>pane mosaic: boil_top</td>
+</tr>
+<tr>
+<td>154</td>
+<td>230.992</td>
+<td>232.362</td>
+<td>1.37</td>
+<td>calf</td>
+<td>3-D calf: charging, over panes of coin_hand+clerks, reflects coin_hand</td>
+</tr>
+<tr>
+<td>155</td>
+<td>232.362</td>
+<td>234.000</td>
+<td>1.64</td>
+<td>calf</td>
+<td>3-D calf: reflects hundreds</td>
+</tr>
+<tr>
+<td>156</td>
+<td>234.000</td>
+<td>235.357</td>
+<td>1.36</td>
+<td>calf</td>
+<td>3-D calf: leaving shard by shard, reflects gold_pour</td>
+</tr>
+<tr>
+<td>157</td>
+<td>235.357</td>
+<td>237.261</td>
+<td>1.90</td>
+<td>cast</td>
+<td>cast: sink</td>
+</tr>
+<tr>
+<td>158</td>
+<td>237.261</td>
+<td>239.049</td>
+<td>1.79</td>
+<td>calf</td>
+<td>3-D calf: leaving shard by shard, reflects coin_fall</td>
+</tr>
+<tr>
+<td>159</td>
+<td>239.049</td>
+<td>240.814</td>
+<td>1.76</td>
+<td>mos</td>
+<td>pane mosaic: penstock</td>
+</tr>
+<tr>
+<td>160</td>
+<td>240.814</td>
+<td>242.718</td>
+<td>1.90</td>
+<td>cast</td>
+<td>cast: frog</td>
+</tr>
+<tr>
+<td>161</td>
+<td>242.718</td>
+<td>244.088</td>
+<td>1.37</td>
+<td>calf</td>
+<td>3-D calf: leaving shard by shard, reflects silver_pour</td>
+</tr>
+<tr>
+<td>162</td>
+<td>244.088</td>
+<td>245.992</td>
+<td>1.90</td>
+<td>mos</td>
+<td>pane mosaic: outflow + gate</td>
+</tr>
+<tr>
+<td>163</td>
+<td>245.992</td>
+<td>247.500</td>
+<td>1.51</td>
+<td>calf</td>
+<td>3-D calf: leaving shard by shard, reflects gold_pour</td>
+</tr>
+<tr>
+<td>164</td>
+<td>247.500</td>
+<td>249.545</td>
+<td>2.04</td>
+<td>cast</td>
+<td>cast: chair</td>
+</tr>
+<tr>
+<td>165</td>
+<td>249.545</td>
+<td>251.983</td>
+<td>2.44</td>
+<td>mos</td>
+<td>pane mosaic: silver_pour + gate</td>
+</tr>
+<tr>
+<td>166</td>
+<td>251.983</td>
+<td>254.102</td>
+<td>2.12</td>
+<td>cast</td>
+<td>cast: frog</td>
+</tr>
+<tr>
+<td>167</td>
+<td>254.102</td>
+<td>256.302</td>
+<td>2.20</td>
+<td>mos</td>
+<td>pane mosaic: gold_pour</td>
+</tr>
+</tbody>
+</table>
+<h2 id="repair-v4-after-the-critics-watchjson">Repair (v4, after the critic's WATCH.json)</h2>
+<p>The critic's verdict is saved in <code>WATCH.json</code>. Every must_fix, dead spot and content flag was addressed in <code>final.py</code> and <code>calf3d.py</code>, not patched over the old render. The film was re-rendered in full (172 shots, 1280x720, 24 fps, H.264 crf 24, the master muxed unaltered as AAC, 256.30 s, 100 MB). The strips were rebuilt and full frames around every changed passage were checked.</p>
+<p><strong>Oracle restaged</strong> (<code>oracle_shot</code>, <code>STAGES</code>). There are 8 cast Oracle shots and the push-in is used only once.
+| t | stage | lenses hold |
+|---|---|---|
+| 50.97 | push (the only push-in, from below) | the calf |
+| 53.15 | worm's-eye: chin and the underside of the glasses fill the top of the frame, keystone warp | the calf |
+| 100.36 | tilt: 3/4, head tilted, one brow cocked, leaning in from the frame edge | worker desks |
+| 121.09 | worm's-eye (mirrored) | the giant in the glass town |
+| 140.50 | under: hard underlight, the face black above the mouth, only the grin, chin and lenses read | the herd |
+| 167.44 | tilt (mirrored) | the boiling frog |
+| 191.45 | under (mirrored), flare x2.2 | the calf |
+| 225.26 | worm's-eye | gate workers |</p>
+<p>The lenses are now opaque GOLD mirrors and blow to white, with spill, on strong onsets. The tie and face are graded almost without the source colour, so the red polka-dot tie and the pale face no longer read.</p>
+<p><strong>Act III has new mechanisms (55.4-79 s).</strong>
+- Four SMASH shots: the idol charges head-on through a clean plate, which cracks on the onset and bursts into flying, falling panes to reveal the next plate. They are floor-&gt;Dairy Queen 58.6, Coke billboard-&gt;Coke sign 63.3, streamliner-&gt;freight 67.6, and burger-&gt;jewels 74.4.
+- Four INSIDE shots: the plate is refracted inside the shards of a big calf on black. They are NYSE 55.4, Chevrolet chorus 60.3, digits 69.4 and jewels 75.8.
+- The chorus line now appears only inside the shards, shrunk well below 2x.
+- The smeared ticker was replaced by a sharp plate of the American Stock Exchange facade (<code>amex</code>, from the same NYSE source window).
+- Every brand plate is clean and full frame. The act ends on hard cuts to the assembly line (ash) and desks (ash).</p>
+<p><strong>Voronoi thinned.</strong>
+- 64 of the 172 shots are now clean full-frame plates (<code>plate()</code>): cover-scaled, sharpened, a slow push, and at most a few hairline cracks.
+- Money is graded in deep gold (40 plates). Workers are graded in ASH, a black-&gt;umber-&gt;bone ramp in the same palette with the gold drained out (24 plates), so bullion cutting to clerks is a hard contrast.
+- The gold bars (39.5, 219 s), uncut sheets (45, 151, 221 s), coins, vault, ingot chest, silver bin, yacht, limousine, jet and liner are all clean plates. Yacht and limousine are lifted so the wealth reads.
+- Only 13 pane mosaics remain, kept as the money-vs-workers juxtaposition device, with lighter panes and no near-black panes.
+- <code>idolise</code> now applies only in act V.</p>
+<p><strong>Grey flash frames removed.</strong> The cut accent is now a gain on what is already lit plus a gold bloom from the highlights, so black stays black. The opening crack mosaic always has one pane present at the cut, so the 2.2 s frame is no longer an empty grey frame.</p>
+<p><strong>The Reckoning rebuilt (234-256.3 s).</strong>
+- <code>calf3d.Instance</code> gained <code>offset/spin/hide</code>, and <code>fall_state()</code> scripts every shard. On each onset of 0.40 or more (234-251.5 s), a batch peels off, top first, and falls into a molten drain drawn in the floor under the idol (<code>draw_drain</code>: a projected ring, turning grate, and a molten gold swirl going down). Shards vanish as they pass the drain mouth, and the bodiless legs stand last.
+- The idol is shown in five HERO angles, lit clean against black from above (base 1.6, spec 1.7), cut against drain, outflow and penstock plates, the sink cast, and gate workers.
+- Then the rocking chair (246.6 s), the legs going (247.9 s), and top-down the last shards swirling into the drain (250.1 s).
+- The film ends on the empty drain still glowing with the melted idol (252.5 s-&gt;fade 253.3-255.2 s). The frog is no longer the last image.</p>
+<p><strong>Act VI back of head (209.9-212.7 s).</strong> It is now HIM:
+- glasses frames as thin gold rims
+- white crown wisps lit by the idol's glow
+- ears and fringe rim-lit
+- a raised Cherry Coke can in his fist, its red edge catching the light
+- the camera drifts across him while the tiny cooling calf stays far right</p>
+<p>The rest of the old 4.3 s hold is now a cooling close-up of the calf's head. The opening 4.24 s quiet hold was split in two, so no hold in act VI is over 2.32 s.</p>
+<p><strong>The second instance of each repeated preset now differs.</strong>
+- The can at 178.6 s is buckled: its waist pinched and dented, a different hand angle and framing.
+- The wall at 158.5 s: the shadow-hands fold a newspaper, and the workers below vanish one per onset.
+- The palm at 186.0 s closes on the last coin above a sink that drains as you watch.</p>
+<p><strong>Desk and window (82.1, 197.2 s).</strong> He is moved off-centre left and rim-lit from the window. The blazing calf fills the right half of the glass, and at 197 s it is red-hot.</p>
+<p><strong>Intensity.</strong> The mean cut is 1.60 s in the first half and 1.39 s in the second. Act V runs at 1.24 s. Act VII outside the ignition (218.4-246.6 s) runs at 1.17 s, with 24 shots and a maximum of 1.51 s. The only hold over 2.5 s is the final drain image (252.5-256.3 s), which runs into the fade and the silence after 253.3 s.</p>
+<p><strong>Content flags.</strong> Every source window used, all 61 sources, was re-checked frame by frame at source resolution (8 frames per window, 320x240 contact sheets). This includes the chorus line, the gate and rail-gang crowds, the NYSE floor, the brokerage, the banquets, the restaurant and the flood crowds. No caricature was found. The ledger was regenerated, with the new uses (clean plate, smash pane, revealed plate, inside the shards) recorded per shot.</p>
+<p><strong>Still weak.</strong>
+- The Oracle's cut-paper face is cast.py's drawing. Its menace comes from staging, the underlight and the lenses. In the worm and tilt shots the lower face is still fairly lit.
+- The INSIDE shots read as a gold calf with busy facets. Only the digits plate is clearly legible inside the shards. NYSE and the chorus read mainly as texture.
+- Gold plates of pale sky or facade (amex, streamliner) still go cream at the top of the ramp.
+- The back-view glasses, wider than his head by cast design, still look slightly like goggles.
+- The video track runs 1 frame longer than the audio.
+- Rights are unverified, as before.
+- The decoded caches and chunks were deleted per the disk budget, so a re-run of <code>final.py</code> re-renders from scratch (about 18 min on 4 cores).</p>
+<h3 id="v4-cut-list-supersedes-the-cut-list-above">v4 cut list (supersedes the cut list above)</h3>
+<table>
+<thead>
+<tr>
+<th>in</th>
+<th>out</th>
+<th>shot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.00</td>
+<td>2.18</td>
+<td>calf build</td>
+</tr>
+<tr>
+<td>2.18</td>
+<td>4.35</td>
+<td>mosaic gold_pour</td>
+</tr>
+<tr>
+<td>4.35</td>
+<td>5.71</td>
+<td>cast widow</td>
+</tr>
+<tr>
+<td>5.71</td>
+<td>7.36</td>
+<td>plate coin_hand (gold)</td>
+</tr>
+<tr>
+<td>7.36</td>
+<td>8.99</td>
+<td>calf build</td>
+</tr>
+<tr>
+<td>8.99</td>
+<td>10.52</td>
+<td>plate timeclock (ash)</td>
+</tr>
+<tr>
+<td>10.52</td>
+<td>12.01</td>
+<td>plate silver_pour (gold)</td>
+</tr>
+<tr>
+<td>12.01</td>
+<td>13.40</td>
+<td>calf build</td>
+</tr>
+<tr>
+<td>13.40</td>
+<td>15.53</td>
+<td>plate gate (ash)</td>
+</tr>
+<tr>
+<td>15.53</td>
+<td>17.03</td>
+<td>mosaic coin_fall</td>
+</tr>
+<tr>
+<td>17.03</td>
+<td>18.81</td>
+<td>calf build</td>
+</tr>
+<tr>
+<td>18.81</td>
+<td>20.71</td>
+<td>plate foundry (gold)</td>
+</tr>
+<tr>
+<td>20.71</td>
+<td>22.50</td>
+<td>mosaic desks+coin_hand</td>
+</tr>
+<tr>
+<td>22.50</td>
+<td>24.30</td>
+<td>calf build</td>
+</tr>
+<tr>
+<td>24.30</td>
+<td>25.89</td>
+<td>cast frog</td>
+</tr>
+<tr>
+<td>25.89</td>
+<td>27.54</td>
+<td>plate saucepan (gold)</td>
+</tr>
+<tr>
+<td>27.54</td>
+<td>29.47</td>
+<td>calf build</td>
+</tr>
+<tr>
+<td>29.47</td>
+<td>31.30</td>
+<td>plate driver (ash)</td>
+</tr>
+<tr>
+<td>31.30</td>
+<td>33.00</td>
+<td>plate burner_knob (gold)</td>
+</tr>
+<tr>
+<td>33.00</td>
+<td>34.64</td>
+<td>calf build</td>
+</tr>
+<tr>
+<td>34.64</td>
+<td>36.25</td>
+<td>mosaic gold_pour+line</td>
+</tr>
+<tr>
+<td>36.25</td>
+<td>37.90</td>
+<td>calf build</td>
+</tr>
+<tr>
+<td>37.90</td>
+<td>39.27</td>
+<td>calf</td>
+</tr>
+<tr>
+<td>39.27</td>
+<td>40.08</td>
+<td>plate bars (gold)</td>
+</tr>
+<tr>
+<td>40.08</td>
+<td>41.45</td>
+<td>calf</td>
+</tr>
+<tr>
+<td>41.45</td>
+<td>42.79</td>
+<td>plate vault (gold)</td>
+</tr>
+<tr>
+<td>42.79</td>
+<td>43.89</td>
+<td>calf</td>
+</tr>
+<tr>
+<td>43.89</td>
+<td>44.95</td>
+<td>plate bar_cart (gold)</td>
+</tr>
+<tr>
+<td>44.95</td>
+<td>45.95</td>
+<td>plate hundreds (gold)</td>
+</tr>
+<tr>
+<td>45.95</td>
+<td>47.16</td>
+<td>calf</td>
+</tr>
+<tr>
+<td>47.16</td>
+<td>48.78</td>
+<td>plate silver_bin (gold)</td>
+</tr>
+<tr>
+<td>48.78</td>
+<td>49.88</td>
+<td>plate ingot_chest (gold)</td>
+</tr>
+<tr>
+<td>49.88</td>
+<td>50.97</td>
+<td>calf</td>
+</tr>
+<tr>
+<td>50.97</td>
+<td>53.15</td>
+<td>cast oracle push</td>
+</tr>
+<tr>
+<td>53.15</td>
+<td>55.36</td>
+<td>cast oracle worm</td>
+</tr>
+<tr>
+<td>55.36</td>
+<td>56.98</td>
+<td>calf inside nyse walk</td>
+</tr>
+<tr>
+<td>56.98</td>
+<td>58.61</td>
+<td>plate amex (gold)</td>
+</tr>
+<tr>
+<td>58.61</td>
+<td>60.26</td>
+<td>calf smash floor-&gt;dq walk</td>
+</tr>
+<tr>
+<td>60.26</td>
+<td>61.35</td>
+<td>calf inside chorus walk</td>
+</tr>
+<tr>
+<td>61.35</td>
+<td>63.25</td>
+<td>plate batteries (gold)</td>
+</tr>
+<tr>
+<td>63.25</td>
+<td>64.62</td>
+<td>calf smash coke_bill-&gt;coke_sign walk</td>
+</tr>
+<tr>
+<td>64.62</td>
+<td>66.20</td>
+<td>plate line (ash)</td>
+</tr>
+<tr>
+<td>66.20</td>
+<td>67.62</td>
+<td>plate brokerage (ash)</td>
+</tr>
+<tr>
+<td>67.62</td>
+<td>69.38</td>
+<td>calf smash streamliner-&gt;freight walk</td>
+</tr>
+<tr>
+<td>69.38</td>
+<td>71.17</td>
+<td>calf inside digits walk</td>
+</tr>
+<tr>
+<td>71.17</td>
+<td>72.68</td>
+<td>plate chocolate (gold)</td>
+</tr>
+<tr>
+<td>72.68</td>
+<td>74.44</td>
+<td>plate desks (ash)</td>
+</tr>
+<tr>
+<td>74.44</td>
+<td>75.81</td>
+<td>calf smash burger-&gt;jewels walk</td>
+</tr>
+<tr>
+<td>75.81</td>
+<td>77.16</td>
+<td>calf inside jewels walk</td>
+</tr>
+<tr>
+<td>77.16</td>
+<td>79.00</td>
+<td>plate watches (gold)</td>
+</tr>
+<tr>
+<td>79.00</td>
+<td>80.43</td>
+<td>cast wall</td>
+</tr>
+<tr>
+<td>80.43</td>
+<td>82.08</td>
+<td>plate bank_walk (ash)</td>
+</tr>
+<tr>
+<td>82.08</td>
+<td>83.71</td>
+<td>cast desk</td>
+</tr>
+<tr>
+<td>83.71</td>
+<td>85.08</td>
+<td>plate clerks (ash)</td>
+</tr>
+<tr>
+<td>85.08</td>
+<td>86.98</td>
+<td>cast can</td>
+</tr>
+<tr>
+<td>86.98</td>
+<td>88.07</td>
+<td>plate banquet_hall (gold)</td>
+</tr>
+<tr>
+<td>88.07</td>
+<td>89.86</td>
+<td>cast burner</td>
+</tr>
+<tr>
+<td>89.86</td>
+<td>91.40</td>
+<td>cast frog</td>
+</tr>
+<tr>
+<td>91.40</td>
+<td>93.00</td>
+<td>plate desks (ash)</td>
+</tr>
+<tr>
+<td>93.00</td>
+<td>94.62</td>
+<td>plate banquet_table (gold)</td>
+</tr>
+<tr>
+<td>94.62</td>
+<td>95.71</td>
+<td>calf walk</td>
+</tr>
+<tr>
+<td>95.71</td>
+<td>97.36</td>
+<td>cast palm</td>
+</tr>
+<tr>
+<td>97.36</td>
+<td>98.99</td>
+<td>plate rotary (gold)</td>
+</tr>
+<tr>
+<td>98.99</td>
+<td>100.36</td>
+<td>plate gate (ash)</td>
+</tr>
+<tr>
+<td>100.36</td>
+<td>101.87</td>
+<td>cast oracle tilt</td>
+</tr>
+<tr>
+<td>101.87</td>
+<td>103.35</td>
+<td>calf walk</td>
+</tr>
+<tr>
+<td>103.35</td>
+<td>105.00</td>
+<td>calf houses walk</td>
+</tr>
+<tr>
+<td>105.00</td>
+<td>106.95</td>
+<td>plate flood_boat (ash)</td>
+</tr>
+<tr>
+<td>106.95</td>
+<td>108.72</td>
+<td>plate conveyor (gold)</td>
+</tr>
+<tr>
+<td>108.72</td>
+<td>110.76</td>
+<td>calf houses walk</td>
+</tr>
+<tr>
+<td>110.76</td>
+<td>111.99</td>
+<td>cast stroke</td>
+</tr>
+<tr>
+<td>111.99</td>
+<td>113.99</td>
+<td>plate counting (ash)</td>
+</tr>
+<tr>
+<td>113.99</td>
+<td>115.82</td>
+<td>calf houses walk</td>
+</tr>
+<tr>
+<td>115.82</td>
+<td>117.60</td>
+<td>mosaic shovel+rail_gang</td>
+</tr>
+<tr>
+<td>117.60</td>
+<td>119.44</td>
+<td>calf houses walk</td>
+</tr>
+<tr>
+<td>119.44</td>
+<td>121.09</td>
+<td>plate ingot_racks (gold)</td>
+</tr>
+<tr>
+<td>121.09</td>
+<td>123.02</td>
+<td>cast oracle worm</td>
+</tr>
+<tr>
+<td>123.02</td>
+<td>124.90</td>
+<td>plate machines (ash)</td>
+</tr>
+<tr>
+<td>124.90</td>
+<td>126.29</td>
+<td>calf houses walk</td>
+</tr>
+<tr>
+<td>126.29</td>
+<td>128.17</td>
+<td>cast frog</td>
+</tr>
+<tr>
+<td>128.17</td>
+<td>129.80</td>
+<td>plate safe (ash)</td>
+</tr>
+<tr>
+<td>129.80</td>
+<td>131.77</td>
+<td>calf houses walk</td>
+</tr>
+<tr>
+<td>131.77</td>
+<td>133.10</td>
+<td>calf herd walk</td>
+</tr>
+<tr>
+<td>133.10</td>
+<td>134.72</td>
+<td>plate yacht (gold)</td>
+</tr>
+<tr>
+<td>134.72</td>
+<td>136.09</td>
+<td>plate limo (gold)</td>
+</tr>
+<tr>
+<td>136.09</td>
+<td>137.62</td>
+<td>calf herd walk</td>
+</tr>
+<tr>
+<td>137.62</td>
+<td>139.09</td>
+<td>plate jet (gold)</td>
+</tr>
+<tr>
+<td>139.09</td>
+<td>140.50</td>
+<td>plate liner (gold)</td>
+</tr>
+<tr>
+<td>140.50</td>
+<td>142.90</td>
+<td>cast oracle under</td>
+</tr>
+<tr>
+<td>142.90</td>
+<td>144.85</td>
+<td>calf herd walk</td>
+</tr>
+<tr>
+<td>144.85</td>
+<td>145.91</td>
+<td>calf walk</td>
+</tr>
+<tr>
+<td>145.91</td>
+<td>146.91</td>
+<td>plate gold_coins (gold)</td>
+</tr>
+<tr>
+<td>146.91</td>
+<td>148.00</td>
+<td>cast burner</td>
+</tr>
+<tr>
+<td>148.00</td>
+<td>148.91</td>
+<td>mosaic coin_fall+gate</td>
+</tr>
+<tr>
+<td>148.91</td>
+<td>150.00</td>
+<td>plate boil_top (gold)</td>
+</tr>
+<tr>
+<td>150.00</td>
+<td>151.09</td>
+<td>calf herd walk</td>
+</tr>
+<tr>
+<td>151.09</td>
+<td>152.18</td>
+<td>plate hundreds (gold)</td>
+</tr>
+<tr>
+<td>152.18</td>
+<td>153.28</td>
+<td>plate clerks (ash)</td>
+</tr>
+<tr>
+<td>153.28</td>
+<td>154.37</td>
+<td>cast frog</td>
+</tr>
+<tr>
+<td>154.37</td>
+<td>155.46</td>
+<td>plate vault_walk (ash)</td>
+</tr>
+<tr>
+<td>155.46</td>
+<td>156.55</td>
+<td>plate outflow (gold)</td>
+</tr>
+<tr>
+<td>156.55</td>
+<td>157.64</td>
+<td>calf walk</td>
+</tr>
+<tr>
+<td>157.64</td>
+<td>158.50</td>
+<td>mosaic bars+clerks</td>
+</tr>
+<tr>
+<td>158.50</td>
+<td>159.82</td>
+<td>cast wall fold</td>
+</tr>
+<tr>
+<td>159.82</td>
+<td>161.19</td>
+<td>plate drain (ash)</td>
+</tr>
+<tr>
+<td>161.19</td>
+<td>162.28</td>
+<td>cast sink</td>
+</tr>
+<tr>
+<td>162.28</td>
+<td>163.63</td>
+<td>plate boil_top (gold)</td>
+</tr>
+<tr>
+<td>163.63</td>
+<td>164.72</td>
+<td>calf rear</td>
+</tr>
+<tr>
+<td>164.72</td>
+<td>166.07</td>
+<td>plate flood (ash)</td>
+</tr>
+<tr>
+<td>166.07</td>
+<td>167.44</td>
+<td>calf walk</td>
+</tr>
+<tr>
+<td>167.44</td>
+<td>168.53</td>
+<td>cast oracle tilt</td>
+</tr>
+<tr>
+<td>168.53</td>
+<td>169.90</td>
+<td>plate penstock (gold)</td>
+</tr>
+<tr>
+<td>169.90</td>
+<td>171.25</td>
+<td>calf herd walk</td>
+</tr>
+<tr>
+<td>171.25</td>
+<td>172.50</td>
+<td>mosaic coin_hand+timeclock</td>
+</tr>
+<tr>
+<td>172.50</td>
+<td>173.85</td>
+<td>cast frog</td>
+</tr>
+<tr>
+<td>173.85</td>
+<td>175.08</td>
+<td>plate pan_fire (gold)</td>
+</tr>
+<tr>
+<td>175.08</td>
+<td>176.17</td>
+<td>mosaic ingot_chest+rail_gang</td>
+</tr>
+<tr>
+<td>176.17</td>
+<td>177.26</td>
+<td>calf walk</td>
+</tr>
+<tr>
+<td>177.26</td>
+<td>178.63</td>
+<td>plate nyse (gold)</td>
+</tr>
+<tr>
+<td>178.63</td>
+<td>179.72</td>
+<td>cast can crushed</td>
+</tr>
+<tr>
+<td>179.72</td>
+<td>180.81</td>
+<td>plate gold_pour (gold)</td>
+</tr>
+<tr>
+<td>180.81</td>
+<td>182.16</td>
+<td>cast burner</td>
+</tr>
+<tr>
+<td>182.16</td>
+<td>183.28</td>
+<td>plate shovel (ash)</td>
+</tr>
+<tr>
+<td>183.28</td>
+<td>184.90</td>
+<td>calf herd walk</td>
+</tr>
+<tr>
+<td>184.90</td>
+<td>185.99</td>
+<td>calf walk</td>
+</tr>
+<tr>
+<td>185.99</td>
+<td>187.00</td>
+<td>cast palm +sink</td>
+</tr>
+<tr>
+<td>187.00</td>
+<td>188.45</td>
+<td>mosaic coin_fall+desks</td>
+</tr>
+<tr>
+<td>188.45</td>
+<td>189.80</td>
+<td>calf rear</td>
+</tr>
+<tr>
+<td>189.80</td>
+<td>191.45</td>
+<td>plate hatch (gold)</td>
+</tr>
+<tr>
+<td>191.45</td>
+<td>192.82</td>
+<td>cast oracle under</td>
+</tr>
+<tr>
+<td>192.82</td>
+<td>194.16</td>
+<td>mosaic boil_top+line</td>
+</tr>
+<tr>
+<td>194.16</td>
+<td>195.81</td>
+<td>calf walk</td>
+</tr>
+<tr>
+<td>195.81</td>
+<td>197.18</td>
+<td>calf walk</td>
+</tr>
+<tr>
+<td>197.18</td>
+<td>198.53</td>
+<td>cast desk</td>
+</tr>
+<tr>
+<td>198.53</td>
+<td>200.18</td>
+<td>mosaic silver_bin+boil</td>
+</tr>
+<tr>
+<td>200.18</td>
+<td>201.66</td>
+<td>calf rear</td>
+</tr>
+<tr>
+<td>201.66</td>
+<td>203.99</td>
+<td>calf cool</td>
+</tr>
+<tr>
+<td>203.99</td>
+<td>205.90</td>
+<td>calf cool</td>
+</tr>
+<tr>
+<td>205.90</td>
+<td>207.96</td>
+<td>calf cool</td>
+</tr>
+<tr>
+<td>207.96</td>
+<td>209.90</td>
+<td>calf cool</td>
+</tr>
+<tr>
+<td>209.90</td>
+<td>211.88</td>
+<td>cast back</td>
+</tr>
+<tr>
+<td>211.88</td>
+<td>214.20</td>
+<td>calf cool</td>
+</tr>
+<tr>
+<td>214.20</td>
+<td>216.25</td>
+<td>calf cool</td>
+</tr>
+<tr>
+<td>216.25</td>
+<td>218.43</td>
+<td>calf cool</td>
+</tr>
+<tr>
+<td>218.43</td>
+<td>219.27</td>
+<td>calf ignite</td>
+</tr>
+<tr>
+<td>219.27</td>
+<td>220.36</td>
+<td>plate bars (gold)</td>
+</tr>
+<tr>
+<td>220.36</td>
+<td>221.87</td>
+<td>plate line (ash)</td>
+</tr>
+<tr>
+<td>221.87</td>
+<td>222.96</td>
+<td>calf walk</td>
+</tr>
+<tr>
+<td>222.96</td>
+<td>224.16</td>
+<td>plate hundreds (gold)</td>
+</tr>
+<tr>
+<td>224.16</td>
+<td>225.26</td>
+<td>plate clerks (ash)</td>
+</tr>
+<tr>
+<td>225.26</td>
+<td>226.35</td>
+<td>cast oracle worm</td>
+</tr>
+<tr>
+<td>226.35</td>
+<td>227.44</td>
+<td>plate silver_pour (gold)</td>
+</tr>
+<tr>
+<td>227.44</td>
+<td>228.53</td>
+<td>calf herd walk</td>
+</tr>
+<tr>
+<td>228.53</td>
+<td>229.51</td>
+<td>plate timeclock (ash)</td>
+</tr>
+<tr>
+<td>229.51</td>
+<td>230.71</td>
+<td>mosaic conveyor+gate</td>
+</tr>
+<tr>
+<td>230.71</td>
+<td>231.81</td>
+<td>calf rear</td>
+</tr>
+<tr>
+<td>231.81</td>
+<td>232.90</td>
+<td>plate vault (gold)</td>
+</tr>
+<tr>
+<td>232.90</td>
+<td>234.00</td>
+<td>calf</td>
+</tr>
+<tr>
+<td>234.00</td>
+<td>235.36</td>
+<td>calf fall</td>
+</tr>
+<tr>
+<td>235.36</td>
+<td>236.45</td>
+<td>plate drain (ash)</td>
+</tr>
+<tr>
+<td>236.45</td>
+<td>237.54</td>
+<td>calf fall</td>
+</tr>
+<tr>
+<td>237.54</td>
+<td>239.05</td>
+<td>cast sink</td>
+</tr>
+<tr>
+<td>239.05</td>
+<td>240.54</td>
+<td>calf fall</td>
+</tr>
+<tr>
+<td>240.54</td>
+<td>241.63</td>
+<td>plate outflow (gold)</td>
+</tr>
+<tr>
+<td>241.63</td>
+<td>242.72</td>
+<td>calf fall</td>
+</tr>
+<tr>
+<td>242.72</td>
+<td>244.09</td>
+<td>plate gate (ash)</td>
+</tr>
+<tr>
+<td>244.09</td>
+<td>245.18</td>
+<td>calf fall</td>
+</tr>
+<tr>
+<td>245.18</td>
+<td>246.60</td>
+<td>plate penstock (gold)</td>
+</tr>
+<tr>
+<td>246.60</td>
+<td>247.78</td>
+<td>cast chair</td>
+</tr>
+<tr>
+<td>247.78</td>
+<td>250.22</td>
+<td>calf fall</td>
+</tr>
+<tr>
+<td>250.22</td>
+<td>252.54</td>
+<td>calf fall</td>
+</tr>
+<tr>
+<td>252.54</td>
+<td>256.30</td>
+<td>calf fall</td>
+</tr>
+</tbody>
+</table></main></body></html>

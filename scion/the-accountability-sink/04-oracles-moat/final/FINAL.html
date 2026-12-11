@@ -1,0 +1,1300 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04 · The Oracle&#x27;s Moat: final film · The Accountability Sink</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#141110);--ink:light-dark(#17130f,#efe8dc);--line:light-dark(#d9d0c2,#3a332d);--or:#d9631e}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif}
+header{background:#d9631e;color:#120f0d;padding:14px max(5vw,16px);font-weight:800}header a{color:inherit;margin-right:18px}
+main{max-width:980px;margin:0 auto;padding:28px max(4vw,16px) 80px}a{color:inherit;text-decoration-color:var(--or);text-underline-offset:3px}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.1}h1{font-size:clamp(28px,4vw,44px)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:light-dark(#fffaf2,#1d1916);border:1px solid var(--line);padding:14px;border-radius:8px;font-size:13px}
+code{overflow-wrap:anywhere;font-size:.9em}img{max-width:100%;height:auto}blockquote{border-left:4px solid var(--or);margin:0;padding-left:14px}</style></head><body><header><a href="../../site/index.html">The Accountability Sink: how it was made</a><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/04-oracles-moat/final/FINAL.md">source file</a></header>
+<main><h1 id="04-the-oracles-moat-final-film">04 · The Oracle's Moat: final film</h1>
+<ul>
+<li><strong>File:</strong> <code>out/final.mp4</code>. 1280×720, 24 fps, H.264 at CRF 23, 206.29 s (4951 frames), 109.8 MB (after the repair pass; see <strong>Repair</strong> at the end). The unaltered master <code>.masters/04.ogg</code> is muxed as AAC 256k, from 0 to 206.286 s.</li>
+<li><strong>Code:</strong> <code>final.py</code>. It is re-runnable, and each shot is cached as a segment keyed by a hash of its spec, so an edit re-renders only the shots it touches.</li>
+<li><code>python3 final.py</code>: render and assemble.</li>
+<li><code>python3 final.py stills T…</code>: single frames.</li>
+<li><code>python3 final.py strip</code>: the watch strips.</li>
+<li><code>python3 final.py ledger</code>: the source ledger.</li>
+<li><code>python3 final.py cuts</code>: the cut list.</li>
+<li><strong>Watch strips:</strong> <code>final-strip.jpg</code> (0–104 s) and <code>final-strip-2.jpg</code> (105–206 s), 1 fps.</li>
+<li><strong>Ledger:</strong> <code>source-ledger.json</code> lists 80 library clips plus the Creek water plate. Rights are unverified for all of them.</li>
+</ul>
+<h2 id="medium-and-palette-brief-table-leaded-glass-reiniger-silhouettes-stained-glass-colour">Medium and palette (brief table: leaded glass + Reiniger silhouettes, stained-glass colour)</h2>
+<p>The whole film is glass. It has four registers.</p>
+<ol>
+<li><strong>The window (WIN).</strong> This is the film's own cut-once triptych (<code>src/glass.py</code> and <code>src/timeline.py</code>), rendered through the reel's virtual camera with <code>reel/reel.py</code>, which is imported and not copied. Its timeline drives the light:
+   * the struck light (28.6 s);
+   * the moat flooding around the centre panel (144.2→145.1 s);
+   * the glass breaking from 147.95 s;
+   * the "financial saint" halo;
+   * the twin on "visionary";
+   * the light failing piece by piece after 197 s.</li>
+<li><strong>Archive as light (ARC).</strong> Every archival shot is seen <em>through</em> leaded glass.
+   * The cames are cut once per shot as a Voronoi lattice and never move. The footage moves behind them (push or zoom), which keeps Tekle's rule: drama is light through still glass.
+   * The luminance is gradient-mapped into jewel palettes (gold, ruby, cobalt, emerald, violet, amber, night), with a per-piece hue drift and glass streaks and bubbles.
+   * The palettes change by meaning: gold for money, cobalt and emerald for workers and offices, violet for power.
+   * There is no sepia anywhere.</li>
+<li><strong>The drawn cast (CAST).</strong> These come from <code>cast/cast.py</code>, imported live. They render in the cast's own <code>glass</code> style over a lit leaded backdrop, or as black Reiniger cut-outs (<code>silhouette</code>) against lit glass. The drawn cast animates on twos (12 fps), like Reiniger, while the light breathes at 24 fps.</li>
+<li><strong>Lyric type (TYPE).</strong> Two lyric-of-record lines are set as leaded-glass letters that light up left to right: "THIS IS NOT A SONG" and "SAME EMPTY PLATE".</li>
+</ol>
+<p><strong>Shared light.</strong> All registers share one light. The backlight breathes on the master's onset envelope through a 0.12 s lamp lag. Every cut flares about +22% and decays over about 0.16 s. A halation, a soft shoulder and fine grain finish the frame.</p>
+<h2 id="acts-each-turn-changes-register-scale-or-pov">Acts (each turn changes register, scale or POV)</h2>
+<table>
+<thead>
+<tr>
+<th>act</th>
+<th>time</th>
+<th>turn</th>
+<th>what happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I THE READING</td>
+<td>0.00–30.83</td>
+<td><strong>medium:</strong> the window itself</td>
+<td>The nave and the lyric glass type. The newspaper reader (the Oracle's trace). The "shareholders" are a Rotary banquet, and the "mourners" are the empty crematorium hall. His long fingers on the Cherry Coke can on "old habits". The barn lancet. The produce lines, then coin sacks on "bigger barns". God's struck light.</td>
+</tr>
+<tr>
+<td>II THE HOLDING COMPANY</td>
+<td>30.83–59.21</td>
+<td><strong>medium:</strong> archive floods into the glass</td>
+<td>A brand barrage on onsets (0.3–0.8 s each): Dairy Queen, See's, Coca-Cola, burger, Duracell, mills, BNSF freight. Then "this a barn" (the window) cuts to "this Berkshire" (the colossal vault door). Grain becomes ticker and the NYSE. The barn becomes uncut $100 sheets. Counting room, boardroom, top hats on "heirs".</td>
+</tr>
+<tr>
+<td>III THE ORACLE</td>
+<td>59.21–82.92</td>
+<td><strong>reveal:</strong> the Oracle in leaded glass</td>
+<td>His lenses fill the frame on "Oracle", gold, flaring on the word. The camera pulls back to the man from below, then to blind white lenses on "spiritual truth". Clocks, the time clock and the hourglass on "lost your youth". The sly side-glance. The side lancets for Dalai Lama and Buddha. Ticker lenses on "Warren taught America". The archival hand turns the burner knob, then the drawn burner clicks up, the <strong>Frog</strong> in the glass pot warms (heat .05→.5), and he never notices. His back view rises huge in front of the workers at the factory gate.</td>
+</tr>
+<tr>
+<td>IV THE WILL</td>
+<td>82.92–119.21</td>
+<td><strong>POV:</strong> Reiniger shadow theatre, from behind</td>
+<td>The desk silhouette with the newspaper against lit glass. Wedding-ring hands fold a bill. Cufflinks. "This is Bill" lands on a dollar bill, and "Bill!" on a giant $100 face. Coins slide into his palm. The bank-run crowd and cash shovelled into carts. The desk silhouette sips the can. Coin cascade, bullion, molten silver on "what money was worth". The empty leather chair, then the drawn empty chair rocking on "what money was for". The palace staircase, the gilded ceiling. "A cathedral": the push into the window. Orchestra, suburban grid, rotunda.</td>
+</tr>
+<tr>
+<td>V THE MOAT (midpoint, escalating)</td>
+<td>119.21–147.96</td>
+<td><strong>scale:</strong> loudest section, fastest cutting so far</td>
+<td>The accounting department: clerks, typing pool, keys, a hand into gold, punched cards, adding machine. On "community college" the open-plan office gets <strong>his shadow on the wall</strong>, lenses glinting. Then the window at full power: "Jesus said", the icon, silver dollars on "whole world", the ticker lenses on "Warren would have asked", the NYSE, the bullion cart. <strong>The moat:</strong> the poor man walks and offers, then the ring floods; vault-door bolts on "defensible", the vault on "economic"; the sides go dark on "moat"; the grave on "this is a grave".</td>
+</tr>
+<tr>
+<td>VI HOW YOU SAVE (most intense)</td>
+<td>147.96–175.50</td>
+<td><strong>reveal:</strong> the glass breaks; the hand on the burner</td>
+<td>The window cracks. From here every archive shot is <em>breaking</em>: pieces die black a few per onset, each flashing as it goes. Piggy bank, workers under his shadow, coin cascade. Coins close in his palm on "old". Market-crash crowds. <strong>His hand clicks the burner three notches on "household cold"</strong>, and the Frog boils (.70→.92), still smiling. Banquet applause. White lens flare on "financial saint", the halo. The poor man on the floor, the shack, the factory under his shadow. Billionaire dining car, sundae ("refuses dessert"), the candle-lit mansion table. Gold lenses on "visionary". Both twins in one frame, "SAME EMPTY PLATE" in glass. The frog at a full rolling boil. His hand strokes the pot lid.</td>
+</tr>
+<tr>
+<td>VII THE LITTLE HOUSE</td>
+<td>175.50–206.29</td>
+<td><strong>scale and quiet:</strong> everything goes down the drain, then the tiny house</td>
+<td>The sink swirl (coins and the frog go down), the archive drain, the outflow pipe. The man walking up to the tiny clapboard house; the drawn house tiny in a dark window. "Not the railroads / utilities / factories / concentration of ownership": streamliner, spillway, factory, endless freight, trading floor, yacht. "Just the little house" (the windows light). The Roman colonnade. His silhouette from behind against amber glass on "reasonably priced". The house goes to night and its lights fail. The window's light fails piece by piece to the end (near-silent from about 199 s, so the last two shots hold 3.1 s and 3.4 s on purpose).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-oracle-sinister-note">The Oracle (sinister note)</h2>
+<p>He is never shown as a real face: he is drawn, a shadow, or seen from behind.</p>
+<ul>
+<li><strong>Opaque lenses.</strong> They are gold (59.2, 168.2 s), white and flaring (62.0, 159.3 s), or ticker numbers (73.2, 132.5 s). The ticker is the cast's own invented one (FROG 98.6, SINK 0.00…).</li>
+<li><strong>Camera from below with hard underlight.</strong> Used in every bust shot, with the grin that never reaches the eyes.</li>
+<li><strong>Scale.</strong></li>
+<li>His back rises huge in front of the shift-change crowd (79.9–82.9 s).</li>
+<li>His shadow is thrown across the office walls and the workers (124.0, 150.4, 164.2 s), and only its lenses glint.</li>
+<li>He sits as a tiny desk silhouette at a window (82.9, 99.2 s).</li>
+<li><strong>Hands.</strong></li>
+<li>Long fingers on the Cherry Coke can (13.5 s).</li>
+<li>Coins sliding into his palm, and the fingers closing (92.5, 152.0 s).</li>
+<li><strong>The burner turned up a notch</strong> (77.1 s, then three clicks at 155.7 s).</li>
+<li>His hand stroking the lid of the boiling frog's pot (174.1 s).</li>
+<li><strong>Traces.</strong> The newspaper (4.8 s), the can, the empty chair (103.9, 105.3 s), and the back silhouette (195.3 s).</li>
+</ul>
+<h2 id="motifs-used">Motifs used</h2>
+<ul>
+<li><strong>Frog:</strong> 75.2, 78.6, 156.5, 172.5 s, plus the stroke-lid shot at 174.1 s and the frog going down the sink at 175.5 s.</li>
+<li><strong>Burner:</strong> the archival hand turns the knob at 74.5 s; his hand turns it at 77.1 and 155.7 s.</li>
+<li><strong>Sink and water:</strong> the drawn sink at 175.5 s, the drain at 177.6 s, the outflow pipe at 178.9 s, the Boulder Dam penstock at 43.1 s, the spillway at 185.9 s, and the window's moat water (Creek plate) throughout.</li>
+<li><strong>Workers:</strong> produce line, paint vats, factory gate, time clock, clerks, typing pool, keys, adding machine, rows at long tables, the factory floor (HD), the bank-run crowds.</li>
+<li><strong>Corporate and training stock:</strong> Rotary banquet, board meeting, Basic Typing (1944), Overs and Outs, Telephone and Telegraph, Fire and Police Service, NYSE (Open and Operating), What Is Money?</li>
+<li><strong>Brands:</strong></li>
+<li>Dairy Queen (Drive-in Intermission 2)</li>
+<li>See's category (Great American Chocolate Factory)</li>
+<li>Coca-Cola (Tornado)</li>
+<li>McDonald's/burger (Drive-in Intermission 9)</li>
+<li>Duracell/batteries (Auto-Lite on Parade)</li>
+<li>Fruit of the Loom/mills (Fashion's Favorite)</li>
+<li>BNSF/freight (The Big Train)</li>
+<li>streamliners (This Is My Railroad)</li>
+<li>Clayton/little houses</li>
+<li>the Cherry Coke can (drawn)</li>
+<li><strong>Cast:</strong> the Oracle (bust, back, desk, hand and can, palm, burner, stroke lid), the Frog, the empty chair, the sink, the little house.</li>
+</ul>
+<h2 id="money-shots-library-glass-rendered">Money shots (library, glass-rendered)</h2>
+<table>
+<thead>
+<tr>
+<th>s</th>
+<th>id</th>
+<th>shot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>23.5</td>
+<td>d480d9ba</td>
+<td>Fed vault shelves of bulging coin sacks ("bigger barns")</td>
+</tr>
+<tr>
+<td>40.8</td>
+<td>db558592</td>
+<td>colossal round vault door, suited man walks in ("this Berkshire")</td>
+</tr>
+<tr>
+<td>53.3</td>
+<td>e5836bb8</td>
+<td>uncut sheets of $100 bills ("balance sheet")</td>
+</tr>
+<tr>
+<td>55.0</td>
+<td>43c87583</td>
+<td>counting-room table heaped with cash bricks</td>
+</tr>
+<tr>
+<td>90.5</td>
+<td>e5836bb8</td>
+<td>giant $100 face ("Bill!")</td>
+</tr>
+<tr>
+<td>97.7</td>
+<td>c20c3729</td>
+<td>$100 bills shovelled into a steel cart</td>
+</tr>
+<tr>
+<td>101.0 / 151.3</td>
+<td>8d13b8fc</td>
+<td>coins pour in a glittering cascade</td>
+</tr>
+<tr>
+<td>102.1</td>
+<td>72f206a1</td>
+<td>stamped bullion bars</td>
+</tr>
+<tr>
+<td>102.9</td>
+<td>91eea98b</td>
+<td>molten silver poured at the mint</td>
+</tr>
+<tr>
+<td>106.8</td>
+<td>72581186</td>
+<td>palace marble staircase (1920 HD)</td>
+</tr>
+<tr>
+<td>122.1</td>
+<td>5b5fe38d</td>
+<td>a hand plunges into a heap of gold coins</td>
+</tr>
+<tr>
+<td>129.5</td>
+<td>6f4290de</td>
+<td>steel bin brimming with silver dollars</td>
+</tr>
+<tr>
+<td>139.9</td>
+<td>b7c2d9ea</td>
+<td>mint men over a hand-cart of bullion</td>
+</tr>
+<tr>
+<td>144.8</td>
+<td>db558592</td>
+<td>the vault door again ("economic")</td>
+</tr>
+<tr>
+<td>157.9</td>
+<td>32d6cbbc</td>
+<td>white-tie banquet on its feet ("applauded")</td>
+</tr>
+<tr>
+<td>165.3</td>
+<td>684c2166</td>
+<td>packed dining car</td>
+</tr>
+<tr>
+<td>167.2</td>
+<td>8ffeee5d</td>
+<td>mansion dining table in red, candles and silver</td>
+</tr>
+<tr>
+<td>190.2</td>
+<td>325aa49a</td>
+<td>motor yacht slamming through swell</td>
+</tr>
+</tbody>
+</table>
+<h2 id="watchability-checks-measured-and-seen">Watchability checks (measured and seen)</h2>
+<ul>
+<li><strong>Cut count and onsets.</strong> There are 142 shots. Every cut after the first is snapped to the strongest librosa onset within ±0.22 s (<code>out/onsets.json</code>, hop 256), and the minimum shot length is 8 frames.</li>
+<li><strong>Shot length.</strong> The median shot is about 1.4 s. Acts II, V and VI cut at 0.3–1.2 s on the barrages.</li>
+<li><strong>Holds.</strong> Before 199 s, one shot is over 2.5 s: shot 5, the banquet at 2.54 s. The last two shots (199.8–206.3 s, 3.1 s and 3.4 s) are the near-silent piano tail, where stillness is the point.</li>
+<li><strong>Second half.</strong> It is denser than the first: the breaking glass, the shadow, the burner clicks, the boiling frog, flares on the words, and the fastest cutting.</li>
+<li><strong>Fixes after the first full render</strong> (from looking at the 1 fps strips and full frames at each turn):</li>
+<li>Archive legibility: bigger glass pieces (+16 px), less piece-averaging, less per-piece hue noise, and levels fixed per shot.</li>
+<li>The Oracle's shadow rebuilt as a real multiply with only the enclosed lens holes lit, so the glint no longer blows out the frame.</li>
+<li>The "same empty plate" two-shot widened so both twins are in frame (the reel critic's fix).</li>
+<li>Text enlarged to two lines.</li>
+<li>The illegible rotunda swapped for the gilded ceiling.</li>
+<li><strong>Reel critic's other notes, as applied here.</strong></li>
+<li>The moat shot is now split into "poor man" and "ring floods", followed by the wide cut-off with the sides dark.</li>
+<li>The 6 s robe close-up is gone.</li>
+<li>No window shot runs longer than 2.6 s before the coda.</li>
+</ul>
+<h2 id="hard-lines">Hard lines</h2>
+<ul>
+<li><strong>No racist caricature.</strong> Every archival window is from the library's caricature-checked catalogue. Each frame in the strips was viewed, and no cartoon or ad figures were used except the drawn cast.</li>
+<li><strong>No likeness of Buffett.</strong> There is no real face, no fabricated quote and no fake document. The text in the film is only the two lyric lines and the cast's invented ticker.</li>
+</ul>
+<h2 id="honest-weak-points">Honest weak points</h2>
+<ul>
+<li><strong>Legibility.</strong> Some 320×240 sources are hard to read through the glass at speed: the Dairy Queen cone (30.8 s), the palace staircase (106.8 s) and the spillway (185.9 s). They read as light and colour more than as objects.</li>
+<li><strong>The ending.</strong> The window's own light-failing coda (199–206 s) is very dark by design.</li>
+<li><strong>The floor twin</strong> shows mostly as legs. Under the mutualism rule, only the part standing in fallen light is visible.</li>
+</ul>
+<h2 id="cut-list-after-repair">Cut list (after repair)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>in (s)</th>
+<th>dur (s)</th>
+<th>kind</th>
+<th>content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.000</td>
+<td>0.88</td>
+<td>win</td>
+<td>the window, camera (480, 262, 960)→(480, 250, 860) (pillars)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0.875</td>
+<td>1.67</td>
+<td>type</td>
+<td>lyric type: THIS IS NOT A SONG</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2.542</td>
+<td>2.25</td>
+<td>win</td>
+<td>the window, camera (480, 392, 250)→(480, 150, 262)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4.792</td>
+<td>2.08</td>
+<td>arc</td>
+<td><code>95873538</code> Don't Talk to Strangers (n.d.): Man hidden behind an open newspaper (window starts after the woman's c; glass/amber, cell 50px, lead x1.0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>6.875</td>
+<td>2.25</td>
+<td>win</td>
+<td>the window, camera (700, 150, 240)→(664, 196, 340)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>9.125</td>
+<td>1.17</td>
+<td>arc</td>
+<td><code>2afc78a1</code> Rochester: A City of Quality (Part II) (1963): Rotary banquet: rows of businessmen in a red-draped ballroom; glass/cobalt, cell 50px, lead x1.0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>10.292</td>
+<td>1.38</td>
+<td>arc</td>
+<td><code>2afc78a1</code> Rochester: A City of Quality (Part II) (1963): Rotary banquet: rows of businessmen in a red-draped ballroom; glass/cobalt, cell 50px, lead x1.0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>11.667</td>
+<td>1.83</td>
+<td>arc</td>
+<td><code>1f856017</code> Het crematorium Westerveld (1925): Empty symmetrical hall, rows of empty seats, 1438x1080 (crematorium): ; glass/violet, cell 50px, lead x1.0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>13.500</td>
+<td>1.71</td>
+<td>cast</td>
+<td>cast: hand_can, glass/ruby</td>
+</tr>
+<tr>
+<td>9</td>
+<td>15.208</td>
+<td>0.96</td>
+<td>win</td>
+<td>the window, camera (236, 300, 250)→(296, 288, 236)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>16.167</td>
+<td>1.50</td>
+<td>cast</td>
+<td>cast: desk, glass/amber</td>
+</tr>
+<tr>
+<td>11</td>
+<td>17.667</td>
+<td>2.25</td>
+<td>arc</td>
+<td><code>2343b254</code> Onthulling van de Gijselaarsbank (1923): Top-hatted bank dignitaries seen from behind at a 1923 unveiling - HD ; glass/gold, cell 50px, lead x1.0</td>
+</tr>
+<tr>
+<td>12</td>
+<td>19.917</td>
+<td>1.62</td>
+<td>arc</td>
+<td><code>109cf2d4</code> Small Steps...Giant Strides (1973): Long tomato sorting line, industrial food scale; glass/ruby, cell 50px, lead x1.0</td>
+</tr>
+<tr>
+<td>13</td>
+<td>21.542</td>
+<td>1.96</td>
+<td>arc</td>
+<td><code>84f88bd8</code> American Harvest (Part II) (1955): Worker stirring vats of colour 1955: paint-factory plenty; glass/emerald, cell 50px, lead x1.0</td>
+</tr>
+<tr>
+<td>14</td>
+<td>23.500</td>
+<td>2.00</td>
+<td>arc</td>
+<td><code>d480d9ba</code> The Fed Today (2001): Shelves stacked with bulging canvas coin sacks in the Fed vault; glass/gold, cell 50px, lead x1.0</td>
+</tr>
+<tr>
+<td>15</td>
+<td>25.500</td>
+<td>2.12</td>
+<td>win</td>
+<td>the window, camera (262, 340, 330)→(292, 140, 330)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>27.625</td>
+<td>1.75</td>
+<td>win</td>
+<td>the window, camera (380, 220, 640)→(330, 250, 500)</td>
+</tr>
+<tr>
+<td>17</td>
+<td>29.375</td>
+<td>1.46</td>
+<td>arc</td>
+<td><code>ed6c2a94</code> Money Connection (1997): A sack dumps a flood of pennies into the counting bin; glass/gold, cell 50px, lead x1.0</td>
+</tr>
+<tr>
+<td>18</td>
+<td>30.833</td>
+<td>0.79</td>
+<td>arc</td>
+<td><code>b60d2e57</code> Drive-in Intermission 2 (n.d.): DAIRY QUEEN branded cone floats through a starfield; real 1950s DQ int; glass/cobalt, cell 64px, lead x0.6</td>
+</tr>
+<tr>
+<td>19</td>
+<td>31.625</td>
+<td>0.33</td>
+<td>arc</td>
+<td><code>9fe44125</code> Great American Chocolate Factory, The (n.d.): Chocolate enrober bathing rows of bars; glass/ruby, cell 40px, lead x0.6</td>
+</tr>
+<tr>
+<td>20</td>
+<td>31.958</td>
+<td>0.54</td>
+<td>arc</td>
+<td><code>8fc42ff9</code> Tornado (n.d.): DRINK Coca-Cola sign, crisp 640x480; glass/ruby, cell 40px, lead x0.6</td>
+</tr>
+<tr>
+<td>21</td>
+<td>32.500</td>
+<td>0.79</td>
+<td>arc</td>
+<td><code>96beebf8</code> Drive-in Intermission 9 (n.d.): Saucy hamburger in a bun, drive-in ad close-up; glass/amber, cell 40px, lead x0.6</td>
+</tr>
+<tr>
+<td>22</td>
+<td>33.292</td>
+<td>0.75</td>
+<td>arc</td>
+<td><code>edfe5b00</code> Auto-Lite on Parade (1940): Stop-motion parade of marching batteries, 1940 industrial ad; glass/cobalt, cell 40px, lead x0.6</td>
+</tr>
+<tr>
+<td>23</td>
+<td>34.042</td>
+<td>0.54</td>
+<td>arc</td>
+<td><code>18d9bf16</code> Fashion's Favorite (Part II) (n.d.): Textile mill spindles, cotton-goods manufacturing; glass/violet, cell 40px, lead x0.6</td>
+</tr>
+<tr>
+<td>24</td>
+<td>34.583</td>
+<td>1.92</td>
+<td>arc</td>
+<td><code>c511aae4</code> Big Train, The (Part II) (1950): Aerial: endless freight train across the plains; glass/gold, cell 40px, lead x0.6</td>
+</tr>
+<tr>
+<td>25</td>
+<td>36.500</td>
+<td>1.62</td>
+<td>arc</td>
+<td><code>683d17db</code> Verkade's fabrieken te Zaandam (1930): HD 1930 boxed chocolates packed by hand, branded lid; glass/ruby, cell 40px, lead x0.6</td>
+</tr>
+<tr>
+<td>26</td>
+<td>38.125</td>
+<td>1.21</td>
+<td>win</td>
+<td>the window, camera (250, 400, 300)→(252, 300, 380)</td>
+</tr>
+<tr>
+<td>27</td>
+<td>39.333</td>
+<td>1.46</td>
+<td>win</td>
+<td>the window, camera (270, 300, 260)→(276, 282, 220)</td>
+</tr>
+<tr>
+<td>28</td>
+<td>40.792</td>
+<td>2.29</td>
+<td>arc</td>
+<td><code>db558592</code> Using the Bank (1947): Colossal round vault door swings, a suited man walks into the deposit ; glass/gold, cell 40px, lead x0.6</td>
+</tr>
+<tr>
+<td>29</td>
+<td>43.083</td>
+<td>1.67</td>
+<td>arc</td>
+<td><code>f9d2bac5</code> Boulder Dam (n.d.): Inside a giant penstock pipe at Boulder Dam, a man small in the bore: ; glass/cobalt, cell 40px, lead x0.6</td>
+</tr>
+<tr>
+<td>30</td>
+<td>44.750</td>
+<td>2.38</td>
+<td>arc</td>
+<td><code>75e0832f</code> Mainline U.S.A. (1957): Streamliner sweeps by against a dusk sky; glass/amber, cell 40px, lead x0.6</td>
+</tr>
+<tr>
+<td>31</td>
+<td>47.125</td>
+<td>1.50</td>
+<td>arc</td>
+<td><code>88feb7a2</code> At This Moment (Part I) (1954): Loaded hoppers rolling, top view; glass/gold, cell 40px, lead x0.6</td>
+</tr>
+<tr>
+<td>32</td>
+<td>48.625</td>
+<td>1.54</td>
+<td>arc</td>
+<td><code>8287cff3</code> Communications Primer, A (n.d.): Stock ticker tape with symbols and prices spools past - real ticker cl; glass/emerald, cell 40px, lead x0.6</td>
+</tr>
+<tr>
+<td>33</td>
+<td>50.167</td>
+<td>1.25</td>
+<td>arc</td>
+<td><code>f036a407</code> Open and Operating (2007): NYSE trading floor from above - booths, screens, crowd; glass/cobalt, cell 40px, lead x0.6</td>
+</tr>
+<tr>
+<td>34</td>
+<td>51.417</td>
+<td>1.83</td>
+<td>win</td>
+<td>the window, camera (290, 384, 150)→(282, 330, 240)</td>
+</tr>
+<tr>
+<td>35</td>
+<td>53.250</td>
+<td>1.75</td>
+<td>arc</td>
+<td><code>e5836bb8</code> The Money Story (2000): Uncut sheets of $100 bills, then a giant close-up of Ben Franklin's no; glass/gold, cell 40px, lead x0.6</td>
+</tr>
+<tr>
+<td>36</td>
+<td>55.000</td>
+<td>0.83</td>
+<td>arc</td>
+<td><code>43c87583</code> Where the Bankers Bank (1989): Clerks heap a counting-room table with wrapped bricks of cash; glass/amber, cell 40px, lead x0.6</td>
+</tr>
+<tr>
+<td>37</td>
+<td>55.833</td>
+<td>1.83</td>
+<td>arc</td>
+<td><code>7c8cecb3</code> Sixth Chair, The (1949): Board meeting beneath a Washington portrait, blinds striping the wall ; glass/violet, cell 40px, lead x0.6</td>
+</tr>
+<tr>
+<td>38</td>
+<td>57.667</td>
+<td>1.54</td>
+<td>arc</td>
+<td><code>98fd564a</code> Seeing London (n.d.): City gents in silk top hats stroll in a pack, London; glass/cobalt, cell 40px, lead x0.6</td>
+</tr>
+<tr>
+<td>39</td>
+<td>59.208</td>
+<td>1.29</td>
+<td>cast</td>
+<td>cast: lens (gold), glass/violet</td>
+</tr>
+<tr>
+<td>40</td>
+<td>60.500</td>
+<td>1.50</td>
+<td>win</td>
+<td>the window, camera (432, 84, 220)→(468, 170, 420)</td>
+</tr>
+<tr>
+<td>41</td>
+<td>62.000</td>
+<td>1.38</td>
+<td>cast</td>
+<td>cast: lens (gold), glass/ruby</td>
+</tr>
+<tr>
+<td>42</td>
+<td>63.375</td>
+<td>1.33</td>
+<td>arc</td>
+<td><code>ac2008e0</code> Foundation Foods (1951): Kitchen wall clock in time-lapse, the hands racing through the hours (; glass/amber, cell 96px, lead x2.2</td>
+</tr>
+<tr>
+<td>43</td>
+<td>64.708</td>
+<td>1.04</td>
+<td>arc</td>
+<td><code>5a8ed43b</code> Two Pay Days (Part I) (1927): Worker in cap punches his card in a wall time clock (Two Pay Days): TH; glass/cobalt, cell 96px, lead x2.2</td>
+</tr>
+<tr>
+<td>44</td>
+<td>65.750</td>
+<td>1.50</td>
+<td>arc</td>
+<td><code>d799093a</code> Life Insurance Occupations (1948): Hourglass running out (1948 life-insurance film); glass/gold, cell 96px, lead x2.2</td>
+</tr>
+<tr>
+<td>45</td>
+<td>67.250</td>
+<td>1.04</td>
+<td>cast</td>
+<td>cast: lens (sly), glass/violet</td>
+</tr>
+<tr>
+<td>46</td>
+<td>68.292</td>
+<td>2.33</td>
+<td>win</td>
+<td>the window, camera (270, 112, 240)→(250, 250, 400)</td>
+</tr>
+<tr>
+<td>47</td>
+<td>70.625</td>
+<td>0.62</td>
+<td>win</td>
+<td>the window, camera (670, 300, 330)→(670, 240, 300)</td>
+</tr>
+<tr>
+<td>48</td>
+<td>71.250</td>
+<td>1.92</td>
+<td>arc</td>
+<td><code>2264ffbb</code> Golden Gate City (n.d.): A man in a fedora, back to camera, scatters crumbs to a flock of gulls; glass/cobalt, cell 96px, lead x2.2</td>
+</tr>
+<tr>
+<td>49</td>
+<td>73.167</td>
+<td>1.29</td>
+<td>cast</td>
+<td>cast: lens (oracle), glass/emerald</td>
+</tr>
+<tr>
+<td>50</td>
+<td>74.458</td>
+<td>0.75</td>
+<td>arc</td>
+<td><code>36819db7</code> This is Coffee (1961): Glass percolator of water on a gas ring; a hand comes in and turns the; glass/ruby, cell 96px, lead x2.2</td>
+</tr>
+<tr>
+<td>51</td>
+<td>75.208</td>
+<td>1.88</td>
+<td>cast</td>
+<td>cast: frog, glass/cobalt</td>
+</tr>
+<tr>
+<td>52</td>
+<td>77.083</td>
+<td>1.42</td>
+<td>cast</td>
+<td>cast: burner, glass/ruby</td>
+</tr>
+<tr>
+<td>53</td>
+<td>78.500</td>
+<td>1.42</td>
+<td>cast</td>
+<td>cast: frog, glass/ruby</td>
+</tr>
+<tr>
+<td>54</td>
+<td>79.917</td>
+<td>1.46</td>
+<td>arc</td>
+<td><code>d2ed8576</code> Look to Lockheed for Leadership (Part I) (1940): Crowd of workers pouring through a factory gate at shift change (Lockh; glass/cobalt, cell 96px, lead x2.2, + Oracle back</td>
+</tr>
+<tr>
+<td>55</td>
+<td>81.375</td>
+<td>1.54</td>
+<td>arc</td>
+<td><code>d2ed8576</code> Look to Lockheed for Leadership (Part I) (1940): Crowd of workers pouring through a factory gate at shift change (Lockh; glass/cobalt, cell 96px, lead x2.2, + Oracle back</td>
+</tr>
+<tr>
+<td>56</td>
+<td>82.917</td>
+<td>1.62</td>
+<td>cast</td>
+<td>cast: desk, glass/amber</td>
+</tr>
+<tr>
+<td>57</td>
+<td>84.542</td>
+<td>2.42</td>
+<td>arc</td>
+<td><code>bfea4f34</code> Destruction: Fun or Dumb? (n.d.): Hands with a wedding ring fold a dollar bill in close-up; glass/gold, cell 60px, lead x1.3</td>
+</tr>
+<tr>
+<td>58</td>
+<td>86.958</td>
+<td>0.96</td>
+<td>arc</td>
+<td><code>eb89b8cc</code> What's It to You? (Part II) (1955): French-cuffed, cufflinked hands toy with a slip of money across a desk; glass/violet, cell 60px, lead x1.3</td>
+</tr>
+<tr>
+<td>59</td>
+<td>87.917</td>
+<td>1.50</td>
+<td>arc</td>
+<td><code>b8bd8d63</code> The Money Story (2000): Hands fan a 1-dollar silver certificate close-up; glass/emerald, cell 60px, lead x1.3</td>
+</tr>
+<tr>
+<td>60</td>
+<td>89.417</td>
+<td>1.12</td>
+<td>arc</td>
+<td><code>e5836bb8</code> The Money Story (2000): Uncut sheets of $100 bills, then a giant close-up of Ben Franklin's no; glass/gold, cell 60px, lead x1.3</td>
+</tr>
+<tr>
+<td>61</td>
+<td>90.542</td>
+<td>1.92</td>
+<td>arc</td>
+<td><code>daafc48c</code> Where the Bankers Bank (1989): Strapped bricks of cash stacked in a cart, a hand pats the bundle; glass/amber, cell 60px, lead x1.3</td>
+</tr>
+<tr>
+<td>62</td>
+<td>92.458</td>
+<td>2.00</td>
+<td>cast</td>
+<td>cast: palm, glass/gold</td>
+</tr>
+<tr>
+<td>63</td>
+<td>94.458</td>
+<td>2.21</td>
+<td>arc</td>
+<td><code>000f3579</code> It Takes Everybody to Build This Land (1951): One hand passes a coin into another: the transaction.; glass/amber, cell 60px, lead x1.3</td>
+</tr>
+<tr>
+<td>64</td>
+<td>96.667</td>
+<td>1.04</td>
+<td>arc</td>
+<td><code>a43e2358</code> Money Connection (1997): Depression bank-run queue, hats as far as the eye can see; glass/cobalt, cell 60px, lead x1.3</td>
+</tr>
+<tr>
+<td>65</td>
+<td>97.708</td>
+<td>1.46</td>
+<td>arc</td>
+<td><code>c20c3729</code> Inside the Fed (1994): Loose $100 bills shovelled into a steel cart; glass/gold, cell 60px, lead x1.3</td>
+</tr>
+<tr>
+<td>66</td>
+<td>99.167</td>
+<td>1.79</td>
+<td>cast</td>
+<td>cast: desk, glass/ruby</td>
+</tr>
+<tr>
+<td>67</td>
+<td>100.958</td>
+<td>1.12</td>
+<td>arc</td>
+<td><code>f22b6dc8</code> Where the Bankers Bank (1989): Gold coins tumble and glint in the dark - pure treasure-chest greed; glass/gold, cell 80px, lead x1.3</td>
+</tr>
+<tr>
+<td>68</td>
+<td>102.083</td>
+<td>0.83</td>
+<td>arc</td>
+<td><code>72f206a1</code> Belo Horizonte (1949): Close-up of stamped bullion bars stacked on each other, 1949; glass/amber, cell 60px, lead x1.3</td>
+</tr>
+<tr>
+<td>69</td>
+<td>102.917</td>
+<td>1.00</td>
+<td>arc</td>
+<td><code>91eea98b</code> Golden Gate City (n.d.): Molten silver poured steaming from a crucible at the San Francisco Min; glass/ruby, cell 60px, lead x1.3</td>
+</tr>
+<tr>
+<td>70</td>
+<td>103.917</td>
+<td>1.38</td>
+<td>arc</td>
+<td><code>408b1444</code> Something New From Something Old (1958): Empty carved leather armchair, hard light: 'the empty chair still warm; glass/violet, cell 60px, lead x1.3</td>
+</tr>
+<tr>
+<td>71</td>
+<td>105.292</td>
+<td>1.50</td>
+<td>cast</td>
+<td>cast: chair, glass/amber</td>
+</tr>
+<tr>
+<td>72</td>
+<td>106.792</td>
+<td>2.12</td>
+<td>arc</td>
+<td><code>72581186</code> Onbekende film legerparade (1920): Palace exterior, then a grand marble staircase and carved arches - 192; glass/gold, cell 60px, lead x1.3</td>
+</tr>
+<tr>
+<td>73</td>
+<td>108.917</td>
+<td>1.79</td>
+<td>arc</td>
+<td><code>e60ea75b</code> Twenty-Four Hours of Progress (Part II) (1950): Crystal chandelier glitters in the dark; glass/gold, cell 80px, lead x1.3</td>
+</tr>
+<tr>
+<td>74</td>
+<td>110.708</td>
+<td>1.29</td>
+<td>win</td>
+<td>the window, camera (480, 430, 520)→(480, 250, 960) (pillars)</td>
+</tr>
+<tr>
+<td>75</td>
+<td>112.000</td>
+<td>1.50</td>
+<td>win</td>
+<td>the window, camera (550, 190, 300)→(480, 128, 220)</td>
+</tr>
+<tr>
+<td>76</td>
+<td>113.500</td>
+<td>1.50</td>
+<td>arc</td>
+<td><code>3e4c7c03</code> Something to Sing About (1937): Art-deco nightclub: orchestra on a round stage, 1937; glass/ruby, cell 70px, lead x1.3</td>
+</tr>
+<tr>
+<td>77</td>
+<td>115.000</td>
+<td>1.83</td>
+<td>arc</td>
+<td><code>b42b8986</code> Story of a City: New York (1946): Tilt up the Empire State Building to its spire, 1946; glass/emerald, cell 60px, lead x1.3</td>
+</tr>
+<tr>
+<td>78</td>
+<td>116.833</td>
+<td>2.38</td>
+<td>arc</td>
+<td><code>799360eb</code> An Evening at Bellmont: Belmont's 150th Anniversary Party 05/09/07 (2007): Domed mansion rotunda: columns, statues, tall clock (640x480); glass/cobalt, cell 60px, lead x1.3</td>
+</tr>
+<tr>
+<td>79</td>
+<td>119.208</td>
+<td>1.33</td>
+<td>arc</td>
+<td><code>f2894ed0</code> Fire and Police Service (1947): An endless hall of clerks hunched under identical lamps; glass/emerald, cell 38px, lead x0.8</td>
+</tr>
+<tr>
+<td>80</td>
+<td>120.542</td>
+<td>0.79</td>
+<td>arc</td>
+<td><code>d1a53bd9</code> Telephone and Telegraph (1946): Typing pool: rows of women at typewriters in a big bright office, 640x; glass/cobalt, cell 38px, lead x0.8</td>
+</tr>
+<tr>
+<td>81</td>
+<td>121.333</td>
+<td>0.75</td>
+<td>arc</td>
+<td><code>a9712ff1</code> Basic Typing, Part I: Methods (Part II) (1944): Typewriter keys struck in close-up, 1944 training film; glass/emerald, cell 38px, lead x0.8</td>
+</tr>
+<tr>
+<td>82</td>
+<td>122.083</td>
+<td>0.42</td>
+<td>arc</td>
+<td><code>7a6ff37f</code> Door to Heaven, The (1941): Glittering cut-glass gems/coins scatter across a dark table - 640x480; glass/gold, cell 64px, lead x0.8</td>
+</tr>
+<tr>
+<td>83</td>
+<td>122.500</td>
+<td>0.88</td>
+<td>arc</td>
+<td><code>42a838da</code> Overs and Outs (1964): A clerk enthroned on a black mountain of punched cards; glass/violet, cell 38px, lead x0.8</td>
+</tr>
+<tr>
+<td>84</td>
+<td>123.375</td>
+<td>0.67</td>
+<td>arc</td>
+<td><code>e929bb69</code> Front Line, The (1965): Hands punching the keys of a cash register / adding machine, colour (T; glass/emerald, cell 38px, lead x0.8</td>
+</tr>
+<tr>
+<td>85</td>
+<td>124.042</td>
+<td>2.21</td>
+<td>arc</td>
+<td><code>0519fdee</code> Belmont Historical Society Presents Roger Hagopian (2019): Huge open-plan office packed with clerks, 640x480: the clerical army.; glass/cobalt, cell 38px, lead x0.8, + Oracle shadow</td>
+</tr>
+<tr>
+<td>86</td>
+<td>126.250</td>
+<td>1.83</td>
+<td>win</td>
+<td>the window, camera (720, 250, 500)→(480, 236, 720)</td>
+</tr>
+<tr>
+<td>87</td>
+<td>128.083</td>
+<td>1.46</td>
+<td>win</td>
+<td>the window, camera (480, 118, 240)→(480, 380, 320)</td>
+</tr>
+<tr>
+<td>88</td>
+<td>129.542</td>
+<td>1.29</td>
+<td>arc</td>
+<td><code>6f4290de</code> Golden Gate City (n.d.): A steel bin brimming with silver dollars at the San Francisco mint; glass/gold, cell 38px, lead x0.8</td>
+</tr>
+<tr>
+<td>89</td>
+<td>130.833</td>
+<td>1.62</td>
+<td>win</td>
+<td>the window, camera (480, 117, 110)→(480, 120, 190)</td>
+</tr>
+<tr>
+<td>90</td>
+<td>132.458</td>
+<td>2.08</td>
+<td>cast</td>
+<td>cast: lens (oracle), glass/emerald</td>
+</tr>
+<tr>
+<td>91</td>
+<td>134.542</td>
+<td>1.58</td>
+<td>arc</td>
+<td><code>8813bc14</code> Open and Operating (2007): Packed NYSE floor, traders under the screens (avoid the 9/11 dust shot; glass/cobalt, cell 38px, lead x0.8</td>
+</tr>
+<tr>
+<td>92</td>
+<td>136.125</td>
+<td>1.79</td>
+<td>arc</td>
+<td><code>8287cff3</code> Communications Primer, A (n.d.): Stock ticker tape with symbols and prices spools past - real ticker cl; glass/emerald, cell 38px, lead x0.8</td>
+</tr>
+<tr>
+<td>93</td>
+<td>137.917</td>
+<td>2.00</td>
+<td>win</td>
+<td>the window, camera (650, 150, 330)→(640, 300, 380)</td>
+</tr>
+<tr>
+<td>94</td>
+<td>139.917</td>
+<td>1.62</td>
+<td>arc</td>
+<td><code>b7c2d9ea</code> Golden Gate City (n.d.): Mint men stand over a hand-cart stacked with bullion bars (San Francis; glass/gold, cell 38px, lead x0.8</td>
+</tr>
+<tr>
+<td>95</td>
+<td>141.542</td>
+<td>1.46</td>
+<td>win</td>
+<td>the window, camera (282, 352, 380)→(318, 344, 430)</td>
+</tr>
+<tr>
+<td>96</td>
+<td>143.000</td>
+<td>0.50</td>
+<td>arc</td>
+<td><code>1dccd3c3</code> Dordrecht (1926): A hand spins the wheel of a steel safe door - sharp 1926 HD scan; glass/night, cell 38px, lead x0.8</td>
+</tr>
+<tr>
+<td>97</td>
+<td>143.500</td>
+<td>0.67</td>
+<td>arc</td>
+<td><code>4c951b23</code> Reineveld Delft Holland derde deel (1930): Through a giant circular vault hatch, a tiny silhouetted figure - HD s; glass/gold, cell 80px, lead x0.8</td>
+</tr>
+<tr>
+<td>98</td>
+<td>144.167</td>
+<td>1.62</td>
+<td>win</td>
+<td>the window, camera (456, 252, 500)→(470, 250, 470)</td>
+</tr>
+<tr>
+<td>99</td>
+<td>145.792</td>
+<td>1.21</td>
+<td>arc</td>
+<td><code>64da8189</code> Brandkastenfabriek De Haas (1926): Uniformed guard swings a vault gate beside walls of deposit boxes; glass/cobalt, cell 38px, lead x0.8</td>
+</tr>
+<tr>
+<td>100</td>
+<td>147.000</td>
+<td>2.08</td>
+<td>win</td>
+<td>the window, camera (662, 312, 300)→(540, 330, 620)</td>
+</tr>
+<tr>
+<td>101</td>
+<td>149.083</td>
+<td>1.33</td>
+<td>arc</td>
+<td><code>69209186</code> What Is Money? (1947): Hand drops a coin into a china piggy bank, 640x480: the little saver.; glass/ruby, cell 44px, lead x1.0, breaking</td>
+</tr>
+<tr>
+<td>102</td>
+<td>150.417</td>
+<td>0.83</td>
+<td>arc</td>
+<td><code>88b6baf2</code> From Trees to Tribunes (Part III) (1931): Endless rows of workers bent over long tables, 1931; glass/cobalt, cell 44px, lead x1.0, breaking, + Oracle shadow</td>
+</tr>
+<tr>
+<td>103</td>
+<td>151.250</td>
+<td>0.79</td>
+<td>arc</td>
+<td><code>8d13b8fc</code> The Money Story (2000): Coins pour in a glittering cascade at the mint; glass/gold, cell 44px, lead x1.0, breaking</td>
+</tr>
+<tr>
+<td>104</td>
+<td>152.042</td>
+<td>0.83</td>
+<td>cast</td>
+<td>cast: palm, glass/gold</td>
+</tr>
+<tr>
+<td>105</td>
+<td>152.875</td>
+<td>0.67</td>
+<td>arc</td>
+<td><code>d799093a</code> Life Insurance Occupations (1948): Hourglass running out (1948 life-insurance film); glass/violet, cell 44px, lead x1.0, breaking</td>
+</tr>
+<tr>
+<td>106</td>
+<td>153.542</td>
+<td>0.58</td>
+<td>arc</td>
+<td><code>d7f5da90</code> Money Connection (1997): 1920s Wall Street crowd at the columned exchange; glass/cobalt, cell 44px, lead x1.0, breaking</td>
+</tr>
+<tr>
+<td>107</td>
+<td>154.125</td>
+<td>1.58</td>
+<td>arc</td>
+<td><code>97cda27d</code> Henry Ford's Mirror of America (Part II) (1962): Packed crowd in the financial district, 1920s panic; glass/ruby, cell 44px, lead x1.0, breaking</td>
+</tr>
+<tr>
+<td>108</td>
+<td>155.708</td>
+<td>0.75</td>
+<td>cast</td>
+<td>cast: burner, glass/ruby</td>
+</tr>
+<tr>
+<td>109</td>
+<td>156.458</td>
+<td>1.46</td>
+<td>cast</td>
+<td>cast: frog, glass/ruby</td>
+</tr>
+<tr>
+<td>110</td>
+<td>157.917</td>
+<td>1.33</td>
+<td>arc</td>
+<td><code>32d6cbbc</code> His Royal Highness - Rare Australian Trailer (1932): Packed banquet hall, revellers on their feet, 1932; glass/gold, cell 44px, lead x1.0, breaking</td>
+</tr>
+<tr>
+<td>111</td>
+<td>159.250</td>
+<td>1.33</td>
+<td>cast</td>
+<td>cast: lens (flare), glass/violet</td>
+</tr>
+<tr>
+<td>112</td>
+<td>160.583</td>
+<td>0.92</td>
+<td>win</td>
+<td>the window, camera (480, 150, 300)→(480, 112, 224)</td>
+</tr>
+<tr>
+<td>113</td>
+<td>161.500</td>
+<td>1.58</td>
+<td>win</td>
+<td>the window, camera (236, 452, 330)→(250, 440, 300)</td>
+</tr>
+<tr>
+<td>114</td>
+<td>163.083</td>
+<td>1.08</td>
+<td>arc</td>
+<td><code>16746242</code> THE PHOTOGRAPHER (1948): Tar-paper shack, 640x480: the poor house.; glass/night, cell 44px, lead x1.0, breaking</td>
+</tr>
+<tr>
+<td>115</td>
+<td>164.167</td>
+<td>1.12</td>
+<td>arc</td>
+<td><code>0fa14077</code> Master Hands (n.d.): Factory floor, men at heavy machines, 1920x1080 (Master Hands): sharp ; glass/cobalt, cell 44px, lead x1.0, breaking, + Oracle shadow</td>
+</tr>
+<tr>
+<td>116</td>
+<td>165.292</td>
+<td>1.58</td>
+<td>arc</td>
+<td><code>684c2166</code> Big Trains Rolling (1955): Packed dining car in colour, stewards with trays, 1955 (640x480); glass/gold, cell 44px, lead x1.0, breaking</td>
+</tr>
+<tr>
+<td>117</td>
+<td>166.875</td>
+<td>0.33</td>
+<td>arc</td>
+<td><code>05242181</code> Why Doesn't Cathy Eat Breakfast? (1972): Sundae parfait in a tall glass, saturated 1972 food-ad colour; glass/ruby, cell 44px, lead x1.0</td>
+</tr>
+<tr>
+<td>118</td>
+<td>167.208</td>
+<td>1.00</td>
+<td>arc</td>
+<td><code>8ffeee5d</code> Belmont Woman's Club Tour 2009 (2009): Mansion dining table laid in red, candles, crystal and silver; glass/ruby, cell 44px, lead x1.0, breaking</td>
+</tr>
+<tr>
+<td>119</td>
+<td>168.208</td>
+<td>1.42</td>
+<td>cast</td>
+<td>cast: lens (gold), glass/gold</td>
+</tr>
+<tr>
+<td>120</td>
+<td>169.625</td>
+<td>1.08</td>
+<td>type</td>
+<td>lyric type: SAME EMPTY PLATE</td>
+</tr>
+<tr>
+<td>121</td>
+<td>170.708</td>
+<td>1.75</td>
+<td>win</td>
+<td>the window, camera (480, 370, 300)→(470, 300, 860) (pillars)</td>
+</tr>
+<tr>
+<td>122</td>
+<td>172.458</td>
+<td>1.62</td>
+<td>cast</td>
+<td>cast: frog, glass/ruby</td>
+</tr>
+<tr>
+<td>123</td>
+<td>174.083</td>
+<td>1.42</td>
+<td>cast</td>
+<td>cast: stroke, glass/violet</td>
+</tr>
+<tr>
+<td>124</td>
+<td>175.500</td>
+<td>2.08</td>
+<td>cast</td>
+<td>cast: sink, glass/cobalt</td>
+</tr>
+<tr>
+<td>125</td>
+<td>177.583</td>
+<td>1.29</td>
+<td>arc</td>
+<td><code>f79b2427</code> Trees to Tribunes (1937): Looking down a dark round pipe mouth/drain: the drain as abyss.; glass/night, cell 74px, lead x1.6</td>
+</tr>
+<tr>
+<td>126</td>
+<td>178.875</td>
+<td>1.33</td>
+<td>arc</td>
+<td><code>7346d01a</code> Bosque del Apache National Wildlife Refuge (2005): Big outflow pipe gushing water into a channel, colour: the drain at fu; glass/cobalt, cell 74px, lead x1.6</td>
+</tr>
+<tr>
+<td>127</td>
+<td>180.208</td>
+<td>1.88</td>
+<td>arc</td>
+<td><code>2f6a257f</code> American Frontier (Part I) (1953): Man walks up to a tiny white clapboard house and goes in: 'just the li; glass/amber, cell 74px, lead x1.6</td>
+</tr>
+<tr>
+<td>128</td>
+<td>182.083</td>
+<td>1.12</td>
+<td>arc</td>
+<td><code>1f05d828</code> Reasons Why, The (Part I) (1959): Tiny grey house alone on a bare lot, colour: the little house as an ob; glass/emerald, cell 74px, lead x1.6</td>
+</tr>
+<tr>
+<td>129</td>
+<td>183.208</td>
+<td>1.62</td>
+<td>cast</td>
+<td>cast: house, glass/night</td>
+</tr>
+<tr>
+<td>130</td>
+<td>184.833</td>
+<td>1.08</td>
+<td>arc</td>
+<td><code>6f6a75a7</code> This Is My Railroad (Part II) (1940): Orange streamliner races across the desert floor, 1940 Kodachrome; glass/amber, cell 74px, lead x1.6</td>
+</tr>
+<tr>
+<td>131</td>
+<td>185.917</td>
+<td>1.12</td>
+<td>arc</td>
+<td><code>aac9c303</code> [Amateur film: Medicus collection: New York World's Fair, 1939-40] (Reel 3) (Part I) (1939): Spillway gates pouring white water, amateur colour: release / overflow; glass/cobalt, cell 74px, lead x1.6</td>
+</tr>
+<tr>
+<td>132</td>
+<td>187.042</td>
+<td>1.17</td>
+<td>arc</td>
+<td><code>0fa14077</code> Master Hands (n.d.): Factory floor, men at heavy machines, 1920x1080 (Master Hands): sharp ; glass/emerald, cell 74px, lead x1.6</td>
+</tr>
+<tr>
+<td>133</td>
+<td>188.208</td>
+<td>1.04</td>
+<td>arc</td>
+<td><code>c511aae4</code> Big Train, The (Part II) (1950): Aerial: endless freight train across the plains; glass/gold, cell 74px, lead x1.6</td>
+</tr>
+<tr>
+<td>134</td>
+<td>189.250</td>
+<td>0.92</td>
+<td>arc</td>
+<td><code>f036a407</code> Open and Operating (2007): NYSE trading floor from above - booths, screens, crowd; glass/violet, cell 74px, lead x1.6</td>
+</tr>
+<tr>
+<td>135</td>
+<td>190.167</td>
+<td>1.83</td>
+<td>arc</td>
+<td><code>325aa49a</code> Story of Television (n.d.): A motor yacht slams through deep-blue swell; glass/cobalt, cell 74px, lead x1.6</td>
+</tr>
+<tr>
+<td>136</td>
+<td>192.000</td>
+<td>1.71</td>
+<td>cast</td>
+<td>cast: house, glass/night</td>
+</tr>
+<tr>
+<td>137</td>
+<td>193.708</td>
+<td>1.62</td>
+<td>arc</td>
+<td><code>ec168197</code> Miss Clark Introduces Panorama (1960): Colonnaded sculpture hall, gold and blue Kodachrome, 1960; glass/gold, cell 74px, lead x1.6</td>
+</tr>
+<tr>
+<td>138</td>
+<td>195.333</td>
+<td>1.83</td>
+<td>cast</td>
+<td>cast: back, glass/amber</td>
+</tr>
+<tr>
+<td>139</td>
+<td>197.167</td>
+<td>1.29</td>
+<td>cast</td>
+<td>cast: house, glass/night</td>
+</tr>
+<tr>
+<td>140</td>
+<td>198.458</td>
+<td>2.50</td>
+<td>win</td>
+<td>the window, camera (480, 300, 960)→(480, 268, 820) (pillars)</td>
+</tr>
+<tr>
+<td>141</td>
+<td>200.958</td>
+<td>1.96</td>
+<td>cast</td>
+<td>cast: chair, glass/amber</td>
+</tr>
+<tr>
+<td>142</td>
+<td>202.917</td>
+<td>3.38</td>
+<td>win</td>
+<td>the window, camera (480, 214, 640)→(480, 122, 240)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="repair-after-the-independent-critics-watch-saved-as-watchjson">Repair (after the independent critic's watch, saved as <code>WATCH.json</code>)</h2>
+<p>Everything below is in <code>final.py</code>; the full film was re-rendered from scratch (all 143 shots), the strips rebuilt, and every changed passage re-watched as frames pulled from the final mp4 (141.8–148.6, 169.8–171.2, 198.7–206.2, the lens shots at 62 and 160).</p>
+<p><strong>Must-fix items</strong>
+1. <strong>The moat now happens (141.5–149.1).</strong> The poor man walks along the barn lancet (141.5). "Kingdom of God" gets a legible HD safe wheel (1dccd3c3, 143.0) and the HD round vault hatch with a tiny figure inside (4c951b23, 143.5); both replace the teal-mush vault inserts. Then a held wide (144.17–145.79): the ring glows like water until the dark takes it, and floods piece by piece from the bottom round to the apex over 144.25→145.22, each stone flashing white as it dies. Once it closes the side lancets go nearly black by distance, and with them the poor man (mutualism rule). Then the HD vault gate swings shut (64da8189) on "relax", and one window shot carries "this a grave" into the first cracks. The flood timing is patched in <code>repair_window()</code> by wrapping the window's own schedule and light, not by editing <code>src/</code>.
+2. <strong>"SAME EMPTY PLATE"</strong> now runs 169.625–170.708, on the spoken words (169.76–170.70). The gold-lens Oracle holds "visionary" (168.21–169.63). The twin window comes after the card (pull-out from the twin in the blaze to both twins).
+3. <strong>No more repeated window presets.</strong> Each window return now has its own move: the night lancet and moon (6.9), the barn tilt to God's sky (25.5), the struck light with a punch on "soul" (27.6), a low angle up at the barn (38.1), the barn door in extreme close-up (51.4), the raised torch (60.5), down the left lancet (68.3), a tilt up from the floor into the whole nave on "cathedral" (110.7), the lit face from the granary side (112.0), a pan from the grave across the window (126.25), a tilt from the halo down to the water (128.1), the lenses in extreme close-up (130.8), and a push into the face for the coda. HALO is used once (160.6) and CENTRE_UP once (2.5). Window shots never chain three: 25.5–30.8 ends on the spilled penny sack (ed6c2a94), 36.5 is HD chocolates (683d17db), 71.25 is the gulls fed by a man seen from behind (2264ffbb), and 145.8 is the vault gate.
+4. <strong>The Oracle front-on is gone.</strong> At 62.0 and 159.25 he is re-rendered low, 3/4, head tilted, one brow up, underlit, lenses opaque white, framed tight so he looms. At 67.25 the 'sly' look now has opaque gold lenses and no eyes.
+5. <strong>The saint's face is lit glass.</strong> The face pieces are pale amber/ivory and lit; the lens panes are opaque dull gold; the irises dark. It reads as a figure, the halo pays off on "financial saint", and there is no dark disc anywhere.
+6. <strong>Mush replaced or re-cropped.</strong> HD sources are now kept at 1280×720 instead of being thrown away at 640×360. DQ cone: off 7.0 on the cone with "DAIRY QUEEN" legible, larger cells. Coin cascade → gold coins tumbling (f22b6dc8). Palace → the HD scan, now full frame. Gilded ceiling → the chandelier (e60ea75b). Aerial → the Empire State tower tilt (b42b8986). Gold hand → coins scattering on black (7a6ff37f). Spillway → the spillway gates in white water (aac9c303). Streamliner → the lit streamliner against dusk (75e0832f). Nightclub cropped to the stage with more gain.
+7. <strong>Pillarboxing.</strong> <code>fetch()</code> measures black bars with ffmpeg cropdetect over the used range and crops them before the 16:9 cover crop. The palace, the Master Hands factory (164.2, 187.0) and the crematorium hall are full frame.
+8. <strong>The coda is legible.</strong> At 198.45 the window comes back whole and lit; then it fails panel by panel on a countable schedule: barn sky 199.1, barn 200.2, moon and grave (during the empty-chair insert 200.96–202.9), ring 203.25, granaries 203.95, robe 204.6, halo 205.15, face 205.6. The last light is the Oracle's lenses, glowing gold, out at 206.05, black at 206.29. Holds: 2.50, 1.96, 3.38 s (the last over the near-silent piano tail).
+9. <strong>Opening tightened.</strong> The banquet is split on "shareholders" (1.17 + 1.38 s). The barn lancet is 0.96 s, then the desk silhouette reading the paper on "from Luke" (1.5 s), then the top hats with more gain and a stronger push.
+10. <strong>Glass varies by act</strong> (<code>ACT_GLASS</code>): I 50 px cells; II thin-leaded 40 px shards for the barrage; III monumental 96 px pieces with heavy (x2.2) cames; IV 60 px; V a tight 38 px office grid; VI 44 px and breaking; VII big quiet 74 px panes. Some legibility shots set their own larger cells.
+11. <strong>Bill sync.</strong> The $100 face now lands on "this is Bill" at 89.42, then cash bricks (daafc48c).</p>
+<p><strong>Content flags.</strong> The 1932 <em>His Royal Highness</em> trailer clip (32d6cbbc, used only at 157.9–159.25) was checked unfiltered at source: a packed banquet hall of revellers in evening dress, with no caricature. Every new clip (2264ffbb, 683d17db, daafc48c, ed6c2a94, f22b6dc8, 7a6ff37f, e60ea75b, b42b8986, aac9c303, 75e0832f, 1dccd3c3, 4c951b23, 64da8189) was viewed unfiltered before use: none has a caricature. 683d17db is a Verkade chocolate-packing line (a See's stand-in; the Verkade lid is not in the used range).</p>
+<p><strong>Dead spots addressed.</strong> 25.5–30.8 (two moving window shots and an insert), 15.2–19.9 (split), 68.3–73.2 (insert), 106.8–110.7 (HD palace, chandelier), 113.5–116.8 (stage crop, tower), 141.5–147 (the moat, above), 198.5–206.3 (the coda, above).</p>
+<p><strong>Still weak.</strong>
+* The floor twin (161.5) is still mostly legs and dark smears; under the mutualism rule only the part standing in fallen light shows.
+* The HD palace (106.8) and the chandelier (108.9) read as architecture and glitter more than as specific objects through the Act IV glass.
+* The moat ring is a thin band. It reads clearly on a full-size screen (lit cyan stones on one side, black on the other, white flashes at the front), but it is small in a 1 fps thumbnail.
+* The relit window at the start of the coda is a deliberate break in continuity: the glass that broke in Act VI comes back whole for one last light.
+* Rights for every clip are still unverified.</p></main></body></html>

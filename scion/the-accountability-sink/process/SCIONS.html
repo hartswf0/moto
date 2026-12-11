@@ -1,0 +1,2726 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCIONS: every Atlas lineage this project touched · The Accountability Sink</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#141110);--ink:light-dark(#17130f,#efe8dc);--line:light-dark(#d9d0c2,#3a332d);--or:#d9631e}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif}
+header{background:#d9631e;color:#120f0d;padding:14px max(5vw,16px);font-weight:800}header a{color:inherit;margin-right:18px}
+main{max-width:980px;margin:0 auto;padding:28px max(4vw,16px) 80px}a{color:inherit;text-decoration-color:var(--or);text-underline-offset:3px}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.1}h1{font-size:clamp(28px,4vw,44px)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:light-dark(#fffaf2,#1d1916);border:1px solid var(--line);padding:14px;border-radius:8px;font-size:13px}
+code{overflow-wrap:anywhere;font-size:.9em}img{max-width:100%;height:auto}blockquote{border-left:4px solid var(--or);margin:0;padding-left:14px}</style></head><body><header><a href="../site/index.html">The Accountability Sink: how it was made</a><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/process/SCIONS.md">source file</a></header>
+<main><h1 id="scions-every-atlas-lineage-this-project-touched">SCIONS: every Atlas lineage this project touched</h1>
+<p>The SCION Atlas used here holds <strong>443 lineages</strong> (<code>swarms/atlas-catalog.json</code>) in six namespaces: PAE, MESA, ALL, OUL and VID from <a href="https://github.com/hartswf0/bolas">hartswf0/bolas</a> (<code>paeleo/</code>), and IOW from <a href="https://github.com/hartswf0/in-other-worlds">hartswf0/in-other-worlds</a> (<code>library/scion.html</code>). A lineage is a named method or artist/system used as a constraint generator; the names are lineages, not endorsements.</p>
+<p>Layers: <strong>L0 bible</strong> (Lead/Support assigned per film in <a href="../BIBLE.html">BIBLE.md</a> and <a href="../swarms/films.json">swarms/films.json</a>), <strong>L1 look sheets</strong> (each film's three bible lineages, <code>NN-slug/looks/</code>), <strong>L2 mutation</strong> (grafts from the whole Atlas, <code>NN-slug/mutations/</code>), <strong>L3 sweep</strong> (singles over the remaining 398 lineages, <code>sweep/NN/</code>), <strong>L4 reel</strong> (lineages that actually made it into the watchable reels, <code>NN-slug/reel/REEL.md</code>). The final films (<code>NN-slug/final/</code>) were briefed by <a href="../FINAL-BRIEF.html">FINAL-BRIEF.md</a> and build on the reels; they rarely name lineages again.</p>
+<p><strong>Totals.</strong> 291 distinct lineages touched. By layer: L0 bible 39, L1 looks 27, L2 mutation 13, L3 sweep 244, L4 reel 37. Verbatim prompt files: <strong>61</strong> in <a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/process/scion-prompts">scion-prompts/</a> (every lineage used at L0, L2 or L4).</p>
+<h2 id="1-per-film-lead-and-support-from-biblemd">1. Per film: Lead and Support (from BIBLE.md)</h2>
+<table>
+<thead>
+<tr>
+<th>film</th>
+<th>regime</th>
+<th>apparatus</th>
+<th>Lead</th>
+<th>Support 1</th>
+<th>Support 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 The Oracle of Omaha</td>
+<td>Stratigraphic</td>
+<td>Hinged copperplate scale collage</td>
+<td><a href="scion-prompts/PAE_003.html">PAE:003</a></td>
+<td><a href="scion-prompts/ALL_068.html">ALL:068</a></td>
+<td><a href="scion-prompts/IOW_S184.html">IOW:S184</a></td>
+</tr>
+<tr>
+<td>02 Warren Buffett (1)</td>
+<td>Parasitism</td>
+<td>Paper-cut civic parade &amp; bounty</td>
+<td><a href="scion-prompts/MESA_M3.html">MESA:M3</a></td>
+<td><a href="scion-prompts/VID_TITLE_AFTER_BASS.html">VID:TITLE_AFTER_BASS</a></td>
+<td><a href="scion-prompts/ALL_087.html">ALL:087</a></td>
+</tr>
+<tr>
+<td>03 The Oracle's Annual Report</td>
+<td>Competition</td>
+<td>Second-person 35mm split diptych</td>
+<td><a href="scion-prompts/OUL_un-homme-qui-dort.html">OUL:un-homme-qui-dort</a></td>
+<td><a href="scion-prompts/ALL_092.html">ALL:092</a></td>
+<td><a href="scion-prompts/ALL_090.html">ALL:090</a></td>
+</tr>
+<tr>
+<td>04 The Oracle's Moat</td>
+<td>Mutualism</td>
+<td>Backlit leaded glass &amp; shadow play</td>
+<td><a href="scion-prompts/MESA_M1.html">MESA:M1</a></td>
+<td><a href="scion-prompts/PAE_002.html">PAE:002</a></td>
+<td><a href="scion-prompts/PAE_005.html">PAE:005</a></td>
+</tr>
+<tr>
+<td>05 The Unaccountability Machine</td>
+<td>Homeostasis</td>
+<td>1954 cybernetic relay &amp; vector HUD</td>
+<td><a href="scion-prompts/IOW_S111.html">IOW:S111</a></td>
+<td><a href="scion-prompts/IOW_S235.html">IOW:S235</a></td>
+<td><a href="scion-prompts/IOW_S080.html">IOW:S080</a></td>
+</tr>
+<tr>
+<td>06 The Buck Stops Nowhere</td>
+<td>Stigmergy</td>
+<td>Palindromic grey desk-ring tableau</td>
+<td><a href="scion-prompts/ALL_086.html">ALL:086</a></td>
+<td><a href="scion-prompts/OUL_cercle-vicieux.html">OUL:cercle-vicieux</a></td>
+<td><a href="scion-prompts/PAE_048.html">PAE:048</a></td>
+</tr>
+<tr>
+<td>07 The Charitable Trust</td>
+<td>Decomposition</td>
+<td>Eight gilded frames over hotplate</td>
+<td><a href="scion-prompts/ALL_067.html">ALL:067</a></td>
+<td><a href="scion-prompts/OUL_exercices-de-style-animated.html">OUL:exercices-de-style-animated</a></td>
+<td><a href="scion-prompts/PAE_024.html">PAE:024</a></td>
+</tr>
+<tr>
+<td>08 Camel Through the Needle</td>
+<td>Coevolution</td>
+<td>1963 vector CRT solver &amp; optical rotor</td>
+<td><a href="scion-prompts/PAE_008.html">PAE:008</a></td>
+<td><a href="scion-prompts/OUL_anemic-cinema.html">OUL:anemic-cinema</a></td>
+<td><a href="scion-prompts/PAE_006.html">PAE:006</a></td>
+</tr>
+<tr>
+<td>09 The Gospel of the Golden Calf</td>
+<td>Resonance</td>
+<td>Ray-traced glass shards &amp; light trails</td>
+<td><a href="scion-prompts/MESA_M2.html">MESA:M2</a></td>
+<td><a href="scion-prompts/IOW_S020.html">IOW:S020</a></td>
+<td><a href="scion-prompts/MESA_M4.html">MESA:M4</a></td>
+</tr>
+<tr>
+<td>10 The Unaccountability Machine (1)</td>
+<td>Confluence</td>
+<td>6-story cutaway maquette &amp; marionettes</td>
+<td><a href="scion-prompts/PAE_114.html">PAE:114</a></td>
+<td><a href="scion-prompts/IOW_S093.html">IOW:S093</a></td>
+<td><a href="scion-prompts/PAE_001.html">PAE:001</a></td>
+</tr>
+<tr>
+<td>11 The Oracle's Empty Plate</td>
+<td>Extraction</td>
+<td>Bressonian hand-relay &amp; paper swap</td>
+<td><a href="scion-prompts/ALL_084.html">ALL:084</a></td>
+<td><a href="scion-prompts/IOW_S215.html">IOW:S215</a></td>
+<td><a href="scion-prompts/ALL_061.html">ALL:061</a></td>
+</tr>
+<tr>
+<td>12 Warren Buffett</td>
+<td>Occlusion</td>
+<td>Strobe press ambush &amp; slab-type walls</td>
+<td><a href="scion-prompts/ALL_070.html">ALL:070</a></td>
+<td><a href="scion-prompts/VID_IDENTITY_AFTER_SCHER.html">VID:IDENTITY_AFTER_SCHER</a></td>
+<td><a href="scion-prompts/ALL_071.html">ALL:071</a></td>
+</tr>
+<tr>
+<td>13 Eulogy For Warren Buffett</td>
+<td>Succession</td>
+<td>Natural-light 35mm post-satire dawn</td>
+<td><a href="scion-prompts/ALL_088.html">ALL:088</a></td>
+<td><a href="scion-prompts/ALL_085.html">ALL:085</a></td>
+<td><a href="scion-prompts/IOW_S124.html">IOW:S124</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-lineages-used-in-the-films-l0-l2-l4-what-each-contributed">2. Lineages used in the films (L0, L2, L4): what each contributed</h2>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>name</th>
+<th>namespace / family</th>
+<th>layers · films</th>
+<th>what it contributed</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="scion-prompts/ALL_057.html">ALL:057</a></td>
+<td>Moments — Microevent Attention</td>
+<td>ALL · Conceptual microfilms</td>
+<td>L3 sweep 13; L4 reel 13</td>
+<td>13: Moments (microevents), strength-3 single</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-057-moments-microevent-attention.md">scion-057-moments-microevent-attention.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/ALL_060.html">ALL:060</a></td>
+<td>Losers — Social Position Through Montage</td>
+<td>ALL · Conceptual microfilms</td>
+<td>L3 sweep 04; L4 reel 04</td>
+<td>04: "Losers" (strength-3 sweep single), on "visionary" 165.00 s</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-060-losers-social-position-through-montage.md">scion-060-losers-social-position-through-montage.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/ALL_061.html">ALL:061</a></td>
+<td>Matter — Material Affordance Chain [Provisional Reference]</td>
+<td>ALL · Conceptual microfilms</td>
+<td>L0 bible 11; L1 looks 11; L4 reel 11</td>
+<td>11: Support of 11 The Oracle's Empty Plate / 11: look sheet 11-empty-plate/looks/ / 11: Matter</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-061-matter-material-affordance-chain-provisional-reference.md">scion-061-matter-material-affordance-chain-provisional-reference.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/ALL_067.html">ALL:067</a></td>
+<td>(nostalgia) — Anticipated Image, Vanishing Evidence</td>
+<td>ALL · Structural and found-footage cinema</td>
+<td>L0 bible 07; L4 reel 07</td>
+<td>07: Lead of 07 The Charitable Trust (regime Decomposition; apparatus: Eight gilded frames over hotplate) / 07: (nostalgia) offset</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-067-nostalgia-anticipated-image-vanishing-evidence.md">scion-067-nostalgia-anticipated-image-vanishing-evidence.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/ALL_068.html">ALL:068</a></td>
+<td>Powers of Ten — Calibrated Scale Passage</td>
+<td>ALL · Structural and found-footage cinema</td>
+<td>L0 bible 01; L1 looks 01</td>
+<td>01: Support of 01 The Oracle of Omaha / 01: look sheet 01-oracle-of-omaha/looks/</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-068-powers-of-ten-calibrated-scale-passage.md">scion-068-powers-of-ten-calibrated-scale-passage.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/ALL_070.html">ALL:070</a></td>
+<td>Report — Event and Broadcast Divergence</td>
+<td>ALL · Structural and found-footage cinema</td>
+<td>L0 bible 12; L1 looks 12; L4 reel 12</td>
+<td>12: Lead of 12 Warren Buffett (regime Occlusion; apparatus: Strobe press ambush &amp; slab-type walls) / 12: look sheet 12-warren-buffett/looks/ / 12: Report loop</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-070-report-event-and-broadcast-divergence.md">scion-070-report-event-and-broadcast-divergence.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/ALL_071.html">ALL:071</a></td>
+<td>Standard Gauge — The Carrier as Evidence</td>
+<td>ALL · Structural and found-footage cinema</td>
+<td>L0 bible 12; L1 looks 12</td>
+<td>12: Support of 12 Warren Buffett / 12: look sheet 12-warren-buffett/looks/</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-071-standard-gauge-the-carrier-as-evidence.md">scion-071-standard-gauge-the-carrier-as-evidence.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/ALL_084.html">ALL:084</a></td>
+<td>Pickpocket — Object Transfer as Dramatic Grammar</td>
+<td>ALL · Framing, gesture and city rhythms</td>
+<td>L0 bible 11; L1 looks 11; L4 reel 11</td>
+<td>11: Lead of 11 The Oracle's Empty Plate (regime Extraction; apparatus: Bressonian hand-relay &amp; paper swap) / 11: look sheet 11-empty-plate/looks/ / 11: Pickpocket hand relay</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-084-pickpocket-object-transfer-as-dramatic-grammar.md">scion-084-pickpocket-object-transfer-as-dramatic-grammar.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/ALL_085.html">ALL:085</a></td>
+<td>Jeanne Dielman — Routine as a Sensitive Measuring Instrument</td>
+<td>ALL · Framing, gesture and city rhythms</td>
+<td>L0 bible 13; L1 looks 13</td>
+<td>13: Support of 13 Eulogy For Warren Buffett / 13: look sheet 13-eulogy/looks/</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-085-jeanne-dielman-routine-as-a-sensitive-measuring-instrument.md">scion-085-jeanne-dielman-routine-as-a-sensitive-measuring-instrument.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/ALL_086.html">ALL:086</a></td>
+<td>Songs from the Second Floor — A Tableau That Accumulates Pressure</td>
+<td>ALL · Framing, gesture and city rhythms</td>
+<td>L0 bible 06; L4 reel 06</td>
+<td>06: Lead of 06 The Buck Stops Nowhere (regime Stigmergy; apparatus: Palindromic grey desk-ring tableau) / 06: tableau</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-086-songs-from-the-second-floor-a-tableau-that-accumulates-pressure.md">scion-086-songs-from-the-second-floor-a-tableau-that-accumulates-pressure.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/ALL_087.html">ALL:087</a></td>
+<td>A Pigeon Sat on a Branch Reflecting on Existence — Recurrence with Accumulating Debt</td>
+<td>ALL · Framing, gesture and city rhythms</td>
+<td>L0 bible 02; L1 looks 02; L4 reel 02</td>
+<td>02: Support of 02 Warren Buffett (1) / 02: look sheet 02-warren-buffett-1/looks/ / 02: recurrence with accumulating debt</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-087-a-pigeon-sat-on-a-branch-reflecting-on-existence-recurrence-with-accumulating-debt.md">scion-087-a-pigeon-sat-on-a-branch-reflecting-on-existence-recurrence-with-accumulating-debt.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/ALL_088.html">ALL:088</a></td>
+<td>Le Quattro Volte — Relaying Attention Beyond the Human Lead</td>
+<td>ALL · Framing, gesture and city rhythms</td>
+<td>L0 bible 13; L1 looks 13; L4 reel 13</td>
+<td>13: Lead of 13 Eulogy For Warren Buffett (regime Succession; apparatus: Natural-light 35mm post-satire dawn) / 13: look sheet 13-eulogy/looks/ / 13: Le Quattro Volte relay</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-088-le-quattro-volte-relaying-attention-beyond-the-human-lead.md">scion-088-le-quattro-volte-relaying-attention-beyond-the-human-lead.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/ALL_089.html">ALL:089</a></td>
+<td>Wes Anderson / Robert Yeoman — Geometry That Times an Encounter</td>
+<td>ALL · Framing, gesture and city rhythms</td>
+<td>L3 sweep 10; L4 reel 10</td>
+<td>10: empty-name slot (strength 3)</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-089-wes-anderson-robert-yeoman-geometry-that-times-an-encounter.md">scion-089-wes-anderson-robert-yeoman-geometry-that-times-an-encounter.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/ALL_090.html">ALL:090</a></td>
+<td>The Clock — Montage Bound to the Viewer’s Present</td>
+<td>ALL · Montage and video essays</td>
+<td>L0 bible 03; L1 looks 03</td>
+<td>03: Support of 03 The Oracle's Annual Report / 03: look sheet 03-annual-report/looks/</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-090-the-clock-montage-bound-to-the-viewer-s-present.md">scion-090-the-clock-montage-bound-to-the-viewer-s-present.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/ALL_092.html">ALL:092</a></td>
+<td>Hands of Bresson — Gesture Evidence Before a Generalization</td>
+<td>ALL · Montage and video essays</td>
+<td>L0 bible 03; L1 looks 03</td>
+<td>03: Support of 03 The Oracle's Annual Report / 03: look sheet 03-annual-report/looks/</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-092-hands-of-bresson-gesture-evidence-before-a-generalization.md">scion-092-hands-of-bresson-gesture-evidence-before-a-generalization.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S013.html">IOW:S013</a></td>
+<td>The Colloquy of Mobiles</td>
+<td>IOW · physical</td>
+<td>L2 mutation 06; L3 sweep 06; L4 reel 06</td>
+<td>06: Look C "Colloquy of Mirrors" (strongest; motion test; became the reel's spine) / 06: Colloquy of Mirrors: the buck as a hot spot of reflected lamp light</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S015.html">IOW:S015</a></td>
+<td>Musicolour</td>
+<td>IOW · physical</td>
+<td>L3 sweep 05; L4 reel 05</td>
+<td>05: Musicolour (strength-3 sweep single)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S020.html">IOW:S020</a></td>
+<td>Synchromy</td>
+<td>IOW · cinema</td>
+<td>L0 bible 09</td>
+<td>09: Support of 09 The Gospel of the Golden Calf</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S026.html">IOW:S026</a></td>
+<td>Drip Music (Drip Event)</td>
+<td>IOW · physical</td>
+<td>L2 mutation 04; L2 mutation 05; L2 mutation 06; L3 sweep 04; L4 reel 05</td>
+<td>04: Look D "The Drip Window" (MESA:M1 x Drip Music): light held behind the glass as water; layer left incomplete (no MUTATIONS.md) / 05: Look I "The Drip Homeostat" (pick): each unit owns a trough of water filled by a drip score; carried into the reel / 06: Look A "Drip Ledger" / 05: the drip homeostat sink (from mutation look I)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S028.html">IOW:S028</a></td>
+<td>The Legible City</td>
+<td>IOW · world</td>
+<td>L3 sweep 12; L4 reel 12</td>
+<td>12: Legible City (strength 3) used as camera behaviour</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S047.html">IOW:S047</a></td>
+<td>Jacquard punched-card loom demonstration</td>
+<td>IOW · physical</td>
+<td>L2 mutation 05; L2 mutation 08; L4 reel 08</td>
+<td>05: Look II "The Ledger Loom": punched paper strip as ledger / 08: Look B "Needle Bank": Jacquard paper-strip ledger / 08: Jacquard strip</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S048.html">IOW:S048</a></td>
+<td>Korsakov's information machines</td>
+<td>IOW · archive</td>
+<td>L2 mutation 06</td>
+<td>06: Look B "Comparator Tape": Korsakov pin-and-hole comparator, responsibility as a query</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S080.html">IOW:S080</a></td>
+<td>Mechanical Turk</td>
+<td>IOW · archive</td>
+<td>L0 bible 05; L1 looks 05; L4 reel 05</td>
+<td>05: Support of 05 The Unaccountability Machine / 05: look sheet 05-unaccountability-machine/looks/ / 05: Mechanical Turk</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S081.html">IOW:S081</a></td>
+<td>Chronophotographic gun</td>
+<td>IOW · physical</td>
+<td>L2 mutation 05; L2 mutation 09; L4 reel 09</td>
+<td>05: Look III "The Blind Plate": chronophotographic plate that never shows the man / 09: Look B "Marey Plate" (picked for motion test) / 09: Marey plate</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S083.html">IOW:S083</a></td>
+<td>Glass Harmonica</td>
+<td>IOW · physical</td>
+<td>L2 mutation 09; L4 reel 09</td>
+<td>09: Look A "Armonica": resonance as the solver / 09: Armonica</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S093.html">IOW:S093</a></td>
+<td>Life A User's Manual</td>
+<td>IOW · world</td>
+<td>L0 bible 10; L1 looks 10</td>
+<td>10: Support of 10 The Unaccountability Machine (1) / 10: look sheet 10-unaccountability-machine-1/looks/</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S096.html">IOW:S096</a></td>
+<td>Exercises in Style</td>
+<td>IOW · cinema</td>
+<td>L3 sweep 10; L4 reel 10</td>
+<td>10: empty-name slot</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S097.html">IOW:S097</a></td>
+<td>Builders' language-game</td>
+<td>IOW · world</td>
+<td>L3 sweep 11; L4 reel 11</td>
+<td>11: Builders' language-game (strength-3 single)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S108.html">IOW:S108</a></td>
+<td>Magnet TV</td>
+<td>IOW · physical</td>
+<td>L2 mutation 08</td>
+<td>08: Look C "Magnet Needle" (picked for motion test)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S111.html">IOW:S111</a></td>
+<td>Homeostat</td>
+<td>IOW · physical</td>
+<td>L0 bible 05; L1 looks 05; L2 mutation 04</td>
+<td>05: Lead of 05 The Unaccountability Machine (regime Homeostasis; apparatus: 1954 cybernetic relay &amp; vector HUD) / 05: look sheet 05-unaccountability-machine/looks/ / 04: Look H "The Ultrastable Window" (MESA:M1 x Homeostat); incomplete</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S124.html">IOW:S124</a></td>
+<td>La Région Centrale</td>
+<td>IOW · cinema</td>
+<td>L0 bible 13; L1 looks 13</td>
+<td>13: Support of 13 Eulogy For Warren Buffett / 13: look sheet 13-eulogy/looks/</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S126.html">IOW:S126</a></td>
+<td>Film in Which There Appear Edge Lettering, Sprocket Holes, Dirt Particles, Etc.</td>
+<td>IOW · archive</td>
+<td>L2 mutation 07; L3 sweep 03</td>
+<td>07: Owen Land edge lettering: the description of image k+1 printed on the margin beside image k</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S184.html">IOW:S184</a></td>
+<td>Harris Matrix</td>
+<td>IOW · archive</td>
+<td>L0 bible 01; L1 looks 01; L2 mutation 07</td>
+<td>01: Support of 01 The Oracle of Omaha / 01: look sheet 01-oracle-of-omaha/looks/ / 07: Harris Matrix: stacked burning prints as a stratigraphic deposit</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S205.html">IOW:S205</a></td>
+<td>An Evolutionary Architecture</td>
+<td>IOW · physical</td>
+<td>L2 mutation 08</td>
+<td>08: Look A "Specimen Tray": population, lineage and changing fitness</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S215.html">IOW:S215</a></td>
+<td>Circulating Reference</td>
+<td>IOW · archive</td>
+<td>L0 bible 11; L1 looks 11; L4 reel 11</td>
+<td>11: Support of 11 The Oracle's Empty Plate / 11: look sheet 11-empty-plate/looks/ / 11: circulating reference</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S235.html">IOW:S235</a></td>
+<td>Operational Images: From the Visual to the Invisual</td>
+<td>IOW · creative</td>
+<td>L0 bible 05; L1 looks 05</td>
+<td>05: Support of 05 The Unaccountability Machine / 05: look sheet 05-unaccountability-machine/looks/</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S241.html">IOW:S241</a></td>
+<td>The Imagetext</td>
+<td>IOW · cinema</td>
+<td>L3 sweep 11; L4 reel 11</td>
+<td>11: The Imagetext: the lyric of record as image</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/IOW_S265.html">IOW:S265</a></td>
+<td>Contaminant Film Matter</td>
+<td>IOW · cinema</td>
+<td>L2 mutation 07; L4 reel 07</td>
+<td>07: Contaminant Film Matter: burnt pixels as conserved particles; "the eighth frame is the coil" (carried into the reel) / 07: ash; the eighth frame is the coil</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/MESA_M1.html">MESA:M1</a></td>
+<td>Afewerk Tekle — Leaded-Light Monumental Glass</td>
+<td>MESA · Artists &amp; Directors</td>
+<td>L0 bible 04; L1 looks 04; L4 reel 04</td>
+<td>04: Lead of 04 The Oracle's Moat (regime Mutualism; apparatus: Backlit leaded glass &amp; shadow play) / 04: look sheet 04-oracles-moat/looks/ / 04: leaded window</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/mesa-chip/swarms.json#L3">swarms.json</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/MESA_M2.html">MESA:M2</a></td>
+<td>Lucasfilm Computer Division 1985 — Convex Shard CG</td>
+<td>MESA · Studios &amp; Software</td>
+<td>L0 bible 09; L4 reel 09</td>
+<td>09: Lead of 09 The Gospel of the Golden Calf (regime Resonance; apparatus: Ray-traced glass shards &amp; light trails) / 09: convex-shard calf</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/mesa-chip/swarms.json#L10">swarms.json</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/MESA_M3.html">MESA:M3</a></td>
+<td>Djibril Diop Mambéty — Griot Collage Cinema</td>
+<td>MESA · Artists &amp; Directors</td>
+<td>L0 bible 02; L1 looks 02; L4 reel 02</td>
+<td>02: Lead of 02 Warren Buffett (1) (regime Parasitism; apparatus: Paper-cut civic parade &amp; bounty) / 02: look sheet 02-warren-buffett-1/looks/ / 02: griot parade rebuilt with real 1941 Kodachrome parade floats (later partly removed, see PROCESS)</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/mesa-chip/swarms.json#L17">swarms.json</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/MESA_M4.html">MESA:M4</a></td>
+<td>Mœbius and Otomo — Ligne Claire with Light Trails</td>
+<td>MESA · Artists &amp; Directors</td>
+<td>L0 bible 09; L4 reel 09</td>
+<td>09: Support of 09 The Gospel of the Golden Calf / 09: light trails</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/mesa-chip/swarms.json#L24">swarms.json</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/OUL_99-ways-subjective.html">OUL:99-ways-subjective</a></td>
+<td>99 Ways to Tell a Story · Subjective</td>
+<td>OUL · Potential media</td>
+<td>L3 sweep 05; L4 reel 05</td>
+<td>05: x Mechanical Turk on "Who is responsible" (strength 3)</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/99-ways-subjective.md">99-ways-subjective.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/OUL_anemic-cinema.html">OUL:anemic-cinema</a></td>
+<td>Anémic cinéma</td>
+<td>OUL · Potential media</td>
+<td>L0 bible 08</td>
+<td>08: Support of 08 Camel Through the Needle</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/anemic-cinema.md">anemic-cinema.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/OUL_cercle-vicieux.html">OUL:cercle-vicieux</a></td>
+<td>Cercle vicieux</td>
+<td>OUL · Potential media</td>
+<td>L0 bible 06; L4 reel 06</td>
+<td>06: Support of 06 The Buck Stops Nowhere / 06: palindrome</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/cercle-vicieux.md">cercle-vicieux.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/OUL_exercices-de-style.html">OUL:exercices-de-style</a></td>
+<td>Exercices de style</td>
+<td>OUL · Potential media</td>
+<td>L3 sweep 04; L4 reel 07</td>
+<td>07: the same empty seat of power, again and again</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/exercices-de-style.md">exercices-de-style.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/OUL_exercices-de-style-animated.html">OUL:exercices-de-style-animated</a></td>
+<td>Exercices de style · Animated</td>
+<td>OUL · Potential media</td>
+<td>L0 bible 07</td>
+<td>07: Support of 07 The Charitable Trust</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/exercices-de-style-animated.md">exercices-de-style-animated.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/OUL_le-chant-du-styrene.html">OUL:le-chant-du-styrene</a></td>
+<td>Le Chant du styrène</td>
+<td>OUL · Potential media</td>
+<td>L2 mutation 09; L4 reel 09</td>
+<td>09: Look C "Styrene Tour": CLIP-ranked archive edit, product then process / 09: process tour</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/le-chant-du-styrene.md">le-chant-du-styrene.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/OUL_un-homme-qui-dort.html">OUL:un-homme-qui-dort</a></td>
+<td>Un homme qui dort</td>
+<td>OUL · Potential media</td>
+<td>L0 bible 03; L1 looks 03</td>
+<td>03: Lead of 03 The Oracle's Annual Report (regime Competition; apparatus: Second-person 35mm split diptych) / 03: look sheet 03-annual-report/looks/</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/un-homme-qui-dort.md">un-homme-qui-dort.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/PAE_001.html">PAE:001</a></td>
+<td>Terry Gilliam — Comic Cutout Metamorphosis</td>
+<td>PAE · Artists &amp; Directors</td>
+<td>L0 bible 10; L1 looks 10</td>
+<td>10: Support of 10 The Unaccountability Machine (1) / 10: look sheet 10-unaccountability-machine-1/looks/</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L3">swarms.json</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/PAE_002.html">PAE:002</a></td>
+<td>Lotte Reiniger — Articulated Shadow Theater</td>
+<td>PAE · Artists &amp; Directors</td>
+<td>L0 bible 04; L1 looks 04; L4 reel 04</td>
+<td>04: Support of 04 The Oracle's Moat / 04: look sheet 04-oracles-moat/looks/ / 04: Reiniger silhouettes</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L10">swarms.json</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/PAE_003.html">PAE:003</a></td>
+<td>Max Ernst — Surreal Collage Grammar</td>
+<td>PAE · Artists &amp; Directors</td>
+<td>L0 bible 01; L1 looks 01</td>
+<td>01: Lead of 01 The Oracle of Omaha (regime Stratigraphic; apparatus: Hinged copperplate scale collage) / 01: look sheet 01-oracle-of-omaha/looks/</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L17">swarms.json</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/PAE_005.html">PAE:005</a></td>
+<td>Yuri Norstein — Atmospheric Multiplane Cinema</td>
+<td>PAE · Artists &amp; Directors</td>
+<td>L0 bible 04; L1 looks 04; L4 reel 04</td>
+<td>04: Support of 04 The Oracle's Moat / 04: look sheet 04-oracles-moat/looks/ / 04: Norstein depth</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L31">swarms.json</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/PAE_006.html">PAE:006</a></td>
+<td>John Whitney — Harmonic Motion Orchestra</td>
+<td>PAE · Artists &amp; Directors</td>
+<td>L0 bible 08; L4 reel 08</td>
+<td>08: Support of 08 Camel Through the Needle / 08: Whitney rosettes</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L38">swarms.json</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/PAE_008.html">PAE:008</a></td>
+<td>Ivan Sutherland — Constraint Sketchpad Swarm</td>
+<td>PAE · Research Pioneers</td>
+<td>L0 bible 08; L4 reel 08</td>
+<td>08: Lead of 08 Camel Through the Needle (regime Coevolution; apparatus: 1963 vector CRT solver &amp; optical rotor) / 08: Sketchpad constraint</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L52">swarms.json</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/PAE_016.html">PAE:016</a></td>
+<td>JibJab — Recastable Performance Studio</td>
+<td>PAE · Studios &amp; Software</td>
+<td>L3 sweep 10; L4 reel 10</td>
+<td>10: JibJab recasting (strength 2) for the empty inscription</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L108">swarms.json</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/PAE_024.html">PAE:024</a></td>
+<td>Live2D Cubism — Portrait Volume Illusion</td>
+<td>PAE · Studios &amp; Software</td>
+<td>L0 bible 07</td>
+<td>07: Support of 07 The Charitable Trust</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L164">swarms.json</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/PAE_048.html">PAE:048</a></td>
+<td>State Machines — Characters That Can Refuse</td>
+<td>PAE · Algorithms &amp; Techniques</td>
+<td>L0 bible 06</td>
+<td>06: Support of 06 The Buck Stops Nowhere</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L332">swarms.json</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/PAE_114.html">PAE:114</a></td>
+<td>Niu Lai — Architectural Naïvism</td>
+<td>PAE · Artists &amp; Directors</td>
+<td>L0 bible 10; L1 looks 10</td>
+<td>10: Lead of 10 The Unaccountability Machine (1) (regime Confluence; apparatus: 6-story cutaway maquette &amp; marionettes) / 10: look sheet 10-unaccountability-machine-1/looks/</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L381">swarms.json</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/VID_IDENTITY_AFTER_SCHER.html">VID:IDENTITY_AFTER_SCHER</a></td>
+<td>Identity after Scher</td>
+<td>VID · Playable cinema / interface</td>
+<td>L0 bible 12; L1 looks 12; L4 reel 12</td>
+<td>12: Support of 12 Warren Buffett / 12: look sheet 12-warren-buffett/looks/ / 12: Scher type wall</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/videotext/SCION_IDENTITY_AFTER_SCHER.md">SCION_IDENTITY_AFTER_SCHER.md</a></td>
+</tr>
+<tr>
+<td><a href="scion-prompts/VID_TITLE_AFTER_BASS.html">VID:TITLE_AFTER_BASS</a></td>
+<td>Title after Bass</td>
+<td>VID · Playable cinema / interface</td>
+<td>L0 bible 02; L1 looks 02</td>
+<td>02: Support of 02 Warren Buffett (1) / 02: look sheet 02-warren-buffett-1/looks/</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/videotext/SCION_TITLE_AFTER_BASS.md">SCION_TITLE_AFTER_BASS.md</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-layer-3-sweep-singles-tested-not-carried-into-the-films">3. Layer-3 sweep singles (tested, not carried into the films)</h2>
+<p>The sweep (<code>sweep/SWEEP-BRIEF.md</code>) dealt the 398 lineages not used in layers 1-2 into 13 pools (<code>sweep/pools.json</code>). It was stopped when the director redirected to watchable reels, so only films <strong>03, 04, 05, 06, 10, 11, 12, 13</strong> were swept; <strong>01, 02, 07, 08, 09 were never swept</strong>, and no ensembles or critic verdicts were written. "says" and strength (0-3, the maker's first read) are quoted from <code>sweep/NN/singles-&lt;half&gt;.json</code>; 05b and 06 have rendered cells but no JSON.</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>name</th>
+<th>ns · family</th>
+<th>film/half</th>
+<th>strength</th>
+<th>says (maker's words)</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALL:076</td>
+<td>Sacred — Distributed Witness, Local Ritual Logic</td>
+<td>ALL · Observational and collective documentaries</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03a</a></td>
+<td>1</td>
+<td>Distributed witnesses: two sites each keep their own ritual order (prep/threshold/aftermath); bridges are comparison, never causation.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-076-sacred-distributed-witness-local-ritual-logic.md">scion-076-sacred-distributed-witness-local-ritual-logic.md</a></td>
+</tr>
+<tr>
+<td>ALL:082</td>
+<td>First Position — Practice, Constraint, and Public Exposure</td>
+<td>ALL · Observational and collective documentaries</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03a</a></td>
+<td>2</td>
+<td>A participant goal tested through intact attempts, corrections and constraints; no false continuous success.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-082-first-position-practice-constraint-and-public-exposure.md">scion-082-first-position-practice-constraint-and-public-exposure.md</a></td>
+</tr>
+<tr>
+<td>IOW:S004</td>
+<td>Sketchpad</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03a</a></td>
+<td>2</td>
+<td>A drawing is a constraint graph: master primitives, instance links, solver residual; edits propagate, never repainted.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S008</td>
+<td>Spacewar!</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03a</a></td>
+<td>3</td>
+<td>Same input trace replayed on different machine configurations; compare trajectories, keep discrepancies.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S009</td>
+<td>Poemfields</td>
+<td>IOW · cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03a</a></td>
+<td>1</td>
+<td>Word-to-animation compiler: Knowlton glyph-cell mosaics plus separate optical colour passes, each traceable to a command.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S018</td>
+<td>Digital Water Yam</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03a</a></td>
+<td>2</td>
+<td>Score cards whose grouping and tags can be contested and recombined without losing card identity.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S040</td>
+<td>MMAudio</td>
+<td>IOW · cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03a</a></td>
+<td>3</td>
+<td>Generated synchrony implies a cause never observed; attribute onsets to sources with distance audibility.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S087</td>
+<td>Smalltalk-72 / Learning Research Group</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03a</a></td>
+<td>2</td>
+<td>Live objects receive messages; methods change at runtime and dispatch differences stay observable.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S112</td>
+<td>Machina speculatrix</td>
+<td>IOW · physical</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03a</a></td>
+<td>3</td>
+<td>Simple sensor-motor couplings produce complex trajectories; separate measured path from attributed intention.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S213</td>
+<td>Toward a History of Epistemic Things</td>
+<td>IOW · creative</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03a</a></td>
+<td>2</td>
+<td>An uncertain object becomes an instrument only when its trace stabilises; prior instrument versions stay frozen.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>OUL:99-ways-template</td>
+<td>99 Ways to Tell a Story · Template</td>
+<td>OUL · Potential media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03a</a></td>
+<td>1</td>
+<td>A neutral baseline: compact incident recoverable without explanation, a score for later variations.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/99-ways-template.md">99-ways-template.md</a></td>
+</tr>
+<tr>
+<td>OUL:zazie-dans-le-metro</td>
+<td>Zazie dans le métro</td>
+<td>OUL · Potential media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03a</a></td>
+<td>2</td>
+<td>Translate a verbal ambiguity into a physical gag with setup, reversal and consequence.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/zazie-dans-le-metro.md">zazie-dans-le-metro.md</a></td>
+</tr>
+<tr>
+<td>PAE:012</td>
+<td>Alec Jacobson — Localized Deformation Weights</td>
+<td>PAE · Research Pioneers</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03a</a></td>
+<td>2</td>
+<td>Automatic bounded, smooth weight falloff around concave shapes so a handle moves one region while the rest stays put.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L80">swarms.json</a></td>
+</tr>
+<tr>
+<td>PAE:021</td>
+<td>Cartoon Animator — Photo-to-Actor Factory</td>
+<td>PAE · Studios &amp; Software</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03a</a></td>
+<td>2</td>
+<td>Photo-to-actor auto-rigging that detects where the face rig fails the source.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L143">swarms.json</a></td>
+</tr>
+<tr>
+<td>PAE:037</td>
+<td>Weighted Skinning — Mesh Attachment Laboratory</td>
+<td>PAE · Algorithms &amp; Techniques</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03a</a></td>
+<td>2</td>
+<td>Linear blend skinning: a textured mesh follows several joints while a printed ornament is held intact by a corrective region.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L255">swarms.json</a></td>
+</tr>
+<tr>
+<td>IOW:S069</td>
+<td>Muybridge foot-movement diagram</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03b</a></td>
+<td>3</td>
+<td>A two-frame diagram abstracts movement; compare with photographs; mark absent phases; test cycle closure.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S094</td>
+<td>Cahier des charges de La Vie mode d'emploi</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03b</a></td>
+<td>3</td>
+<td>Preparatory constraint lists become an executable rulebook that keeps its ambiguities and deliberate omissions.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S128</td>
+<td>The Clock</td>
+<td>IOW · cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03b</a></td>
+<td>2</td>
+<td>Montage must be time-aligned: each clip's clock agrees with the present; unresolved minutes stay visible.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S154</td>
+<td>Dwarf Fortress</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03b</a></td>
+<td>2</td>
+<td>A deterministic tick-based world whose histories are inspectable; conservation; bugs reveal ontology.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S165</td>
+<td>DreamerV3</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03b</a></td>
+<td>3</td>
+<td>Plan through imagined latent trajectories and compare them with executed traces; the disagreement is the data.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S169</td>
+<td>Marble</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03b</a></td>
+<td>1</td>
+<td>Generated scenes exported to spatial assets; test what survives the substrate change (scale, collision, edit).</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S194</td>
+<td>DOOM source release</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03b</a></td>
+<td>2</td>
+<td>Engine source is free but assets are not; keep data dependencies explicit; compare behaviour not just build.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S201</td>
+<td>A Pattern Language</td>
+<td>IOW · physical</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03b</a></td>
+<td>2</td>
+<td>Interdependent patterns compile into a habitat and are tested against inhabitant needs, across scales.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S204</td>
+<td>Generator project</td>
+<td>IOW · physical</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03b</a></td>
+<td>1</td>
+<td>A building proposes its own reconfiguration from measured use; a proposal is not authority without consent.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S212</td>
+<td>Representing and Intervening</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03b</a></td>
+<td>3</td>
+<td>Rival models that fit the same observation are told apart by intervention, not by visual fit.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S229</td>
+<td>Intermedia</td>
+<td>IOW · cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03b</a></td>
+<td>2</td>
+<td>Media must produce one another (transfer of capability), not merely coexist.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S242</td>
+<td>Image–Music–Text</td>
+<td>IOW · cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03b</a></td>
+<td>2</td>
+<td>Image, music and text produce distinct relations (anchorage/relay); do not force one timeline.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S243</td>
+<td>From Work to Text</td>
+<td>IOW · creative</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03b</a></td>
+<td>2</td>
+<td>The Work is a closed object; the Text is a woven field of fragments with kept lineage and permitted recomposition.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>OUL:a-morning-stroll</td>
+<td>A Morning Stroll</td>
+<td>OUL · Potential media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/03">03b</a></td>
+<td>2</td>
+<td>One protected gesture repeated across three eras and render systems; environment changes its consequence. Bland if versions feel like filters.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/a-morning-stroll.md">a-morning-stroll.md</a></td>
+</tr>
+<tr>
+<td>ALL:103</td>
+<td>We Feel Fine — Expressions and Aggregates</td>
+<td>ALL · Interactive and database media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04a</a></td>
+<td>1</td>
+<td>An aggregate of personal expressions where each mark returns to its wording; bounded corpus, explicit denominator, category never replaces words.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-103-we-feel-fine-expressions-and-aggregates.md">scion-103-we-feel-fine-expressions-and-aggregates.md</a></td>
+</tr>
+<tr>
+<td>IOW:S003</td>
+<td>AnyGameRenderer</td>
+<td>IOW · cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04a</a></td>
+<td>2</td>
+<td>Many cinematic manifestations of ONE authoritative execution; an invention ledger flags missing / changed / invented entities.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S010</td>
+<td>Aspen Movie Map</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04a</a></td>
+<td>3</td>
+<td>Make a recorded place navigable; every transition needs footage; missing edges are labelled, never fabricated.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S035</td>
+<td>RoboNuggets Gauntlet Loop</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04a</a></td>
+<td>1</td>
+<td>Freeze an inspectable reference bar before delegating; compare before accept; a new bar voids earlier judgments.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S059</td>
+<td>ELIZA DOCTOR script</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04a</a></td>
+<td>2</td>
+<td>Rule-based dialogue: keyword rank, decomposition, reassembly, memory queue; responsiveness is not understanding.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S085</td>
+<td>Sword of Damocles</td>
+<td>IOW · physical</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04a</a></td>
+<td>2</td>
+<td>A tracked scene re-projects coherently with head pose; validate reprojection, latency, comfort.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S106</td>
+<td>Pepsi Pavilion</td>
+<td>IOW · physical</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04a</a></td>
+<td>2</td>
+<td>Atmosphere and visitor movement jointly shape a responsive space; outputs bounded, historic apparatus kept distinct from analogue.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S122</td>
+<td>Man with a Movie Camera</td>
+<td>IOW · cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04a</a></td>
+<td>2</td>
+<td>A film that makes its own observation, editing and production available; source time and credits kept.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S234</td>
+<td>Operative Ekphrasis</td>
+<td>IOW · creative</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04a</a></td>
+<td>2</td>
+<td>Compare computational pathways by which a description produces an artifact; trace interpretation vs execution.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>OUL:la-mort-en-ce-jardin</td>
+<td>La Mort en ce jardin</td>
+<td>OUL · Potential media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04a</a></td>
+<td>3</td>
+<td>A surreal detail earns itself inside a survival/escape problem; resources conserved, it changes an allocation.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/la-mort-en-ce-jardin.md">la-mort-en-ce-jardin.md</a></td>
+</tr>
+<tr>
+<td>OUL:les-lieux-dune-fugue</td>
+<td>Les Lieux d’une fugue</td>
+<td>OUL · Potential media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04a</a></td>
+<td>2</td>
+<td>A returning place orients the viewer while memory jumps; capture, remembered and screen time kept separate; inferred links stay visibly uncertain.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/les-lieux-dune-fugue.md">les-lieux-dune-fugue.md</a></td>
+</tr>
+<tr>
+<td>PAE:010</td>
+<td>Schaefer, McPhail &amp; Warren — MLS Deformation</td>
+<td>PAE · Research Pioneers</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04a</a></td>
+<td>1</td>
+<td>Drag landmark handles to reshape a historical image; compare affine / similarity / rigid MLS with features protected.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L66">swarms.json</a></td>
+</tr>
+<tr>
+<td>PAE:052</td>
+<td>Gilliam Ephemera — Reconstruct the Method</td>
+<td>PAE · Archives &amp; Provenance</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04a</a></td>
+<td>2</td>
+<td>Reconstruct a physical cut-out workflow (cuts, pivots, frame interval, source prints) then make original scenes from usable fragments.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L360">swarms.json</a></td>
+</tr>
+<tr>
+<td>IOW:S113</td>
+<td>Learning Machines and Teaching Machines</td>
+<td>IOW · physical</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04b</a></td>
+<td>2</td>
+<td>Apparatus adapts task selection and cue strength to the learner's responses; speed is not learning, test retention and transfer. Bland if: none stated.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S120</td>
+<td>Mnemosyne Atlas</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04b</a></td>
+<td>2</td>
+<td>Images arranged on panels make claims by proximity; arrangements are versioned, never frozen.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S140</td>
+<td>Dreams</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04b</a></td>
+<td>1</td>
+<td>Playable components circulate with dependency and remix lineage; no unauthorized asset reuse.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S150</td>
+<td>Generative Agents</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04b</a></td>
+<td>1</td>
+<td>Simulated agents with perception, memory stream and plans; compare narrated memory with actual action.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S180</td>
+<td>glTF 2.0</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04b</a></td>
+<td>2</td>
+<td>Scene assets cross renderers by explicit contract; materials are a restricted grammar, extensions and animation fidelity are where it breaks.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S183</td>
+<td>W3C PROV</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04b</a></td>
+<td>1</td>
+<td>Every artifact traceable via entity/activity/agent edges, acyclic; reject missing sources and fabricated executions.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S190</td>
+<td>AutoGPT</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04b</a></td>
+<td>2</td>
+<td>Autonomous delegation under budget and permission; a stable name hides transformation and resource exhaustion.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S198</td>
+<td>The Logic of Scientific Discovery</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04b</a></td>
+<td>3</td>
+<td>Turn claims into preregistered tests that could count against them; inconclusive is not confirmation.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S217</td>
+<td>The Possible and the Real</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04b</a></td>
+<td>3</td>
+<td>An enacted discovery changes the design space itself; precommit the option space, show what lies outside it.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S244</td>
+<td>Towards a Philosophy of Photography</td>
+<td>IOW · creative</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04b</a></td>
+<td>2</td>
+<td>Discover a programmed image instrument's permitted and unexpected behaviour by controlled out-of-program interventions; novelty is not freedom.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S250</td>
+<td>1 the Road</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04b</a></td>
+<td>2</td>
+<td>Literary output conditioned on a documented situated journey; text is never a measurement; record sensor gaps.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>OUL:alamo</td>
+<td>ALAMO</td>
+<td>OUL · Potential media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04b</a></td>
+<td>2</td>
+<td>Sentence shape from one text, words from another; mold and dictionary independently inspectable.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/alamo.md">alamo.md</a></td>
+</tr>
+<tr>
+<td>OUL:ouhispo</td>
+<td>Ouhispo</td>
+<td>OUL · Potential media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04b</a></td>
+<td>2</td>
+<td>Change one historical event, keep the record as visible baseline, show what each conjecture depends on.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/ouhispo.md">ouhispo.md</a></td>
+</tr>
+<tr>
+<td>PAE:047</td>
+<td>Sound-to-Action — Viseme and Gesture Swarm</td>
+<td>PAE · Algorithms &amp; Techniques</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/04">04b</a></td>
+<td>2</td>
+<td>Dialogue/sound drive selective mouth and body action from phoneme timing; silence holds rather than flaps.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L325">swarms.json</a></td>
+</tr>
+<tr>
+<td>ALL:073</td>
+<td>A Walk Through H — Narrated Passage Between Maps</td>
+<td>ALL · Structural and found-footage cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05a</a></td>
+<td>2</td>
+<td>A narrated journey through maps of differing purpose and reliability; each transition has a stated relation, route constraints steer the camera.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-073-a-walk-through-h-narrated-passage-between-maps.md">scion-073-a-walk-through-h-narrated-passage-between-maps.md</a></td>
+</tr>
+<tr>
+<td>ALL:080</td>
+<td>Life in a Day — A Shared Date, Unequal Windows</td>
+<td>ALL · Observational and collective documentaries</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05a</a></td>
+<td>2</td>
+<td>One bounded day seen through contributors self-chosen windows, showing who could record, who could not, and what the prompt failed to contain.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-080-life-in-a-day-a-shared-date-unequal-windows.md">scion-080-life-in-a-day-a-shared-date-unequal-windows.md</a></td>
+</tr>
+<tr>
+<td>IOW:S027</td>
+<td>The Elastic Charles</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05a</a></td>
+<td>2</td>
+<td>A documentary whose links (micons) are revisable contributions; deleted links stay auditable.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S032</td>
+<td>AlayaRenderer</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05a</a></td>
+<td>2</td>
+<td>Recover candidate material/geometry buffers from video and reuse them to re-render; inferred maps never called measured truth.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S063</td>
+<td>Reframing the House of Dust</td>
+<td>IOW · physical</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05a</a></td>
+<td>2</td>
+<td>Re-instantiate a historical event score (Knowles' House of Dust) on a new site, documenting where the site forces new interpretation.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S098</td>
+<td>Language-game inventory</td>
+<td>IOW · creative</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05a</a></td>
+<td>2</td>
+<td>Each speech act (report, request, question...) is a distinct language game with its own operation; a report must not execute.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S100</td>
+<td>Information aesthetics / generative aesthetics</td>
+<td>IOW · creative</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05a</a></td>
+<td>1</td>
+<td>Compute formal aesthetic measures and compare them with judgment; no proxy becomes truth; rejected outputs kept.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S211</td>
+<td>Logic: The Theory of Inquiry</td>
+<td>IOW · creative</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05a</a></td>
+<td>2</td>
+<td>Inquiry must transform an indeterminate situation by interventions; it closes only on evidence or declared inconclusiveness.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S214</td>
+<td>The Body Multiple</td>
+<td>IOW · creative</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05a</a></td>
+<td>2</td>
+<td>Different practices enact different versions of one object; coordinate them rather than force a single canonical record.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>OUL:la-machine-a-tuer-le-temps</td>
+<td>La Machine à tuer le temps</td>
+<td>OUL · Potential media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05a</a></td>
+<td>2</td>
+<td>Freeze one shot pool; only order/timing change, so identical raw images yield a different cause or motive.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/la-machine-a-tuer-le-temps.md">la-machine-a-tuer-le-temps.md</a></td>
+</tr>
+<tr>
+<td>PAE:025</td>
+<td>Rive — Interactive Puppet State Machines</td>
+<td>PAE · Studios &amp; Software</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05a</a></td>
+<td>2</td>
+<td>Animation as a responsive state machine: inputs, memory of world state, meaningful refusal.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L171">swarms.json</a></td>
+</tr>
+<tr>
+<td>PAE:043</td>
+<td>Collage Graph Rewriting — Identity Change Swarm</td>
+<td>PAE · Algorithms &amp; Techniques</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05a</a></td>
+<td>2</td>
+<td>A typed graph grammar in which images become new actors/places via replace/enter rules, keeping one causal loop.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L297">swarms.json</a></td>
+</tr>
+<tr>
+<td>PAE:050</td>
+<td>Library of Congress — Historical Print Stage</td>
+<td>PAE · Archives &amp; Provenance</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05a</a></td>
+<td>3</td>
+<td>Animate public historical prints from their visible material, marking invented motion apart from sourced pixels, with item provenance.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L346">swarms.json</a></td>
+</tr>
+<tr>
+<td>ALL:113</td>
+<td>Learning to See — Learned Prior as Visible Transformation</td>
+<td>ALL · Interactive and database media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-113-learning-to-see-learned-prior-as-visible-transformation.md">scion-113-learning-to-see-learned-prior-as-visible-transformation.md</a></td>
+</tr>
+<tr>
+<td>IOW:S060</td>
+<td>Don Woods's Adventure extension</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S091</td>
+<td>The Garden of Forking Paths</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S104</td>
+<td>Computer Graphics exhibition</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S114</td>
+<td>The Architecture Machine</td>
+<td>IOW · physical</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S147</td>
+<td>Project Malmo</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S158</td>
+<td>SimCity</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S166</td>
+<td>Genie</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S196</td>
+<td>Conversation Theory</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S206</td>
+<td>Autopoiesis and Cognition</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S218</td>
+<td>The Birth of Physics</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S226</td>
+<td>Film Live: An Excursion into Machinima</td>
+<td>IOW · cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S238</td>
+<td>Signs and Machines</td>
+<td>IOW · creative</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S247</td>
+<td>Light Prop for an Electric Stage</td>
+<td>IOW · physical</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S255</td>
+<td>Sora announcement and world-simulator research statement</td>
+<td>IOW · cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/05">05b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>ALL:064</td>
+<td>Parabolas (etc.) — Curves With Different Causes</td>
+<td>ALL · Conceptual microfilms</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06a</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-064-parabolas-etc-curves-with-different-causes.md">scion-064-parabolas-etc-curves-with-different-causes.md</a></td>
+</tr>
+<tr>
+<td>ALL:069</td>
+<td>A Movie — Borrowed Continuity, Exposed Construction</td>
+<td>ALL · Structural and found-footage cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06a</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-069-a-movie-borrowed-continuity-exposed-construction.md">scion-069-a-movie-borrowed-continuity-exposed-construction.md</a></td>
+</tr>
+<tr>
+<td>IOW:S014</td>
+<td>Hummingbird</td>
+<td>IOW · cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06a</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S039</td>
+<td>SAM 3D Objects</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06a</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S103</td>
+<td>Machine imaginaire</td>
+<td>IOW · creative</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06a</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S107</td>
+<td>Participation TV</td>
+<td>IOW · physical</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06a</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>OUL:teuf-teuf</td>
+<td>Teuf-Teuf</td>
+<td>OUL · Potential media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06a</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/teuf-teuf.md">teuf-teuf.md</a></td>
+</tr>
+<tr>
+<td>PAE:014</td>
+<td>Nora Willett — Pose2Pose Casting</td>
+<td>PAE · Research Pioneers</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06a</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L94">swarms.json</a></td>
+</tr>
+<tr>
+<td>PAE:032</td>
+<td>Forward Kinematics — Hierarchical Body Logic</td>
+<td>PAE · Algorithms &amp; Techniques</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06a</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L220">swarms.json</a></td>
+</tr>
+<tr>
+<td>PAE:033</td>
+<td>Inverse Kinematics — Contact and Reach Swarm</td>
+<td>PAE · Algorithms &amp; Techniques</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06a</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L227">swarms.json</a></td>
+</tr>
+<tr>
+<td>PAE:038</td>
+<td>Dynamic Pose Selection — Drawing Library Swarm</td>
+<td>PAE · Algorithms &amp; Techniques</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06a</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L262">swarms.json</a></td>
+</tr>
+<tr>
+<td>PAE:040</td>
+<td>Physical Tabletop Capture — Paper Performance Swarm</td>
+<td>PAE · Algorithms &amp; Techniques</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06a</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L276">swarms.json</a></td>
+</tr>
+<tr>
+<td>PAE:049</td>
+<td>Getty &amp; Smithsonian — Open-Content Atelier</td>
+<td>PAE · Archives &amp; Provenance</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06a</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L339">swarms.json</a></td>
+</tr>
+<tr>
+<td>VID:LUDIC_ENGINE</td>
+<td>Ludic Engine</td>
+<td>VID · Playable cinema / interface</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06a</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/videotext/SCION_LUDIC_ENGINE.md">SCION_LUDIC_ENGINE.md</a></td>
+</tr>
+<tr>
+<td>IOW:S058</td>
+<td>Hypertext Editing System</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S078</td>
+<td>Ars brevis</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S090</td>
+<td>Afternoon, a story</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S130</td>
+<td>Database of Virtual Art / Archive of Digital Art</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S143</td>
+<td>Garry's Mod</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S161</td>
+<td>Lenia</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S177</td>
+<td>Blender Geometry Nodes</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S192</td>
+<td>Recomp Harness MCP</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S222</td>
+<td>The Nature of Computer Games: Play as Semiosis</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S239</td>
+<td>The Postmodern Condition</td>
+<td>IOW · creative</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S252</td>
+<td>AIDreams / GPT-2 interactive-fiction experiments</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S273</td>
+<td>Oulipo Screening Room</td>
+<td>IOW · cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>OUL:oumupo</td>
+<td>Oumupo</td>
+<td>OUL · Potential media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/oumupo.md">oumupo.md</a></td>
+</tr>
+<tr>
+<td>OUL:oupeinpo</td>
+<td>Oupeinpo</td>
+<td>OUL · Potential media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/oupeinpo.md">oupeinpo.md</a></td>
+</tr>
+<tr>
+<td>PAE:044</td>
+<td>Multiplane Parallax — Spatial Collage Swarm</td>
+<td>PAE · Algorithms &amp; Techniques</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/06">06b</a></td>
+<td>–</td>
+<td>(cell only; no JSON)</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L304">swarms.json</a></td>
+</tr>
+<tr>
+<td>ALL:062</td>
+<td>Colors — Chromatic Chapters</td>
+<td>ALL · Conceptual microfilms</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10a</a></td>
+<td>1</td>
+<td>A recurring hue carries attention across unrelated settings and accumulates meaning; never recolour to fake a match.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-062-colors-chromatic-chapters.md">scion-062-colors-chromatic-chapters.md</a></td>
+</tr>
+<tr>
+<td>ALL:079</td>
+<td>The Qatsi Trilogy — Three Regimes of Technological Time</td>
+<td>ALL · Observational and collective documentaries</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10a</a></td>
+<td>2</td>
+<td>Three regimes of technological time: accelerated infrastructure, embodied work at its own duration, mediated image — kept explicit.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-079-the-qatsi-trilogy-three-regimes-of-technological-time.md">scion-079-the-qatsi-trilogy-three-regimes-of-technological-time.md</a></td>
+</tr>
+<tr>
+<td>ALL:105</td>
+<td>Cowbird — Authored Stories in a Relational Commons</td>
+<td>ALL · Interactive and database media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10a</a></td>
+<td>1</td>
+<td>Authored stories kept whole and attributed, linked to an event with competing accounts; typed connections, no ranking.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-105-cowbird-authored-stories-in-a-relational-commons.md">scion-105-cowbird-authored-stories-in-a-relational-commons.md</a></td>
+</tr>
+<tr>
+<td>ALL:108</td>
+<td>The Johnny Cash Project — Collective Frame Performance</td>
+<td>ALL · Interactive and database media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10a</a></td>
+<td>2</td>
+<td>Preserve a performance while changing the hand: 48 slots at i/6 s, held 4 frames at 24 fps, editions comparable slot by slot.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-108-the-johnny-cash-project-collective-frame-performance.md">scion-108-the-johnny-cash-project-collective-frame-performance.md</a></td>
+</tr>
+<tr>
+<td>IOW:S022</td>
+<td>Return to Square (a)</td>
+<td>IOW · cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10a</a></td>
+<td>2</td>
+<td>A family of transitions between geometric and figurative outlines with explicit correspondence and inspectable intermediates.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S024</td>
+<td>M3x3</td>
+<td>IOW · cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10a</a></td>
+<td>2</td>
+<td>Movement compiled from a formal score with separate score, body and camera layers; interpretation must survive the matrix.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S064</td>
+<td>Cent mille milliards de poèmes</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10a</a></td>
+<td>3</td>
+<td>A combinatorial poem instrument preserving line-slot constraints; count exactly, distinguish cardinality from experienced diversity.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S066</td>
+<td>HPSCHD</td>
+<td>IOW · physical</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10a</a></td>
+<td>2</td>
+<td>Multichannel composition whose listening depends on a moving listener's position; preserve conflicting counts (51 vs 52).</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S071</td>
+<td>GameNGen</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10a</a></td>
+<td>2</td>
+<td>Audit a learned action-conditioned simulator: perceptual error and rule failure reported separately over long horizons.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S172</td>
+<td>DreamFusion</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10a</a></td>
+<td>1</td>
+<td>A 2D image prior proposes 3D structure; inspect from unspecified views; never claim hidden geometry is correct.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>PAE:004</td>
+<td>Frank Mouris — Autobiographical Image Torrent</td>
+<td>PAE · Artists &amp; Directors</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10a</a></td>
+<td>3</td>
+<td>Archive as a temporal vocabulary: rapid images aligned to words, a word pivoting between three meanings, held images for legibility.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L24">swarms.json</a></td>
+</tr>
+<tr>
+<td>PAE:031</td>
+<td>Alpha Matting — Hair, Lace and Smoke Swarm</td>
+<td>PAE · Algorithms &amp; Techniques</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10a</a></td>
+<td>2</td>
+<td>Fractional alpha, trimaps, decontaminated premultiplied edges so fine strands survive compositing.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L213">swarms.json</a></td>
+</tr>
+<tr>
+<td>VID:INTERFACE_THINKING_MACHINE</td>
+<td>Interface Thinking Machine</td>
+<td>VID · Playable cinema / interface</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10a</a></td>
+<td>2</td>
+<td>Interface principles as measurable invariants; esp. legible causality: every score change has a visible cause on screen.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/videotext/SCION_INTERFACE_THINKING_MACHINE.md">SCION_INTERFACE_THINKING_MACHINE.md</a></td>
+</tr>
+<tr>
+<td>IOW:S049</td>
+<td>Lumière Cinématographe serial no. 8</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10b</a></td>
+<td>2</td>
+<td>Camera, printer, projector are three modes of one apparatus on one film substrate; mode changes must keep transport compatible.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S068</td>
+<td>Sallie Gardner at a Gallop</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10b</a></td>
+<td>3</td>
+<td>Make sequential photographs measurable: frame intervals, landmarks, trajectory; no invented shutter timing, report error bounds.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S076</td>
+<td>AlayaRenderer-Flash</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10b</a></td>
+<td>2</td>
+<td>Authoritative state buffers drive generated appearance; keep tick order, log drops, degrade to native buffer past latency budget.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S116</td>
+<td>Software: Information Technology—Its New Meaning for Art</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10b</a></td>
+<td>2</td>
+<td>Catalogue each information artwork by behaviour, dependencies and operating log; missing installations stay explicit; staged photos are not uptime.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S134</td>
+<td>Emulation-as-a-Service Infrastructure</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10b</a></td>
+<td>2</td>
+<td>Run software in recoverable historical environments; boot success is not preservation; hash media, label missing parts and rights.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S187</td>
+<td>Playwright MCP</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10b</a></td>
+<td>3</td>
+<td>Pixels and the accessibility tree are two worlds; typed actions; assert state beyond visible success; recover from stale locators.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S202</td>
+<td>The Oregon Experiment</td>
+<td>IOW · physical</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10b</a></td>
+<td>3</td>
+<td>Design as a revisable decision graph tracking participation and dissent; silence is never consent.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S209</td>
+<td>The Perception of the Visual World</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10b</a></td>
+<td>1</td>
+<td>Which relations survive viewpoint change; separate physical invariance from perceived constancy; no perception claim without participants.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S227</td>
+<td>Simulation versus Narrative</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10b</a></td>
+<td>3</td>
+<td>Different rules under the same narrative surface produce different rhetoric; separate simulated assumptions from reality.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S254</td>
+<td>BigGAN latent interpolation demonstrations</td>
+<td>IOW · creative</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10b</a></td>
+<td>1</td>
+<td>Walk a learned latent space; truncation trades fidelity for diversity; linear distance != meaning; keep failures.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S256</td>
+<td>Veo audiovisual generation experiments</td>
+<td>IOW · cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10b</a></td>
+<td>2</td>
+<td>Check synchrony, source identity, semantic consistency separately; convincing sync is not causation.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S257</td>
+<td>ImageBind</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10b</a></td>
+<td>2</td>
+<td>A shared embedding retrieves across modalities but drops modality-specific information; similarity != identity; audit the loss.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S263</td>
+<td>Contaminant Drifts</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10b</a></td>
+<td>1</td>
+<td>Compile cinematic relations into distinct mechanics; test that action/state graphs differ, not one loop reskinned.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>OUL:oucuipo</td>
+<td>Oucuipo</td>
+<td>OUL · Potential media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10b</a></td>
+<td>2</td>
+<td>Five courses roast/steam/poach/steam/roast; course i mirrors 6-i; one ingredient family excluded through every sub-recipe; centre is the hinge.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/oucuipo.md">oucuipo.md</a></td>
+</tr>
+<tr>
+<td>OUL:ougrapo</td>
+<td>Ougrapo</td>
+<td>OUL · Potential media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/10">10b</a></td>
+<td>2</td>
+<td>Same locked copy, grid, palette; only circle, rectangle, triangle, line, arc; two layouts give different first reads.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/ougrapo.md">ougrapo.md</a></td>
+</tr>
+<tr>
+<td>ALL:055</td>
+<td>Words — Polysemic Relay</td>
+<td>ALL · Conceptual microfilms</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11a</a></td>
+<td>2</td>
+<td>A word's senses discovered through successive visible actions; an ambiguity pivot turns the emotion; the word itself never shown.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-055-words-polysemic-relay.md">scion-055-words-polysemic-relay.md</a></td>
+</tr>
+<tr>
+<td>ALL:081</td>
+<td>Human — Testimony That Survives Its Counterpoint</td>
+<td>ALL · Observational and collective documentaries</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11a</a></td>
+<td>1</td>
+<td>Two complete, conflicting first-person accounts remain audible while an unrelated wide interval changes the scale of attention.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-081-human-testimony-that-survives-its-counterpoint.md">scion-081-human-testimony-that-survives-its-counterpoint.md</a></td>
+</tr>
+<tr>
+<td>ALL:083</td>
+<td>Berlin: Symphony of a Great City — Civic Rhythm with Unequal Pulses</td>
+<td>ALL · Framing, gesture and city rhythms</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11a</a></td>
+<td>2</td>
+<td>A place as interacting rhythms that never fully coordinate; one slower activity must resist the dominant beat; no fake single day.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-083-berlin-symphony-of-a-great-city-civic-rhythm-with-unequal-pulses.md">scion-083-berlin-symphony-of-a-great-city-civic-rhythm-with-unequal-pulses.md</a></td>
+</tr>
+<tr>
+<td>ALL:094</td>
+<td>Chuck Jones: The Evolution of an Artist — A Constraint That Changes the Performance</td>
+<td>ALL · Montage and video essays</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11a</a></td>
+<td>1</td>
+<td>An explicit character rule turns a busy gag into a legible decision; compare variants with the same setup and timing in frames.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-094-chuck-jones-the-evolution-of-an-artist-a-constraint-that-changes-the-performance.md">scion-094-chuck-jones-the-evolution-of-an-artist-a-constraint-that-changes-the-performance.md</a></td>
+</tr>
+<tr>
+<td>ALL:097</td>
+<td>Welcome to Pine Point — Remembered Place Scrapbook</td>
+<td>ALL · Interactive and database media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11a</a></td>
+<td>2</td>
+<td>A finite, authored scrapbook of a changed place; lifting a paper layer reveals a date/annotation that complicates the first impression; no reconstruction stands in for missing testimony.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-097-welcome-to-pine-point-remembered-place-scrapbook.md">scion-097-welcome-to-pine-point-remembered-place-scrapbook.md</a></td>
+</tr>
+<tr>
+<td>ALL:109</td>
+<td>The Global Remake — Distributed Shot Score</td>
+<td>ALL · Interactive and database media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11a</a></td>
+<td>2</td>
+<td>A shot score hospitable to different contributors; interpretations of an essential action; editions under a recorded selection rule.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-109-the-global-remake-distributed-shot-score.md">scion-109-the-global-remake-distributed-shot-score.md</a></td>
+</tr>
+<tr>
+<td>IOW:S016</td>
+<td>Generative Art I</td>
+<td>IOW · creative</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11a</a></td>
+<td>2</td>
+<td>A generative system that exposes its production rule; changing the rule must change the distribution, not just one picked image.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S036</td>
+<td>VideoRAG and LongerVideos</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11a</a></td>
+<td>2</td>
+<td>Make a long video corpus addressable by time and entities; every answer cites intervals; quantify false links and missed evidence.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S043</td>
+<td>Seeing Double: Emulation in Theory and Practice</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11a</a></td>
+<td>2</td>
+<td>Show original and reconstruction side by side under separate, non-aggregated standards of equivalence, keeping each failure case.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S072</td>
+<td>SceneScript</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11a</a></td>
+<td>2</td>
+<td>Turn spatial data into an inspectable architectural command sequence; inferred rooms stay hypotheses.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S119</td>
+<td>The Library of Babel</td>
+<td>IOW · creative</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11a</a></td>
+<td>3</td>
+<td>Navigate a formally specified text space by address without pretending enumeration produces meaning; state bijection and search cost.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>OUL:moins-dun-quart-de-seconde-pour-vivre</td>
+<td>Moins d’un quart de seconde pour vivre</td>
+<td>OUL · Potential media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11a</a></td>
+<td>3</td>
+<td>One stationary drawing repeated; only the balloons change, and the last balloon changes how the unchanged expression reads.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/moins-dun-quart-de-seconde-pour-vivre.md">moins-dun-quart-de-seconde-pour-vivre.md</a></td>
+</tr>
+<tr>
+<td>OUL:monsieur-ripois</td>
+<td>Monsieur Ripois</td>
+<td>OUL · Potential media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11a</a></td>
+<td>2</td>
+<td>A confession acting in the present; event ledger independent of each telling; flashbacks are perspective unless traced; listener can infer differently.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/monsieur-ripois.md">monsieur-ripois.md</a></td>
+</tr>
+<tr>
+<td>OUL:renzo-e-luciana</td>
+<td>Renzo e Luciana</td>
+<td>OUL · Potential media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11a</a></td>
+<td>2</td>
+<td>A relationship visible in the time/space two people can steal from an institution; meeting window = time n place n access n unobserved.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/renzo-e-luciana.md">renzo-e-luciana.md</a></td>
+</tr>
+<tr>
+<td>PAE:013</td>
+<td>Nora Willett — Secondary Motion Swarm</td>
+<td>PAE · Research Pioneers</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11a</a></td>
+<td>1</td>
+<td>Secondary dynamics (follow-through, lag, settle) reveal material and intention; compare none / generic oscillation / tuned material.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L87">swarms.json</a></td>
+</tr>
+<tr>
+<td>PAE:027</td>
+<td>Remotion — Declarative Film Compiler</td>
+<td>PAE · Studios &amp; Software</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11a</a></td>
+<td>1</td>
+<td>Film as a reproducible function of scene data, time and seed; exact frames across renders and aspect ratios; cuts on specified frames.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L185">swarms.json</a></td>
+</tr>
+<tr>
+<td>IOW:S050</td>
+<td>Dickson Experimental Sound Film</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11b</a></td>
+<td>2</td>
+<td>Image and sound are separate historical clocks; fit competing sync offsets with uncertainty, never rewrite either track.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S144</td>
+<td>Second Life Linden Scripting Language</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11b</a></td>
+<td>3</td>
+<td>Persistent in-world objects keep owner, creator and permissions; scripted events; no modification of others' objects without consent.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S153</td>
+<td>Versu</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11b</a></td>
+<td>2</td>
+<td>Agents enact social practices; joint actions need participants and preconditions; refusal and conflict are retained, not scripted away.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S160</td>
+<td>Conway's Game of Life</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11b</a></td>
+<td>2</td>
+<td>Execute exact local rules on a seed with labelled boundaries; verify known small patterns before claiming emergence.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S173</td>
+<td>Zero-1-to-3</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11b</a></td>
+<td>2</td>
+<td>Novel views of an occluded object are competing hypotheses; mark them synthetic, test geometric closure, never treat as evidence.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S179</td>
+<td>OpenUSD</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11b</a></td>
+<td>3</td>
+<td>Scenes compose from versioned layers; the strongest layer opinion wins per attribute under explicit composition rules.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S193</td>
+<td>N64Recomp</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11b</a></td>
+<td>2</td>
+<td>Translate legacy machine code into host code and verify register-level semantic equivalence; compilation is not fidelity.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S228</td>
+<td>Cybertext: Perspectives on Ergodic Literature</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11b</a></td>
+<td>1</td>
+<td>A text's manifestations depend on explicit traversal functions and access conditions (textons vs scriptons).</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S232</td>
+<td>Deep Time of the Media</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11b</a></td>
+<td>2</td>
+<td>Recover bounded historical variants of an apparatus without a progress narrative; mark evidence, conjecture and absence.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S245</td>
+<td>Into the Universe of Technical Images</td>
+<td>IOW · creative</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11b</a></td>
+<td>2</td>
+<td>Image production must expose who sets the program and who controls circulation; permissions and decisions are inspectable and contestable.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S264</td>
+<td>Contaminant Cineosis taxonomy</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11b</a></td>
+<td>2</td>
+<td>Separate body parameters from the named mechanic; a label or tint cannot stand for a mechanic; keep counterexamples.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S274</td>
+<td>SCION operator library</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11b</a></td>
+<td>1</td>
+<td>No prompt is a validated instrument without operational proof; promote only on proof artifacts and verdicts.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>OUL:ouinpo</td>
+<td>Ou’inpo</td>
+<td>OUL · Potential media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/11">11b</a></td>
+<td>3</td>
+<td>Code with two readers: six top-level functions run the behaviour while their initials spell a word; AST checks form and behaviour separately.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/ouinpo.md">ouinpo.md</a></td>
+</tr>
+<tr>
+<td>ALL:075</td>
+<td>Babies — Milestones Without a Universal Ladder</td>
+<td>ALL · Observational and collective documentaries</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12a</a></td>
+<td>2</td>
+<td>Attempt units of one practical problem across two environments; keep pauses and abandonment, internal duration, no ranking or invented simultaneity. Bland if: milestone scoreboard / triumphant montage.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-075-babies-milestones-without-a-universal-ladder.md">scion-075-babies-milestones-without-a-universal-ladder.md</a></td>
+</tr>
+<tr>
+<td>IOW:S029</td>
+<td>Very Nervous System</td>
+<td>IOW · physical</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12a</a></td>
+<td>1</td>
+<td>Motion-to-sound mapping instrument with causal timing and bounded levels; never infer intention from movement.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S044</td>
+<td>Design 3-2. Data 4, 4, 5, 5, 5</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12a</a></td>
+<td>2</td>
+<td>Computation as a score for hand painting: coded marks vs manual marks traced; distinct printout and painting identities.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S057</td>
+<td>Mother of All Demos</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12a</a></td>
+<td>2</td>
+<td>Live collaborative knowledge-state with attributable, recoverable edits across sites; disclose simulated network conditions.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S062</td>
+<td>Physical House of Dust</td>
+<td>IOW · physical</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12a</a></td>
+<td>3</td>
+<td>A poetic score (House of Dust quatrain) translated into a habitat proposal where every design choice traces to a clause or a declared invention; no construction without checks.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S065</td>
+<td>Cent (mille milliards de) poèmes: Une recréation raisonnée</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12a</a></td>
+<td>2</td>
+<td>Second-order selection over a combinatorial poem: reasoned constraint vs matched random choice; keep rejected poems; no superiority from selection.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S073</td>
+<td>Video2Game</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12a</a></td>
+<td>2</td>
+<td>Recorded video reconstructed into space plus an executable interaction layer; view fidelity and physics validity tested separately; no mechanics inferred from appearance.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S095</td>
+<td>The Castle of Crossed Destinies</td>
+<td>IOW · cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12a</a></td>
+<td>2</td>
+<td>Shared visual tokens laid out in a grid; stories arise from traversal direction and adjacency; generated readings are not authorial.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S136</td>
+<td>Quake demo format</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12a</a></td>
+<td>2</td>
+<td>Decode version-specific demo streams into events with byte offsets; alternate viewpoints; no invented authoritative server state.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>OUL:system-instruction-compiler</td>
+<td>System-instruction compiler</td>
+<td>OUL · Compiler</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12a</a></td>
+<td>2</td>
+<td>Trace one input through a system to its consequence: actor, in/out state, success condition, classify each step; find the bottleneck where generation outruns review.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/system-instruction-compiler.md">system-instruction-compiler.md</a></td>
+</tr>
+<tr>
+<td>PAE:015</td>
+<td>Omid Poursaeed — Learned Layered Puppet</td>
+<td>PAE · Research Pioneers</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12a</a></td>
+<td>2</td>
+<td>Infer a layered character from few drawings, with visibility layers and uncertainty; low-confidence parts are flagged for correction, never hidden.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L101">swarms.json</a></td>
+</tr>
+<tr>
+<td>PAE:018</td>
+<td>Cartoon Saloon — Painterly Puppet Discipline</td>
+<td>PAE · Studios &amp; Software</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12a</a></td>
+<td>1</td>
+<td>Authored drawing identity kept through a reusable rig: layered drawings, painted textures, turn sheets, line weight never mechanically changed.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L122">swarms.json</a></td>
+</tr>
+<tr>
+<td>PAE:030</td>
+<td>SAM 2 — Prompted Mask Proposal Swarm</td>
+<td>PAE · Algorithms &amp; Techniques</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12a</a></td>
+<td>3</td>
+<td>Prompted segmentation proposals at scale, human-inspectable masks, and refusal to infer invisible parts without evidence.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L206">swarms.json</a></td>
+</tr>
+<tr>
+<td>PAE:036</td>
+<td>Bounded Biharmonic Weights — Auto-Rig Swarm</td>
+<td>PAE · Algorithms &amp; Techniques</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12a</a></td>
+<td>2</td>
+<td>Automatic smooth, bounded, local skinning weights on irregular silhouettes; no remote influence leaks; deterministic deformation.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L248">swarms.json</a></td>
+</tr>
+<tr>
+<td>PAE:053</td>
+<td>Atlanta Moving Image — Civic Footage Performer</td>
+<td>PAE · Archives &amp; Provenance</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12a</a></td>
+<td>2</td>
+<td>Civic archive footage gets an animated afterlife that never falsifies the recorded event; timecode, place, people, rights stay coupled; a paper figure plays at the edge.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L367">swarms.json</a></td>
+</tr>
+<tr>
+<td>IOW:S067</td>
+<td>Busoni Chart for HPSCHD</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12b</a></td>
+<td>2</td>
+<td>Read a compositional chart into candidate operations with confidence; unresolved mappings are never compiled as fact.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S082</td>
+<td>Physiological Station</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12b</a></td>
+<td>2</td>
+<td>Indexed motion observations: fixed plate, cadence, landmarks; label uncertain scale and cadence, and no generalisation beyond the sample.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S092</td>
+<td>The Burning of the Abominable House</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12b</a></td>
+<td>3</td>
+<td>A finite cast and finite deeds, with assignments enumerated exhaustively; only constraint-admissible stories survive.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S118</td>
+<td>Memex</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12b</a></td>
+<td>3</td>
+<td>Archive as authored trails: items linked by annotated associative edges; stale links retained; association is not a factual claim.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S129</td>
+<td>Soft Cinema</td>
+<td>IOW · cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12b</a></td>
+<td>2</td>
+<td>Editing moves to viewing time: explicit selection and layout rules over a tagged, versioned corpus, with a replayable trace.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S132</td>
+<td>Rhizome ArtBase</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12b</a></td>
+<td>2</td>
+<td>Born-digital works exist as original, captured, emulated and reconstructed manifestations; never substitute a screenshot; mark broken dependencies.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S163</td>
+<td>Neural GPU and Neural Programmer</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12b</a></td>
+<td>1</td>
+<td>Does a learner implement the algorithm or match examples? Test exhaustively on small cases, then on held-out length.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S167</td>
+<td>Genie 2</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12b</a></td>
+<td>2</td>
+<td>An image becomes an action-responsive world; measure revisit consistency; never infer mesh or persistent objects from rendered output.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S174</td>
+<td>Paint3D</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12b</a></td>
+<td>1</td>
+<td>Separate albedo from baked illumination so a surface survives relighting; check seams and mark inferred vs measured.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S189</td>
+<td>ReAct</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12b</a></td>
+<td>3</td>
+<td>Interleave reasoning with real tool actions under explicit uncertainty; no invented evidence; block repeated equivalent actions.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S221</td>
+<td>A Deleuzian Cineosis</td>
+<td>IOW · cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12b</a></td>
+<td>2</td>
+<td>A sign label is not evidence; run discriminating tests on intervals and keep disagreement and unclassifiable cases.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S231</td>
+<td>Ways of Worldmaking</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12b</a></td>
+<td>2</td>
+<td>Competing world versions made by documented operations (composition, weighting, ordering, deletion), with none privileged.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S266</td>
+<td>Contaminant Jelly Orchestra</td>
+<td>IOW · cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12b</a></td>
+<td>1</td>
+<td>Musical onsets drive creature bodies under a single rule; a controlled exception, disableable, is compared against a matched control.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S267</td>
+<td>Donkey Water scene studies / Make Photo</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12b</a></td>
+<td>2</td>
+<td>A resource-conserving playable world whose routes and budgets also make cinema; shaders never alter authoritative state.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>OUL:oubapo</td>
+<td>Oubapo</td>
+<td>OUL · Potential media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/12">12b</a></td>
+<td>3</td>
+<td>One frozen plate in a 3x3 grid with one frozen caption per cell; row and column routes make the hinge cell 22 point to different referents.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/oubapo.md">oubapo.md</a></td>
+</tr>
+<tr>
+<td>ALL:074</td>
+<td>The Falls — A World Emerging From a Directory</td>
+<td>ALL · Structural and found-footage cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13a</a></td>
+<td>2</td>
+<td>The Falls: a world built from a finite directory of fictional case records with identical fields, cross-references and unknowns kept unknown.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-074-the-falls-a-world-emerging-from-a-directory.md">scion-074-the-falls-a-world-emerging-from-a-directory.md</a></td>
+</tr>
+<tr>
+<td>ALL:096</td>
+<td>BLA BLA — Gesture and Response Fable</td>
+<td>ALL · Interactive and database media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13a</a></td>
+<td>2</td>
+<td>BLA BLA: a small character state machine that reacts to gesture timing; repetition makes it guarded, waiting makes it invite.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-096-bla-bla-gesture-and-response-fable.md">scion-096-bla-bla-gesture-and-response-fable.md</a></td>
+</tr>
+<tr>
+<td>ALL:102</td>
+<td>The Unknown Photographer — Evidenced Archive, Imagined Space</td>
+<td>ALL · Interactive and database media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13a</a></td>
+<td>3</td>
+<td>Unknown Photographer: imagined space built around gaps in archival evidence; original image unaltered; fiction labelled; unknowns kept unknown.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/allways/scion/prompts/scion-102-the-unknown-photographer-evidenced-archive-imagined-space.md">scion-102-the-unknown-photographer-evidenced-archive-imagined-space.md</a></td>
+</tr>
+<tr>
+<td>IOW:S005</td>
+<td>Kinoautomat: Man and His House</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13a</a></td>
+<td>3</td>
+<td>Kinoautomat: audience-voted branching film; each vote counted once, every transition resolves to a segment or an explicit gap.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S012</td>
+<td>Cybernetic Serendipity</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13a</a></td>
+<td>1</td>
+<td>Cybernetic Serendipity: an exhibition as runnable index of apparatus contracts; no inclusion without evidence; reconstructions distinct from originals.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S041</td>
+<td>Deep Contact</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13a</a></td>
+<td>2</td>
+<td>Deep Contact: touch regions on a body image route to video clips; precedence for overlaps; unknown branches stay marked.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S045</td>
+<td>Kawano's Computer-Based Art meetings</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13a</a></td>
+<td>3</td>
+<td>Kawano: computational poetic grammar; separate syntactic validity from human editorial selection; audit-ready.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S056</td>
+<td>SHRDLU</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13a</a></td>
+<td>3</td>
+<td>SHRDLU: language operates a block world; actions only with preconditions; ambiguous references must not mutate state.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S099</td>
+<td>The Open Work</td>
+<td>IOW · cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13a</a></td>
+<td>2</td>
+<td>Open Work: permitted variation is part of identity; separate author invariants, performer contribution and invention; verify openness.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S102</td>
+<td>Schotter</td>
+<td>IOW · creative</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13a</a></td>
+<td>2</td>
+<td>Schotter: a grid whose controlled deviation changes organisation across space; declared randomness rules and seed.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S123</td>
+<td>WE: Variant of a Manifesto</td>
+<td>IOW · cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13a</a></td>
+<td>2</td>
+<td>Vertov interval montage: relations between shots (movement vector, light) are the edit, each cut tracing to a declared relation.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S170</td>
+<td>Neural Radiance Fields</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13a</a></td>
+<td>2</td>
+<td>NeRF inquiry: view-dependent radiance; separate rendering accuracy from geometry; mark unobserved regions.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>OUL:boucle-la</td>
+<td>Boucle-là !</td>
+<td>OUL · Potential media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13a</a></td>
+<td>2</td>
+<td>Boucle-la: a palindrome of identical panels around one unpaired hinge; adjacency alone changes who is on the defensive.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/boucle-la.md">boucle-la.md</a></td>
+</tr>
+<tr>
+<td>PAE:009</td>
+<td>Takeo Igarashi — As-Rigid-as-Possible Puppetry</td>
+<td>PAE · Research Pioneers</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13a</a></td>
+<td>2</td>
+<td>ARAP: bend an image like paper/cut-out, preserving local shape under handle drags; no inverted triangles, protected features rigid.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L59">swarms.json</a></td>
+</tr>
+<tr>
+<td>PAE:019</td>
+<td>Moho Pro — Smart-Bone Character Laboratory</td>
+<td>PAE · Studios &amp; Software</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13a</a></td>
+<td>1</td>
+<td>Moho: bone hierarchy, smart-bone corrective actions, switch layers for front/quarter/profile; bone lengths invariant.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/swarms.json#L129">swarms.json</a></td>
+</tr>
+<tr>
+<td>IOW:S135</td>
+<td>Diary of a Camper</td>
+<td>IOW · cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13b</a></td>
+<td>2</td>
+<td>Build film from replayable recorded events; keep camera/edit choices distinct from enacted events, never alter the events.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S146</td>
+<td>Minecraft Generative Design Competition</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13b</a></td>
+<td>2</td>
+<td>Settlements whose sites and routes respond to actual terrain, not pasted templates; check access and collisions.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S156</td>
+<td>The Sims Exchange storytelling community</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13b</a></td>
+<td>2</td>
+<td>Preserve story albums as linked artifacts; distinguish originals, reconstructions and missing dependencies; invent nothing.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S175</td>
+<td>ControlNet</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13b</a></td>
+<td>1</td>
+<td>A structural condition map is an explicit, testable constraint on synthesis; adherence must be verified, not assumed.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S178</td>
+<td>Houdini procedural assets</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13b</a></td>
+<td>1</td>
+<td>Package a procedure whose promoted parameters form a selective, verifiable public interface; reject invalid params.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S186</td>
+<td>Blender MCP</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13b</a></td>
+<td>1</td>
+<td>Expose scene editing to language through narrow authorised operations; log diffs; refuse arbitrary code.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S195</td>
+<td>The Society of Mind</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13b</a></td>
+<td>2</td>
+<td>Heterogeneous small agents cooperate with inspectable contributions; coordination is not cognition.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S233</td>
+<td>Variantology 1</td>
+<td>IOW · archive</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13b</a></td>
+<td>1</td>
+<td>Plural experimental arrangements from distinct historical sites' operations; resemblance is not lineage; no single theory.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S237</td>
+<td>Parallel I–IV</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13b</a></td>
+<td>2</td>
+<td>Find a rendered world's limits by documented navigation; distinguish depicted boundary from enforced one; keep failed traversals.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S249</td>
+<td>Sunspring</td>
+<td>IOW · cinema</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13b</a></td>
+<td>1</td>
+<td>Ambiguous machine-written text becomes performable only through distinct human staging/interpretation choices.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S258</td>
+<td>NExT-GPT</td>
+<td>IOW · engineering</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13b</a></td>
+<td>2</td>
+<td>Typed multimodal routes with round-trip and loss tests; failures logged, reversibility not assumed.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>IOW:S270</td>
+<td>T ZERO</td>
+<td>IOW · world</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13b</a></td>
+<td>2</td>
+<td>Pause at a deed, branch the history with an old/new swap, invalidate downstream artifacts, keep the source branch reproducible.</td>
+<td><a href="https://github.com/hartswf0/in-other-worlds/blob/main/library/scion.html">scion.html</a></td>
+</tr>
+<tr>
+<td>OUL:la-cite-raymond-queneau</td>
+<td>La Cité Raymond Queneau</td>
+<td>OUL · Potential media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13b</a></td>
+<td>3</td>
+<td>An unchanged picture sequence supports two coherent readings; a sonic event causes the switch. Keep silent control.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/la-cite-raymond-queneau.md">la-cite-raymond-queneau.md</a></td>
+</tr>
+<tr>
+<td>OUL:ouarchpo</td>
+<td>Ouarchpo</td>
+<td>OUL · Potential media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13b</a></td>
+<td>3</td>
+<td>A formal itinerary (knight's tour) reorders how a visitor encounters a building's rooms.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/ouarchpo.md">ouarchpo.md</a></td>
+</tr>
+<tr>
+<td>OUL:oucipo</td>
+<td>Oucipo</td>
+<td>OUL · Potential media</td>
+<td><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/sweep/13">13b</a></td>
+<td>3</td>
+<td>Price editorial attention in frames: six shots, durations 8,13,21,34,55,89; permutation decides who gets the longest look.</td>
+<td><a href="https://github.com/hartswf0/bolas/blob/main/paeleo/scion/oulipo/prompts/oucipo.md">oucipo.md</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-not-reached">4. Not reached</h2>
+<p>152 of the 443 Atlas lineages were never tested (mostly the pools of films 01, 02, 07, 08, 09 and the unfinished halves). They are listed in <code>sweep/pools.json</code>.</p></main></body></html>

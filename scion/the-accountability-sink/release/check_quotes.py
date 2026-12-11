@@ -9,7 +9,7 @@ Checks
     en/em dash style, line breaks (written " / " in the copy), and performance notes in
     lyrics.md ([...] and ad-lib (...)); "..." inside a quote marks an elision, and each piece
     must be verbatim, in order, within one track. Leading/trailing punctuation is ignored.
- 2. No "Treblo"; the thumbnail tagline "You're the dividend" appears nowhere in the copy.
+ 2. "Treblo" only in the made-with disclosure (artist is Cool Radio); the thumbnail tagline "You're the dividend" appears nowhere in the copy.
  3. Numbers: album-wide archive counts = RIGHTS.md (1,071 clips / 236 source films); per-film
     counts = rights-pass.json; long-cut runtime 36:44 = LONGCUT.md; chapter timestamps in the
     long-cut description = out/chapters.txt (written by longcut.py); chapters carry no numbers;
@@ -131,7 +131,7 @@ def main():
 
     # 2. names / taglines
     alltext = md + "\n" + json.dumps(data, ensure_ascii=False)
-    if re.search(r"treblo", alltext, re.I):
+    if re.search(r"treblo", alltext.replace("the songs were made with Treblo", ""), re.I):  # only the made-with disclosure may name Treblo
         errs.append("found 'Treblo'")
     if re.search(r"you.re the dividend", alltext, re.I):
         errs.append("found the thumbnail tagline 'You're the dividend' in the copy")
