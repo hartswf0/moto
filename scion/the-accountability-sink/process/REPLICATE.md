@@ -2,7 +2,7 @@
 
 This is a practical guide to building a music-video pipeline in which AI agents write deterministic code, cut on measured audio and use public-domain archive film, and to reproducing this project. The story of what happened is in [PROCESS.md](PROCESS.md).
 
-All paths are relative to the project root, `moto/scion/the-accountability-sink/` ([GitHub, branch `ccr-0144d672-iu1vok`](https://github.com/hartswf0/moto/tree/ccr-0144d672-iu1vok/scion/the-accountability-sink)), unless they start with a repo name.
+All paths are relative to the project root, `moto/scion/the-accountability-sink/` ([GitHub, branch `main`](https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink)), unless they start with a repo name.
 
 ---
 
@@ -117,7 +117,7 @@ How the resolver finds each namespace:
 
 ### 3.4 Harness helpers (layers 3 onward)
 
-[`sweep/harness.py`](https://github.com/hartswf0/moto/blob/ccr-0144d672-iu1vok/scion/the-accountability-sink/sweep/harness.py):
+[`sweep/harness.py`](https://github.com/hartswf0/moto/blob/main/scion/the-accountability-sink/sweep/harness.py):
 
 | function | returns |
 |---|---|
@@ -227,7 +227,7 @@ Write your own briefs as files the agents must read first, not as prompt text. Y
 
 ## 6. Reproducing this project's films
 
-1. Clone `moto` (branch `ccr-0144d672-iu1vok`), `bolas`, `in-other-worlds` and `cineosis-lab` side by side under `/home/user/`. Several scripts use these absolute paths: change `ROOT`, `P` and `I` at the top of `sweep/scion_text.py`, `sweep/harness.py` and the workflow scripts if your paths differ.
+1. Clone `moto` (branch `main`), `bolas`, `in-other-worlds` and `cineosis-lab` side by side under `/home/user/`. Several scripts use these absolute paths: change `ROOT`, `P` and `I` at the top of `sweep/scion_text.py`, `sweep/harness.py` and the workflow scripts if your paths differ.
 2. Put the 13 masters in `.masters/` as `01.ogg … 13.ogg` and check them against the hashes in `src/beatgrids.json`.
 3. Allow the archive hosts (§1). The final scripts re-download their clips into `final/out/` from the CDN URLs in each `source-ledger.json`.
 4. Run each `NN-slug/final/final.py` (§3.6). Then run `release/longcut.py` and `release/thumbs.py`.

@@ -11,7 +11,7 @@ pre{overflow-x:auto;background:light-dark(#fffaf2,#1d1916);border:1px solid var(
 code{overflow-wrap:anywhere;font-size:.9em}img{max-width:100%;height:auto}blockquote{border-left:4px solid var(--or);margin:0;padding-left:14px}</style></head><body><header><a href="../site/index.html">The Accountability Sink: how it was made</a><a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink/process/REPLICATE.md">source file</a></header>
 <main><h1 id="replicate-how-to-build-a-similar-system">REPLICATE: how to build a similar system</h1>
 <p>This is a practical guide to building a music-video pipeline in which AI agents write deterministic code, cut on measured audio and use public-domain archive film, and to reproducing this project. The story of what happened is in <a href="PROCESS.html">PROCESS.md</a>.</p>
-<p>All paths are relative to the project root, <code>moto/scion/the-accountability-sink/</code> (<a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink">GitHub, branch <code>ccr-0144d672-iu1vok</code></a>), unless they start with a repo name.</p>
+<p>All paths are relative to the project root, <code>moto/scion/the-accountability-sink/</code> (<a href="https://github.com/hartswf0/moto/tree/main/scion/the-accountability-sink">GitHub, branch <code>main</code></a>), unless they start with a repo name.</p>
 <hr />
 <h2 id="1-requirements">1. Requirements</h2>
 <p><strong>Machine.</strong> The project ran on one Linux container with 4 CPU cores and no GPU, with about 250 GB of disk shared with other work. It filled up once, so budget for it (see §7). Everything is CPU-only.</p>
@@ -336,7 +336,7 @@ python3 -I rights_pass.py        # rights-pass.json + RIGHTS.md from each source
 </ul>
 <h2 id="6-reproducing-this-projects-films">6. Reproducing this project's films</h2>
 <ol>
-<li>Clone <code>moto</code> (branch <code>ccr-0144d672-iu1vok</code>), <code>bolas</code>, <code>in-other-worlds</code> and <code>cineosis-lab</code> side by side under <code>/home/user/</code>. Several scripts use these absolute paths: change <code>ROOT</code>, <code>P</code> and <code>I</code> at the top of <code>sweep/scion_text.py</code>, <code>sweep/harness.py</code> and the workflow scripts if your paths differ.</li>
+<li>Clone <code>moto</code> (branch <code>main</code>), <code>bolas</code>, <code>in-other-worlds</code> and <code>cineosis-lab</code> side by side under <code>/home/user/</code>. Several scripts use these absolute paths: change <code>ROOT</code>, <code>P</code> and <code>I</code> at the top of <code>sweep/scion_text.py</code>, <code>sweep/harness.py</code> and the workflow scripts if your paths differ.</li>
 <li>Put the 13 masters in <code>.masters/</code> as <code>01.ogg … 13.ogg</code> and check them against the hashes in <code>src/beatgrids.json</code>.</li>
 <li>Allow the archive hosts (§1). The final scripts re-download their clips into <code>final/out/</code> from the CDN URLs in each <code>source-ledger.json</code>.</li>
 <li>Run each <code>NN-slug/final/final.py</code> (§3.6). Then run <code>release/longcut.py</code> and <code>release/thumbs.py</code>.</li>
